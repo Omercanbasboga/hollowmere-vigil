@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite preview</title>
+<style>
+  body { margin: 0; padding: 24px; background: #0b0b10; color: #9aa3b8; font: 13px/1.4 monospace; }
+  h1 { margin: 0 0 20px; font-size: 15px; font-weight: normal; color: #c2b79e; }
+  main { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { margin-top: 6px; }
+  .pair { display: flex; gap: 12px; align-items: flex-end; }
+  canvas { display: block; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<h1>Hollowmere sprite preview: 4x and 1x. Run <code>npm run art</code> first, then serve the repo root.</h1>
+<main id="sheets"></main>
+<script type="module">
+  const SCALE = 4;
+  const names = [
+    'sample-fenfolk-speaker',
+    'sample-fenfolk-speaker-wounded',
+    'sample-fenfolk-base',
+    'sample-speaker-outfit',
+    'sample-wound',
+    'sample-grave-moth',
+    'sample-corridor',
+  ];
+
+  const loadImage = (src) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`could not load ${src}`));
+    img.src = src;
+  });
+
+  async function addSheet(name, fig) {
+    const meta = await (await fetch(`../dist/art/${name}.json`)).json();
+    const img = await loadImage(`../dist/art/${name}.png`);
+    const durations = meta.durations ?? Array(meta.frames).fill(1000 / meta.fps);
+
+    const pair = document.createElement('div');
+    pair.className = 'pair';
+    const canvases = [SCALE, 1].map((scale) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = meta.frameW * scale;
+      canvas.height = meta.frameH * scale;
+      pair.append(canvas);
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      return { ctx, scale };
+    });
+    const caption = document.createElement('figcaption');
+    caption.textContent = `${name}  ${meta.frameW}x${meta.frameH}  ${meta.frames} frames  ${durations.map(Math.round).join('/')} ms`;
+    fig.append(pair, caption);
+
+    const total = durations.reduce((a, b) => a + b, 0);
+    const draw = (now) => {
+      let t = now % total;
+      let frame = 0;
+      while (t >= durations[frame]) t -= durations[frame++];
+      for (const { ctx, scale } of canvases) {
+        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+        ctx.drawImage(img, frame * meta.frameW, 0, meta.frameW, meta.frameH, 0, 0, meta.frameW * scale, meta.frameH * scale);
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+
+  // Figures go in first so the page keeps this order whatever loads first.
+  for (const name of names) {
+    const fig = document.createElement('figure');
+    document.getElementById('sheets').append(fig);
+    addSheet(name, fig).catch((err) => { fig.textContent = err.message; });
+  }
+</script>
+</body>
+</html>

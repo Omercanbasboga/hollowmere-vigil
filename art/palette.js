@@ -16,8 +16,14 @@ const palettes = {
     w: '#4d1020', x: '#8c1f2e', y: '#c7384a',
     // skin
     1: '#5a3a33', 2: '#94624c', 3: '#c98f6c', 4: '#ecc09a',
+    // fenfolk skin, cold grey-green
+    7: '#26343a', 8: '#435b58', 9: '#6d8a78', 0: '#a3b592',
+    // travelling cloth, muted teal
+    k: '#1a2a30', l: '#2b4547', z: '#4f6f69',
     // hollow violet
-    5: '#3b2a55', 6: '#6a4f8f',
+    5: '#3b2a55', 6: '#6a4f8f', A: '#b49ae0',
+    // stone in warm light, between the stone and skin ramps
+    B: '#3a2c31',
   },
 };
 

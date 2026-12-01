@@ -77,8 +77,13 @@ export function buildSheet(sprite) {
       sheet.set(rgba.subarray(y * w * 4, (y + 1) * w * 4), (y * frames.length * w + f * w) * 4);
     }
   });
-  return {
-    png: encodePNG(w * frames.length, h, sheet),
-    meta: { frameW: w, frameH: h, frames: frames.length, fps: sprite.fps ?? DEFAULT_FPS },
-  };
+  const meta = { frameW: w, frameH: h, frames: frames.length, fps: sprite.fps ?? DEFAULT_FPS };
+  // Optional hold time per frame in ms, for loops that need uneven timing (a quick blink, a long breath).
+  if (sprite.durations) {
+    if (sprite.durations.length !== frames.length) {
+      throw new Error(`${sprite.name}: durations has ${sprite.durations.length} entries, expected ${frames.length}`);
+    }
+    meta.durations = sprite.durations;
+  }
+  return { png: encodePNG(w * frames.length, h, sheet), meta };
 }

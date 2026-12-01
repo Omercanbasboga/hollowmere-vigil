@@ -133,3 +133,25 @@ test('layers with different frame counts throw', () => {
   const three = layer('three', [two.frames[0], two.frames[1], two.frames[0]]);
   assert.throws(() => buildSheet({ name: 'combo', layers: [two, three] }), /combo.*frames/s);
 });
+
+test('per-frame durations pass through to the metadata', () => {
+  const { meta } = buildSheet(base({ durations: [500, 100] }));
+  assert.deepEqual(meta.durations, [500, 100]);
+  assert.equal('durations' in buildSheet(base()).meta, false);
+});
+
+test('durations must match the frame count', () => {
+  assert.throws(() => buildSheet(base({ durations: [500] })), /dot.*durations/s);
+});
+
+test('stamp writes a patch over a copy of the rows', async () => {
+  const { stamp } = await import('../art/frames.js');
+  const rows = ['....', '....', '....'];
+  assert.deepEqual(stamp(rows, 1, 1, ['ab', 'cd']), ['....', '.ab.', '.cd.']);
+  assert.deepEqual(rows, ['....', '....', '....']);
+});
+
+test('lift raises the rows below a line by one and keeps the height', async () => {
+  const { lift } = await import('../art/frames.js');
+  assert.deepEqual(lift(['a', 'b', 'c', 'd'], 2), ['a', 'c', 'd', 'd']);
+});
