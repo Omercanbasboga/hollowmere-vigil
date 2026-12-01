@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { TRAITS, hasTag, tagsOf } from '../src/rules/traits.js';
 import { roll } from '../src/rules/dice.js';
 import { createMemory } from '../src/rules/memory.js';
-import { ENDING_RULES, resolveEnding } from '../src/rules/endings.js';
+import { ENDING_RULES, matches, resolveEnding } from '../src/rules/endings.js';
 import en from '../src/text/en.js';
 
 const RACES = ['keepborn', 'fenfolk', 'ashen', 'barrowkin', 'hollowtouched'];
@@ -166,12 +166,12 @@ test('resolveEnding is total', () => {
 
 const REACH = {
   ending_12: { act3_choice: 'wake', echoes: 3, names_known: 5 },
-  ending_10: { act3_choice: 'taken', fate_corran: 'betrayer', fate_reeve: 'ruling' },
+  ending_10: { act3_choice: 'taken', fate_corran: 'betrayer', fate_reeve: 'ruling', corran_trust: -1 },
   ending_08: { act3_choice: 'rename', names_known: 6, truth: 3 },
   ending_07: { act3_choice: 'break', names_known: 5, creatures_slain: 2 },
   ending_11: { act3_choice: 'break', names_known: 4, echoes: 2, fate_pip: 'with', pip_trust: 3 },
   ending_06: { act3_choice: 'break', names_known: 0, kin: true, creatures_slain: 1, truth: 2 },
-  ending_03: { act3_choice: 'renew', offering: 'ilse', ilse_trust: 3, ilse_voice: true },
+  ending_03: { act3_choice: 'renew', offering: 'ilse', ilse_trust: 3, ilse_voice: true, names_known: 3 },
   ending_04: { act3_choice: 'renew', offering: 'corran', corran_trust: 2, fate_pip: 'village' },
   ending_02: { act3_choice: 'renew', offering: 'pip', fate_reeve: 'ruling', spoils: 2 },
   ending_05: { act3_choice: 'renew', offering: 'self', truth: 2, ward_strength: 3 },
@@ -203,17 +203,19 @@ test('when two rules match, the higher priority wins', () => {
   // Matches both ending_07 (80) and ending_06 (70).
   const vars = { act3_choice: 'break', names_known: 5, creatures_slain: 1, kin: true, truth: 2 };
   const byId = Object.fromEntries(ENDING_RULES.map((r) => [r.id, r]));
-  const fits = (r) => Object.entries(r.when).every(([k, c]) => {
-    const v = vars[k];
-    if (c && typeof c === 'object') {
-      if (c.in) return c.in.includes(v);
-      return (c.min === undefined || v >= c.min) && (c.max === undefined || v <= c.max);
-    }
-    return v === c;
-  });
+  const fits = (r) => Object.entries(r.when).every(([k, c]) => matches(c, vars[k]));
   assert.ok(fits(byId.ending_07) && fits(byId.ending_06));
   assert.ok(byId.ending_07.priority > byId.ending_06.priority);
   assert.equal(resolveEnding(vars), 'ending_07');
+});
+
+test('ending_10 needs Corran distrust and ending_03 needs three names', () => {
+  assert.notEqual(resolveEnding({ ...REACH.ending_10, corran_trust: 0 }), 'ending_10');
+  assert.notEqual(resolveEnding({ ...REACH.ending_03, names_known: 2 }), 'ending_03');
+});
+
+test('resolveEnding throws and names the vars when no rule matches', () => {
+  assert.throws(() => resolveEnding({ act3_choice: 5 }), /no ending matches vars.*"act3_choice":5/);
 });
 
 test('a missing var fails range conditions instead of passing them', () => {

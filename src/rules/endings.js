@@ -6,12 +6,12 @@ const DUNGEONS = ['none', 'tunnel', 'shrine', 'vault', undefined];
 
 export const ENDING_RULES = [
   { id: 'ending_12', priority: 120, when: { act3_choice: 'wake', echoes: { min: 3 }, names_known: { min: 5 } } },
-  { id: 'ending_10', priority: 100, when: { act3_choice: 'taken', fate_corran: 'betrayer', fate_reeve: 'ruling' } },
+  { id: 'ending_10', priority: 100, when: { act3_choice: 'taken', fate_corran: 'betrayer', fate_reeve: 'ruling', corran_trust: { max: -1 } } },
   { id: 'ending_08', priority: 90, when: { act3_choice: 'rename', names_known: { min: 6 }, truth: { min: 3 } } },
   { id: 'ending_07', priority: 80, when: { act3_choice: 'break', names_known: { min: 5 }, creatures_slain: { max: 2 } } },
   { id: 'ending_11', priority: 75, when: { act3_choice: 'break', names_known: { max: 4 }, echoes: { min: 2 }, fate_pip: 'with', pip_trust: { min: 3 } } },
   { id: 'ending_06', priority: 70, when: { act3_choice: 'break', kin: true, creatures_slain: { max: 1 }, truth: { min: 2 } } },
-  { id: 'ending_03', priority: 65, when: { act3_choice: 'renew', offering: 'ilse', ilse_trust: { min: 3 }, ilse_voice: true } },
+  { id: 'ending_03', priority: 65, when: { act3_choice: 'renew', offering: 'ilse', ilse_trust: { min: 3 }, ilse_voice: true, names_known: { min: 3 } } },
   { id: 'ending_04', priority: 60, when: { act3_choice: 'renew', offering: 'corran', corran_trust: { min: 2 }, fate_pip: { in: ['with', 'village'] } } },
   { id: 'ending_02', priority: 55, when: { act3_choice: 'renew', offering: { in: ['pilgrim', 'pip', 'lost'] }, fate_reeve: 'ruling', spoils: { min: 2 } } },
   { id: 'ending_05', priority: 50, when: { act3_choice: 'renew', offering: 'self', truth: { min: 2 }, ward_strength: { min: 3 } } },
@@ -20,7 +20,7 @@ export const ENDING_RULES = [
   { id: 'ending_01', priority: 10, when: { act3_choice: { in: ACT3_CHOICES }, dungeon: { in: DUNGEONS } } },
 ];
 
-function matches(condition, value) {
+export function matches(condition, value) {
   if (condition !== null && typeof condition === 'object') {
     if ('in' in condition) return condition.in.includes(value);
     if (typeof value !== 'number') return false;
