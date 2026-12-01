@@ -5,7 +5,7 @@ import { Compiler, CompilerOptions, JsonFileHandler } from 'inkjs/full';
 import { compileInk } from '../scripts/compile-ink.mjs';
 import { ENDING_RULES } from '../src/rules/endings.js';
 import { emptyMemory, veteranMemory } from './helpers/memory-keys.mjs';
-import { walkAll, RACES, CLASSES } from './helpers/walk.mjs';
+import { walkAll, walkOnce, RACES, CLASSES } from './helpers/walk.mjs';
 
 // Flipped to true once every act is written and all 12 endings can be reached.
 const EXPECT_ALL_ENDINGS = false;
@@ -44,6 +44,40 @@ test('endings reached across all runs', () => {
   } else {
     console.log(`endings reached: ${[...reached].sort().join(', ')} (${reached.size}/${all.length})`);
   }
+});
+
+function compileFixture(name) {
+  const source = readFileSync(new URL(`./fixtures/${name}.ink`, import.meta.url), 'utf8');
+  const options = new CompilerOptions(null, [], false, (m, type) => { if (type >= 1) throw new Error(m); }, new JsonFileHandler({}));
+  return new Compiler(source, options).Compile().ToJson();
+}
+
+test('the harness flags a revive line after blood, in the same step and a later one', () => {
+  const { problems } = walkAll({ storyJson: compileFixture('revive'), makeMemory: emptyMemory, runs: 1 });
+  const hits = problems.filter((p) => p.includes('revive line after blood'));
+  assert.ok(hits.some((p) => p.includes('same step')), 'same-step revive not reported');
+  assert.ok(hits.some((p) => p.includes('later step')), 'later-step revive not reported');
+  assert.ok(!hits.some((p) => p.includes('Before the blood')), 'line before the blood was flagged');
+});
+
+test('the harness flags a roll that Ink can run twice', () => {
+  const storyJson = compileFixture('double-roll');
+  const clean = walkAll({ storyJson, makeMemory: emptyMemory, runs: 1 });
+  assert.deepEqual(clean.problems, []);
+  const loose = walkAll({ storyJson, makeMemory: emptyMemory, runs: 1, engineOptions: { rollLookaheadSafe: true } });
+  assert.ok(loose.problems.some((p) => p.includes('lookahead-safe')));
+});
+
+test('a failing ending resolver falls back to ending_01 and the harness reports it', (t) => {
+  t.mock.method(console, 'error', () => {});
+  const throwing = () => { throw new Error('no rule'); };
+  const result = walkOnce({
+    storyJson, character: { name: 'Isen', race: 'fenfolk', cls: 'speaker' }, memory: emptyMemory(),
+    seed: 1, engineOptions: { resolveEnding: throwing },
+  });
+  assert.equal(result.ending, 'ending_01');
+  assert.ok(result.problems.some((p) => p.includes('ending resolver failed 1 time')));
+  assert.equal(console.error.mock.callCount(), 1);
 });
 
 test('the harness catches a dead end and an ungated dejavu line', () => {

@@ -1,4 +1,4 @@
-import { startGame } from '../../src/engine.js';
+import { startGame, truthy } from '../../src/engine.js';
 import { TRAITS, hasTag } from '../../src/rules/traits.js';
 import { ENDING_RULES } from '../../src/rules/endings.js';
 import { seeded } from './prng.mjs';
@@ -10,7 +10,7 @@ export const STEP_CAP = 500;
 const ENDING_IDS = new Set(ENDING_RULES.map((r) => r.id));
 
 // Plays one seeded random run and returns what went wrong, if anything.
-export function walkOnce({ storyJson, character, memory, seed, expectDejavu = false }) {
+export function walkOnce({ storyJson, character, memory, seed, expectDejavu = false, engineOptions = {} }) {
   const problems = [];
   const where = () => `${character.race}/${character.cls} seed ${seed}`;
   const fail = (what, extra = '') => problems.push(`${where()}: ${what}${extra ? `\n${extra}` : ''}`);
@@ -24,8 +24,9 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
   let game;
   let ending = null;
   try {
-    game = startGame({ storyJson, character, memory, rng: countedRng });
-    let spilledBefore = false;
+    game = startGame({ storyJson, character, memory, rng: countedRng, ...engineOptions });
+    // A roll bound as lookahead-safe is run twice by Ink, once while peeking ahead.
+    if (game.story._externals.get('roll')?.lookAheadSafe) fail('roll is bound lookahead-safe, so it can run twice per roll');
     for (let steps = 0; steps < STEP_CAP; steps++) {
       const callsBefore = rngCalls;
       const step = game.step();
@@ -38,10 +39,10 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
       if (!expectDejavu && step.lines.some((l) => l.tags.includes('dejavu'))) {
         fail('dejavu line with empty memory', step.lines.filter((l) => l.tags.includes('dejavu')).map((l) => `  ${l.text}`).join('\n'));
       }
-      if (spilledBefore && step.lines.some((l) => l.tags.includes('revive'))) {
-        fail('revive line after blood was spilled');
+      for (const line of step.lines) {
+        if (line.blood && line.tags.includes('revive')) fail('revive line after blood was spilled', `  ${line.text}`);
       }
-      spilledBefore = game.story.variablesState.blood_spilled === true;
+      const spilledBefore = truthy(game.story.variablesState.blood_spilled);
       if (spilledBefore && hasTag({ ...character, blood_spilled: true }, 'can_revive')) {
         fail('can_revive still on after blood was spilled');
       }
@@ -67,7 +68,7 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
 }
 
 // Every race and class pair, `runs` times each, one fresh memory per run.
-export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false }) {
+export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {} }) {
   const problems = [];
   const endings = new Set();
   let combo = 0;
@@ -81,6 +82,7 @@ export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false }) {
           memory: makeMemory(),
           seed: combo * 100003 + i + 1,
           expectDejavu,
+          engineOptions,
         });
         problems.push(...result.problems);
         if (result.ending) endings.add(result.ending);

@@ -1,11 +1,11 @@
 import { Story } from 'inkjs';
 import { statsOf, hasTag } from './rules/traits.js';
 import { roll as rollDice } from './rules/dice.js';
-import { ENDING_RULES, resolveEnding } from './rules/endings.js';
+import { ENDING_RULES, resolveEnding as defaultResolveEnding } from './rules/endings.js';
 
 const ENDING_VARS = [...new Set(ENDING_RULES.flatMap((r) => Object.keys(r.when)))];
 
-function truthy(v) {
+export function truthy(v) {
   return v === true || v === 1;
 }
 
@@ -29,7 +29,11 @@ export function echoesFrom(memory) {
   ].filter(Boolean).length;
 }
 
-export function startGame({ storyJson, character, memory, rng = Math.random }) {
+// resolveEnding and rollLookaheadSafe are seams for tests; leave them alone in the game.
+export function startGame({
+  storyJson, character, memory, rng = Math.random,
+  resolveEnding = defaultResolveEnding, rollLookaheadSafe = false,
+}) {
   const story = new Story(storyJson);
   const runSecrets = new Set();
   let lastRoll = null;
@@ -64,7 +68,7 @@ export function startGame({ storyJson, character, memory, rng = Math.random }) {
     lastRoll = { ...rollDice(bonus, dc, rng), dc, stat, bonus };
     rolls.push(lastRoll);
     return lastRoll.success ? 1 : 0;
-  }, false);
+  }, rollLookaheadSafe);
 
   story.BindExternalFunction('remembers', (key) => memory.remembers(String(key)), true);
 
@@ -112,7 +116,7 @@ export function startGame({ storyJson, character, memory, rng = Math.random }) {
         const text = story.Continue().trim();
         const lineTags = story.currentTags ?? [];
         tags.push(...lineTags);
-        if (text) lines.push({ text, tags: [...lineTags] });
+        if (text) lines.push({ text, tags: [...lineTags], blood: truthy(vars.blood_spilled) });
       }
       const result = {
         paragraphs: lines.map((l) => l.text),
