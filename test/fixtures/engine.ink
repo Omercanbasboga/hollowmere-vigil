@@ -5,9 +5,10 @@ VAR race = ""
 VAR cls = ""
 VAR name = ""
 VAR blood_spilled = false
-VAR act3_choice = "burn"
-VAR ward_strength = 5
-VAR trust = 3
+VAR act3_choice = "renew"
+VAR offering = "self"
+VAR truth = 2
+VAR ward_strength = 3
 VAR fate_lantern = ""
 
 EXTERNAL has_tag(tag)
@@ -25,6 +26,7 @@ You stand at the gate. # bg:gate
 + [Walk in] -> hall
 + [Spill blood]
   ~ blood_spilled = true
+  ~ ward_strength = 0
   -> start
 
 === sneak ===

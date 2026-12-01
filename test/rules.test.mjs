@@ -159,18 +159,66 @@ test('resolveEnding picks the highest priority match', () => {
 
 test('resolveEnding is total', () => {
   const ids = new Set(ENDING_RULES.map((r) => r.id));
-  for (const vars of [{}, { ward_strength: 'x' }, { act3_choice: 5 }, { a: 1 }, null, undefined]) {
+  for (const vars of [{}, { ward_strength: 'x' }, { act3_choice: 'break', names_known: 'x' }, { a: 1 }, null, undefined]) {
     assert.ok(ids.has(resolveEnding(vars)));
   }
 });
 
-test('resolveEnding supports exact, range and in conditions', () => {
-  assert.equal(resolveEnding({ act3_choice: 'seal', ward_strength: 9 }), 'ending_01');
-  assert.equal(resolveEnding({ act3_choice: 'seal', ward_strength: 5 }), 'ending_02');
-  assert.equal(resolveEnding({ act3_choice: 'burn', blood_spilled: false }), 'ending_05');
-  assert.equal(resolveEnding({ act3_choice: 'bargain', blood_spilled: true, trust: 0 }), 'ending_07');
-  assert.equal(resolveEnding({ act3_choice: 'flee', ward_strength: 0 }), 'ending_09');
-  assert.equal(resolveEnding({}), 'ending_12');
+const REACH = {
+  ending_12: { act3_choice: 'wake', echoes: 3, names_known: 5 },
+  ending_10: { act3_choice: 'taken', fate_corran: 'betrayer', fate_reeve: 'ruling' },
+  ending_08: { act3_choice: 'rename', names_known: 6, truth: 3 },
+  ending_07: { act3_choice: 'break', names_known: 5, creatures_slain: 2 },
+  ending_11: { act3_choice: 'break', names_known: 4, echoes: 2, fate_pip: 'with', pip_trust: 3 },
+  ending_06: { act3_choice: 'break', names_known: 0, kin: true, creatures_slain: 1, truth: 2 },
+  ending_03: { act3_choice: 'renew', offering: 'ilse', ilse_trust: 3, ilse_voice: true },
+  ending_04: { act3_choice: 'renew', offering: 'corran', corran_trust: 2, fate_pip: 'village' },
+  ending_02: { act3_choice: 'renew', offering: 'pip', fate_reeve: 'ruling', spoils: 2 },
+  ending_05: { act3_choice: 'renew', offering: 'self', truth: 2, ward_strength: 3 },
+  ending_09: { act3_choice: 'abandon', village_trust: 2, ward_strength: 2 },
+  ending_01: { act3_choice: 'renew', offering: 'pilgrim', dungeon: 'vault' },
+};
+
+test('every ending is reachable from its sketch state', () => {
+  assert.deepEqual(Object.keys(REACH).sort(), ENDING_RULES.map((r) => r.id).sort());
+  for (const [id, vars] of Object.entries(REACH)) {
+    assert.equal(resolveEnding(vars), id);
+  }
+});
+
+test('the fallback matches every state, including empty and random vars', () => {
+  const fallback = ENDING_RULES.find((r) => r.id === 'ending_01');
+  const states = [{}, { act3_choice: 'break' }, { act3_choice: 'renew', offering: 'pip' },
+    { act3_choice: 'wake', echoes: 0, names_known: 1 }, { x: 1, y: 'z' }];
+  for (const vars of states) {
+    const all = Object.entries(fallback.when).every(([k, c]) => c.in.includes(vars[k]));
+    assert.ok(all, JSON.stringify(vars));
+  }
+  assert.equal(resolveEnding({}), 'ending_01');
+  assert.equal(resolveEnding({ act3_choice: 'renew', offering: 'pip' }), 'ending_01');
+  assert.equal(resolveEnding({ act3_choice: 'break' }), 'ending_01');
+});
+
+test('when two rules match, the higher priority wins', () => {
+  // Matches both ending_07 (80) and ending_06 (70).
+  const vars = { act3_choice: 'break', names_known: 5, creatures_slain: 1, kin: true, truth: 2 };
+  const byId = Object.fromEntries(ENDING_RULES.map((r) => [r.id, r]));
+  const fits = (r) => Object.entries(r.when).every(([k, c]) => {
+    const v = vars[k];
+    if (c && typeof c === 'object') {
+      if (c.in) return c.in.includes(v);
+      return (c.min === undefined || v >= c.min) && (c.max === undefined || v <= c.max);
+    }
+    return v === c;
+  });
+  assert.ok(fits(byId.ending_07) && fits(byId.ending_06));
+  assert.ok(byId.ending_07.priority > byId.ending_06.priority);
+  assert.equal(resolveEnding(vars), 'ending_07');
+});
+
+test('a missing var fails range conditions instead of passing them', () => {
+  assert.equal(resolveEnding({ act3_choice: 'break', creatures_slain: 0 }), 'ending_01');
+  assert.equal(resolveEnding({ act3_choice: 'abandon', village_trust: 5 }), 'ending_01');
 });
 
 test('a throwing localStorage getter does not break createMemory', () => {

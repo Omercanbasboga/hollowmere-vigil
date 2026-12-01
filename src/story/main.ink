@@ -7,7 +7,7 @@ VAR race = ""
 VAR cls = ""
 VAR name = ""
 VAR blood_spilled = false
-VAR act3_choice = "flee"
+VAR act3_choice = "abandon"
 VAR ward_strength = 0
 VAR trust = 0
 VAR fate_bell = ""
@@ -48,13 +48,13 @@ Somewhere below, a bell rings once and stops. # portrait:player:calm
 = gate_choice
 The stairs go down into the mere. # bg:corridor
 + [Seal the stair behind you]
-    ~ act3_choice = "seal"
+    ~ act3_choice = "renew"
     -> ending
 + [Burn the lantern oil on the steps]
-    ~ act3_choice = "burn"
+    ~ act3_choice = "break"
     -> ending
 + [Run for the road]
-    ~ act3_choice = "flee"
+    ~ act3_choice = "abandon"
     -> ending
 
 === ending ===

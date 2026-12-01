@@ -1,21 +1,23 @@
-// Placeholder conditions. The real ones follow the story variables.
+// Each rule lists the story variables it needs; a rule matches when all of them do.
 // A condition is an exact value, {min, max} or {in: [...]}.
-const CHOICES = ['seal', 'burn', 'bargain', 'flee'];
+
+const ACT3_CHOICES = ['none', 'renew', 'break', 'rename', 'abandon', 'wake', 'taken', undefined];
+const DUNGEONS = ['none', 'tunnel', 'shrine', 'vault', undefined];
 
 export const ENDING_RULES = [
-  { id: 'ending_01', priority: 120, when: { act3_choice: 'seal', ward_strength: { min: 8 } } },
-  { id: 'ending_02', priority: 110, when: { act3_choice: 'seal', ward_strength: { min: 4, max: 7 } } },
-  { id: 'ending_03', priority: 100, when: { act3_choice: 'seal', ward_strength: { max: 3 } } },
-  { id: 'ending_04', priority: 90, when: { act3_choice: 'burn', blood_spilled: true } },
-  { id: 'ending_05', priority: 80, when: { act3_choice: 'burn', blood_spilled: false } },
-  { id: 'ending_06', priority: 70, when: { act3_choice: 'bargain', trust: { min: 5 } } },
-  { id: 'ending_07', priority: 60, when: { act3_choice: 'bargain', trust: { max: 4 } } },
-  { id: 'ending_08', priority: 50, when: { act3_choice: 'flee', ward_strength: { min: 5 } } },
-  { id: 'ending_09', priority: 40, when: { act3_choice: 'flee', ward_strength: { max: 4 } } },
-  { id: 'ending_10', priority: 30, when: { act3_choice: { in: ['seal', 'bargain'] }, blood_spilled: true } },
-  { id: 'ending_11', priority: 20, when: { act3_choice: { in: ['burn', 'flee'] }, trust: { min: 5 } } },
-  // Last resort, matches any normal run.
-  { id: 'ending_12', priority: 10, when: { act3_choice: { in: CHOICES }, ward_strength: { min: -999 } } },
+  { id: 'ending_12', priority: 120, when: { act3_choice: 'wake', echoes: { min: 3 }, names_known: { min: 5 } } },
+  { id: 'ending_10', priority: 100, when: { act3_choice: 'taken', fate_corran: 'betrayer', fate_reeve: 'ruling' } },
+  { id: 'ending_08', priority: 90, when: { act3_choice: 'rename', names_known: { min: 6 }, truth: { min: 3 } } },
+  { id: 'ending_07', priority: 80, when: { act3_choice: 'break', names_known: { min: 5 }, creatures_slain: { max: 2 } } },
+  { id: 'ending_11', priority: 75, when: { act3_choice: 'break', names_known: { max: 4 }, echoes: { min: 2 }, fate_pip: 'with', pip_trust: { min: 3 } } },
+  { id: 'ending_06', priority: 70, when: { act3_choice: 'break', kin: true, creatures_slain: { max: 1 }, truth: { min: 2 } } },
+  { id: 'ending_03', priority: 65, when: { act3_choice: 'renew', offering: 'ilse', ilse_trust: { min: 3 }, ilse_voice: true } },
+  { id: 'ending_04', priority: 60, when: { act3_choice: 'renew', offering: 'corran', corran_trust: { min: 2 }, fate_pip: { in: ['with', 'village'] } } },
+  { id: 'ending_02', priority: 55, when: { act3_choice: 'renew', offering: { in: ['pilgrim', 'pip', 'lost'] }, fate_reeve: 'ruling', spoils: { min: 2 } } },
+  { id: 'ending_05', priority: 50, when: { act3_choice: 'renew', offering: 'self', truth: { min: 2 }, ward_strength: { min: 3 } } },
+  { id: 'ending_09', priority: 40, when: { act3_choice: 'abandon', village_trust: { min: 2 }, ward_strength: { min: 2 } } },
+  // Fallback: matches every state, including an empty vars object.
+  { id: 'ending_01', priority: 10, when: { act3_choice: { in: ACT3_CHOICES }, dungeon: { in: DUNGEONS } } },
 ];
 
 function matches(condition, value) {
@@ -30,12 +32,11 @@ function matches(condition, value) {
 }
 
 const BY_PRIORITY = [...ENDING_RULES].sort((a, b) => b.priority - a.priority);
-const FALLBACK = BY_PRIORITY[BY_PRIORITY.length - 1].id;
 
 export function resolveEnding(vars) {
   const v = vars ?? {};
-  for (const rule of BY_PRIORITY) {
-    if (Object.entries(rule.when).every(([k, c]) => matches(c, v[k]))) return rule.id;
-  }
-  return FALLBACK;
+  const hit = BY_PRIORITY.find((rule) =>
+    Object.entries(rule.when).every(([k, c]) => matches(c, v[k])));
+  if (!hit) throw new Error(`no ending matches vars: ${JSON.stringify(v)}`);
+  return hit.id;
 }

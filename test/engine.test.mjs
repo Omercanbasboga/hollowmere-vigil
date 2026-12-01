@@ -87,13 +87,13 @@ test('reaching the ending knot resolves it and records the run', () => {
   assert.ok(memory.remembers('back_door'));
 });
 
-test('blood_spilled in the story reaches the ending rules', () => {
+test('story variables changed along the way reach the ending rules', () => {
   const { game } = begin(fenSpeaker);
   game.step();
   game.choose(1); // spill blood
   game.step();
   game.choose(0); // walk in
-  assert.equal(game.step().ending, 'ending_04');
+  assert.equal(game.step().ending, 'ending_01'); // ward too weak for the vigil
 });
 
 test('saveState and loadState restore the position', () => {
