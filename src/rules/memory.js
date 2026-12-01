@@ -9,10 +9,12 @@ function strings(v) {
   return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
 }
 
-export function createMemory(storage = globalThis.localStorage) {
+export function createMemory(injected) {
   const attempt = (fn) => {
     try { return fn(); } catch { return undefined; }
   };
+  // Reading localStorage itself can throw when site data is blocked.
+  const storage = injected ?? attempt(() => globalThis.localStorage);
 
   const memory = {
     runs: 0,

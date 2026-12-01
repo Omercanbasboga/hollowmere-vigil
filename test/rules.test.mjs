@@ -172,3 +172,20 @@ test('resolveEnding supports exact, range and in conditions', () => {
   assert.equal(resolveEnding({ act3_choice: 'flee', ward_strength: 0 }), 'ending_09');
   assert.equal(resolveEnding({}), 'ending_12');
 });
+
+test('a throwing localStorage getter does not break createMemory', () => {
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    get() { throw new Error('SecurityError'); },
+  });
+  try {
+    const m = createMemory();
+    assert.equal(m.runs, 0);
+    m.recordRun({ ending: 'ending_01' });
+    assert.equal(m.runs, 1);
+  } finally {
+    if (had) Object.defineProperty(globalThis, 'localStorage', had);
+    else delete globalThis.localStorage;
+  }
+});
