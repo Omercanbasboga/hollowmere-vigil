@@ -16,12 +16,26 @@ export function tagValue(tags, name) {
   return hit === undefined ? undefined : hit.slice(prefix.length).trim();
 }
 
+// How much of past runs the Vigil carries into this one, 0 to 5.
+export function echoesFrom(memory) {
+  const any = (keys) => keys.some((k) => memory.remembers(k));
+  const endings = Array.from({ length: 12 }, (_, i) => `ending_${String(i + 1).padStart(2, '0')}`);
+  return [
+    any(endings),
+    memory.remembers('stone_hunger'),
+    memory.remembers('vigil_repeats'),
+    any(['ending_07', 'ending_08']),
+    any(['corran_bound', 'ilse_bound', 'pip_bound', 'self_bound', 'reeve_tithed']),
+  ].filter(Boolean).length;
+}
+
 export function startGame({ storyJson, character, memory, rng = Math.random }) {
   const story = new Story(storyJson);
   const runSecrets = new Set();
   let lastRoll = null;
   let rolls = [];
   let ended = null;
+  let endingErrors = 0;
 
   const vars = story.variablesState;
   const readVars = (names) => Object.fromEntries(
@@ -34,6 +48,9 @@ export function startGame({ storyJson, character, memory, rng = Math.random }) {
     vars.race = character.race;
     vars.cls = character.cls;
     vars.name = character.name ?? '';
+    if (story.variablesState.GlobalVariableExistsWithName('echoes')) {
+      vars.echoes = echoesFrom(memory);
+    }
   }
 
   story.onError = (message) => { throw new Error(`Ink: ${message}`); };
@@ -57,7 +74,14 @@ export function startGame({ storyJson, character, memory, rng = Math.random }) {
 
   story.BindExternalFunction('resolve_ending', () => {
     const names = [...new Set([...ENDING_VARS, ...Object.keys(vars)])];
-    return resolveEnding(readVars(names));
+    try {
+      return resolveEnding(readVars(names));
+    } catch (e) {
+      // A broken rule must not strand the player; the fuzz test fails on this counter.
+      endingErrors += 1;
+      console.error(e);
+      return 'ending_01';
+    }
   }, false);
 
   seedVariables();
@@ -75,6 +99,7 @@ export function startGame({ storyJson, character, memory, rng = Math.random }) {
     character,
 
     get lastRoll() { return lastRoll; },
+    get endingErrors() { return endingErrors; },
     get secrets() { return [...runSecrets]; },
 
     // Plays until the next choice or the end of the story.

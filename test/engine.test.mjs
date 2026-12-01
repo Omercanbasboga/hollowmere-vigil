@@ -122,3 +122,15 @@ test('a finished run is not left saved, so Continue cannot record it twice', asy
   assert.equal(memory.runs, 1);
   assert.equal(saved, null);
 });
+
+test('echoes starts from what the Vigil remembers', () => {
+  const src = readFileSync(new URL('./fixtures/engine.ink', import.meta.url), 'utf8')
+    .replace('VAR name = ""', 'VAR name = ""\nVAR echoes = 0')
+    .replace('You stand at the gate. # bg:gate', 'You stand at the gate. # bg:gate\n{echoes} echoes.');
+  const json = new Compiler(src, new CompilerOptions(null, [], false, (m, type) => { if (type >= 1) throw new Error(m); }, new JsonFileHandler({}))).Compile().ToJson();
+  const play = (memory) => startGame({ storyJson: json, character: fenSpeaker, memory, rng: () => 0.5 }).step().paragraphs[1];
+  const memory = createMemory(blankStorage());
+  assert.equal(play(memory), '0 echoes.');
+  memory.recordRun({ ending: 'ending_07', secrets: ['stone_hunger', 'pip_bound'] });
+  assert.equal(play(memory), '4 echoes.');
+});
