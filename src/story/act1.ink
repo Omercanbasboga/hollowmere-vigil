@@ -25,7 +25,7 @@ At dusk the bell under the mere rings once. # bg:causeway # sfx:bell
 The sound does not come again. Down in the village a dog starts barking and keeps on.
 Warden Aldous died in the spring, in the chair by the tower window, with his boots still on. He left you the ledger, the iron Nail that pins the ward-stone, and a letter to be opened if it rings. You opened it in the summer, because the keep was very quiet. # portrait:player:calm
 It says: If it rings, it has started. Read the ledger. Do not trust anyone who is sure.
-The ledger is on his desk where you left it. Forty years of small square entries: the depth of the mere, the state of the seals, which households owed the keep peat. In the last winter the entries thin out to a line a week. The last page has been torn out. Along the stub there is a smear of red wax, as if a seal had been pressed there and pulled away.
+The ledger is on his desk where you left it. Forty years of small square entries: the depth of the mere, the state of the seals, which households owed the keep peat. In the last winter the entries thin out to a line a week. The last page has been torn out. Along the stub there is a smear of red wax where a seal was pressed and pulled away.
 -> hub
 
 === hub ===
@@ -115,9 +115,9 @@ Every wall is cut with names, row on row, the oldest worn soft as soap. Grave mo
     Higher up, the newest names have no years at all, only one word after each of them: PILGRIM. The cuts are still pale.
     ~ add_name(name_oswy)
 * [Hold out your hand to the moths]
-    Two of them walk onto your fingers. They weigh nothing, and they are cold the way a stone step is cold first thing in the morning. When you lower your hand they stay on it, and when you shake it they hold on.
+    Two of them walk onto your fingers. They weigh nothing and they are very cold. When you lower your hand they stay on it, and when you shake it they hold on.
 * [Leave them in peace]
-    You leave them be. It feels like the polite thing.
+    You leave them where they are and read what you can of the walls from the door.
 - When you go out, a few moths come with you. They settle on your collar and ride there like burrs.
 { agathe && not (Learned ? creatures_were_people):
     On the chapel step you think of Agathe's mother sitting up all night by the open door, and of the moths going back to the same names however often they are brushed off. Whatever comes up the causeway on bell nights knows where it used to live.
@@ -127,7 +127,7 @@ Every wall is cut with names, row on row, the oldest worn soft as soap. Grave mo
 
 = own_name
 On the Wardens' row, under Aldous, there is a name cut so fresh that the stone dust is still in the letters. It is yours. # dejavu
-Nobody has been in here with a chisel. You would have heard it from the tower. The moths come down off the wall one at a time and settle on the backs of your hands, as if they had been waiting for you to notice. # dejavu
+Nobody has been in here with a chisel. You would have heard it from the tower. The moths come down off the wall one at a time and settle on the backs of your hands. # dejavu
 ~ learn(vigil_repeats)
 ->->
 
@@ -135,9 +135,9 @@ Nobody has been in here with a chisel. You would have heard it from the tower. T
 
 === gatehouse ===
 The gatehouse has stood empty since the garrison was pulled back to town last winter. Someone is using it now. # bg:gatehouse
-There is a bedroll by the cold hearth, a pot of porridge gone hard, and a soldier's coat with the badges cut off. The man in the coat is sitting on the stair with a knife across his knees, peeling a turnip. He is big and grey at the temples, and he looks as though he has not slept properly in a year. # portrait:corran:calm
+There is a bedroll by the cold hearth, a pot of porridge gone hard, and a soldier's coat with the badges cut off. The man in the coat is sitting on the stair with a knife across his knees, peeling a turnip. He is big and grey at the temples, with the red eyes of a man who has not slept properly in a year. # portrait:corran:calm
 "Warden." He does not get up. "Corran Vey. I'd say I was passing through, but you'd have seen me pass."
-{ has_tag("distrusted"): He keeps half an eye on your hands the whole time, the way honest people do with your sort. }
+{ has_tag("distrusted"): He keeps half an eye on your hands. }
 { has_tag("feared"): He does not come any closer than the table, and he does not put the knife down. }
 { remembers("corran_betrayer"):
     He looks at you for a long moment, then away. "Have we..." He shakes his head. "No. Forget it." # dejavu
@@ -168,20 +168,22 @@ There is a bedroll by the cold hearth, a pot of porridge gone hard, and a soldie
 He sees the ring on your hand before he sees your face, and he is on his feet with his heels together before he knows he has done it. The knife clatters down the stair. "Sir." Your family's sigil still means something to the men who served under it.
 * [Order him back to his post]
     "Then stand your post, Sergeant."
-    He goes to the gate arch and stands there with his back to you, and he will do whatever you tell him now. You know enough about soldiers to know that is a different thing from trusting you.
+    He goes to the gate arch and stands there with his back to you, and he will do whatever you tell him now.
     ~ shift(corran_trust, -1)
 * [Give him your family's oath-ring]
-    You work the ring off and hold it out. He looks at it as if it might be hot.
+    You work the ring off and hold it out. He does not take it at first.
     "I'm not owed that."
     "Keep it anyway."
     It only fits his little finger. He keeps turning it with his thumb and does not say anything else.
     ~ shift(corran_trust, 2)
+* {remembers("corran_betrayer")} ["I know what the Reeve will offer you."]
+    -> confession(true) ->
 - ~ set_fate("corran", "with")
 -> hub
 
 = turned_in
 You send the stable boy running down the causeway. Corran watches him go and does not move.
-The Reeve's men come within the hour, two of them, with a rope they do not need. Corran holds out his wrists. At the door he looks back at you and says, "Fair enough," and that is worse than if he had sworn.
+The Reeve's men come within the hour, two of them, with a rope they do not need. Corran holds out his wrists. At the door he looks back at you and says, "Fair enough."
 The older of the two men stays behind and counts five silver onto the table. The bounty on a deserter.
 ~ corran_trust = -3
 ~ set_fate("corran", "left")
@@ -225,10 +227,10 @@ Somewhere between the eel stall and the well, your purse goes. You feel the cord
 * [Go after her]
     { has_tag("cannot_hide"): She hears you coming from the far end of the market. Everyone does. "You sound like a cart going downstairs!" she shouts over her shoulder, and runs. }
     { roll("nerve", 11):
-        You corner her between the net sheds, both of you out of breath. She holds the purse out at arm's length, as if it had followed her there by itself.
+        You corner her between the net sheds, both of you out of breath. She holds the purse out at arm's length and will not look at it.
         -> meet
     - else:
-        She is gone between the net sheds before you have gone ten steps. Later you find your purse on the well-curb, empty except for one coin, which you suppose is also a kind of manners.
+        She is gone between the net sheds before you have gone ten steps. Later you find your purse on the well-curb, empty except for one coin.
         -> hub
     }
 * [Let her go]
@@ -243,7 +245,7 @@ A girl of about eleven, in a cap three sizes too big, is watching you from behin
 ~ shift(pip_trust, -1)
 * (not_this_time) ["I won't. Not this time."]
     "I won't," you say. "Not this time." # dejavu
-    { has_tag("oathbound"): The words set in you the way a Speaker's words do. Break this one and you will not talk anyone round again. # dejavu }
+    { has_tag("oathbound"): A Speaker's promise binds. Break this one and you will not talk anyone round again. # dejavu }
     She thinks about it for a long time, for her, and comes out from behind the stall. # dejavu
     -> meet
 * [Leave her be]
@@ -263,7 +265,7 @@ She decides something about you. Out of her boot comes a folded sheet of heavy p
 The torn edge matches the stub in Aldous's ledger. You would know it anywhere.
 * (read_page) [Read it]
     At the top, in Aldous's small square hand: Renewed this night. Marit of the Choir, in her sister's place, by her own consent. God forgive me. A.
-    Below that the hand changes to the Reeve's clerk's, and it is only a list. A name for most winters since, and after every name the same word: pilgrim. Nine lines from the bottom, Edric Harl. The last two lines are the winter before this one and this one. Coll Marrow. Nell, fen-born.
+    Below that the hand changes to the Reeve's clerk's, and it is only a list. A name for most winters since, and after every name the same word: pilgrim. Seven lines from the bottom, Edric Harl. The last two lines are the winter before this one and this one. Coll Marrow. Nell, fen-born.
     ~ learn(tithe_ledger)
     ~ learn(last_renewal)
     ~ add_name(name_coll)
@@ -271,10 +273,10 @@ The torn edge matches the stub in Aldous's ledger. You would know it anywhere.
     Pip is watching your face. "Well?"
     ** ["It's a list of names. Keep it safe."]
         "Names," you say. "Keep it safe. Don't sell it, and don't let the Reeve see it."
-        She folds it back into her boot with great care, the way you would put away something that might go off.
+        She folds it back into her boot with great care.
         ~ shift(pip_trust, 1)
     ** (took_page) ["It's worth more to me than to you. Hand it over."]
-        You hold out your hand. She looks at it, and then at you, and gives you the page because you are bigger than she is. She does not say anything. She walks off without asking you for anything else.
+        You hold out your hand. She looks at it, and then at you, and gives you the page because you are bigger than she is. She walks off without another word.
         ~ shift(pip_trust, -3)
         -> hub
 * [Tell her to keep it hidden]
@@ -291,7 +293,7 @@ The torn edge matches the stub in Aldous's ledger. You would know it anywhere.
     ~ set_fate("pip", "with")
 * (promised) ["Come on, then. And I'll find out where your mum went."]
     She stops being eleven for a second and looks at you like someone much older, deciding whether you are the lying kind. Then she nods and takes your bag off you without asking.
-    { has_tag("oathbound"): You feel the promise set, the way a Speaker's promises do. }
+    { has_tag("oathbound"): It is a Speaker's promise now, and it will hold you. }
     ~ shift(pip_trust, 2)
     ~ set_fate("pip", "with")
 * [Send her home]
@@ -309,13 +311,12 @@ It is one black stone the height of a man, wet with the mere's breath, and Aldou
 { has_tag("ward_blind"): Aldous always had to show you where the ward was. You can see a crack in a stone, and that is all you can see. }
 { fate_pip == "with": Pip stays on the bottom step. "Smells like the mere," she says, "only older." }
 * {has_tag("mend_wards")} [Mend the crack]
-    It takes most of an hour, and you do it the way Aldous taught you, with a thread of your own breath and the old words under it. By the end your hands are shaking{ has_tag("frail"): and you have to sit on the stair until the room stops tipping}. The crack is still there. It is narrower.
+    It takes most of an hour, with a thread of your own breath and Aldous's old words under it. By the end your hands are shaking{ has_tag("frail"): and you have to sit on the stair until the room stops tipping}. The crack is still there. It is narrower.
     ~ shift_ward(1)
 * {has_tag("read_wards")} [Read the ward]
-    A ward is a net of knots, and you read it the way a fisher reads a net, knot by knot, looking for the new ones. There should not be any new ones. Aldous tied the last one thirty years ago.
-    There are new ones. The newest is about a winter old, and it was not tied with thread.
+    A ward is a net of knots, and you read it the way a fisher reads a net, knot by knot, looking for new ones. Aldous tied the last knot thirty years ago, but there are newer ones. The newest is about a winter old, and it was not tied with thread.
 * {has_tag("sense_wards")} [Lay your hand on it]
-    The stone pulls at your palm the way a dog pulls at a lead. Hungry is the only word you have for it, and you do not like having it. A ward should feel like a held breath. This feels like an open mouth.
+    The stone pulls at your palm the way a dog pulls at a lead. Hungry is the only word you have for it, and you do not like having it.
 * {has_tag("hear_creatures")} [Listen to it]
     You put your ear to the wet stone. The voices you heard before the bell are inside it, far down, a great many of them, all talking at once, and none of them talking to you.
 * [Put your hand on the Nail]
@@ -330,7 +331,7 @@ She is the oldest woman in Hollowmere and has buried a good part of it. She is m
 { has_tag("fire_weak"): The hearth is banked high. You take the stool furthest from it and still feel it on the side of your face like a hand. }
 { has_tag("heal") && has_tag("villagers_trust"): She is your grandmother's sister, though she has never let that get you out of carrying her peat. }
 { remembers("tam_saved"):
-    Her grandson Tam is sitting just inside the door with his boots off, which is not like him. "Had a dream I drowned," he says, and he doesn't laugh about it. He is not going anywhere tonight. # dejavu
+    Her grandson Tam is sitting just inside the door with his boots off, which is not like him. "Had a dream I drowned," he says, and he doesn't laugh about it. # dejavu
 - else:
     Her grandson Tam is in the doorway, fifteen and all elbows, lacing his boots with the kind of care that means he is going somewhere he has been told not to.
 }
@@ -351,7 +352,7 @@ She is the oldest woman in Hollowmere and has buried a good part of it. She is m
     "Boots off, Tam. You're not going anywhere tonight."
     He looks at his grandmother. His grandmother looks at the fire. After a while he sits down and starts unlacing.
 * [Leave the boy be]
-    You say nothing to him. When you leave, he is already gone up the lane toward the water stair, the way the pilgrims go.
+    You say nothing to him. When you leave, he is already gone up the lane toward the water stair, where the pilgrims go down.
 - (done)
 { chapel && not (Learned ? creatures_were_people):
     On the walk back you think of the moths on the chapel wall, going back to the same names however often Aldous brushed them off. Whatever came up the causeway to Agathe's mother knew its way home.
@@ -369,7 +370,7 @@ When you get up to go she reaches behind the salt box and puts a book in your ha
 // Keepborn Shadows know the way under the causeway. Only open after the meeting.
 === cellar ===
 Behind the kitchen hearth, under a flagstone your grandfather once showed you and told you to forget, a passage runs under the causeway to the Reeve's cellar. # bg:cellar
-It is wet and low and smells of eels, and it comes up behind his wine racks. Upstairs the Reeve is alone in his study, writing by one candle. On the desk beside him is a ledger bound in the same leather as Aldous's.
+It is low and smells of eels, and it comes up behind his wine racks. Upstairs the Reeve is alone in his study, writing by one candle. On the desk beside him is a ledger bound in the same leather as Aldous's.
 * [Read the ledger on his desk]
     You wait until he goes to see to the fire, and you read it over his chair. It is a fair copy of the page that is missing from Aldous's book. Marit of the Choir at the top. A name for most winters after. His son near the bottom. Coll Marrow, and a fen woman called Nell.
     ~ learn(tithe_ledger)
@@ -384,7 +385,7 @@ It is wet and low and smells of eels, and it comes up behind his wine racks. Ups
         You leave it on the desk. If the page went missing he would know someone had been in the house.
 * [Take him quietly]
     You come up behind him with the candle between you. He sees you in the window glass and puts his pen down.
-    He does not call out. He walks down the cellar stair ahead of you with his hands where you can see them, and halfway along the passage he says, "I sent my own boy, you know," as if you had asked. You lock him in the keep's old cold store. Nobody saw you go and nobody will know where he is.
+    He does not call out. He walks down the cellar stair ahead of you with his hands where you can see them, and halfway along the passage he says, "I sent my own boy, you know." You lock him in the keep's old cold store. No one saw you take him.
     ~ set_fate("reeve", "seized")
 * [Go back the way you came]
     You leave him to his candle.
@@ -399,7 +400,7 @@ The bell has brought the whole village to the well. # bg:well # portrait:reeve:c
 }
 { has_tag("villagers_trust"): "Warden," somebody says, using your family name, and they make room for you at the front. }
 { has_tag("feared"): People leave a space around you without seeming to. A woman picks up her little girl and carries her indoors, though the girl was not cold. }
-Reeve Odo Harl stands on the well-curb with a lantern. He is a neat, tired man in a good coat, and he speaks the way people speak when they have said the same thing before and been believed.
+Reeve Odo Harl stands on the well-curb with a lantern. He is a neat, tired man in a good coat. He has said all this before, and been believed.
 { remembers("reeve_tithed"):
     When he sees you his face goes grey. "I dreamed of its mouth," he says, to nobody, and then he collects himself and starts again. # dejavu
 }
@@ -454,7 +455,7 @@ The Reeve's man at the end of the lane steps across to stop you. "Fen folk can h
 = ilse_dream
 She writes something on the slate and holds it up so that only you can see. # dejavu
 { has_tag("ward_blind"):
-    You cannot read the choir's hand. But she is smiling at you, which is the last thing you expected, and she touches her throat as if to say she will tell you later. # dejavu
+    You cannot read the choir's hand. But she is smiling at you, which is the last thing you expected, and she touches her throat. # dejavu
 - else:
     I DREAMED I SANG INSIDE THE STONE. IT WAS NOT SO BAD. # dejavu
 }
@@ -482,7 +483,7 @@ She writes something on the slate and holds it up so that only you can see. # de
     ~ set_fate("reeve", "dead")
 - else:
     They pull him off the curb. Someone hits him, and then someone else, and it is the smith who finally drags them off him. The Reeve sits in the mud by the trough with his lantern broken beside him and does not try to get up.
-    Nobody draws a lot tonight. People go home angry and frightened, and some of the anger is for you.
+    There will be no lot tonight. People go home angry and frightened, and some of the anger is for you.
     ~ set_fate("reeve", "exposed")
 }
 ~ shift_village(-1)
@@ -498,7 +499,7 @@ He goes home. The lot will be drawn at dawn.
 // ----------------------------------------------------------------------------
 
 === ilse_joins ===
-On the way back up the causeway Sister Ilse falls in beside you as though she had always meant to. # bg:causeway # portrait:ilse:calm
+On the way back up the causeway Sister Ilse falls in beside you. # bg:causeway # portrait:ilse:calm
 { has_tag("ward_blind"):
     -> signs
 }
@@ -517,7 +518,7 @@ She makes you do each one back to her until you get it right. It takes four goes
     ~ shift(ilse_trust, 1)
     ~ set_fate("ilse", "with")
 * {agathe.hymnbook} [Show her Agathe's hymnbook]
-    You hand her the little black book. She opens it at the flyleaf and stands there in the wind reading Sabine Ure's name, and then she hands it back to you as carefully as if it were full of water.
+    You hand her the little black book. She opens it at the flyleaf and stands there in the wind reading Sabine Ure's name, and then she hands it back to you very carefully.
     ~ shift(ilse_trust, 1)
     ~ set_fate("ilse", "with")
 * [Tell her she's welcome, and keep walking]
@@ -532,7 +533,7 @@ She makes you do each one back to her until you get it right. It takes four goes
 // ----------------------------------------------------------------------------
 
 === nightfall ===
-The last bell before dark. The sun goes down behind the far reeds, and the mere turns from grey to black all at once, the way it does in winter. # bg:courtyard # sfx:bell
+The last bell before dark. The sun goes down behind the far reeds, and the mere turns from grey to black all at once. # bg:courtyard # sfx:bell
 You eat what there is in the kitchen, standing up.
 { fate_pip == "unmet":
     Something in the woodstack sneezes. It is Pip, with straw in her hair and her cap over one eye. She followed you up the causeway and has been in the woodstack for an hour. "I'm not going home," she says, before you can say it. "It's worse at home."
@@ -543,7 +544,7 @@ You eat what there is in the kitchen, standing up.
 - fate_corran == "with" && fate_pip == "with":
     Corran cuts Pip the heel of the loaf without being asked. She takes it without thanking him, and he does not seem to expect her to. He watches her eat it the way you might watch a fire you had been told to keep in.
 - fate_corran == "with":
-    Corran has carried a boat hook up from the gatehouse and is working the rust off its point on the step, slowly, as if he had all night.
+    Corran has carried a boat hook up from the gatehouse and is working the rust off its point on the step.
 - fate_pip == "with":
     Pip has found the bread and eats it with both hands, watching the gate between bites.
 }
@@ -554,7 +555,7 @@ You eat what there is in the kitchen, standing up.
     Nobody eats with you. Aldous ate like this in his last winter, standing at the kitchen table, and you understand him a little better than you would like.
 }
 { fate_pip == "with" && remembers("pip_mere"):
-    Pip will not go near the water stair. When you ask, she says, "I dreamed I was cold for ages," and laughs as if that were funny. # dejavu
+    Pip will not go near the water stair. When you ask, she says, "I dreamed I was cold for ages," and laughs. # dejavu
 }
 { fate_pip == "with" && remembers("pip_dead"):
     { fate_corran == "with":
@@ -570,7 +571,7 @@ Then, from the gate, the humming starts.
     { pip_trust >= 1:
         -> mere_promise ->
     - else:
-        She shrugs, which is not the same as yes. # dejavu
+        She shrugs. # dejavu
     }
     -> choices
 * (pip_inside) {fate_pip == "with" && remembers("pip_dead")} ["Pip. Inside. Now."]
@@ -581,7 +582,7 @@ Then, from the gate, the humming starts.
     -> door
 
 = mere_promise
-She looks at the water for a long moment. "All right," she says. "Whoever." # dejavu
+She looks at the water. "All right," she says. "Whoever." # dejavu
 ->->
 
 // ----------------------------------------------------------------------------
@@ -593,13 +594,13 @@ Something is standing outside the keep gate, humming. # bg:gate # portrait:drows
     Corran is already there, between it and the gate, with a boat hook. He has a cut over one eye. "It won't go," he says, without looking round. "I've hit it twice. It won't go." You never asked him to come. He came anyway.
     ~ set_fate("corran", "with")
 - fate_corran == "with":
-    Corran is at your shoulder with the boat hook held low, the way you would hold it to fend off a boat.
+    Corran is at your shoulder with the boat hook held low.
 }
-It is the size of a person and stands the way a tired person stands, a little bent, its weight on one leg. Water runs off it and does not stop running. The tune is slow and goes up at the end of every line, the kind you sing to get a child to sleep.
+It is the size of a person. It stands a little bent, with its weight on one leg. Water runs off it and does not stop running. The tune is slow and goes up at the end of every line, the kind you sing to get a child to sleep.
 Further down the causeway there are others, standing in the shallows like mooring posts. They are not humming. They are listening to this one.
 { fate_pip == "with" && not nightfall.pip_inside: Pip goes very still beside you. }
 { has_tag("serpent_kin"): You know the tune. Every fen child knows it. Your mother sang it to you over the cradle. }
-{ has_tag("hear_creatures"): You can hear the words under the hum, the way you hear everything in the mere. Hush now, eel. The reed's your roof, the mud's your bed. Hush now, I'm coming. }
+{ has_tag("hear_creatures"): You can hear the words under the hum. Hush now, eel. The reed's your roof, the mud's your bed. Hush now, I'm coming. }
 * {remembers("nell_named")} ["Nell."]
     -> named
 * {has_tag("heal") && has_tag("creature_kin")} [Lay your hands on it]
@@ -619,7 +620,7 @@ Further down the causeway there are others, standing in the shallows like moorin
 
 = named
 "Nell," you say. You do not know where the name comes from. It is just there in your mouth. # dejavu
-The humming stops in the middle of a line. It stands very still, the water running off it, and then it turns and goes back down the water stair without a sound. # dejavu
+The humming stops in the middle of a line. It stays where it is, the water running off it, and then it turns and goes back down the water stair without a sound. # dejavu
 { fate_pip == "with" && not nightfall.pip_inside:
     "That's my mum's name," Pip says. Her voice has gone small. "How do you know my mum's name?" # dejavu
 }
@@ -629,8 +630,8 @@ The humming stops in the middle of a line. It stands very still, the water runni
 -> after
 
 = laid_hands
-You open the gate and put your hands on it, the way you would on anyone hurt. It is cold through, colder than the mere.
-For one breath the weed and the water fall away, and there is a woman's face. Thin and fen-dark, looking past you for someone. You hear her name the way you hear things in the mere, from the inside. "Nell," you say, before you can stop yourself.
+You open the gate and put your hands on it. It is cold through, colder than the mere.
+For one breath the weed and the water fall away, and there is a woman's face. Thin and fen-dark, looking past you for someone. Her name comes to you from somewhere inside your own head. "Nell," you say, before you can stop yourself.
 Then it is water again, and it goes back down the stair.
 { fate_pip == "with" && not nightfall.pip_inside: "It had a face," Pip says. She is holding your sleeve. You don't think she knows she is. }
 ~ learn(creatures_were_people)
@@ -646,7 +647,7 @@ It goes down the steps into the water and does not come up. You count the rags o
 -> after
 
 = spoke
-You talk to it the way you would talk to a frightened horse, low and even, saying nothing in particular. It stops humming. It turns its head toward you, slowly, as if it has forgotten how.
+You talk to it low and even, saying nothing in particular. It stops humming and turns its head toward you, slowly.
 "Cold," it says. The voice is like a wet rope pulled through a ring.
 Then it goes back down the water stair. The others go with it, one by one, until the shallows are empty.
 ~ learn(creatures_were_people)
@@ -680,12 +681,12 @@ It does not fight back. It goes down onto the causeway stones and comes apart in
     Corran lets out his breath. "Good," he says. "Good."
     ~ shift(corran_trust, 1)
 }
-{ fate_pip == "with" && not nightfall.pip_inside: Pip watches the place where it went into the stones. She does not say anything. }
+{ fate_pip == "with" && not nightfall.pip_inside: Pip watches the place where it went into the stones. }
 -> after
 
 = corran_kills
 "Corran," you say. You cannot do it, and he knows you cannot.
-He does it with the boat hook, fast, the way he was trained. It comes apart into water and weed on the stones, and the humming stops in the middle of a line. He stands over it for a while afterwards, breathing hard.
+He does it with the boat hook, fast. It comes apart into water and weed on the stones, and the humming stops in the middle of a line. He stands over it for a while afterwards, breathing hard.
 ~ creatures_slain = creatures_slain + 1
 ~ shift_ward(-1)
 ~ shift(corran_trust, 1)
@@ -721,7 +722,7 @@ It goes back down into the mere, humming.
 -> after
 
 = grabs_pip
-Then it reaches past you for Pip, the way you would reach for something you had dropped. It has her by the arm and is going backwards down the water stair.
+Then it reaches past you for Pip. It has her by the arm and is going backwards down the water stair.
 { fate_corran == "with" && corran_trust >= 0:
     Corran is there before you are. He gets both arms round Pip and pulls, and it lets go of her the way a tide lets go, all at once, and Corran sits down hard on the steps with her on top of him.
     -> pip_safe
@@ -734,33 +735,33 @@ Then it reaches past you for Pip, the way you would reach for something you had 
     You go in after them. Under the black water it is quiet, and you can hold your breath longer than anything down there expects. You find her coat and pull, and the cold lets go.
     -> pip_safe
 }
+{ has_tag("heal"):
+    She goes under. You go down the steps after her and get her by the coat, and when you drag her out she is not breathing.
+    { has_tag("can_revive"):
+        You put your hands on her chest and do the thing Menders are told never to do lightly, and she coughs up half the mere and starts to cry. # revive
+    }
+    -> pip_safe
+}
 { roll("nerve", 12):
     You throw yourself down the steps and get a fist in her collar, and hold on, and hold on, until it lets go.
     -> pip_safe
 }
 The water closes over both of them. It is very quick, and then the mere is flat again.
-{ has_tag("can_revive"):
-    -> revive
-}
 ~ set_fate("pip", "dead")
-Nobody says anything for a long time. { fate_corran == "with": Corran stands at the top of the water stair and does not come away when you call him. } { fate_ilse == "with": Ilse writes nothing at all. }
+You stay on the steps until your legs go numb. { fate_corran == "with": Corran stands at the top of the water stair and does not come away when you call him. } { fate_ilse == "with": Ilse writes nothing at all. }
 -> after
 
-= revive
-You go down the water stair to your waist and find her by the hem of her coat, and drag her up onto the stones. She is not breathing. You put your hands on her and do the thing Menders are told never to do lightly, and she coughs up half the mere and starts to cry, which is the best sound you have heard all year. # revive
--> pip_safe
-
 = pip_safe
-She is soaked and shaking and furious. "It was singing," she says, through her teeth. "It was singing at me."
+She is soaked through and furious. "It was singing," she says, through her teeth. "It was singing at me."
 -> after
 
 = after
 The gate is barred behind you. The causeway is empty. # bg:courtyard # portrait:none
 { fate_ilse == "with" && (Learned ? creatures_were_people):
-    Ilse has written something on her slate. She looks at it for a long time, shows it to nobody, and wipes it off with her sleeve.
+    Ilse has written something on her slate. She reads it over, shows it to nobody, and wipes it off with her sleeve.
 }
 { fate_pip == "with" && door_outcome() == "killed":
-    Pip asks what it was. Nobody answers her, and she does not ask again.
+    Pip asks what it was. You don't answer, and she does not ask again.
 }
 -> anchors
 
@@ -804,12 +805,12 @@ The bell under the mere has not rung again. You have until dawn.
 
 = quiet_corran
 You find him on the gate step with the boat hook across his knees, watching the causeway. # bg:gate # portrait:corran:calm
-"Food was terrible," he says after a while, as if you had asked him again. "That part was true."
+"Food was terrible," he says after a while. "That part was true."
 { fate_pip == "with":
     He tips his head back at the tower, where Pip is. "That girl. Has she got anyone?"
-    You tell him what she told you, about the pilgrimage and how long they take. He looks down the causeway for a long time after that, and does not say anything else about her.
+    You tell him what she told you, about the pilgrimage and how long they take. He looks down the causeway and asks nothing else.
 - else:
-    He tells you about a sergeant he served under who kept bees in the gatehouse roof, and how the whole garrison got stung the summer the swarm went. He laughs once, and stops, as if he had dropped something.
+    He tells you about a sergeant he served under who kept bees in the gatehouse roof, and how the whole garrison got stung the summer the swarm went. He laughs once, then stops.
 }
 "Go to bed, Warden," he says at last. "I'll wake you if it comes back."
 You don't go. You sit with him until the lamp in the tower goes out.
@@ -836,7 +837,7 @@ Pip says she is not tired. She says it twice more on the way up the tower stair.
 { fate_corran == "with":
     When you look in on her later she is not in Aldous's bed. She has gone down to the gate and fallen asleep sitting up against Corran's arm, and he has not moved for an hour for fear of waking her.
 - else:
-    She is asleep before you have finished, with her boots on, the way Aldous used to sleep.
+    She is asleep before you have finished, with her boots on. Aldous slept like that too.
 }
 -> act2_choice
 
