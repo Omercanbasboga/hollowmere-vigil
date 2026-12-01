@@ -1,3 +1,6 @@
+import { availableParallelism } from 'node:os';
+import { Worker } from 'node:worker_threads';
+import { Story } from 'inkjs';
 import { startGame, truthy } from '../../src/engine.js';
 import { TRAITS, hasTag } from '../../src/rules/traits.js';
 import { ENDING_RULES } from '../../src/rules/endings.js';
@@ -6,6 +9,13 @@ import { seeded } from './prng.mjs';
 export const RACES = Object.keys(TRAITS).filter((id) => TRAITS[id].kind === 'race');
 export const CLASSES = Object.keys(TRAITS).filter((id) => TRAITS[id].kind === 'class');
 export const STEP_CAP = 500;
+
+// One parsed Story per compiled json; startGame resets it between runs.
+const stories = new Map();
+function storyFor(storyJson) {
+  if (!stories.has(storyJson)) stories.set(storyJson, new Story(storyJson));
+  return stories.get(storyJson);
+}
 
 const ENDING_IDS = new Set(ENDING_RULES.map((r) => r.id));
 
@@ -24,8 +34,9 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
   let game;
   let ending = null;
   try {
-    game = startGame({ storyJson, character, memory, rng: countedRng, ...engineOptions });
+    game = startGame({ storyJson, reuseStory: storyFor(storyJson), character, memory, rng: countedRng, ...engineOptions });
     // A roll bound as lookahead-safe is run twice by Ink, once while peeking ahead.
+    // _externals is an inkjs 2.4 internal; recheck it if inkjs is upgraded.
     if (game.story._externals.get('roll')?.lookAheadSafe) fail('roll is bound lookahead-safe, so it can run twice per roll');
     for (let steps = 0; steps < STEP_CAP; steps++) {
       const callsBefore = rngCalls;
@@ -68,13 +79,15 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
 }
 
 // Every race and class pair, `runs` times each, one fresh memory per run.
-export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {} }) {
+// `races` limits the walk to some races; seeds stay the same either way.
+export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {}, races = RACES }) {
   const problems = [];
   const endings = new Set();
   let combo = 0;
   for (const race of RACES) {
     for (const cls of CLASSES) {
       combo += 1;
+      if (!races.includes(race)) continue;
       for (let i = 0; i < runs; i++) {
         const result = walkOnce({
           storyJson,
@@ -90,4 +103,22 @@ export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, eng
     }
   }
   return { problems, endings };
+}
+
+// Same result as walkAll, spread over worker threads, each parsing the story once.
+// memoryKind is the name of an export in memory-keys.mjs.
+export async function walkAllParallel({ storyJson, memoryKind, runs, expectDejavu = false }) {
+  const count = Math.min(RACES.length, Math.max(1, availableParallelism() - 1));
+  const slices = Array.from({ length: count }, (_, i) => RACES.filter((_r, j) => j % count === i));
+  const parts = await Promise.all(slices.map((races) => new Promise((resolve, reject) => {
+    const worker = new Worker(new URL('./walk-worker.mjs', import.meta.url), {
+      workerData: { storyJson, memoryKind, runs, expectDejavu, races },
+    });
+    worker.once('message', resolve);
+    worker.once('error', reject);
+  })));
+  const order = new Map(RACES.map((r, i) => [r, i]));
+  const problems = parts.flatMap((p) => p.problems);
+  problems.sort((a, b) => order.get(a.split('/')[0]) - order.get(b.split('/')[0]));
+  return { problems, endings: new Set(parts.flatMap((p) => p.endings)) };
 }

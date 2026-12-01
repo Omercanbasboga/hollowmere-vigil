@@ -5,7 +5,7 @@ import { Compiler, CompilerOptions, JsonFileHandler } from 'inkjs/full';
 import { compileInk } from '../scripts/compile-ink.mjs';
 import { ENDING_RULES } from '../src/rules/endings.js';
 import { emptyMemory, veteranMemory } from './helpers/memory-keys.mjs';
-import { walkAll, walkOnce, RACES, CLASSES } from './helpers/walk.mjs';
+import { walkAll, walkAllParallel, walkOnce, RACES, CLASSES } from './helpers/walk.mjs';
 
 // Flipped to true once every act is written and all 12 endings can be reached.
 const EXPECT_ALL_ENDINGS = false;
@@ -25,12 +25,12 @@ test('story compiles', () => {
 
 const reached = new Set();
 
-for (const [label, makeMemory, expectDejavu] of [
-  ['empty memory', emptyMemory, false],
-  ['veteran memory', veteranMemory, true],
+for (const [label, memoryKind, expectDejavu] of [
+  ['empty memory', 'emptyMemory', false],
+  ['veteran memory', 'veteranMemory', true],
 ]) {
-  test(`${RACES.length * CLASSES.length} combos x ${RUNS} runs, ${label}`, () => {
-    const { problems, endings } = walkAll({ storyJson, makeMemory, runs: RUNS, expectDejavu });
+  test(`${RACES.length * CLASSES.length} combos x ${RUNS} runs, ${label}`, async () => {
+    const { problems, endings } = await walkAllParallel({ storyJson, memoryKind, runs: RUNS, expectDejavu });
     for (const e of endings) reached.add(e);
     assert.equal(problems.length, 0, report(problems));
   });
@@ -87,4 +87,10 @@ test('the harness catches a dead end and an ungated dejavu line', () => {
   const { problems } = walkAll({ storyJson: broken, makeMemory: emptyMemory, runs: 10 });
   assert.ok(problems.some((p) => p.includes('dead end')), 'dead end not reported');
   assert.ok(problems.some((p) => p.includes('dejavu line with empty memory')), 'dejavu not reported');
+});
+
+test('the harness reports a runaway step instead of hanging', () => {
+  const { problems } = walkAll({ storyJson: compileFixture('runaway'), makeMemory: emptyMemory, runs: 1 });
+  assert.ok(problems.length > 0);
+  assert.ok(problems.every((p) => p.includes('more than 2000 lines in one step') && p.includes('loop')), problems[0]);
 });

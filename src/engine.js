@@ -33,8 +33,14 @@ export function echoesFrom(memory) {
 export function startGame({
   storyJson, character, memory, rng = Math.random,
   resolveEnding = defaultResolveEnding, rollLookaheadSafe = false,
+  maxLinesPerStep = 2000, reuseStory = null,
 }) {
-  const story = new Story(storyJson);
+  // reuseStory lets a caller that plays many runs parse the story once.
+  const story = reuseStory ?? new Story(storyJson);
+  if (reuseStory) {
+    story.ResetState();
+    for (const name of [...story._externals.keys()]) story.UnbindExternalFunction(name);
+  }
   const runSecrets = new Set();
   let lastRoll = null;
   let rolls = [];
@@ -112,7 +118,12 @@ export function startGame({
       const tags = [];
       lastRoll = null;
       rolls = [];
+      let count = 0;
       while (story.canContinue) {
+        count += 1;
+        if (count > maxLinesPerStep) {
+          throw new Error(`more than ${maxLinesPerStep} lines in one step, at ${story.state.currentPathString}`);
+        }
         const text = story.Continue().trim();
         const lineTags = story.currentTags ?? [];
         tags.push(...lineTags);

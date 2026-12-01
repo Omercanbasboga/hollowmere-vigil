@@ -1,0 +1,10 @@
+import { isMainThread, parentPort, workerData } from 'node:worker_threads';
+import * as memories from './memory-keys.mjs';
+import { walkAll } from './walk.mjs';
+
+// Only runs as a worker; node --test also loads every file in test/ directly.
+if (!isMainThread) {
+  const { storyJson, memoryKind, runs, expectDejavu, races } = workerData;
+  const { problems, endings } = walkAll({ storyJson, makeMemory: memories[memoryKind], runs, expectDejavu, races });
+  parentPort.postMessage({ problems, endings: [...endings] });
+}
