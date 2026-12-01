@@ -1,0 +1,23 @@
+// Player-facing copy for races and classes.
+export default {
+  'trait.keepborn.strength': 'The villagers remember your family and give you the benefit of the doubt. You know the old keep.',
+  'trait.keepborn.weakness': 'Your ancestors helped build what now haunts the mere, and some things will not forgive that.',
+  'trait.fenfolk.strength': 'You can hold your breath for a long time and swim where others drown. Serpents do not threaten you.',
+  'trait.fenfolk.weakness': 'Hill and village folk see you as an outsider from the marsh.',
+  'trait.ashen.strength': 'You feel wards the way others feel a draught.',
+  'trait.ashen.weakness': 'Fire hurts you more than it should.',
+  'trait.barrowkin.strength': 'Your skin is tough as old stone and you speak the barrow tongue.',
+  'trait.barrowkin.weakness': 'You are too big and too pale to hide anywhere.',
+  'trait.hollowtouched.strength': 'You hear what the creatures of the mere are saying, and some of them think of you as kin.',
+  'trait.hollowtouched.weakness': 'People can tell something is wrong with you, and they stay away.',
+  'trait.blade.strength': 'You are trained to fight and hold a line.',
+  'trait.blade.weakness': 'You cannot see a ward unless someone shows you where it is.',
+  'trait.rite.strength': 'You can read wards and mend them when they fray.',
+  'trait.rite.weakness': 'Your body is frail and a hard blow could end you.',
+  'trait.shadow.strength': 'You move unseen, lift what is not yours and know the hidden ways.',
+  'trait.shadow.weakness': 'Honest folk never quite trust you.',
+  'trait.speaker.strength': 'You can talk people round, tell a lie when you hear one and be understood by creatures.',
+  'trait.speaker.weakness': 'You are no fighter, and you are bound by every oath you give.',
+  'trait.mender.strength': 'You can heal wounds and bring back someone who has just fallen.',
+  'trait.mender.weakness': 'You swore never to shed blood. If you break that oath your gift goes with it.',
+};
