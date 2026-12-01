@@ -10,6 +10,5 @@ mkdirSync(resolve(dist, 'vendor'), { recursive: true });
 copy('index.html', 'index.html');
 copy('src', 'src');
 copy('node_modules/inkjs/dist/ink.mjs', 'vendor/ink.mjs');
-// TODO: the art step (npm run art) goes here once it exists.
 for (const dir of ['assets', 'audio']) if (existsSync(resolve(root, dir))) copy(dir, dir);
 console.log('dist/ ready');

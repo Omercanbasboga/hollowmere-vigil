@@ -1,0 +1,24 @@
+// Named palettes: one character per colour, '.' is always transparent.
+// Ramps run dark to light and shift hue as they go (cool shadows, warm lights).
+const palettes = {
+  hollow: {
+    // stone, cold grey-blue
+    a: '#12141c', b: '#1e2230', c: '#2f3548', d: '#4a5268', e: '#6d7690', f: '#9aa3b8',
+    // bog green
+    g: '#1a2b25', h: '#2a4a3a', i: '#3f6b45', j: '#6a9a52',
+    // ember
+    m: '#4a1f24', n: '#a8481f', o: '#e07a2a', p: '#f4b650',
+    // bone
+    q: '#8a7e6c', r: '#c2b79e', s: '#ece3cc',
+    // ward light
+    t: '#1d5a63', u: '#2f98a0', v: '#7fe0d0',
+    // blood
+    w: '#4d1020', x: '#8c1f2e', y: '#c7384a',
+    // skin
+    1: '#5a3a33', 2: '#94624c', 3: '#c98f6c', 4: '#ecc09a',
+    // hollow violet
+    5: '#3b2a55', 6: '#6a4f8f',
+  },
+};
+
+export default palettes;
