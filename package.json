@@ -1,0 +1,16 @@
+{
+  "name": "hollowmere-vigil",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "ink": "node scripts/compile-ink.mjs",
+    "pretest": "npm run ink",
+    "test": "node --test",
+    "build": "npm run ink && node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "inkjs": "2.4.0"
+  }
+}
