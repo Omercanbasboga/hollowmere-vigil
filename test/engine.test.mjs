@@ -1,0 +1,108 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Compiler, CompilerOptions, JsonFileHandler } from 'inkjs/full';
+import { startGame } from '../src/engine.js';
+import { createMemory } from '../src/rules/memory.js';
+import { statsOf } from '../src/rules/traits.js';
+
+const source = readFileSync(new URL('./fixtures/engine.ink', import.meta.url), 'utf8');
+const storyJson = new Compiler(source, new CompilerOptions(null, [], false, (m, type) => { if (type >= 1) throw new Error(m); }, new JsonFileHandler({}))).Compile().ToJson();
+
+const blankStorage = () => {
+  const data = {};
+  return {
+    getItem: (k) => (k in data ? data[k] : null),
+    setItem: (k, v) => { data[k] = String(v); },
+    removeItem: (k) => { delete data[k]; },
+  };
+};
+
+const fenSpeaker = { name: 'Isen', race: 'fenfolk', cls: 'speaker' };
+const fenShadow = { name: 'Isen', race: 'fenfolk', cls: 'shadow' };
+
+function begin(character, memory = createMemory(blankStorage()), rng = () => 0.5) {
+  return { memory, game: startGame({ storyJson, character, memory, rng }) };
+}
+
+const texts = (step) => step.choices.map((c) => c.text);
+
+test('stats come from race and class', () => {
+  assert.deepEqual(statsOf(fenSpeaker), { might: 0, wits: 2, nerve: 1 });
+  assert.deepEqual(statsOf({ race: 'barrowkin', cls: 'blade' }), { might: 3, wits: 0, nerve: 0 });
+  const { game } = begin(fenSpeaker);
+  assert.equal(game.story.variablesState.wits, 2);
+  assert.equal(game.story.variablesState.race, 'fenfolk');
+});
+
+test('has_tag hides a choice the character cannot take', () => {
+  const plain = begin(fenSpeaker).game.step();
+  assert.deepEqual(texts(plain), ['Walk in', 'Spill blood']);
+  const sneaky = begin(fenShadow).game.step();
+  assert.deepEqual(texts(sneaky), ['Slip past the guard', 'Walk in', 'Spill blood']);
+});
+
+test('bg tags and paragraphs come through step()', () => {
+  const step = begin(fenSpeaker).game.step();
+  assert.deepEqual(step.paragraphs, ['You stand at the gate.']);
+  assert.ok(step.tags.includes('bg:gate'));
+  assert.equal(step.ending, undefined);
+});
+
+test('remembers is false, then true after recordRun', () => {
+  const memory = createMemory(blankStorage());
+  assert.deepEqual(begin(fenSpeaker, memory).game.step().paragraphs, ['You stand at the gate.']);
+  memory.recordRun({ ending: 'ending_01' });
+  const again = begin(fenSpeaker, memory).game.step();
+  assert.deepEqual(again.paragraphs, ['You stand at the gate.', 'You have been here before.']);
+  assert.deepEqual(again.lines[1].tags, ['dejavu']);
+});
+
+test('roll uses the injected rng and reports the dice', () => {
+  const win = begin(fenSpeaker, undefined, () => 0.99); // d20 = 20
+  win.game.step();
+  win.game.choose(0);
+  const step = win.game.step();
+  assert.ok(step.paragraphs[0].startsWith('The door gives.'));
+  assert.deepEqual(
+    { d20: step.roll.d20, success: step.roll.success, dc: step.roll.dc },
+    { d20: 20, success: true, dc: 12 },
+  );
+  const lose = begin(fenSpeaker, undefined, () => 0); // d20 = 1
+  lose.game.step();
+  lose.game.choose(0);
+  assert.ok(lose.game.step().paragraphs[0].startsWith('The door holds.'));
+});
+
+test('reaching the ending knot resolves it and records the run', () => {
+  const { game, memory } = begin(fenShadow);
+  game.step();
+  game.choose(0); // slip past
+  const end = game.step();
+  assert.equal(end.ending, 'ending_05');
+  assert.equal(memory.runs, 1);
+  assert.ok(memory.endings.has('ending_05'));
+  assert.ok(memory.secrets.has('back_door'));
+  assert.equal(memory.fates.fate_lantern, 'lit');
+  assert.ok(memory.remembers('back_door'));
+});
+
+test('blood_spilled in the story reaches the ending rules', () => {
+  const { game } = begin(fenSpeaker);
+  game.step();
+  game.choose(1); // spill blood
+  game.step();
+  game.choose(0); // walk in
+  assert.equal(game.step().ending, 'ending_04');
+});
+
+test('saveState and loadState restore the position', () => {
+  const { game } = begin(fenShadow);
+  game.step();
+  const saved = game.saveState();
+  game.choose(1);
+  assert.ok(game.step().ending);
+  const fresh = begin(fenShadow).game;
+  fresh.loadState(saved);
+  assert.deepEqual(texts(fresh.step()), ['Slip past the guard', 'Walk in', 'Spill blood']);
+});

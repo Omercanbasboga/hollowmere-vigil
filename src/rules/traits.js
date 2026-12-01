@@ -41,3 +41,29 @@ export function tagsOf(character) {
 export function hasTag(character, tag) {
   return tagsOf(character).includes(tag);
 }
+
+export const STAT_NAMES = ['might', 'wits', 'nerve'];
+
+// Stats start at 0. A class gives +2 to one stat, a race +1 to one.
+export const STATS = {
+  blade: { might: 2 },
+  rite: { wits: 2 },
+  shadow: { nerve: 2 },
+  speaker: { wits: 2 },
+  mender: { nerve: 2 },
+  keepborn: { wits: 1 },
+  fenfolk: { nerve: 1 },
+  ashen: { wits: 1 },
+  barrowkin: { might: 1 },
+  hollowtouched: { nerve: 1 },
+};
+
+export function statsOf(character) {
+  lookup(character.race, 'race');
+  lookup(character.cls, 'class');
+  const stats = Object.fromEntries(STAT_NAMES.map((n) => [n, 0]));
+  for (const id of [character.race, character.cls]) {
+    for (const [name, bonus] of Object.entries(STATS[id])) stats[name] += bonus;
+  }
+  return stats;
+}

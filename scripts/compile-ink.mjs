@@ -14,7 +14,7 @@ const outFile = resolve(root, 'dist/story.json');
 
 // Compiles src/story/main.ink. Warnings count as problems.
 export function compileInk() {
-  const source = readFileSync(storyDir + 'main.ink', 'utf8').replace(/^﻿/, '');
+  const source = readFileSync(storyDir + 'main.ink', 'utf8').replace(/^\uFEFF/, '');
   const problems = [];
   const options = new CompilerOptions(
     'main.ink',
