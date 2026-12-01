@@ -20,6 +20,7 @@ export function startGame({ storyJson, character, memory, rng = Math.random }) {
   const story = new Story(storyJson);
   const runSecrets = new Set();
   let lastRoll = null;
+  let rolls = [];
   let ended = null;
 
   const vars = story.variablesState;
@@ -43,7 +44,8 @@ export function startGame({ storyJson, character, memory, rng = Math.random }) {
 
   story.BindExternalFunction('roll', (stat, dc) => {
     const bonus = typeof vars[stat] === 'number' ? vars[stat] : 0;
-    lastRoll = { ...rollDice(bonus, dc, rng), dc, stat };
+    lastRoll = { ...rollDice(bonus, dc, rng), dc, stat, bonus };
+    rolls.push(lastRoll);
     return lastRoll.success ? 1 : 0;
   }, false);
 
@@ -80,6 +82,7 @@ export function startGame({ storyJson, character, memory, rng = Math.random }) {
       const lines = [];
       const tags = [];
       lastRoll = null;
+      rolls = [];
       while (story.canContinue) {
         const text = story.Continue().trim();
         const lineTags = story.currentTags ?? [];
@@ -92,6 +95,7 @@ export function startGame({ storyJson, character, memory, rng = Math.random }) {
         tags,
         choices: story.currentChoices.map((c) => ({ index: c.index, text: c.text, tags: c.tags ?? [] })),
         roll: lastRoll,
+        rolls,
       };
       const ending = tagValue(tags, 'ending');
       if (ending !== undefined) {

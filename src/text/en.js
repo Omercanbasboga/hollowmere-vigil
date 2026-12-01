@@ -1,5 +1,44 @@
-// Player-facing copy for races and classes.
-export default {
+// Player-facing copy for the interface, races and classes.
+const en = {
+  'game.title': 'Hollowmere: The Vigil',
+  'game.tagline': 'The bell has not rung in forty years. Tonight it did.',
+  'create.heading': 'Who keeps the vigil?',
+  'create.name': 'Your name',
+  'create.namePlaceholder': 'A name the village would know',
+  'create.defaultName': 'Wren',
+  'create.race': 'Ancestry',
+  'create.class': 'Calling',
+  'create.begin': 'Begin the vigil',
+  'create.strength': 'Strength',
+  'create.weakness': 'Weakness',
+  'create.continue': 'Continue the vigil',
+  'create.continueNote': 'You have a vigil in progress.',
+  'stat.might': 'Might',
+  'stat.wits': 'Wits',
+  'stat.nerve': 'Nerve',
+  'scene.resumed': 'You come back to the place where you stopped.',
+  'scene.rollSuccess': 'success',
+  'scene.rollFail': 'failure',
+  'scene.rollLine': '{stat} check: d20 {d20} + {bonus} = {total} against {dc}, {result}',
+  'ending.heading': 'The vigil is over',
+  'ending.slot': 'Ending {n}',
+  'ending.again': 'Begin another vigil',
+  'ending.gallery': 'See what you have found',
+  'gallery.heading': 'What the mere remembers',
+  'gallery.found': '{found} of {total} endings found',
+  'gallery.locked': 'Not found yet',
+  'gallery.back': 'Back',
+  'error.story': 'The story could not be loaded ({detail}). Reload the page to try again.',
+  'race.keepborn': 'Keepborn',
+  'race.fenfolk': 'Fenfolk',
+  'race.ashen': 'Ashen',
+  'race.barrowkin': 'Barrowkin',
+  'race.hollowtouched': 'Hollowtouched',
+  'class.blade': 'Blade',
+  'class.rite': 'Rite',
+  'class.shadow': 'Shadow',
+  'class.speaker': 'Speaker',
+  'class.mender': 'Mender',
   'trait.keepborn.strength': 'The villagers remember your family and give you the benefit of the doubt. You know the old keep.',
   'trait.keepborn.weakness': 'Your ancestors helped build what now haunts the mere, and some things will not forgive that.',
   'trait.fenfolk.strength': 'You can hold your breath for a long time and swim where others drown. Serpents do not threaten you.',
@@ -21,3 +60,12 @@ export default {
   'trait.mender.strength': 'You can heal wounds and bring back someone who has just fallen.',
   'trait.mender.weakness': 'You swore never to shed blood. If you break that oath your gift goes with it.',
 };
+
+export default en;
+
+// Looks up a line and fills {placeholders}.
+export function t(key, values = {}) {
+  const line = en[key];
+  if (line === undefined) throw new Error(`Missing text: ${key}`);
+  return line.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ''));
+}
