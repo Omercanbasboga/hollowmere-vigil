@@ -106,3 +106,19 @@ test('saveState and loadState restore the position', () => {
   fresh.loadState(saved);
   assert.deepEqual(texts(fresh.step()), ['Slip past the guard', 'Walk in', 'Spill blood']);
 });
+
+test('a finished run is not left saved, so Continue cannot record it twice', async () => {
+  const { persistRun } = await import('../src/save.js');
+  let saved = null;
+  const store = { write: (text) => { saved = text; }, clear: () => { saved = null; } };
+  const { game, memory } = begin(fenShadow);
+  let step = game.step();
+  persistRun(game, step, store);
+  assert.ok(saved);
+  game.choose(1);
+  step = game.step();
+  persistRun(game, step, store);
+  assert.equal(step.ending, 'ending_05');
+  assert.equal(memory.runs, 1);
+  assert.equal(saved, null);
+});

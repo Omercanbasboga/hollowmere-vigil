@@ -3,6 +3,7 @@ import { createMemory } from './rules/memory.js';
 import { renderCreation } from './ui/creation.js';
 import { renderScene } from './ui/scene.js';
 import { renderGallery } from './ui/gallery.js';
+import { persistRun } from './save.js';
 import { h } from './ui/dom.js';
 import { t } from './text/en.js';
 
@@ -41,7 +42,7 @@ function play(character, saved) {
     game,
     character,
     resumed: Boolean(saved),
-    onProgress: (g) => writeSave(g.saveState()),
+    onStep: (g, step) => persistRun(g, step, { write: writeSave, clear: clearSave }),
     onAgain: () => { clearSave(); home(); },
     onGallery: () => { clearSave(); gallery(home); },
   });

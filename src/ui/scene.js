@@ -17,9 +17,9 @@ function rollLine(r) {
   });
 }
 
-// Plays one game in `root`. Callbacks: onProgress(game) after every step with choices,
-// onEnded(ending), onAgain(), onGallery().
-export function renderScene(root, { game, character, resumed = false, onProgress, onAgain, onGallery }) {
+// Plays one game in `root`. Callbacks: onStep(game, step) after every step,
+// onAgain(), onGallery().
+export function renderScene(root, { game, character, resumed = false, onStep, onAgain, onGallery }) {
   const stats = statsOf(character);
   const portraitScale = matchMedia('(max-width: 720px)').matches ? 3 : 5;
   let playerSprite = createSprite({ layers: layersFor(character, 'calm'), scale: portraitScale });
@@ -127,13 +127,13 @@ export function renderScene(root, { game, character, resumed = false, onProgress
   function show(step, echo) {
     applyTags(step.tags);
     if (step.lines.length || step.rolls?.length || echo) addBlock(step, echo);
+    onStep?.(game, step);
     if (step.ending) {
       choiceList.replaceChildren();
       addEnding(step);
       return;
     }
     showChoices(step.choices);
-    onProgress?.(game);
   }
 
   function pick(choice) {
