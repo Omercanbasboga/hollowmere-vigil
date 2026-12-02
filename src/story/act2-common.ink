@@ -26,7 +26,7 @@ Which anchor do you go down to? # bg:tower
 === dawn ===
 { fate_pip == "with" && pip_runs():
     { pip_runs_to_mere():
-        {dungeon == "tunnel":Pip hangs back on the landing steps.|{dungeon == "vault":Pip drops behind in the undercroft, among the peat.|Pip drops behind on the hill path.}} When you turn round to call her, she is gone. Later someone says they saw a girl{tunnel.pip_shawl: in a blue shawl} walking out into the shallows at the fen end, not hurrying, as if she knew where she was going.
+        {dungeon == "tunnel":Pip hangs back on the landing steps.|{dungeon == "vault":{vault.side_door:Pip drops behind at the gatehouse door.|Pip drops behind in the undercroft, among the peat.}|Pip drops behind on the hill path.}} When you turn round to call her, she is gone. Later someone says they saw a girl{tunnel.pip_shawl: in a blue shawl} walking out into the shallows at the fen end, not hurrying, as if she knew where she was going.
         ~ set_fate("pip", "mere")
     - else:
         {dungeon == "tunnel":Pip goes off up the causeway toward the village|{dungeon == "vault":Pip goes out across the courtyard and through the gate toward the village|Pip goes off down the hill toward the village}} without a word. She does not look back.

@@ -84,9 +84,8 @@ The last name is in a smaller hand than the rest, squeezed in under the others. 
 Halfway down the vault, the stacks move. # portrait:bonewretch:calm
 It starts at the top. A skull rolls down off a stack, and then the long bones under it slide out of the pile, and bones come together in the air, quickly and without any noise, finding each other. It happens all down both walls at once. When it is done there are soldiers standing along the vault on either side of you, two ranks deep. They are bone, in the shape of men, with rust on them where their buckles were.
 They come to attention, all of them together. Heels, then hands, with a sound like a rack of staves knocked over.
-They are facing you. They are waiting to be inspected.
+They are facing you, as men face an officer at inspection.
 ~ learn(creatures_were_people)
-Somebody drilled these men until they could do that in their sleep.
 { fate_corran == "with": Beside you, Corran's heels have come together. He did not decide to do it. }
 { has_tag("hear_creatures"): Under the silence they are numbering off, one to forty down the line and back, and then names instead of numbers, and then numbers again. }
 { has_tag("speak_creatures"): You ask the nearest one what watch this is. Its jaw moves before the sound comes. "The last," it says. }
@@ -101,7 +100,7 @@ Somebody drilled these men until they could do that in their sleep.
 
 // Hollowtouched Blade: one of them knows what you are, and offers itself.
 = bowed_head
-At the end of the near rank, a soldier with a sergeant's chain rusted onto his collarbone steps out of the line. He comes across the floor to you, and goes down on one knee, and bows his skull. He is waiting, and he is not afraid.
+At the end of the near rank, a soldier with a sergeant's chain rusted onto his collarbone steps out of the line. He comes across the floor to you, and goes down on one knee, and bows his skull, and stays there.
 { fate_corran == "with": Behind you Corran swears and turns to face the wall. He can't watch you strike, and he can't watch you be the kind of thing they kneel to. }
 * (struck_down) [Strike]
     You strike once. He comes apart on the floor into a heap of bones, no different from the stacks, and the rank closes up over the place he stood.
@@ -245,7 +244,7 @@ You think of the thing at the gate, and the cheap tin ring on its hand. Corran s
 // Ilse stands beside him, and at enough trust she tells the court what she did as well.
 = ilse_stands
 Ilse leaves your side and walks across the floor to stand next to Corran in front of the table. She does not look at him. # portrait:ilse:calm
-{ ilse_trust >= 1:
+{ ilse_trust >= 1 && not (Learned ? ilse_sang):
     { has_tag("ward_blind"):
         She lays her hand flat on her chest, then on her throat, and then she makes the sign for them and points down, through the floor, toward the stone.
         Corran is watching her hands. "Choir girl," he says slowly. "The other sister. The one who sang her in." Ilse nods once.
@@ -259,7 +258,7 @@ Ilse leaves your side and walks across the floor to stand next to Corran in fron
     ~ add_name(name_marit)
     ~ shift(ilse_trust, 1)
 - else:
-    She stands beside him with her slate against her chest and writes nothing. The court can make of that what it likes.
+    She stands beside him with her slate against her chest and writes nothing.
 }
 -> verdict
 
@@ -296,14 +295,14 @@ Corran nods. "That's fair," he says, to the table, not to you. "I'll stand it."
 
 // He stays below with the garrison. He chose it, and the Warden let him.
 = kept_watch
-You say nothing. Corran turns about, the way he was taught at sixteen, and walks down the line to the end of the rear rank, next to the place where a drummer would stand. He takes his hat off and holds it under his arm. The bones on either side of him do not move.
+You say nothing. Corran turns about on his heel and walks down the line to the end of the rear rank, next to the place where a drummer would stand. He takes his hat off and holds it under his arm. The bones on either side of him do not move.
 ~ set_fate("corran", "left")
 -> after_court
 
 // He comes up because he was given an order. That is the thing he was afraid of.
 = ordered_up
 "Sergeant," you say. "You're needed at the stone. Fall in behind me."
-He has turned before you have finished. He falls in behind you and stands there, eyes front, waiting for the next thing he will be told to do. You both know he would have done it for anyone who said it in that voice.
+He has turned before you have finished. He falls in behind you and stands there, eyes front, waiting for the next thing he will be told to do.
 "Warden," the voice says from the niche. It sounds tired. "As you like."
 ~ shift(corran_trust, -1)
 -> after_court
@@ -317,7 +316,7 @@ You answer in barrow-tongue, the old law-speech your people use when they go dow
     You do not answer for the Warden who walled them in. You stand up as advocate for the watch itself, and plead their case to their own court: that they were given an order, that they refused it, and that two hundred years of standing guard over a stone they would not feed is a sentence already served.
 }
 The seven lean together for a long time.
-Then the officer's hand comes up off the paper. He lifts the sheet and holds it up toward the niche, and the voice reads it aloud, every word, in the flat way a clerk reads out a charge. Then it calls the roll of the men who refused, beginning with the sergeant who carried the order back to the Warden with their answer written on it. Wat Ivory. Forty names, and every one answers.
+Then the officer's hand comes up off the paper. He lifts the sheet and holds it up toward the niche, and the voice reads it aloud, every word, flat and slow. Then it calls the roll of the men who refused, beginning with the sergeant who carried the order back to the Warden with their answer written on it. Wat Ivory. Forty names, and every one answers.
 ~ add_name(name_wat)
 { trial:
     "He may go up," the voice says. "We were not asked to pity anyone, and we find we can."
@@ -343,12 +342,12 @@ The empty eyes in the niche find you. "Warden. Your office sealed this vault. An
     The seven do not move. Along the walls, the ranks stand a little straighter.
     "Two hundred years," says the voice, "and nobody has come down here to say that."
     { fate_ilse == "with":
-        Ilse's chalk moves, and stops. She looks at you as though she is putting something away to think about later.
+        Ilse's chalk moves, and stops. She looks at you for a while.
         ~ shift(ilse_trust, 1)
     }
 * ["It kept the keep standing for two hundred years."]
     "It held the stone," you say. "The keep is still here. So is the village."
-    "So it is," the voice says. It is impossible to tell what it thinks. "That is an answer."
+    "So it is," the voice says. "Stand aside," it tells the ranks.
 * {has_tag("barrow_tongue") && can_persuade()} [Answer in barrow-tongue, as advocate for the watch]
     -> advocate
 - -> after_court
@@ -384,13 +383,13 @@ The ranks close in front of the table. They are slow, but there are a great many
     Ilse has stayed under the arch. She watches the bones on the floor start to pull themselves back together, and keeps her chalk in her pocket.
     ~ shift(ilse_trust, -1)
 }
-"So," the voice says from the niche. It does not sound angry. "That is an answer too."
+"Enough," the voice says from the niche, and the ranks fall back to the walls.
 -> after_court
 
 // ----------------------------------------------------------------------------
 
 = after_court
-The ranks along the walls stand easy.{ not advocate: At the table the officer's hand has come up off the paper.} # portrait:none
+The ranks along the walls stand easy.{ not advocate: At the table the officer lifts his hand off the paper and lays it flat beside it.} # portrait:none
 { fate_pip == "with" && not heard_trial && warden_knows_nell():
     -> pips_question
 }
@@ -409,7 +408,7 @@ The ranks along the walls stand easy.{ not advocate: At the table the officer's 
     -> told
 * (vault_lie) ["She's somewhere warm, Pip."]
     "She's somewhere warm," you say. "She went on, that's all."
-    Pip looks at you, and then along the line of bone soldiers standing to attention in the dark. She decides to believe you, because the other thing is too big. She nods.
+    Pip looks at you, and then along the line of bone soldiers standing to attention in the dark. Then she nods.
     -> seal
 * (corran_says_it) {Learned ? corran_escort && fate_corran == "with"} [Look at Corran]
     Corran sees you look at him. He comes over and crouches down in front of Pip, so that she is the taller one.
@@ -443,9 +442,9 @@ Pip stares at you. Then she goes and sits on the bottom step of the stair, with 
 // The order on the table, and the seal behind it.
 = seal
 { advocate:
-    You take the order from the table. You have heard it read. It is shorter on paper.
+    You take the order from the table. You have heard it read.
 - else:
-    You take the paper from under the officer's hand. It comes away easily.
+    You take the paper from beside the officer's hand.
 }
 It is in a clerk's hand, plain and large, meant to be read aloud on a parade ground. # bg:vault
 BY ORDER OF THE WARDEN. CAPTAIN HESK WILL TAKE THE WATCH INTO THE DROWNED WAY AND HOLD THE FISHER HOUSEHOLDS THERE, ANNIS CRANE'S HOUSE AND THE REST, UNTIL THE WATER IS LET IN. THE STONE WILL BE BOUND BY THEIR GIVING.
@@ -493,7 +492,7 @@ Round the niche, too small for anyone else to notice, the brick is cut with buri
 HERE THE WATCH OF IVO HESK, CAPTAIN, KEEPS THE VAULT. HIS LAST ORDER TO US: SIT DOWN, LADS. WE HAVE SAID NO, AND THAT IS THE LAST ORDER I WILL GIVE.
 Under it, smaller: GIL SAYER CUT THIS. LAST OF THE WATCH.
 ~ add_name(name_gil)
-You read it twice, the way the dead should be read, and say the captain's whole name to the niche. The skull does not move. The thread through it tightens, very slightly.
+You read it twice, aloud, as your people read the dead, and say the captain's whole name to the niche. The skull does not move. The thread through it tightens, very slightly.
 -> sword
 
 // Knot 9, the captain's sword.
@@ -578,7 +577,7 @@ Along the walls the ranks sit down, all at once and gratefully, men at the end o
 ~ learn(walled_garrison)
 You knot the thread across the empty niche. It holds, but there is less in it.
 ~ shift_ward(-2)
-{ kept_watch: At the end of the rear rank, Corran is the only one left standing. He stays at attention until the roll is finished, and then he sits down on the floor among them with his back to the wall. You leave him a lamp. }
+{ kept_watch: At the end of the rear rank, well down the vault from the court, Corran is the only one left standing. He stays at attention until the roll is finished, and then he sits down on the floor among them with his back to the wall. You leave him a lamp. }
 { fate_ilse == "with": Ilse stands with her head bowed until the last name is said. }
 -> the_fall
 
@@ -596,7 +595,7 @@ With the seal gone, the brick has nothing holding it up. Mortar comes down in a 
 }
 "Out," you shout, "under the arch," and everyone goes.
 { roll("nerve", 11):
-    You are last under the arch, and the roof over the court comes down behind your heels with a noise that you feel in your teeth. Dust rolls down the vault after you and settles.
+    You are last under the arch, and the roof over the court comes down behind your heels with a noise that you feel in your teeth. Dust rolls down the vault after you and settles. The ranks along the walls stand clear of it, and so does the end of the rear rank.
 - else:
     You are last under the arch, and not quick enough. A brick out of the roof takes you across the shoulder and puts you on your knees, and hands drag you the last yard as the court comes down. # portrait:player:wounded
     { has_tag("frail"): For a while afterwards you cannot lift that arm above your waist. }
@@ -611,9 +610,9 @@ Everyone goes under you and out. { take_skull: The watch goes too, two by two, t
 { take_skull:
     The captain is last of all. As he passes he stops under the lintel, and turns, and his hand comes up to where his brow ought to be.
 - else:
-    Through the dust you see the captain's body at the table, the last thing standing in the court. It turns toward the arch, and its hand comes up to where its brow ought to be. Then it sits down with the rest.
+    Through the dust you see the captain's body at the table, the last thing standing in the court. It turns toward the arch, and its hand comes up to where its brow ought to be. Then it sits down at the table, where it has always sat.
 }
-You step out. The lintel comes down where you were, and the court with it. Your shoulders ache, and your skin is whole.
+You step out. The lintel comes down where you were, and the court with it. Your shoulders ache for the rest of the night.
 -> stair_top
 
 // Barrowkin Shadow: the way the watch dug and would not use.
@@ -676,7 +675,7 @@ It comes up where you said it would, under the floor of the old gatehouse, among
 { not ordered_up: Corran sits down heavily, with his back to the wall and his boat hook across his knees. }
 {
 - ordered_up:
-    Corran doesn't sit by you. He sits a little way off, where a man sits when there is an officer in the room. "You gave me an order down there," he says, "and I came." He turns his hat round in his hands. "I'd have come for anyone. That's the trouble with me."
+    Corran doesn't sit by you. He sits a little way off, where a man sits when there is an officer in the room. "You gave me an order down there," he says, "and I came." He turns his hat round in his hands. "I'd have come for anyone."
 - defended || (advocate && trial):
     "I used to stand new boys in front of that arch," he says. "I'd tell them the story and leave them there a while, so it sank in." He shakes his head. "I never once asked what the order was."
     After a while he says, "Thank you, Warden." He says it to the floor, and then he looks up and says it again.
@@ -719,14 +718,20 @@ Ilse sits upright on the peat with her slate in her lap.
 -> daylight
 
 = daylight
-The sun is up over the mere. It comes in level through the grating and lies across the undercroft floor in bars.
+{ side_door:
+    The sun is up over the mere. It comes in at the gatehouse door and lies across Corran's cold hearth.
+- else:
+    The sun is up over the mere. It comes in level through the grating and lies across the undercroft floor in bars.
+}
 {
+- take_skull && side_door:
+    Behind you in the passage there is the sound of forty men coming up in step. The watch climbs out through the gatehouse floor into daylight for the first time in two hundred years, and forms up in two ranks under the gate arch, and waits for you to lead it to the stone.
 - take_skull:
     Behind you on the stair there is the sound of forty men coming up in step. The watch comes up out of the vault into daylight for the first time in two hundred years, and forms up along the undercroft wall in two ranks, and waits for you to lead it to the stone.
-- break_seal:
-    Below you the vault is quiet. The dust has settled on the stair. Nothing in it is standing any more.
+- side_door:
+    Behind you the passage is quiet, and the dust in it has settled.
 - else:
-    Below you the vault is quiet.
+    Below you the vault is quiet, and the dust on the stair has settled.
 }
 -> dawn
 
