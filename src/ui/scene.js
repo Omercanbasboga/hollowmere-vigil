@@ -38,6 +38,7 @@ export function renderScene(root, { game, character, resumed = false, view: save
   let bannerName = null;
 
   function fitBanner() {
+    if (!banner.isConnected) { window.removeEventListener('resize', fitBanner); return; }
     if (!bannerSprite) return;
     const room = banner.clientWidth || BANNER.w;
     bannerSprite.setScale(Math.min(room, 960) / BANNER.w);
@@ -141,6 +142,7 @@ export function renderScene(root, { game, character, resumed = false, view: save
     onStep?.(game, step, view);
     const finish = () => {
       revealing = null;
+      if (!sceneIsShown()) return;
       if (step.ending) {
         choiceList.replaceChildren();
         addEnding(step);
@@ -155,9 +157,12 @@ export function renderScene(root, { game, character, resumed = false, view: save
     }
     // Choices wait until the text is out; any click or key skips ahead.
     choiceList.replaceChildren();
-    revealing = reveal(lines, settings.values.speed, { reduceMotion, isAlive: () => root.isConnected });
+    revealing = reveal(lines, settings.values.speed, { reduceMotion, isAlive: sceneIsShown });
     revealing.done.then(finish);
   }
+
+  // `root` stays in the page for every screen, so ask the scene's own content.
+  function sceneIsShown() { return choiceList.isConnected; }
 
   function skipReveal() {
     if (!revealing) return false;
@@ -173,7 +178,7 @@ export function renderScene(root, { game, character, resumed = false, view: save
   }
 
   const onKey = (e) => {
-    if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
+    if (!sceneIsShown()) { document.removeEventListener('keydown', onKey); return; }
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, dialog')) return;
     if (document.querySelector('dialog[open]')) return;
     if (e.key === 'Shift' || e.key === 'Tab') return;
