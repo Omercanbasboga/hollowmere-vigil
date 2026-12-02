@@ -6,9 +6,11 @@ import { compileInk } from '../scripts/compile-ink.mjs';
 import { ENDING_RULES } from '../src/rules/endings.js';
 import { emptyMemory, veteranMemory } from './helpers/memory-keys.mjs';
 import { walkAll, walkAllParallel, walkOnce, RACES, CLASSES } from './helpers/walk.mjs';
+import { playScript } from './helpers/script.mjs';
+import { ROUTES } from './helpers/routes.mjs';
 
-// Flipped to true once every act is written and all 12 endings can be reached.
-const EXPECT_ALL_ENDINGS = false;
+// Every ending must be reached, by the random walks or by a scripted route.
+const EXPECT_ALL_ENDINGS = true;
 
 // Lines that may be shown more than once in one run, each with the reason. Every other
 // line showing up twice means a divert has sent the reader back through text they have read.
@@ -38,6 +40,14 @@ for (const [label, memoryKind, expectDejavu] of [
     const { problems, endings } = await walkAllParallel({ storyJson, memoryKind, runs: RUNS, expectDejavu, repeatable: REPEATABLE_LINES });
     for (const e of endings) reached.add(e);
     assert.equal(problems.length, 0, report(problems));
+  });
+}
+
+for (const route of ROUTES) {
+  test(`scripted route reaches ${route.ending} (${route.character.race} ${route.character.cls})`, () => {
+    const { ending } = playScript({ storyJson, character: route.character, memory: route.memory(), prefer: route.prefer });
+    reached.add(ending);
+    assert.equal(ending, route.ending);
   });
 }
 
