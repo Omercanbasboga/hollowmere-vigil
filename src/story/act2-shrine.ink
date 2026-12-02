@@ -198,6 +198,10 @@ Ilse has stopped in front of it, between you and the paint. # portrait:ilse:calm
     }
 }
 * [Wait for her]
+    { has_tag("ward_blind") && ilse_trust <= 0:
+        You wait. She looks at you for a while, and then she points at the paint, makes the sign for no, and steps aside.
+        -> read_niche
+    }
     { has_tag("ward_blind"):
         -> ilse_signs
     }
@@ -387,11 +391,11 @@ In the back stall on the right, an old woman with a choirmistress's collar stops
     -> fire_knot
 
 = marit_speaks
-You go down the steps toward her with your hands out. The heat is like walking into a wall, and for an Ashen the wall has nails in it. # portrait:player:wounded
+You go down the steps toward her with your hands out. Every step is hotter than the last, and for an Ashen it hurts from the first. # portrait:player:wounded
 You put your palms flat on her shoulders. They are ember, and they burn. You hold on, and do what Menders do, and for as long as you can bear it you give her back a little of what a body was.
 For one breath she is a girl in a novice's coat, with soot on her face. She looks past you at Ilse.
 She says something. It is one sentence, quick and low, and it is not for you, and you let go before you can be sure of the words.
-Ilse has both hands over her mouth. When she takes them away, she is not crying. She never tells you what her sister said, and you never ask.
+Ilse has both hands over her mouth. When she takes them away, she is not crying. She does not tell you what her sister said.
 ~ learn(last_renewal)
 ~ shift(ilse_trust, 2)
 -> fire_knot
@@ -466,7 +470,6 @@ You tell them what the ledger says. Feed the flame and the ward holds, and the c
 = feed_it
 You pour the oil from your lamp into the basin, and then the oil from everyone's.{ loft: You feed in the hymn-scores from the loft, a sheet at a time.} You break up the end of a bench and put that in too.
 The flame takes it all and climbs. The singing climbs with it, louder and surer, and Marit, nearest the fire, burns brightest of them all. You knot the thread in the heat with your sleeves over your hands. It pulls tight and holds, stronger than it has been in your lifetime.
-The choir sings on.
 ~ shift_ward(2)
 { fate_ilse == "with":
     { ilse_says_feed:
@@ -507,7 +510,7 @@ Ilse picks up her slate. Her voice has gone again, and she does not try for it.
 ~ ilse_voice = false
 ~ learn_secret("ilse_spoke")
 ~ shift(ilse_trust, 1)
-{ fate_corran == "with": Corran has his hat in his hands. You did not know he had a hat. }
+{ fate_corran == "with": Corran has taken his hat off. }
 { fate_pip == "with" && not pip_told_cold: Pip is crying, angrily, and wipes it on her sleeve before anyone can see. }
 -> way_out
 
@@ -582,7 +585,7 @@ Corran sits down heavily and puts his elbows on his knees.
 - Learned ? corran_escort:
     "Twice now," he says. "Once on the door at sixteen. Once with my own feet, last winter." He looks at his boots. "The first time I told myself I was only a boy on a door."
 - bowed_head.struck:
-    He doesn't talk about the old woman in the collar. He talks about the garrison's winter quarters instead, the bread and the damp, until the sun is up. It is the most you have heard him say at once.
+    He doesn't talk about the old woman in the collar. He talks about the garrison's winter quarters instead, the bread and the damp, until the sun is up.
 - else:
     "Used to lay bets in the guardroom," he says. "Whether the hill was singing or it was the wind. I lost a month's pay on the wind." He shakes his head. "Should have come up and looked."
 }
@@ -594,7 +597,11 @@ Ilse sits upright on the step with her slate in her lap.
 {
 - ilse_sings:
     She clears her throat, and tries, and a word comes out, rough as a gate. It is your name.
-    Then she writes on her slate, out of habit: I HAD ONE VERSE IN ME. IT WAS HERS.
+    { has_tag("ward_blind"):
+        Then she touches her throat and shakes her head. That was the one verse she had.
+    - else:
+        Then she writes on her slate, out of habit: ONE VERSE. THAT WAS ALL I HAD.
+    }
 - smother_it:
     She takes the ash out of her pocket and looks at it in her palm, and then she closes her hand and puts it back.
     { has_tag("ward_blind"):
