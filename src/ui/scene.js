@@ -2,6 +2,8 @@ import { h } from './dom.js';
 import { createSprite, layersFor, loadSheet } from './portrait.js';
 import { statsOf, STAT_NAMES } from '../rules/traits.js';
 import { tagValue } from '../engine.js';
+import { reveal } from './reveal.js';
+import { viewFrom } from '../save.js';
 import en, { t } from '../text/en.js';
 
 const BANNER = { w: 160, h: 90 };
@@ -17,9 +19,12 @@ function rollLine(r) {
   });
 }
 
-// Plays one game in `root`. Callbacks: onStep(game, step) after every step,
-// onAgain(), onGallery().
-export function renderScene(root, { game, character, resumed = false, onStep, onAgain, onGallery }) {
+// Plays one game in `root`. Callbacks: onStep(game, step, view) after every step,
+// onAgain(), onGallery(). `view` is the banner and portraits a resumed run starts with.
+export function renderScene(root, { game, character, resumed = false, view: savedView, audio, settings, onStep, onAgain, onGallery }) {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const view = viewFrom({ view: savedView });
+  let revealing = null;
   const stats = statsOf(character);
   const portraitScale = matchMedia('(max-width: 720px)').matches ? 3 : 5;
   let playerSprite = createSprite({ layers: layersFor(character, 'calm'), scale: portraitScale });
@@ -42,6 +47,7 @@ export function renderScene(root, { game, character, resumed = false, onStep, on
   function setBackground(name) {
     if (name === bannerName) return;
     bannerName = name;
+    view.bg = name;
     const sprite = createSprite({ layers: [name], scale: 1, size: BANNER, silhouette: false });
     bannerSprite = sprite;
     banner.replaceChildren(sprite.canvas);
@@ -59,9 +65,11 @@ export function renderScene(root, { game, character, resumed = false, onStep, on
     playerSprite = next;
     portraitFrame.replaceChildren(next.canvas);
     portraitFrame.dataset.state = state;
+    view.player = state;
   }
 
   async function setOther(who, state) {
+    view.other = who === 'none' ? null : { who, state };
     if (who === 'none') {
       otherSlot.hidden = true;
       return;
@@ -80,6 +88,7 @@ export function renderScene(root, { game, character, resumed = false, onStep, on
     const bg = tagValue(tags, 'bg');
     if (bg) setBackground(bg);
     for (const tag of tags) {
+      if (tag.startsWith('sfx:')) audio?.play(tag.slice(4).trim());
       if (!tag.startsWith('portrait:')) continue;
       const [, who, state = 'calm'] = tag.split(':').map((p) => p.trim());
       if (who === 'player') setPlayerState(state);
@@ -96,17 +105,18 @@ export function renderScene(root, { game, character, resumed = false, onStep, on
     }
     for (const old of log.querySelectorAll('.block:not(.old)')) old.classList.add('old');
     log.append(block);
-    block.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    block.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+    return block;
   }
 
   function addEnding(step) {
     const id = step.ending;
-    const n = Number(id.replace(/\D/g, '')) || 0;
+    const n = String(Number(id.replace(/\D/g, '')) || 0).padStart(2, '0');
     log.append(h(
       'div',
       { class: 'ending-panel' },
       h('h2', {}, en['ending.heading']),
-      h('p', { class: 'ending-slot' }, t('ending.slot', { n })),
+      h('p', { class: 'ending-slot' }, en[`ending.${n}.title`] ?? t('ending.slot', { n: Number(n) })),
       h(
         'div',
         { class: 'ending-actions' },
@@ -126,17 +136,37 @@ export function renderScene(root, { game, character, resumed = false, onStep, on
 
   function show(step, echo) {
     applyTags(step.tags);
-    if (step.lines.length || step.rolls?.length || echo) addBlock(step, echo);
-    onStep?.(game, step);
-    if (step.ending) {
-      choiceList.replaceChildren();
-      addEnding(step);
+    if (step.rolls?.some((r) => !r.success)) audio?.play('hit');
+    const block = step.lines.length || step.rolls?.length || echo ? addBlock(step, echo) : null;
+    onStep?.(game, step, view);
+    const finish = () => {
+      revealing = null;
+      if (step.ending) {
+        choiceList.replaceChildren();
+        addEnding(step);
+      } else {
+        showChoices(step.choices);
+      }
+    };
+    const lines = block ? [...block.querySelectorAll('.line')] : [];
+    if (!lines.length || !settings) {
+      finish();
       return;
     }
-    showChoices(step.choices);
+    // Choices wait until the text is out; any click or key skips ahead.
+    choiceList.replaceChildren();
+    revealing = reveal(lines, settings.values.speed, { reduceMotion });
+    revealing.done.then(finish);
+  }
+
+  function skipReveal() {
+    if (!revealing) return false;
+    revealing.skip();
+    return true;
   }
 
   function pick(choice) {
+    audio?.play('click');
     choiceList.replaceChildren();
     game.choose(choice.index);
     show(game.step(), choice.text);
@@ -144,7 +174,10 @@ export function renderScene(root, { game, character, resumed = false, onStep, on
 
   const onKey = (e) => {
     if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, dialog')) return;
+    if (document.querySelector('dialog[open]')) return;
+    if (e.key === 'Shift' || e.key === 'Tab') return;
+    if (skipReveal()) return;
     const n = Number(e.key);
     if (n >= 1 && n <= 9) choiceList.querySelectorAll('.choice')[n - 1]?.click();
   };
@@ -163,9 +196,15 @@ export function renderScene(root, { game, character, resumed = false, onStep, on
         h('dl', { class: 'stat-list compact' }, STAT_NAMES.flatMap((n) => [h('dt', {}, en[`stat.${n}`]), h('dd', {}, String(stats[n]))])),
         otherSlot,
       ),
-      h('div', { class: 'main' }, banner, log, choiceList),
+      h('div', { class: 'main', onClick: skipReveal }, banner, log, choiceList),
     ),
   );
+
+  if (resumed) {
+    if (view.bg) setBackground(view.bg);
+    if (view.player !== 'calm') setPlayerState(view.player);
+    if (view.other) setOther(view.other.who, view.other.state);
+  }
 
   if (resumed) {
     log.append(h('div', { class: 'block' }, h('p', { class: 'line' }, en['scene.resumed'])));
