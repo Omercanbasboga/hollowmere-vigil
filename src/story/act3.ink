@@ -3,7 +3,7 @@
 === cart ===
 The keep gate stands open on the morning. # bg:causeway # portrait:none
 Mist lies on the mere in a flat white sheet, and the causeway runs down out of it to the village with every roof still wet. Somebody down there is splitting wood.
-{ garrison_guards(): The watch has come out of the keep behind you. Forty men stand in two ranks along the causeway wall with their captain at their head, and the knot in his skull pulls toward the stone. At the foot of the causeway people have stopped to stare up at them. Nobody comes any nearer. }
+{ garrison_guards(): The watch has come out of the keep behind you. Forty men stand in two ranks along the causeway wall with their captain at their head, and the knot in his skull pulls toward the stone. At the foot of the causeway people have stopped to stare up at them. They keep their distance. }
 { garrison_guards() && vault.kept_watch: Corran is at the end of the rear rank, eyes front. He does not look at you. }
 { fate_corran == "with": Corran leans on the gatepost with the boat hook, watching the road. }
 { fate_pip == "with": Pip sits on the mounting block, kicking her heels against it{tunnel.pip_shawl:, with the blue shawl knotted at her throat}. }
@@ -128,7 +128,7 @@ The Reeve looks at you for a long time. "Then whatever comes up the causeway ton
 { has_tag("no_combat"):
     Corran gets up and wipes his mouth on his sleeve. He does not say anything.
 - else:
-    Nobody helps you up.
+    You get up on your own.
 }
 The Reeve has gone round to the stair door with the cart.
 -> descent
@@ -208,7 +208,7 @@ He is quicker than you, and he has done this before. The rope is round your wris
         Ilse writes on her slate and holds it up in front of Corran's face. He reads it, and keeps walking you to the door.
     }
 }
-{pilgrim_is_tam():Tam|Agathe} climbs down off the cart. Nobody needs a pilgrim this winter. The Reeve sends {pilgrim_is_tam():him|her} home.
+{pilgrim_is_tam():Tam|Agathe} climbs down off the cart. There is no need for a pilgrim this winter. The Reeve sends {pilgrim_is_tam():him|her} home.
 ~ act3_choice = "taken"
 ~ set_fate("corran", "betrayer")
 -> ending
@@ -231,7 +231,7 @@ They are all looking at you. They want somebody else to be the one who does it.
 
 // The Reeve has been in the cold store since the cellar. Nobody else knows.
 = seized
-Nobody comes up the causeway this morning. Down at the well, people are standing about waiting for a lot that nobody is there to draw. They keep looking up at the keep.
+The causeway is empty this morning. Down at the well, people are standing about waiting for a lot that nobody is there to draw. They keep looking up at the keep.
 The Reeve has spent the night in the old cold store among Aldous's apples. When you unlock the door he is sitting on a barrel with his coat buttoned to the neck. # portrait:reeve:calm
 "They'll be at the well," he says. "Waiting. They won't know what to do with themselves." He sounds almost sorry for them.
 * (brought_reeve) [Bring him down to the stone]
@@ -244,7 +244,7 @@ The Reeve has spent the night in the old cold store among Aldous's apples. When 
 
 // The Reeve is dead. Agathe comes up alone to finish what he started.
 = agathe_alone
-Nobody draws a lot this morning. There is nobody to draw it.
+No lot is drawn this morning. There is no one left to draw it.
 Mother Agathe comes up the causeway alone, with her shawl over her head and her net needle in her apron. # portrait:agathe:calm
 "They're frightened," she says. "Odo's dead, and nobody knows whose turn it is, and they'll be at each other's doors by tonight." She looks past you at the stair. "Somebody has to go down. Better an old woman than a child."
 { tam_fate() == "lost": She does not say Tam's name. She does not need to. }
@@ -654,13 +654,17 @@ The ledger's way is plain. One goes into the crack, and the Nail is driven home 
 - else:
     {Ilse writes NO and holds it up between you and the stone.|Ilse holds up the same word. She has not rubbed it out.}
 }
-* [Heed her]
+* (heeded) [Heed her]
     You take your hand off the Nail. She lowers the {has_tag("ward_blind"):hand|slate}.
     ~ shift(ilse_trust, 1)
     -> offer_menu
-+ [Go on]
++ {not heeded} [Go on]
     ~ shift(ilse_trust, cost)
     She turns her back on you, and on the stone.
+    -> go_on
++ {heeded} [Step past her this time]
+    ~ shift(ilse_trust, cost)
+    You step round her. She lets you, and does not look at you again.
     -> go_on
 
 = give_pilgrim
@@ -761,8 +765,8 @@ Corran puts himself between Pip and the stone. He does not raise the boat hook. 
     Pip gives you the shawl to keep{tunnel.pip_shawl:, the blue one}. "So you've got something," she says.
     She walks to the stone on her own, and she does not look back, because she is eleven and she has decided.
 - else:
-    Pip understands before you have moved. "Don't," she says. "I'll be good. I'll go home. Don't."
-    "I'm scared," she says. Then you take her hand.
+    Pip understands before you have moved. "Don't," she says. "I'm scared."
+    You take her hand.
 }
 The Nail goes home.
 ~ set_fate("pip", "bound")

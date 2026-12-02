@@ -42,14 +42,14 @@ In the pool the risen lie down in the water one at a time. The moths come off th
 { fate_corran == "with" || fate_ilse == "with" || fate_pip == "with":
     You go up the stair. {fate_corran == "with":Corran is waiting at the top with the boat hook.} {fate_ilse == "with":Ilse has her slate out, and for once she has not written anything on it.} {fate_pip == "with":Pip asks what happened, and you tell her you will explain when you understand it.}
 }
-In the morning you walk down the causeway with your hands in your pockets. The mere is flat and grey. Nobody is waiting on it for anything.
+In the morning you walk down the causeway with your hands in your pockets. The mere is flat and grey. It is not waiting for anything.
 At the well somebody calls you by your name, and you turn round. # ending:ending_12
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_tithed ===
-They take you down the stair at a walk, Corran on one side and the Reeve's man on the other. Nobody hurries. # bg:wardstone # portrait:none
+They take you down the stair at a walk, Corran on one side and the Reeve's man on the other, and none of them hurries. # bg:wardstone # portrait:none
 At the stone the Reeve reads the old words out of the ledger with his finger under each line. Before the end Corran unties your hands. It seems to matter to him. He does not look at you while he does it.
 The ward holds. A Warden is worth a lifetime to the stone, as Aldous wrote, and no lot is drawn on the causeway that winter, or the next, or for a long while after that.
 Corran gets his pardon in writing, under the Reeve's seal. He carries it inside his coat. In the spring somebody sees him on the fen road walking north, and nobody on the causeway sees him again.
@@ -147,7 +147,7 @@ You have heard them since the winter you went through the ice. Last night they w
 You go down into the pool. The water has not been cold to you since you were small. They close round you without touching, and when you walk out through the old cut under the stone into the mere, they come after you.
 The ward is gone. Nothing comes up the causeway on bell nights after that. The risen stay down on the bottom of the mere, because you are there, and they will not leave you.
 { fate_pip == "with": Every evening that summer Pip sits on the fen landing and drops a mussel shell in the water, so that you know she came. }
-On still nights the fishers out on the mere see a light moving along the bottom, slow, and a great many smaller lights following it, and they steer round it and let it go by. # ending:ending_06
+From the fen landing, some nights, a light can be seen moving along the bottom of the mere with a great many smaller lights behind it. The fen children call it the Warden's walk, and they are not afraid of it. # ending:ending_06
 -> END
 
 // ----------------------------------------------------------------------------
@@ -190,7 +190,7 @@ The coat on the bottom step has long since gone to rags. She folds it every year
 The ward holds. # bg:causeway # portrait:reeve:calm
 {
 - offering == "pip":
-    You go back up the stair on your own. Nobody in the village asks after the thief girl for a month. When they do, you say she ran off, and they believe it, because she always did.
+    You go back up the stair on your own. When people ask after the thief girl, you say she ran off, and they believe it, because she always did.
 - offering == "lost":
     The one you walked back into the crack will come up the causeway again some winter. They always do. By then the lot will be drawn again, and the stone will not go hungry.
 - (cart.agathe_kept || not pilgrim_is_tam()) && tam_alive():
@@ -241,9 +241,9 @@ You ring it until your arms give out, and then {fate_corran == "with":Corran tak
 When they come up to the gate you tell them all of it: the stone, the pilgrims, what comes up the causeway on bell nights, and why. They believe you. You have given them reason to, these two days, and they are frightened enough to listen.
 { serpent_fate() == "home": There is no barley left to stay for. The mere has it already. }
 By noon they are going, with what they can carry. Nets and bedding and the smoked eels off the eel stall, and the smallest children on their fathers' shoulders. Agathe walks at the front with her stick. { tam_fate() == "home" || tam_fate() == "saved": Tam carries her chair. } The lot-crock stays on the well-curb, and nobody picks it up.
-A few stay. The chandler says he was born on this causeway and will take his chances on it, and nobody makes him go.
+A few stay. The chandler says he was born on this causeway and will not be hurried off it. He rows his boat up to the keep steps, which stand higher than anything, and says he will see how it goes from there.
 { fate_ilse == "with": Ilse walks with you. She has spent the morning in the chapel copying the names off the wall into Agathe's hymnbook, small, to the last page. }
-At dusk you stand on the ridge road with all of them and watch the ward go. The mere comes up over the causeway a little more with every wave, into the street, up to the doors, over the roofs. The keep stands longest. Then it goes under too.
+At dusk you stand on the ridge road with all of them and feel the ward go. Nothing comes up the causeway that night. The mere only begins to rise, and it takes its time. By spring the water is in the street, and by midsummer it is over the roofs. The chandler rows across to the ridge road one morning in June with his cat in the bow, ties up at a fence post, and does not go back. The keep stands longest. Then it goes under too.
 Hollowmere is under the mere. Its people go on without it, to the market towns and the fen villages and wherever will have them, and they take their names with them.
 From under the water, a long way down, the bell rings once more, and then not again. # ending:ending_09
 -> END
@@ -301,14 +301,14 @@ When you come up the stair the village is waiting at the gate. # bg:causeway # p
 You nod, and they cheer. Somebody claps you on the back. The smith says it is the first good day the causeway has had in nine years.
 They go home in twos and threes, talking easily for the first time since the bell. It was not hard for them, in the end, to agree on who deserved the stone.
 You stand at the gate a long time after they have gone, thinking about how easy it was.
-The sun comes up the next morning on a quiet causeway, and nobody draws a lot. # ending:ending_01
+The lot-crock stays in the clerk's cupboard that winter. You keep thinking about who the crowd will choose the next time it needs someone. # ending:ending_01
 -> END
 
 = kept_secret
-Nobody in the village knows where the Reeve went. # bg:causeway # portrait:none
+The village never learns where the Reeve went. # bg:causeway # portrait:none
 They look for him for a week, in the reeds and along the fen road, and his wife sits by the well every day until dark. In the end they decide he ran off, ashamed, and the clerk puts the lot-crock away in a cupboard.
 You carry the key to the cold store on your belt next to the gallery key, and nobody ever asks what it opens.
-The sun comes up every morning that winter, and you are always awake for it. # ending:ending_01
+You sleep badly that winter, and you are always awake before the light. # ending:ending_01
 -> END
 
 = smallest_offering
@@ -316,18 +316,18 @@ The ward holds. # bg:wardstone # portrait:none
 { fate_corran == "with": Corran leaves that afternoon. He does not say anything. You see him from the tower, going along the fen road with his bedroll, and he does not look back at the keep. }
 { fate_ilse == "with": Ilse kneels at the stone with a stub of chalk and writes Pip's name on it, small, at the height of a child's shoulder. Then she goes back up the stair and out of the gate. }
 Nobody in the village asks after the thief girl for a month. When they do, and work out where she went, nobody on the causeway will sell you so much as an eel again.
-The sun comes up over the far reeds, regardless. # ending:ending_01
+In the spring you find her cap behind the woodstack, three sizes too big. You put it on the peg by the tower door and leave it there. # ending:ending_01
 -> END
 
 = soldier_alone
 { fate_pip == "dead" || fate_pip == "mere":
     Corran goes into the stone for a girl who is not there to see it. # bg:wardstone # portrait:none
-    The ward holds. Nobody leaves anything on the causeway for him. You fold his coat and put it on the bottom stair, and in the spring it is still there.
+    The ward holds. There is nothing left on the causeway for him, that spring or after. You fold his coat and put it on the bottom stair, and in the spring it is still there.
 - else:
     Corran goes into the stone. # bg:wardstone # portrait:none
     The ward holds for a while, the old way. You fold his coat and put it on the bottom stair. Nobody else thinks to.
 }
-The sun comes up the next morning over the far reeds, and the gate stands open with nobody at it. # ending:ending_01
+The gate stands open with no one at it, and you cannot bring yourself to shut it. # ending:ending_01
 -> END
 
 = silent_verse
@@ -340,15 +340,15 @@ The sun comes up the next morning over the far reeds, and the gate stands open w
     Ilse goes into the stone without a sound. She spent her one verse in the hill, on Marit, and she does not try for another. # bg:wardstone # portrait:none
 }
 The ward holds, the old way. The risen keep away from the causeway that winter.
-You hang her slate on the nail by the tower door. Nobody writes on it.
-The sun comes up the next morning the same as it always has. # ending:ending_01
+You hang her slate on the nail by the tower door. It stays blank.
+Some mornings you catch yourself reaching for chalk to answer her. # ending:ending_01
 -> END
 
 = not_enough
 The Nail goes home behind you. # bg:chapel # portrait:none
 The stone takes you, and it is not enough. {truth < 2:You went in not knowing what it was, and it knew.|The ward was too worn to hold on one life, and the stone felt it.} The ward holds a winter, two at most.
 In the spring there is a new name on the chapel wall, under Aldous's. The moths settle on it for a while, and then go back to the older ones.
-The sun comes up. In a year or two the bell under the mere will ring again. # ending:ending_01
+In a year or two the bell under the mere will ring again, and somebody will wake in the tower to answer it. # ending:ending_01
 -> END
 
 = night_of_returning
@@ -359,7 +359,7 @@ The crack opens to the top, and the risen come up out of the pool and past you a
     They go up through the keep and down the causeway in the dusk, cold and lost, trying the doors. The village bars every one, and sits up behind them all night with the lamps lit.
 }
 By morning they have gone back under the mere, or sat down on the steps and come apart into water and weed. There are a few doors at the foot of the causeway that do not open in the morning. Their names go into the ledger, in your hand.
-The sun comes up over the far reeds, regardless. # ending:ending_01
+You write them in before you sleep, and you make sure to spell every one of them right. # ending:ending_01
 -> END
 
 = names_ran_out
@@ -367,14 +367,14 @@ You say every name you have, and the risen in the pool turn when they hear their
 Then you run out.
 The stone does not stop. It wants the rest, and there is only one name left in the room that it has not had. It takes that one. You feel it go, and the rest of you with it, slowly, from the hands in.
 { fate_corran == "with" || fate_ilse == "with" || fate_pip == "with": Somebody pulls you off the stone by the coat. You do not know who. They tell you later, and you do not keep that either. }
-The ward holds, a little, on half a list. The sun comes up the next morning. You watch it from the tower window, in Aldous's chair, and nothing about it is familiar. # ending:ending_01
+The ward holds, a little, on half a list. In the morning you sit in Aldous's chair at the tower window, and nothing out there is familiar. # ending:ending_01
 -> END
 
 = rang_alone
 You ring the bell until your arms give out. # bg:tower # portrait:none # sfx:bell
-A few people come up the causeway to see what the noise is. You tell them, and they look at each other, and go back down. { village_trust < 2: They have no reason to believe you, and you have given them none. | They believe you, but the ward is too far gone. By the time they are packing it is already coming apart round them, and they go back in and bar their doors instead. }
+A few people come up the causeway to see what the noise is. You tell them, and they look at each other, and go back down. { village_trust < 2: They have no reason to believe you, and you have given them none. | They believe you, but the ward is too far gone to wait for packing. It gives way that night, and the risen come up the causeway in the dark and try the doors. The village bars them and sits it out behind them, frightened, with the lamps lit. In the morning they are still there, deciding. }
 At dawn you walk down the causeway on your own, with a bag on your shoulder, past the doors that stay shut.
-At the bottom you hear the bell behind you. Nobody is in the tower. It rings once, by itself, and you keep walking. # ending:ending_01
+At the bottom you hear the bell behind you. The tower is empty. It rings once, by itself, and you keep walking. # ending:ending_01
 -> END
 
 = woke_too_soon

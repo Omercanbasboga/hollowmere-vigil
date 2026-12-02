@@ -40,7 +40,9 @@ export const ROUTES = [
     memory: veteranMemory,
     prefer: [/Go to the chapel/, /Read the names/, /Visit Mother Agathe/, /Walk down to the market/, /Not this time/,
       /Let her go/, /Tell her to keep it hidden/, /^Let her come$/, /^Say nothing$/, /Wait until she has finished/,
-      /Go down to the gate/, /^"Nell\."$/, /Close the ledger/, /The Walled Garrison/, /Leave it where it lies/,
-      /Wake up/, /./],
+      /Go down to the gate/, /^"Nell\."$/, /Close the ledger/, /The Walled Garrison/, /Read the board by the stair/,
+      /Walk down the vault toward the table/, /Let him answer/, /Send Pip up the stair/, /Speak for him/,
+      /Tell her the truth/, /Leave it where it lies/, /Take the skull up to the stone/, /Sit with Pip/,
+      /Stand aside and let the cart go down/, /Wake up/],
   },
 ];
