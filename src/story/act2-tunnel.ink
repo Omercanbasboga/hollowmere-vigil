@@ -504,7 +504,7 @@ On the other side, the Serpent starts knocking again, slow and patient. It has h
 }
 {
 - tunnel.sluice.corran_slew_it:
-    "Corran," you say. You cannot do it, and he knows you cannot.
+    "Corran," you say. You can't do it yourself, and he doesn't make you say so.
     He goes in up to his chest with the boat hook.
 - has_tag("fighter"):
     You go in after it with your blade.

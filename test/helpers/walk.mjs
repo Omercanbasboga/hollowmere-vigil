@@ -20,7 +20,8 @@ function storyFor(storyJson) {
 const ENDING_IDS = new Set(ENDING_RULES.map((r) => r.id));
 
 // Plays one seeded random run and returns what went wrong, if anything.
-export function walkOnce({ storyJson, character, memory, seed, expectDejavu = false, engineOptions = {} }) {
+// `repeatable` maps the few lines that may be shown more than once in a run to the reason why.
+export function walkOnce({ storyJson, character, memory, seed, expectDejavu = false, engineOptions = {}, repeatable = new Map() }) {
   const problems = [];
   const where = () => `${character.race}/${character.cls} seed ${seed}`;
   const fail = (what, extra = '') => problems.push(`${where()}: ${what}${extra ? `\n${extra}` : ''}`);
@@ -30,6 +31,8 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
   const rng = seeded(seed ^ 0x9e3779b9);
   const countedRng = () => { rngCalls += 1; return rng(); };
   const recent = [];
+  const shown = new Set();
+  const replayed = new Set();
 
   let game;
   let ending = null;
@@ -41,7 +44,14 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
     for (let steps = 0; steps < STEP_CAP; steps++) {
       const callsBefore = rngCalls;
       const step = game.step();
-      for (const line of step.lines) recent.push(line.text);
+      for (const line of step.lines) {
+        recent.push(line.text);
+        if (shown.has(line.text) && !repeatable.has(line.text) && !replayed.has(line.text)) {
+          replayed.add(line.text);
+          fail('line shown twice in one run', `  ${line.text}`);
+        }
+        shown.add(line.text);
+      }
       recent.splice(0, Math.max(0, recent.length - 5));
 
       if (step.rolls.length !== rngCalls - callsBefore) {
@@ -80,7 +90,7 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
 
 // Every race and class pair, `runs` times each, one fresh memory per run.
 // `races` limits the walk to some races; seeds stay the same either way.
-export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {}, races = RACES }) {
+export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {}, races = RACES, repeatable }) {
   const problems = [];
   const endings = new Set();
   let combo = 0;
@@ -96,6 +106,7 @@ export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, eng
           seed: combo * 100003 + i + 1,
           expectDejavu,
           engineOptions,
+          repeatable,
         });
         problems.push(...result.problems);
         if (result.ending) endings.add(result.ending);
@@ -107,12 +118,12 @@ export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, eng
 
 // Same result as walkAll, spread over worker threads, each parsing the story once.
 // memoryKind is the name of an export in memory-keys.mjs.
-export async function walkAllParallel({ storyJson, memoryKind, runs, expectDejavu = false }) {
+export async function walkAllParallel({ storyJson, memoryKind, runs, expectDejavu = false, repeatable }) {
   const count = Math.min(RACES.length, Math.max(1, availableParallelism() - 1));
   const slices = Array.from({ length: count }, (_, i) => RACES.filter((_r, j) => j % count === i));
   const parts = await Promise.all(slices.map((races) => new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./walk-worker.mjs', import.meta.url), {
-      workerData: { storyJson, memoryKind, runs, expectDejavu, races },
+      workerData: { storyJson, memoryKind, runs, expectDejavu, races, repeatable },
     });
     worker.once('message', resolve);
     worker.once('error', reject);

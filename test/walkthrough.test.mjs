@@ -10,6 +10,11 @@ import { walkAll, walkAllParallel, walkOnce, RACES, CLASSES } from './helpers/wa
 // Flipped to true once every act is written and all 12 endings can be reached.
 const EXPECT_ALL_ENDINGS = false;
 
+// Lines that may be shown more than once in one run, each with the reason. Every other
+// line showing up twice means a divert has sent the reader back through text they have read.
+const REPEATABLE_LINES = new Map([
+]);
+
 const RUNS = Number.parseInt(process.env.FUZZ_RUNS ?? '', 10) || 40;
 
 const { json: storyJson, problems: compileProblems } = compileInk();
@@ -30,7 +35,7 @@ for (const [label, memoryKind, expectDejavu] of [
   ['veteran memory', 'veteranMemory', true],
 ]) {
   test(`${RACES.length * CLASSES.length} combos x ${RUNS} runs, ${label}`, async () => {
-    const { problems, endings } = await walkAllParallel({ storyJson, memoryKind, runs: RUNS, expectDejavu });
+    const { problems, endings } = await walkAllParallel({ storyJson, memoryKind, runs: RUNS, expectDejavu, repeatable: REPEATABLE_LINES });
     for (const e of endings) reached.add(e);
     assert.equal(problems.length, 0, report(problems));
   });
@@ -87,6 +92,17 @@ test('the harness catches a dead end and an ungated dejavu line', () => {
   const { problems } = walkAll({ storyJson: broken, makeMemory: emptyMemory, runs: 10 });
   assert.ok(problems.some((p) => p.includes('dead end')), 'dead end not reported');
   assert.ok(problems.some((p) => p.includes('dejavu line with empty memory')), 'dejavu not reported');
+});
+
+test('the harness flags a line shown twice, unless it is allowed to repeat', () => {
+  const storyJson = compileFixture('replay');
+  const repeatable = new Map([['You stand in the yard.', 'fixture hub line']]);
+  const { problems } = walkAll({ storyJson, makeMemory: emptyMemory, runs: 1, repeatable });
+  const hits = problems.filter((p) => p.includes('line shown twice'));
+  assert.ok(hits.some((p) => p.includes('The well is dry.')), 'replayed line not reported');
+  assert.ok(!hits.some((p) => p.includes('You stand in the yard.')), 'allowed line was reported');
+  const strict = walkAll({ storyJson, makeMemory: emptyMemory, runs: 1 });
+  assert.ok(strict.problems.some((p) => p.includes('You stand in the yard.')), 'hub line passed without the allow-list');
 });
 
 test('the harness reports a runaway step instead of hanging', () => {
