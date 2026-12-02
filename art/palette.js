@@ -24,6 +24,14 @@ const palettes = {
     5: '#3b2a55', 6: '#6a4f8f', A: '#b49ae0',
     // stone in warm light, between the stone and skin ramps
     B: '#3a2c31',
+    // ashen skin, pale and greyed
+    C: '#3d3640', D: '#7a6e6c', E: '#b8aa9c', F: '#e4d9c8',
+    // barrowkin skin, chalk and stone
+    G: '#383d44', H: '#6c716f', I: '#a6a89c', J: '#d6d4c4',
+    // hollowtouched skin, bloodless with a violet cast
+    K: '#2a2a40', L: '#615a78', M: '#a49bae', N: '#e0d6d9',
+    // leather and brown hair
+    O: '#2e211d', P: '#5a3f2e', Q: '#8c6440',
   },
 };
 
