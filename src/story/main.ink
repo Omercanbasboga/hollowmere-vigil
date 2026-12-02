@@ -7,6 +7,7 @@ INCLUDE bridge.ink
 INCLUDE act2-common.ink
 INCLUDE act2-tunnel.ink
 INCLUDE act2-shrine.ink
+INCLUDE act2-vault.ink
 
 EXTERNAL has_tag(tag)
 EXTERNAL roll(stat_name, dc)

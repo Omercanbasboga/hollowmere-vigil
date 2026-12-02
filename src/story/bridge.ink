@@ -1,26 +1,4 @@
-// Stand-in for the vault and act 3 so the story still reaches an ending. Replaced when those are written.
-
-=== act2_choice ===
-Which anchor do you go down to? # bg:tower
-+ [The Drowned Way]
-    ~ dungeon = "tunnel"
-    { fate_pip == "with":
-        ~ shift(pip_trust, 1)
-    }
-    -> tunnel
-+ [The Ash Choir]
-    ~ dungeon = "shrine"
-    { fate_ilse == "with":
-        ~ shift(ilse_trust, 1)
-    }
-    -> shrine
-+ [The Walled Garrison]
-    ~ dungeon = "vault"
-    { fate_corran == "with":
-        ~ shift(corran_trust, 1)
-    }
-- You go down, and you come back up at dawn. This part of the vigil is not written yet.
--> stone_stub
+// Stand-in for act 3 so the story still reaches an ending. Replaced when it is written.
 
 === stone_stub ===
 You stand in front of the ward-stone with the Nail under your hand. # bg:wardstone
