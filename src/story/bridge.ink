@@ -7,6 +7,7 @@ Which anchor do you go down to? # bg:tower
     { fate_pip == "with":
         ~ shift(pip_trust, 1)
     }
+    -> tunnel
 + [The Ash Choir]
     ~ dungeon = "shrine"
     { fate_ilse == "with":

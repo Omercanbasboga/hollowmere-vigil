@@ -11,7 +11,7 @@ test('main.ink compiles and plays to an ending', () => {
   const game = startGame({ storyJson: json, character: { name: 'Isen', race: 'fenfolk', cls: 'speaker' }, memory });
   let step = game.step();
   assert.ok(step.paragraphs.length > 0);
-  for (let i = 0; i < 20 && !step.ending; i++) {
+  for (let i = 0; i < 60 && !step.ending; i++) {
     game.choose(step.choices[0].index);
     step = game.step();
   }

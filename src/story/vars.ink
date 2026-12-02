@@ -33,4 +33,4 @@ VAR kin = false
 LIST Learned = creatures_were_people, founders_pact, last_renewal, stone_hunger, vigil_repeats, corran_escort, ilse_sang, tithe_ledger, nell_named, drowned_names, burned_choir, walled_garrison
 
 // Every name the Warden can learn, one entry each.
-LIST NamesHeard = name_oswy, name_nell, name_coll, name_jory, name_sabine, name_hesta
+LIST NamesHeard = name_oswy, name_nell, name_coll, name_jory, name_sabine, name_hesta, name_ebba, name_maddoc, name_annis
