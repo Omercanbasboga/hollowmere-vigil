@@ -4,6 +4,7 @@ INCLUDE vars.ink
 INCLUDE companions.ink
 INCLUDE act1.ink
 INCLUDE bridge.ink
+INCLUDE act2-common.ink
 INCLUDE act2-tunnel.ink
 
 EXTERNAL has_tag(tag)

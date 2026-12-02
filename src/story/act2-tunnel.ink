@@ -555,7 +555,7 @@ The fields will stay dry, and the ward is stronger for it. It is some time befor
 
 // ----------------------------------------------------------------------------
 
-// 2.9, Dawn on the Causeway: the tunnel comes up at the fen landing.
+// The climb out: the tunnel comes up at the fen landing, then 2.9 in act2-common.ink.
 = climb
 Past the sluice the tunnel turns uphill toward the fen end. The water drops to your knees, then your ankles, and then you are on dry steps that go up and up into the dark. # portrait:none
 { not pip_taken && (fate_pip == "with" || fate_corran == "with" || fate_ilse == "with"):
@@ -646,7 +646,7 @@ At the top there is grey light on the steps ahead and the smell of reeds. You co
 { pip_taken:
     -> after_pip
 }
--> departures
+-> dawn
 
 = after_pip
 Hardly a word was said on the way up.
@@ -659,30 +659,7 @@ Hardly a word was said on the way up.
     }
 }
 { fate_ilse == "with": Ilse writes nothing all the way up. Her slate stays blank. }
--> departures
-
-// Whoever has had enough of the Warden goes now.
-= departures
-{ fate_pip == "with" && pip_runs():
-    { pip_runs_to_mere():
-        Pip hangs back on the landing steps. When you turn round to call her, she is gone. Later someone says they saw a girl in a blue shawl walking out into the shallows at the fen end, not hurrying, as if she knew where she was going.
-        ~ set_fate("pip", "mere")
-    - else:
-        Pip goes off up the causeway toward the village without a word. She does not look back.
-        ~ set_fate("pip", "village")
-    }
-}
-{ fate_ilse == "with" && ilse_trust <= -2:
-    { has_tag("ward_blind"):
-        Ilse makes the sign for no, once, close to her chest.
-    - else:
-        Ilse writes on her slate and shows it to you. NO FURTHER.
-    }
-    She walks down the causeway to the village, slowly, and does not come back.
-    ~ set_fate("ilse", "left")
-}
-You climb the causeway to the keep in the early light. The bell under the mere has not rung again.
--> stone_stub
+-> dawn
 
 // ----------------------------------------------------------------------------
 
@@ -729,10 +706,3 @@ You climb the causeway to the keep in the early light. The bell under the mere h
 
 === function promised_serpent() ===
 ~ return tunnel.bargain > 0
-
-// Pip's trust has gone, or the truth came from someone she did not trust.
-=== function pip_runs() ===
-~ return pip_trust <= -1 || tunnel.told_cold > 0
-
-=== function pip_runs_to_mere() ===
-~ return (pip_heard_lullaby() || tunnel.told > 0) && not pip_kept_from_mere()
