@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createSettings, sanitize, DEFAULTS } from '../src/settings.js';
 import { persistRun, usableSave, viewFrom } from '../src/save.js';
-import { charsShown } from '../src/ui/reveal.js';
+import { charsShown, revealDuration } from '../src/ui/reveal.js';
 import { galleryCards, runsLine } from '../src/ui/gallery.js';
 import { createMemory } from '../src/rules/memory.js';
 import { ENDING_RULES } from '../src/rules/endings.js';
@@ -64,6 +64,16 @@ test('the typewriter shows more text over time and everything when instant', () 
   assert.equal(charsShown(0, 'normal'), 0);
   assert.ok(charsShown(1000, 'normal') > charsShown(1000, 'slow'));
   assert.equal(charsShown(0, 'instant'), Infinity);
+});
+
+test('a reveal has a bounded duration for the hidden-tab fallback', () => {
+  assert.equal(revealDuration(100, 'instant'), 0);
+  assert.ok(revealDuration(100, 'slow') > revealDuration(100, 'normal'));
+});
+
+test('the credits link the CC-BY licence', () => {
+  const credits = readFileSync(new URL('../assets/CREDITS.md', import.meta.url), 'utf8');
+  assert.ok(credits.includes('https://creativecommons.org/licenses/by/3.0/'));
 });
 
 test('the gallery has a title and hint for every ending, and marks what was found', () => {

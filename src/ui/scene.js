@@ -130,7 +130,7 @@ export function renderScene(root, { game, character, resumed = false, view: save
     choiceList.replaceChildren(...choices.map((c, i) => h(
       'li',
       {},
-      h('button', { type: 'button', class: 'choice', onClick: () => pick(c) }, h('kbd', {}, String(i + 1)), h('span', {}, c.text)),
+      h('button', { type: 'button', class: 'choice', onClick: (e) => { e.stopPropagation(); pick(c); } }, h('kbd', {}, String(i + 1)), h('span', {}, c.text)),
     )));
   }
 
@@ -155,7 +155,7 @@ export function renderScene(root, { game, character, resumed = false, view: save
     }
     // Choices wait until the text is out; any click or key skips ahead.
     choiceList.replaceChildren();
-    revealing = reveal(lines, settings.values.speed, { reduceMotion });
+    revealing = reveal(lines, settings.values.speed, { reduceMotion, isAlive: () => root.isConnected });
     revealing.done.then(finish);
   }
 
@@ -177,6 +177,7 @@ export function renderScene(root, { game, character, resumed = false, view: save
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, dialog')) return;
     if (document.querySelector('dialog[open]')) return;
     if (e.key === 'Shift' || e.key === 'Tab') return;
+    // The first key press only shows the rest of the text; the next one picks.
     if (skipReveal()) return;
     const n = Number(e.key);
     if (n >= 1 && n <= 9) choiceList.querySelectorAll('.choice')[n - 1]?.click();

@@ -212,7 +212,6 @@ canvas.sprite { display: block; image-rendering: pixelated; }
   display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden;
   background: var(--stone-1); border: 2px solid var(--stone-2);
 }
-.ending-art canvas { max-width: 100%; height: auto !important; }
 .ending-art.missing { color: var(--stone-4); font-style: italic; font-size: 14px; text-align: center; padding: 12px;
   background: radial-gradient(circle at 50% 80%, #1d3a40 0%, transparent 65%), var(--stone-1); }
 .ending-art.silhouette { background: radial-gradient(ellipse 60% 80% at 50% 100%, #1a1e2b 0%, var(--stone-0) 75%); border-color: var(--stone-2); }
@@ -262,7 +261,8 @@ dialog.settings::backdrop { background: rgba(6, 8, 12, 0.78); }
 .btn.danger-quiet:hover { border-color: var(--blood); background: #2a141b; }
 
 /* Footer */
-.credits { max-width: 1240px; margin: 0 auto; padding: 8px var(--gutter) 28px; font-size: 13px; line-height: 1.5; color: var(--stone-4); }
+.credits { max-width: 1240px; margin: 0 auto; padding: 8px var(--gutter) 28px; font-size: 14px; line-height: 1.5; color: var(--mist); }
+.credits a { color: var(--bone); text-underline-offset: 3px; }
 
 /* Typewriter reveal: the unseen text keeps its place in the layout. */
 .unseen { color: transparent; }

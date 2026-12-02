@@ -31,6 +31,9 @@ export function runsLine(runs) {
 function foundCard(card) {
   const sprite = createSprite({ layers: [`ending_${card.n}`], scale: 2, size: ART_SIZE, silhouette: false });
   const art = h('div', { class: 'ending-art' }, sprite.canvas);
+  // Whole-number scale only, so the pixels stay crisp at any card width.
+  const fit = () => sprite.setScale(Math.max(1, Math.floor(art.clientWidth / ART_SIZE.w)));
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(art);
   sprite.ready.then(() => {
     // No sheet yet: keep the frame, say so quietly.
     if (sprite.sheets.length) return;

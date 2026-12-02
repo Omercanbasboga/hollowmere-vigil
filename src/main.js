@@ -8,7 +8,7 @@ import { createSettings } from './settings.js';
 import { createAudio } from './audio.js';
 import { mountSettings } from './ui/settings.js';
 import { h } from './ui/dom.js';
-import { t } from './text/en.js';
+import en, { t } from './text/en.js';
 
 const SAVE_KEY = 'vigil-run-v2';
 const root = document.getElementById('story');
@@ -78,7 +78,20 @@ function home(initial) {
 }
 
 if (storyJson) {
-  document.body.append(h('footer', { class: 'credits' }, t('credits.sound')));
+  const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
+  document.body.append(h(
+    'footer',
+    { class: 'credits' },
+    en['credits.sounds'],
+    link('https://opengameart.org/content/8-bit-sound-effects-library', en['credits.sfxTitle']),
+    en['credits.by'],
+    link('https://www.littlerobotsoundfactory.com', en['credits.sfxAuthor']),
+    en['credits.under'],
+    link('https://creativecommons.org/licenses/by/3.0/', en['credits.licence']),
+    en['credits.music'],
+    link('./assets/CREDITS.md', en['credits.all']),
+    '.',
+  ));
   mountSettings({
     settings,
     audio,
