@@ -25,7 +25,7 @@ function traitCard(kind, id, selected, onPick) {
 }
 
 // Calls onStart(character) when the player begins. `resume` is optional: {onContinue}.
-export function renderCreation(root, { onStart, onContinue, onGallery, initial }) {
+export function renderCreation(root, { onStart, onContinue, onGallery, initial, audio }) {
   const pick = { race: initial?.race ?? 'fenfolk', cls: initial?.cls ?? 'speaker' };
   let name = initial?.name ?? '';
 
@@ -37,6 +37,7 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial }
     placeholder: en['create.namePlaceholder'],
     value: name,
     onInput: (e) => { name = e.target.value; },
+    onKeydown: (e) => { if (e.key === 'Enter') begin(); },
   });
 
   const stage = h('div', { class: 'preview-stage' });
@@ -47,8 +48,8 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial }
   const classGroup = h('div', { class: 'trait-list', role: 'radiogroup', 'aria-label': t('create.class') });
 
   function refresh() {
-    raceGroup.replaceChildren(...RACES.map((id) => traitCard('race', id, pick.race === id, (v) => { pick.race = v; refresh(); })));
-    classGroup.replaceChildren(...CLASSES.map((id) => traitCard('class', id, pick.cls === id, (v) => { pick.cls = v; refresh(); })));
+    raceGroup.replaceChildren(...RACES.map((id) => traitCard('race', id, pick.race === id, (v) => { pick.race = v; audio?.play('select'); refresh(); })));
+    classGroup.replaceChildren(...CLASSES.map((id) => traitCard('class', id, pick.cls === id, (v) => { pick.cls = v; audio?.play('select'); refresh(); })));
     const scale = window.matchMedia('(max-width: 720px)').matches ? 4 : 5;
     sprite = createSprite({ layers: layersFor({ race: pick.race, cls: pick.cls }), scale });
     stage.replaceChildren(sprite.canvas);
@@ -59,11 +60,14 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial }
     ]));
   }
 
-  const begin = () => onStart({
-    name: name.trim() || t('create.defaultName'),
-    race: pick.race,
-    cls: pick.cls,
-  });
+  const begin = () => {
+    audio?.play('click');
+    onStart({
+      name: name.trim() || t('create.defaultName'),
+      race: pick.race,
+      cls: pick.cls,
+    });
+  };
 
   root.replaceChildren(
     h(
