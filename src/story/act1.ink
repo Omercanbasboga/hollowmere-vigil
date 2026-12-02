@@ -738,7 +738,7 @@ Then it reaches past you for Pip. It has her by the arm and is going backwards d
 { has_tag("heal"):
     She goes under. You go down the steps after her and get her by the coat, and when you drag her out she is not breathing.
     { has_tag("can_revive"):
-        You put your hands on her chest and do the thing Menders are told never to do lightly, and she coughs up half the mere and starts to cry. # revive
+        -> revived ->
     }
     -> pip_safe
 }
@@ -750,6 +750,11 @@ The water closes over both of them. It is very quick, and then the mere is flat 
 ~ set_fate("pip", "dead")
 You stay on the steps until your legs go numb. { fate_corran == "with": Corran stands at the top of the water stair and does not come away when you call him. } { fate_ilse == "with": Ilse writes nothing at all. }
 -> after
+
+// A Mender gets one of these a run. Act 3 checks whether it was spent here.
+= revived
+You put your hands on her chest and do the thing Menders are told never to do lightly, and she coughs up half the mere and starts to cry. # revive
+->->
 
 = pip_safe
 She is soaked through and furious. "It was singing," she says, through her teeth. "It was singing at me."

@@ -43,7 +43,7 @@ Which anchor do you go down to? # bg:tower
     ~ set_fate("ilse", "left")
 }
 {dungeon == "tunnel":You climb the causeway to the keep|{dungeon == "vault":You come out into the courtyard|You go down the hill path to the keep}} in the early light. The bell under the mere has not rung again.
--> stone_stub
+-> cart
 
 // Facts from whichever dungeon was taken, for the dawn and for Act 3.
 
