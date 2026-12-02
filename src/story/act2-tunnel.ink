@@ -94,15 +94,20 @@ Pip takes the lamp and goes on ahead to look at the boats, because she cannot st
     -> pips_question
 
 = confess_here
+-> confession_words ->
+-> pips_question
+
+// Corran's confession at the rail, wherever it comes up.
+= confession_words
 "You've been down here before," you say.
-He looks at the rags for a while before he answers.
-"Last winter. The Reeve said there'd be a pardon in it, so I walked the pilgrim down. A fen woman. She held that rail the whole way, and the whole way she asked me if her girl would be fed. I said I'd see to it." He looks along the tunnel, where the lamp has gone. "I walked her to the stone and I came back up this tunnel on my own. The next morning I walked out of the gate and kept going."
+He looks at the rags before he answers.
+"Last winter. The Reeve said there'd be a pardon in it, so I walked the pilgrim down. A fen woman. She held that rail the whole way, and the whole way she asked me if her girl would be fed. I said I'd see to it." He looks along the rail to where it turns off toward the stone. "I walked her down there and I came back up on my own. The next morning I walked out of the gate and kept going."
 { has_tag("sense_lie"): There is not a lie anywhere in it. }
 "I haven't seen to anything," he says.
 ~ learn(corran_escort)
 ~ learn_secret("corran_confessed")
 ~ shift(corran_trust, 1)
--> pips_question
+->->
 
 // Knot 7. Pip asks, if the Warden knows where Nell went.
 = pips_question
@@ -110,7 +115,7 @@ He looks at the rags for a while before he answers.
     You tell her people leave all sorts on the rail, for luck. She thinks about that and decides to believe it, for now.
     -> fork
 }
-She comes back to you with the lamp. She does not ask it like a child. She asks it like the fishwives on the landing when a boat comes in short-handed.
+She comes back to you with the lamp and asks it straight out, like a fishwife on the landing when a boat comes in short-handed.
 "Is she alive? My mum. You know. I can see you know."
 * [Tell her the truth]
     -> told
@@ -148,22 +153,11 @@ Corran puts a hand out and touches the shawl, just once.
 - Learned ? corran_escort:
     "She had that on," he says. "All the way down."
 - corran_trust >= 1:
-    -> confess_here_alone
+    -> confession_words ->
 - else:
     He takes his hand back and walks on without a word, faster than before.
 }
 { fate_pip == "dead" && warden_knows_nell() && door_outcome() == "listened":
-    -> the_gate_was_nell
-}
--> shawl_choice
-
-= confess_here_alone
-"You've been down here before," you say.
-"Last winter. The Reeve said there'd be a pardon in it if I walked the pilgrim down. She held this rail the whole way, and the whole way she asked me if her girl would be fed. I said I'd see to it." He wrings the water out of the shawl's corner, carefully, and lets it go. "I walked her to the stone and came back up alone. Next morning I walked out of the gate."
-~ learn(corran_escort)
-~ learn_secret("corran_confessed")
-~ shift(corran_trust, 1)
-{ fate_pip == "dead" && door_outcome() == "listened":
     -> the_gate_was_nell
 }
 -> shawl_choice
@@ -303,6 +297,9 @@ They are talking about tides. Bring her round. Mind the nets. Where's the boy, h
     -> listened_in
 * [Hold still and let it look at you]
     You stand still in the water and let it come. It puts its blunt head close enough that you can feel the cold coming off it. The lights go over you one by one{ fate_pip == "with": and then over Pip, who does not breathe the whole time}.
+    { has_tag("creature_kin") && has_tag("fighter"):
+        -> bowed_head
+    }
     Then it draws back into the pool and lies across the foot of the sluice, between you and the gate, and waits.
     -> plaque
 
@@ -322,7 +319,8 @@ It lowers its head to the water in front of you and holds still. All its lights 
 { fate_corran == "with": Behind you Corran swears under his breath and turns his back. He cannot watch you do it, and he cannot watch you not do it either. }
 * [Strike]
     You strike once. It does not move to stop you.
-    -> serpent_dies(false)
+    -> serpent_dies(false) ->
+    -> plaque
 * [Lower your blade]
     You lower the blade. After a while the head comes up again, slowly, and it goes back to lie across the foot of the sluice.
     { fate_corran == "with": When you look round, Corran is watching you. He looks away first. }
@@ -338,7 +336,8 @@ Then it goes past you for Pip, fast, the head low over the water.
     ~ shift(pip_trust, 1)
     ** [Kill it now]
         It does not fight back. It does not even pull away.
-        -> serpent_dies(true)
+        -> serpent_dies(true) ->
+        -> plaque
     ** [Let it go]
         You hold still until it draws back. It goes to lie across the foot of the sluice and does not look at Pip again.
         -> plaque
@@ -361,7 +360,11 @@ It draws back and lies across the foot of the sluice, out of your way.
 
 // The Serpent dies. corran_could_watch is false when he had turned his back.
 = serpent_dies(corran_could_watch)
-It comes apart in the water, slowly, coil by coil. The lights go out one at a time. The voices stop in the middle of what they were saying, all except one that is still asking whether his boat is in, and then that one stops too.
+{ pip_taken:
+    It goes down after her, and its lights go out under the water.
+- else:
+    It comes apart in the water, slowly, coil by coil. The lights go out one at a time. The voices stop in the middle of what they were saying, all except one that is still asking whether his boat is in, and then that one stops too.
+}
 ~ creatures_slain = creatures_slain + 1
 ~ shift_ward(-1)
 { fate_ilse == "with":
@@ -376,7 +379,7 @@ It comes apart in the water, slowly, coil by coil. The lights go out one at a ti
     ~ shift(corran_trust, 1)
 }
 { fate_ilse == "with": Ilse looks at the water and keeps her chalk in her pocket. }
--> plaque
+->->
 
 // ----------------------------------------------------------------------------
 
@@ -385,7 +388,6 @@ Over the sluice, set into the rock, there is a bronze plate gone green. You wipe
 BY THEIR GIVING THE MERE IS HELD.
 Under that, smaller: Here the fisher families of the Drowned Way gave themselves for the keep, and the water was let in upon them by order, that the stone be bound. A list of households follows. Crane is at the top. Annis Crane and her house.
 At the bottom: Sealed by Warden Ure, in the first year of the keep.
-They did not give themselves. The names in the alcove were not cut by people who had given anything.
 ~ learn(founders_pact)
 ~ add_name(name_annis)
 { has_tag("ancestral_guilt"):
@@ -477,7 +479,7 @@ You knot what is left of the ward-thread round the open gate. It holds, just. It
     It is lying across the foot of the gate where you told it it could, because you told it it could.
 }
 You drive the pins home and knot the thread fresh through the iron, tight, as the ledger says to. The gate stops leaking. The ward runs strong through it, stronger than it has been in your lifetime.
-The village keeps its fields and its winter. That is why you do it, and you know it.
+The village keeps its fields and its winter.
 On the other side, the Serpent starts knocking again, slow and patient. It has had two hundred years of practice. The voices go on under the water.
 ~ shift_ward(2)
 { fate_ilse == "with":
@@ -498,7 +500,7 @@ On the other side, the Serpent starts knocking again, slow and patient. It has h
 { bargain:
     It is lying across the foot of the gate where you told it it could. It does not expect anything.
     ~ break_promise()
-    { has_tag("oathbound"): You feel the promise go in your mouth, like a tooth gone. You will not talk anyone round again. }
+    { has_tag("oathbound"): You feel the promise go. You will not talk anyone round again. }
 }
 {
 - tunnel.sluice.corran_slew_it:
@@ -513,17 +515,20 @@ On the other side, the Serpent starts knocking again, slow and patient. It has h
     It is bigger than any of you, and it thrashes when it is hurt, all along its length at once.
     { roll("might", 12):
         You shout for Pip to get back. She does, and the tail goes over the place where she was standing.
-        -> serpent_dies(true)
+        -> serpent_dies(true) ->
+        -> knot_empty
     - else:
         -> pip_taken
     }
 }
--> serpent_dies(true)
+-> serpent_dies(true) ->
+-> knot_empty
 
 = pip_taken
 You shout for Pip to get back, too late. The tail takes her off the ledge on its way down, and the water closes over both of them.
 ~ set_fate("pip", "dead")
--> serpent_dies(false)
+-> serpent_dies(false) ->
+-> knot_empty
 
 = knot_empty
 With nothing on the other side of it, the gate is only a gate. You drive the pins home and knot the thread through the iron, and it holds. The chamber is very quiet. The water in the pool goes flat and stays flat.
@@ -536,7 +541,7 @@ It is a long knot. You have to hold your breath for all of it.
 { roll("wits", 15):
     -> knot_holds
 }
-Halfway through, the thread bites back. It goes through your hands like wire. You come up choking, with your palms open to the bone, and the knot you were tying slides loose and is gone. # portrait:player:wounded
+Halfway through, the thread bites back. It goes through your hands like wire. You come up choking, with both palms cut open, and the knot you were tying slides loose and is gone. # portrait:player:wounded
 { has_tag("frail"): You sit in the water against the chamber wall until the dark stops coming in at the edges. }
 You cannot do it twice tonight.
 -> sluice.sluice_opts
@@ -544,7 +549,7 @@ You cannot do it twice tonight.
 = knot_holds
 You tie the last turn with your lungs burning and come up into the air. The gate stays shut. Nothing leaks.
 The Serpent puts its head against the wood and goes through it, slowly, and as it goes the voices thin out, one by one, until the chamber is empty and you can hear the mere on the far side, calm.
-The fields will stay dry. The ward is stronger. You have done a thing Aldous never knew could be done, and you will be some time getting your breath back.
+The fields will stay dry, and the ward is stronger for it. It is some time before you have your breath back.
 ~ shift_ward(1)
 -> climb
 
@@ -644,7 +649,7 @@ At the top there is grey light on the steps ahead and the smell of reeds. You co
 -> departures
 
 = after_pip
-Nobody says much on the climb.
+Hardly a word was said on the way up.
 { fate_corran == "with":
     { Learned ? corran_escort:
         Corran does not look at you once. He walked the mother down this tunnel, and now he has walked back up it without the daughter. At the landing he sits down on the steps with his back to you.
