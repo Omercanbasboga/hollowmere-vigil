@@ -19,9 +19,11 @@ function rasterize(sprite) {
   const colours = new Map(Object.entries(palette).map(([key, hex]) => [key, parseColour(hex)]));
 
   return frames.map((rows, f) => {
+    if (!Array.isArray(rows)) throw new Error(`${name}: frame ${f} must be a list of rows`);
     if (rows.length !== h) throw new Error(`${name}: frame ${f} has ${rows.length} rows, expected ${h}`);
     const rgba = new Uint8Array(w * h * 4);
     rows.forEach((row, y) => {
+      if (typeof row !== 'string') throw new Error(`${name}: frame ${f} row ${y} is not a string`);
       if (row.length !== w) throw new Error(`${name}: frame ${f} row ${y} is ${row.length} wide, expected ${w}`);
       for (let x = 0; x < w; x++) {
         const ch = row[x];
@@ -83,6 +85,11 @@ export function buildSheet(sprite) {
     if (sprite.durations.length !== frames.length) {
       throw new Error(`${sprite.name}: durations has ${sprite.durations.length} entries, expected ${frames.length}`);
     }
+    sprite.durations.forEach((ms, i) => {
+      if (typeof ms !== 'number' || !(ms > 0) || !Number.isFinite(ms)) {
+        throw new Error(`${sprite.name}: durations entry ${i} is ${JSON.stringify(ms)}, expected a positive number of ms`);
+      }
+    });
     meta.durations = sprite.durations;
   }
   return { png: encodePNG(w * frames.length, h, sheet), meta };

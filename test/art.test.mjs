@@ -155,3 +155,20 @@ test('lift raises the rows below a line by one and keeps the height', async () =
   const { lift } = await import('../art/frames.js');
   assert.deepEqual(lift(['a', 'b', 'c', 'd'], 2), ['a', 'c', 'd', 'd']);
 });
+
+test('a frame that is not a list of strings gets a named error', () => {
+  assert.throws(() => buildSheet(base({ frames: ['a...'] })), /dot.*frame 0.*rows/s);
+  assert.throws(() => buildSheet(base({ frames: [rows('a...', 4, '..a.', '...a')] })), /dot.*frame 0.*row 1/s);
+});
+
+test('durations must all be positive numbers', () => {
+  assert.throws(() => buildSheet(base({ durations: [500, 0] })), /dot.*durations.*1/s);
+  assert.throws(() => buildSheet(base({ durations: [500, -20] })), /dot.*durations/s);
+  assert.throws(() => buildSheet(base({ durations: [500, 'slow'] })), /dot.*durations/s);
+});
+
+test('stamp refuses a patch that runs off the rows', async () => {
+  const { stamp } = await import('../art/frames.js');
+  assert.throws(() => stamp(['....', '....'], 0, 1, ['ab', 'cd']), /stamp.*row 2/s);
+  assert.throws(() => stamp(['....', '....'], 0, -1, ['ab']), /stamp.*row -1/s);
+});

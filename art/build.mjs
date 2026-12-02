@@ -1,28 +1,41 @@
-import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildSheet } from './sprite.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const spritesDir = resolve(root, 'art/sprites');
-const outDir = resolve(root, 'dist/art');
 
-// Each module in art/sprites/ default-exports one sprite or an array of them.
-const files = readdirSync(spritesDir).filter((f) => f.endsWith('.js')).sort();
-mkdirSync(outDir, { recursive: true });
+// Names become file names, so keep them to lower-case letters, digits, - and _.
+const NAME = /^[a-z0-9][a-z0-9_-]*$/;
 
-const seen = new Set();
-let count = 0;
-for (const file of files) {
-  const mod = await import(pathToFileURL(resolve(spritesDir, file)).href);
-  for (const sprite of [mod.default].flat()) {
-    if (!sprite?.name) throw new Error(`${file}: default export must be a sprite with a name`);
-    if (seen.has(sprite.name)) throw new Error(`${file}: duplicate sprite name "${sprite.name}"`);
-    seen.add(sprite.name);
-    const { png, meta } = buildSheet(sprite);
-    writeFileSync(resolve(outDir, `${sprite.name}.png`), png);
-    writeFileSync(resolve(outDir, `${sprite.name}.json`), JSON.stringify(meta) + '\n');
-    count++;
+// Each module in spritesDir default-exports one sprite or an array of them.
+// The output folder is emptied first so renamed or deleted sprites do not linger.
+export async function buildArt({ spritesDir = resolve(root, 'art/sprites'), outDir = resolve(root, 'dist/art') } = {}) {
+  const files = readdirSync(spritesDir).filter((f) => f.endsWith('.js')).sort();
+  const sheets = [];
+  const seen = new Set();
+  for (const file of files) {
+    const mod = await import(pathToFileURL(resolve(spritesDir, file)).href);
+    for (const sprite of [mod.default].flat()) {
+      if (typeof sprite?.name !== 'string' || !NAME.test(sprite.name)) {
+        throw new Error(`${file}: sprite name ${JSON.stringify(sprite?.name)} must be lower-case letters, digits, - or _`);
+      }
+      if (seen.has(sprite.name)) throw new Error(`${file}: duplicate sprite name "${sprite.name}"`);
+      seen.add(sprite.name);
+      sheets.push({ name: sprite.name, ...buildSheet(sprite) });
+    }
   }
+
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(outDir, { recursive: true });
+  for (const { name, png, meta } of sheets) {
+    writeFileSync(resolve(outDir, `${name}.png`), png);
+    writeFileSync(resolve(outDir, `${name}.json`), JSON.stringify(meta) + '\n');
+  }
+  return sheets.length;
 }
-console.log(`art: ${count} sprite sheet${count === 1 ? '' : 's'} in dist/art`);
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const count = await buildArt();
+  console.log(`art: ${count} sprite sheet${count === 1 ? '' : 's'} in dist/art`);
+}

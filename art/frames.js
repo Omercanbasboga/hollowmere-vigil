@@ -8,6 +8,7 @@ export function stamp(rows, x, y, patch) {
   const out = rows.slice();
   patch.forEach((line, i) => {
     const row = out[y + i];
+    if (row === undefined) throw new Error(`stamp: row ${y + i} is outside the ${rows.length} rows`);
     out[y + i] = row.slice(0, x) + line + row.slice(x + line.length);
   });
   return out;
