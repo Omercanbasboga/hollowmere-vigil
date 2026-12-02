@@ -1,4 +1,4 @@
-// Stand-in for acts 2 and 3 so the story still reaches an ending. Replaced when those acts are written.
+// Stand-in for the vault and act 3 so the story still reaches an ending. Replaced when those are written.
 
 === act2_choice ===
 Which anchor do you go down to? # bg:tower
@@ -13,6 +13,7 @@ Which anchor do you go down to? # bg:tower
     { fate_ilse == "with":
         ~ shift(ilse_trust, 1)
     }
+    -> shrine
 + [The Walled Garrison]
     ~ dungeon = "vault"
     { fate_corran == "with":

@@ -665,10 +665,6 @@ Hardly a word was said on the way up.
 
 // Facts from the tunnel that the next act reads.
 
-// The Warden has enough to know Nell is among the risen.
-=== function warden_knows_nell() ===
-~ return (Learned ? nell_named) || (Learned ? corran_escort) || ((Learned ? tithe_ledger) && (Learned ? creatures_were_people))
-
 // What became of the Serpent: "home", "sealed", "slain", "passed", or "none" if the tunnel was not taken.
 === function serpent_fate() ===
 {
@@ -696,13 +692,6 @@ Hardly a word was said on the way up.
 - else:
     ~ return "missing"
 }
-
-=== function lied_to_pip() ===
-~ return tunnel.pips_question.lied_pip > 0
-
-// Pip has been told her mother went to the stone.
-=== function pip_knows_nell() ===
-~ return tunnel.told > 0 || tunnel.pips_question.corran_told_pip > 0
 
 === function promised_serpent() ===
 ~ return tunnel.bargain > 0
