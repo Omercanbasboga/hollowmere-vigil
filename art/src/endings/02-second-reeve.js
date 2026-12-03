@@ -1,4 +1,4 @@
-import { picture, grid, hash } from '../scene.js';
+import { picture, grid, bayer, hash } from '../scene.js';
 import { relight } from './common.js';
 
 // The Second Reeve: midwinter at the well. Your hand, in Odo's good coat, goes into the crock of
@@ -76,6 +76,13 @@ export default picture('ending_02', { frames: 4, durations: [450, 450, 450, 450]
   c.rect(10, 0, 2, 70, 'O').rect(10, 8, 12, 2, 'O').rect(19, 10, 1, 3, 'O');
   c.rect(16, 13, 7, 8, 'n').rect(17, 14, 5, 6, 'o').rect(18, 15, 3, 4, 'p').rect(16, 12, 7, 1, 'O').rect(16, 21, 7, 1, 'O');
   relight(c, (x, y) => Math.max(-1, 1.4 - Math.hypot(x - 19, (y - 17) * 1.2) / 30));
+  // its glow in the frost on the air, breathing a pixel in and out as the flame moves
+  const reach = 9 + [0, 1, 1, 0][f];
+  c.each((x, y, ch) => {
+    const d = Math.hypot(x - 19, (y - 17) * 1.1);
+    if (d < 5 || d > reach || !'abc'.includes(ch)) return null;
+    return bayer(x, y, d < reach - 3 ? 0.5 : 0.25) ? 'm' : null;
+  });
 
   // the well curb along the bottom, snow on it
   c.rect(0, 70, 160, 20, 'c').rect(0, 70, 160, 4, 'f').rect(0, 74, 160, 1, 'd').rect(0, 89, 160, 1, 'b');
@@ -89,6 +96,13 @@ export default picture('ending_02', { frames: 4, durations: [450, 450, 450, 450]
   c.poly([[160, 18], [160, 27], [103, 40], [97, 34]], 'w');
   c.line(97, 34, 160, 18, 'm').line(98, 33, 160, 17, 'm');
   for (const x of [116, 131, 146]) c.line(x, 31 - (x - 116) * 0.27, x + 2, 35 - (x - 116) * 0.27, 'B');
+  // a dark edge round the bare hand so it stands clear of the red sleeve and the crowd
+  HAND.forEach((row, j) => [...row].forEach((ch, i) => {
+    if (!'234'.includes(ch)) return;
+    for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+      if ((HAND[j + dy]?.[i + dx] ?? '.') === '.') c.set(84 + i + dx, 30 + j + dy, 'a');
+    }
+  }));
   c.stamp(84, 30, HAND);
   // a shell already drawn this year, left on the curb
   c.stamp(38, 66, grid(`

@@ -22,7 +22,8 @@ const FISHERS = grid(`
 export default picture('ending_03', { frames: 3, durations: [900, 900, 900] }, (c, f) => {
   sky(c, HORIZON, ['a', 'a', 'b', 'b', 'c'], 3);
   stars(c, HORIZON - 4, { col: 'd', bright: 'e', seed: 31, count: 34 });
-  // a thin moon high on the right
+  // a thin moon high on the right, a faint ring of haze round it
+  c.each((x, y, ch) => ('ab'.includes(ch) && Math.hypot(x - 132, y - 10) < 9 && bayer(x, y, 0.5) ? 'c' : null));
   c.ellipse(132, 10, 4, 4, 'ι').ellipse(134, 9, 3.5, 4, 'a');
   // the far shore: a low line of reeds and the keep, tiny
   c.rect(0, HORIZON - 1, W, 2, 'a');
@@ -45,8 +46,8 @@ export default picture('ending_03', { frames: 3, durations: [900, 900, 900] }, (
       const x = Math.round(cx + Math.cos(a) * r * 1.8);
       const y = Math.round(76 + Math.sin(a) * r * 0.42);
       if (y <= BOAT_Y + 9 || y >= 90) continue;
-      const fade = r > 20 ? 0.35 : 0.6;
-      if (bayer(x, y, fade)) c.set(x, y, r < 12 ? 'u' : 't');
+      const fade = r > 20 ? 0.3 : 0.6;
+      if (bayer(x, y, fade)) c.set(x, y, r < 22 ? 'u' : 't');
     }
   }
   c.ellipse(cx, 80, 6, 2, 't').ellipse(cx, 80, 3, 1, 'u').set(cx, 80, 'v');

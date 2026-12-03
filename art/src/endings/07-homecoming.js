@@ -1,5 +1,5 @@
 import { picture, grid, bayer, hash } from '../scene.js';
-import { sky, mere } from './common.js';
+import { sky, mere, relight } from './common.js';
 
 // Homecoming: the street at the foot of the causeway, late morning. Every door has someone sitting
 // on its step: the ones who came home, wet and grey from the mere, and beside some of them the
@@ -46,19 +46,21 @@ const HOUSES = [
 const GROUND = 72;
 
 export default picture('ending_07', { frames: 2, durations: [1600, 1600] }, (c, f) => {
-  sky(c, 22, ['θ', 'ι', 'ι'], 3);
-  // the mere at the end of the street, between the houses
-  mere(c, 18, 30, f, { base: ['θ', 'η'], glint: 'ι', far: 'ι', seed: 3, density: 0.3 });
+  // the sun low and warm over the mere, the same light the keep had at the end
+  sky(c, 22, ['β', 'γ', 'δ'], 3);
+  // the mere at the end of the street, between the houses, holding the sky
+  mere(c, 18, 30, f, { base: ['γ', 'η'], glint: 'δ', far: 'ε', seed: 3, density: 0.3 });
 
   for (const h of HOUSES) {
     const top = h.roof + 6;
     // reed thatch, then a plastered front
-    c.poly([[h.x - 2, top + 2], [h.x + h.w / 2, h.roof - 4], [h.x + h.w + 2, top + 2]], 'q');
-    c.poly([[h.x - 2, top + 2], [h.x + h.w / 2, h.roof - 4], [h.x + h.w / 2, top + 2]], 'r');
-    for (let x = h.x; x < h.x + h.w; x += 3) c.line(x, top + 2, h.x + h.w / 2, h.roof - 3, 'q');
+    c.poly([[h.x - 2, top + 2], [h.x + h.w / 2, h.roof - 4], [h.x + h.w + 2, top + 2]], '[');
+    c.poly([[h.x - 2, top + 2], [h.x + h.w / 2, h.roof - 4], [h.x + h.w / 2, top + 2]], ']');
+    for (let x = h.x; x < h.x + h.w; x += 3) c.line(x, top + 2, h.x + h.w / 2, h.roof - 3, '[');
     c.rect(h.x - 2, top + 2, h.w + 4, 1, 'O');
-    c.rect(h.x, top + 3, h.w, GROUND - top - 3, 'e');
-    c.rect(h.x, top + 3, 2, GROUND - top - 3, 'd').rect(h.x + h.w - 2, top + 3, 2, GROUND - top - 3, 'd');
+    // plaster warmed by the low sun, a line of shade under the eaves
+    c.rect(h.x, top + 3, h.w, GROUND - top - 3, 'q').rect(h.x, top + 3, h.w, 1, 'B');
+    c.rect(h.x, top + 3, 2, GROUND - top - 3, 'B').rect(h.x + h.w - 2, top + 3, 2, GROUND - top - 3, 'B');
     // timbers
     c.rect(h.x + 2, top + 9, h.w - 4, 1, 'P');
     // a window
@@ -74,7 +76,7 @@ export default picture('ending_07', { frames: 2, durations: [1600, 1600] }, (c, 
       c.rect(h.door, dy, 12, 21, 'O').rect(h.door + 5, dy, 1, 21, 'P').set(h.door + 9, dy + 11, 'q');
     }
     // the step
-    c.rect(h.door - 6, GROUND - 2, 24, 3, 'd').rect(h.door - 6, GROUND - 2, 24, 1, 'f');
+    c.rect(h.door - 6, GROUND - 2, 24, 3, 'c').rect(h.door - 6, GROUND - 2, 24, 1, 'e');
   }
 
   // the street
@@ -85,6 +87,20 @@ export default picture('ending_07', { frames: 2, durations: [1600, 1600] }, (c, 
   c.rect(0, GROUND + 1, 160, 1, 'b');
   // a wet trail up the street from the mere, already drying
   c.each((x, y, ch) => (y > GROUND + 1 && Math.abs(x - 80 - (y - GROUND) * 0.4) < 4 && bayer(x, y, 0.4) ? 'η' : null));
+
+  // the open doors throw their light out over the step and into the street
+  for (const h of HOUSES.filter((d) => d.open)) {
+    const cx = h.door + 6;
+    c.each((x, y, ch) => {
+      // a wedge of light, widening as it comes out toward us, broken up at its far edge
+      const dy = y - GROUND;
+      if (dy < -2 || dy > 7 || Math.abs(x - cx) > 7 + dy) return null;
+      if ((dy > 4 || Math.abs(x - cx) > 5 + dy) && !bayer(x, y, 0.5)) return null;
+      return { b: 'P', c: 'Q', d: 'q', e: 'r' }[ch] ?? null;
+    });
+  }
+  // the near street falls into shade so the eye stays on the steps
+  relight(c, (x, y) => (y > GROUND + 6 ? -Math.min(1, (y - GROUND - 6) / 8) : 0));
 
   // on every step, one who came home; beside some, the living
   for (const h of HOUSES) {

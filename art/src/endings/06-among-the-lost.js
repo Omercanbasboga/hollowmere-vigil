@@ -1,5 +1,5 @@
 import { picture, grid, bayer, hash } from '../scene.js';
-import { W, sky, mere, reeds, stars } from './common.js';
+import { W, sky, mere, reeds, stars, rimLight } from './common.js';
 
 // Among the Lost: from the fen landing at night, a light moving along the bottom of the mere with a
 // great many smaller lights behind it. Two fen children sit at the end of the landing and watch.
@@ -78,6 +78,16 @@ export default picture('ending_06', { frames: 3, durations: [800, 800, 800] }, (
     }
   }
 
+  // the glow breaks on the surface into points of light, more of them nearer the leader
+  for (let k = 0; k < 36; k++) {
+    const a = hash(k, 1, 12) * Math.PI * 2;
+    const d = 4 + hash(k, 2, 12) * 34;
+    const x = Math.round(LEAD.x + Math.cos(a) * d * 1.6);
+    const y = Math.round(LEAD.y + Math.sin(a) * d * 0.35);
+    if (y <= HORIZON + 2 || (k + f) % 3 === 0) continue;
+    c.set(x, y, d < 14 ? 'v' : 'u');
+  }
+
   // the landing: boards out from the left, posts into the water
   c.poly([[0, 72], [70, 70], [70, 74], [0, 80]], 'O');
   c.line(0, 72, 70, 70, 'P');
@@ -86,6 +96,9 @@ export default picture('ending_06', { frames: 3, durations: [800, 800, 800] }, (
   for (const x of [6, 32, 60]) c.rect(x, 76, 3, 14, 'a').rect(x, 76, 1, 14, 'O');
   // the children at the end, and a mussel shell on the boards for the Warden
   c.stamp(44, 59, CHILDREN);
+  // both of them caught along the top and the side turned toward the glow
+  rimLight(c, 44, 59, CHILDREN, 'top', 'u');
+  rimLight(c, 44, 59, CHILDREN, 'right', 't');
   c.stamp(30, 69, SHELL);
   // near reeds, bottom right, black
   reeds(c, 132, W, 90, { tall: 26, cols: ['a', 'a'], tip: 'b', density: 0.5, seed: 16 });

@@ -1,5 +1,5 @@
 import { picture, grid, bayer, hash } from '../scene.js';
-import { blockWall } from './common.js';
+import { blockWall, rimLight } from './common.js';
 
 // A Soldier's Last Watch: Corran's coat folded on the bottom step of the stone room, and a turnip
 // beside it, the first year's offering. Daylight comes down the stair from the right; the stone
@@ -101,4 +101,8 @@ export default picture('ending_04', { frames: 2, durations: [1400, 1400] }, (c, 
   c.stamp(62, 59, COAT);
   c.rect(108, 71, 13, 1, 'a');
   c.stamp(107, 55, TURNIP);
+  // the daylight from the doorway catches their tops and the sides turned toward it
+  rimLight(c, 62, 59, COAT, 'top', 'Q');
+  rimLight(c, 107, 55, TURNIP, 'right', 's', { skip: 'ij' });
+  rimLight(c, 107, 55, TURNIP, 'top', 'j', { skip: '56Aqrs' });
 });

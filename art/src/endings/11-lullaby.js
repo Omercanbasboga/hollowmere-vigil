@@ -1,5 +1,5 @@
 import { picture, grid, bayer, hash } from '../scene.js';
-import { blockWall, relight } from './common.js';
+import { blockWall, relight, rimLight } from './common.js';
 
 // The Lullaby: the bottom stair of the stone room. Nell, out of the mere for one night, sits with
 // Pip in her lap, much too big for it. Her hand on Pip's back has the tin ring on it.
@@ -80,8 +80,20 @@ export default picture('ending_11', { frames: 3, durations: [1400, 160, 1400] },
   }
   c.rect(52, 65, 6, 1, 'h').rect(110, 64, 4, 1, 'h').rect(124, 65, 3, 1, 'η');
 
+  // a candle somebody left on the next step up, its light warming the stone round it
+  const CANDLE = { x: 106, y: 53 };
+  c.each((x, y, ch) => {
+    const d = Math.hypot(x - CANDLE.x, (y - CANDLE.y + 3) * 1.4);
+    if (d < 6) return d < 4 || bayer(x, y, 0.5) ? { b: 'B', c: 'B', d: 'q', e: 'r' }[ch] ?? null : null;
+    return d < 11 && 'de'.includes(ch) && bayer(x, y, 0.5) ? 'q' : null;
+  });
+  c.rect(CANDLE.x, CANDLE.y - 4, 2, 4, 'r').rect(CANDLE.x, CANDLE.y - 4, 1, 4, 's');
+  c.set(CANDLE.x, CANDLE.y - 5, 'p').set(CANDLE.x + 1, CANDLE.y - 5, 'o').set(CANDLE.x, CANDLE.y - 6 - (f === 1 ? 1 : 0), 'o');
+
   // Nell and Pip
   c.stamp(AT.x, AT.y, PAIR);
+  // the candle catches Pip's back and cap
+  rimLight(c, AT.x, AT.y, PAIR, 'right', { P: 'Q', Q: 'p', O: 'P', z: 'Q', l: 'z', 2: '3', 3: '4', B: 'P' }, { skip: 'kηζ' });
   // the pool's light on their left edges
   PAIR.forEach((row, j) => {
     const i = [...row].findIndex((ch) => ch !== '.');

@@ -1,4 +1,4 @@
-import { picture, hash } from '../scene.js';
+import { picture, bayer, hash } from '../scene.js';
 import { W, sky, mere, reeds, keep } from './common.js';
 
 // Dawn, Regardless: the sun coming up over the far reeds, the same as it always has.
@@ -8,13 +8,16 @@ const SUN_X = 104;
 
 export default picture('ending_01', { frames: 3, durations: [700, 700, 700] }, (c, f) => {
   sky(c, HORIZON, ['a', 'α', 'β', 'γ', 'δ'], 4);
-  // the sun, half up, with a soft ring
-  c.ellipse(SUN_X, HORIZON - 5, 14, 12, 'γ');
+  // the sun, half up, in three clean rings of halo; only the outermost is dithered into the sky
   c.each((x, y) => {
+    if (y >= HORIZON) return null;
     const d = Math.hypot((x - SUN_X) / 1.15, y - (HORIZON - 5));
-    return y < HORIZON && d > 10 && d < 14 && hash(x, y, 2) < 0.5 ? 'δ' : null;
+    if (d < 5.5) return 's';
+    if (d < 7.5) return 'ε';
+    if (d < 10) return 'δ';
+    if (d < 13) return 'γ';
+    return d < 16 && bayer(x, y, 0.5) ? 'γ' : null;
   });
-  c.ellipse(SUN_X, HORIZON - 5, 9, 8, 'δ').ellipse(SUN_X, HORIZON - 5, 7, 7, 'ε').ellipse(SUN_X, HORIZON - 5, 5, 5, 's');
   // long low clouds, lit from below
   for (const [x, y, len] of [[10, 26, 40], [64, 18, 30], [118, 30, 34], [80, 38, 16]]) {
     c.rect(x + 4, y - 1, len - 12, 1, 'α').rect(x, y, len, 1, 'α').rect(x + 2, y + 1, len - 4, 1, y > 25 ? 'γ' : 'β');

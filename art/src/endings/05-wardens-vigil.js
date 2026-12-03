@@ -27,7 +27,7 @@ export default picture('ending_05', { frames: 2, durations: [2200, 500] }, (c, f
   c.rect(PANEL.x - 3, PANEL.y + PANEL.h + 1, PANEL.w + 6, 2, 'e').rect(PANEL.x - 3, PANEL.y + PANEL.h + 3, PANEL.w + 6, 1, 'b');
 
   COLUMNS.forEach((names, col) => {
-    names.forEach((name, row) => carve(c, PANEL.x + 5 + col * 37, PANEL.y + 4 + row * 7, name, { cut: 'c', lip: 'e' }));
+    names.forEach((name, row) => carve(c, PANEL.x + 5 + col * 37, PANEL.y + 4 + row * 7, name, { cut: 'b', lip: 'e' }));
   });
 
   // the window, high on the left, and the light it throws across the wall onto the new name
@@ -56,21 +56,23 @@ export default picture('ending_05', { frames: 2, durations: [2200, 500] }, (c, f
   });
 
   // the new name, cut pale, with its dust on the ledge
-  carve(c, NEW_NAME.x, NEW_NAME.y, 'WARDEN', { cut: 'q', lip: 's' });
+  carve(c, NEW_NAME.x, NEW_NAME.y, 'WARDEN', { cut: 'P', lip: 's' });
   for (let k = 0; k < 22; k++) {
     const x = NEW_NAME.x + Math.floor(hash(k, 1, 3) * 26);
     const y = PANEL.y + PANEL.h + 1 - (hash(k, 2, 3) < 0.3 ? 1 : 0);
     c.set(x, y, hash(k, 3, 3) < 0.5 ? 's' : 'r');
   }
 
-  // moths on the new name; one lifts its wings now and then
-  const moths = [[NEW_NAME.x - 2, 50], [NEW_NAME.x + 6, 47], [NEW_NAME.x + 13, 51], [NEW_NAME.x + 21, 49], [NEW_NAME.x + 26, 53]];
+  // moths round the new name, leaving the letters and Aldous above clear.
+  // One lifts its wings now and then, and the light catches a wing or two.
+  const moths = [[NEW_NAME.x - 10, 53], [NEW_NAME.x + 2, 60], [NEW_NAME.x + 11, 61], [NEW_NAME.x + 20, 59], [NEW_NAME.x + 29, 54]];
   moths.forEach(([x, y], i) => c.stamp(x, y, i === 2 && f === 1 ? MOTH_UP : MOTH_FLAT));
+  for (const i of f ? [0, 3] : [1, 4]) c.set(moths[i][0] + 1, moths[i][1] + 1, 'ι');
   // and a few still on the older names
   c.stamp(44, 24, MOTH_FLAT).stamp(86, 31, MOTH_FLAT);
 
-  // the broom, leaning at the right where the sweeping stopped
-  c.line(30, 44, 21, 80, 'O').line(31, 44, 22, 80, 'P');
+  // the broom, leaning under the window where the sweeping stopped; the window catches its handle
+  c.line(30, 44, 21, 80, 'O').line(31, 44, 22, 80, 'P').line(30, 44, 26, 60, 'Q');
   c.poly([[17, 79], [26, 79], [28, 86], [14, 86]], 'q');
   c.line(15, 85, 27, 85, 'r').rect(18, 78, 8, 1, 'O');
   for (let x = 16; x < 27; x += 2) c.set(x, 86, 'B');

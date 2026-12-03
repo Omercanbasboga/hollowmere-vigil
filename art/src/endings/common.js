@@ -108,33 +108,54 @@ export function relight(c, level) {
   });
 }
 
-// Capitals three pixels wide and five high, for names cut into stone.
+// Rim light on a stamped figure: the outermost pixel of each row (side 'left' or 'right') or of
+// each column ('top') takes `col`, or `col[ch]` when col maps template characters to colours.
+// `skip` lists template characters that never take the rim.
+export function rimLight(c, x, y, rows, side, col, { skip = '' } = {}) {
+  const solid = (i, j) => (rows[j]?.[i] ?? '.') !== '.';
+  rows.forEach((row, j) => [...row].forEach((ch, i) => {
+    if (!solid(i, j) || skip.includes(ch)) return;
+    const edge = side === 'top' ? !solid(i, j - 1) : side === 'left' ? !solid(i - 1, j) : !solid(i + 1, j);
+    if (edge) c.set(x + i, y + j, typeof col === 'string' ? col : col[ch]);
+  }));
+}
+
+// Capitals five pixels high, mostly three wide. M and W get five columns and N four, or at this
+// size they read as H.
 const FONT = {
-  A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110',
-  E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101',
-  I: '111010010010111', K: '101101110101101', L: '100100100100111', M: '101111111101101',
-  N: '110101101101101', O: '010101101101010', P: '110101110100100', R: '110101110101101',
-  S: '011100010001110', T: '111010010010010', U: '101101101101111', V: '101101101101010',
-  W: '101101111111101', Y: '101101010010010',
+  A: '.X.|X.X|XXX|X.X|X.X', B: 'XX.|X.X|XX.|X.X|XX.', C: '.XX|X..|X..|X..|.XX', D: 'XX.|X.X|X.X|X.X|XX.',
+  E: 'XXX|X..|XX.|X..|XXX', F: 'XXX|X..|XX.|X..|X..', G: '.XX|X..|X.X|X.X|.XX', H: 'X.X|X.X|XXX|X.X|X.X',
+  I: 'XXX|.X.|.X.|.X.|XXX', J: '..X|..X|..X|X.X|.X.', K: 'X.X|X.X|XX.|X.X|X.X', L: 'X..|X..|X..|X..|XXX',
+  M: 'X...X|XX.XX|X.X.X|X...X|X...X', N: 'X..X|XX.X|X.XX|X..X|X..X', O: '.X.|X.X|X.X|X.X|.X.',
+  P: 'XX.|X.X|XX.|X..|X..', Q: '.X.|X.X|X.X|XX.|.XX', R: 'XX.|X.X|XX.|X.X|X.X', S: '.XX|X..|.X.|..X|XX.',
+  T: 'XXX|.X.|.X.|.X.|.X.', U: 'X.X|X.X|X.X|X.X|XXX', V: 'X.X|X.X|X.X|X.X|.X.', W: 'X...X|X...X|X.X.X|XX.XX|X...X',
+  X: 'X.X|X.X|.X.|X.X|X.X', Y: 'X.X|X.X|.X.|.X.|.X.', Z: 'XXX|..X|.X.|X..|XXX',
 };
+const GLYPH = Object.fromEntries(Object.entries(FONT).map(([k, v]) => [k, v.split('|')]));
+
+// Width in pixels of text at the given size, one column of space between letters.
+export function textWidth(text, size = 1) {
+  return [...text.toUpperCase()].reduce((w, ch) => w + ((GLYPH[ch]?.[0].length ?? 3) + 1) * size, 0);
+}
 
 // Cuts text into stone at x, y: the groove in `cut`, its lower lip catching the light in `lip`.
 // `size` makes each letter pixel a size-by-size block. Returns the width used.
 export function carve(c, x, y, text, { cut = 'a', lip = 'e', size = 1 } = {}) {
   let cx = x;
   for (const ch of text.toUpperCase()) {
-    const g = FONT[ch];
-    const on = (i, j) => g && i >= 0 && i < 3 && j >= 0 && j < 5 && g[j * 3 + i] === '1';
+    const g = GLYPH[ch];
+    const gw = g?.[0].length ?? 3;
+    const on = (i, j) => g && j >= 0 && j < 5 && g[j][i] === 'X';
     if (g) {
       for (let j = 0; j < 5; j++) {
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < gw; i++) {
           if (!on(i, j)) continue;
           c.rect(cx + i * size, y + j * size, size, size, cut);
           if (lip && !on(i, j + 1)) c.rect(cx + i * size, y + (j + 1) * size, size, 1, lip);
         }
       }
     }
-    cx += 4 * size;
+    cx += (gw + 1) * size;
   }
   return cx - x;
 }

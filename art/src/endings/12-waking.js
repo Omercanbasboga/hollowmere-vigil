@@ -33,7 +33,8 @@ const CALLER = grid(`
 `);
 
 export default picture('ending_12', { frames: 3, durations: [700, 700, 700] }, (c, f) => {
-  sky(c, HORIZON, ['θ', 'ι', 'ι'], 4);
+  // just after sunrise: rose high up, gold toward the water
+  sky(c, HORIZON, ['β', 'γ', 'δ', 'δ'], 4);
   c.rect(0, HORIZON - 4, W, 3, 'ε');
   c.each((x, y) => (y === HORIZON - 5 && bayer(x, y, 0.5) ? 'ε' : null));
   // the moths, a thin grey drift going up from the keep and out of the picture
@@ -42,18 +43,18 @@ export default picture('ending_12', { frames: 3, durations: [700, 700, 700] }, (
     const x = Math.round(26 + t * 118 + (hash(k, 1, 7) - 0.5) * (6 + t * 26) + ((k + f) % 3) - 1);
     const y = Math.round(22 - t * 22 + (hash(k, 2, 7) - 0.5) * (4 + t * 14) - f);
     if (y < 0) continue;
-    c.set(x, y, t < 0.5 ? 'q' : 'f');
-    if (t < 0.4 && (k + f) % 2) c.set(x + 1, y, 'q');
+    c.set(x, y, t < 0.5 ? 'α' : 'β');
+    if (t < 0.4 && (k + f) % 2) c.set(x + 1, y, 'α');
   }
   // far shore
-  c.rect(0, HORIZON - 1, W, 2, 'e');
-  reeds(c, 0, W, HORIZON - 1, { tall: 3, cols: ['e', 'e'], tip: null, density: 0.35, seed: 23 });
+  c.rect(0, HORIZON - 1, W, 2, 'β');
+  reeds(c, 0, W, HORIZON - 1, { tall: 3, cols: ['β', 'β'], tip: null, density: 0.35, seed: 23 });
 
   // the water, flat and grey: very few ripples
-  mere(c, HORIZON + 1, 90, f, { base: ['ι', 'θ', 'θ', 'η'], glint: 'ι', far: 'ε', seed: 9, density: 0.12 });
+  mere(c, HORIZON + 1, 90, f, { base: ['γ', 'θ', 'η', 'η'], glint: 'δ', far: 'ε', seed: 9, density: 0.12 });
 
   // the keep, small and far on its rock, lit from the morning on the right
-  keep(c, 12, HORIZON + 6, { lit: 'e', dark: 'd' });
+  keep(c, 12, HORIZON + 6, { lit: 'β', dark: 'α' });
 
   // the causeway: a stone road coming down from the keep toward us and the village on the right
   c.poly([[50, HORIZON + 4], [58, HORIZON + 4], [138, 90], [104, 90]], 'q');
@@ -67,9 +68,9 @@ export default picture('ending_12', { frames: 3, durations: [700, 700, 700] }, (
   }
   // the near end: the first houses of the village, and the well in front of them
   for (const [x, w, top] of [[118, 22, 40], [138, 24, 36]]) {
-    c.poly([[x - 2, top + 8], [x + w / 2, top], [x + w + 2, top + 8]], 'q');
-    c.poly([[x + w / 2, top], [x + w + 2, top + 8], [x + w / 2, top + 8]], 'r');
-    c.rect(x, top + 8, w, 26, 'e').rect(x, top + 8, 2, 26, 'd').rect(x - 2, top + 8, w + 4, 1, 'O');
+    c.poly([[x - 2, top + 8], [x + w / 2, top], [x + w + 2, top + 8]], '[');
+    c.poly([[x + w / 2, top], [x + w + 2, top + 8], [x + w / 2, top + 8]], ']');
+    c.rect(x, top + 8, w, 26, 'q').rect(x, top + 8, 2, 26, 'B').rect(x - 2, top + 8, w + 4, 1, 'O');
     c.rect(x + 6, top + 18, 6, 16, 'O').rect(x + w - 8, top + 12, 4, 4, 'P');
   }
   c.rect(112, 70, 48, 20, 'd');

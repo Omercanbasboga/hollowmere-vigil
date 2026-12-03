@@ -16,10 +16,13 @@ export default picture('ending_10', { frames: 2, durations: [2600, 260] }, (c, f
     const y = 8 + Math.floor(hash(k, 2, 6) * 74);
     c.set(x, y, hash(k, 3, 6) < 0.6 ? 'c' : 'e');
   }
+  // a groove cut round the panel, a hand inside its edge
+  c.rect(18, 9, 124, 1, 'c').rect(18, 9, 1, 71, 'c').rect(18, 80, 124, 1, 'c').rect(141, 9, 1, 72, 'c');
+  c.rect(19, 10, 122, 1, 'e').rect(19, 81, 123, 1, 'e');
 
   // the last of the old names, worn, then Aldous, then yours
-  carve(c, 20, 10, 'OSWIN', { cut: 'c', lip: 'e', size: 2 });
-  carve(c, 20, 30, 'ALDOUS', { cut: 'b', lip: 'e', size: 2 });
+  carve(c, 22, 12, 'OSWIN', { cut: 'b', lip: 'e', size: 2 });
+  carve(c, 22, 30, 'ALDOUS', { cut: 'b', lip: 'e', size: 2 });
   carve(c, 66, 54, 'WARDEN', { cut: 'q', lip: 's', size: 2 });
   // stone dust still in the letters and gathered under them
   for (let k = 0; k < 30; k++) {
@@ -35,10 +38,10 @@ export default picture('ending_10', { frames: 2, durations: [2600, 260] }, (c, f
     const band = 1 - Math.abs(y - 56 + (150 - x) * 0.08) / 16;
     return Math.max(-1.5, Math.min(1, band * (0.55 + x / 220) - 0.25));
   });
-  // the moth, settled across the new name; its antennae twitch once
-  const behind = [c.get(86, 46), c.get(92, 46)];
-  c.stamp(79, 46, MOTH_BIG);
-  if (f === 1) c.set(86, 46, behind[0]).set(85, 46, 'q').set(92, 46, behind[1]).set(93, 46, 'q');
+  // the moth, settled just above the new name; its antennae twitch once
+  const behind = [c.get(86, 33), c.get(92, 33)];
+  c.stamp(79, 33, MOTH_BIG);
+  if (f === 1) c.set(86, 33, behind[0]).set(85, 33, 'q').set(92, 33, behind[1]).set(93, 33, 'q');
   // its shadow, falling left, away from the window
-  c.each((x, y) => (y > 49 && y < 68 && x > 78 && x < 101 && 'de'.includes(c.get(x, y)) && c.get(x + 2, y - 1) && 'qrs1A6'.includes(c.get(x + 2, y - 1)) ? 'c' : null));
+  c.each((x, y) => (y > 36 && y < 56 && x > 78 && x < 101 && 'de'.includes(c.get(x, y)) && c.get(x + 2, y - 1) && 'qrs1A6'.includes(c.get(x + 2, y - 1)) ? 'c' : null));
 });
