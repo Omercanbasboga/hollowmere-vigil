@@ -32,6 +32,11 @@ const palettes = {
     K: '#2a2a40', L: '#615a78', M: '#a49bae', N: '#e0d6d9',
     // leather and brown hair
     O: '#2e211d', P: '#5a3f2e', Q: '#8c6440',
+    // npcs and creatures
+    // drowned skin, blue and waterlogged
+    R: '#28303f', S: '#46606a', T: '#7d9a96', U: '#c2d0b8',
+    // madder wool, a faded soldier's red
+    V: '#6e322e', W: '#985744',
   },
 };
 
