@@ -49,18 +49,60 @@ function wardstone(frame) {
     if (hash(y, 5, 31) < 0.6) p.set(right, y, 'c');
   }
 
+  // the crack's path, from the Nail to the floor, worked out first so the stone can catch its light
+  const crack = new Map();
+  let cx = 80;
+  for (let y = 39; y <= 66; y++) {
+    if (hash(y, 1, 29) < 0.35) cx += hash(y, 2, 29) < 0.5 ? -1 : 1;
+    crack.set(y, cx);
+  }
+  const inStone = (x, y) => {
+    if (y < 15 || y > 66) return false;
+    const [l, r] = edgesAt(stone, y);
+    return x > l && x < r;
+  };
+  // the wet stone either side of the crack takes its light
+  p.light((x, y) => {
+    if (!inStone(x, y)) return 0;
+    const c = crack.get(Math.max(39, Math.min(66, y)));
+    const d = Math.abs(x - c) + (y < 39 ? (39 - y) * 0.6 : 0);
+    return d < 10 ? (1 - d / 10) * (3.2 + pulse * 2) : 0;
+  }, wardLight, { x: 66, y: 15, w: 29, h: 53 });
+
   // ward-light falls on the floor and the pool in front, not on the stone's face
   const floorGlow = glow(80, 68, 34, 2.5 + pulse * 2, 0.45);
   p.light((x, y) => (y > 60 ? floorGlow(x, y) : 0), wardLight, { x: 36, y: 58, w: 88, h: 32 });
 
-  // the crack, from the Nail to the floor
-  let cx = 80;
-  for (let y = 39; y <= 66; y++) {
-    if (hash(y, 1, 29) < 0.35) cx += hash(y, 2, 29) < 0.5 ? -1 : 1;
-    if (hash(cx, y, 32) < 0.5) p.set(cx - 1, y, 't');
-    p.set(cx, y, 'v');
-    p.set(cx + 1, y, frame === 2 || hash(cx, y, 30) < 0.4 ? 'u' : 't');
+  // rings spreading out across the pool from where the crack meets it, one ring a frame further
+  p.light((x, y) => {
+    if (!pool(x, y)) return 0;
+    const d = Math.hypot(x - 80, (y - 70) * 3.6);
+    if (d < 4) return 0;
+    const ring = (((d - frame * 3) % 12) + 12) % 12;
+    const fade = Math.max(0, 1 - d / 46);
+    if (ring < 1) return 2 * fade + 0.4;
+    if (ring < 2) return (x + y) % 2 ? 0.9 * fade : 0;
+    return 0;
+  }, wardLight, { x: 36, y: 60, w: 90, h: 24 });
+
+  // the crack: a three-pixel seam with a white-teal core; a brighter run slides down it each frame
+  for (const [y, c] of crack) {
+    const hot = ((y - 39 - frame * 7) % 28 + 28) % 28 < 5;
+    if (hash(c, y, 32) < 0.45) p.set(c - 2, y, 't');
+    if (hash(c, y, 33) < 0.3) p.set(c + 2, y, 't');
+    p.set(c - 1, y, hot ? 'v' : 'u');
+    p.set(c, y, 'v');
+    p.set(c + 1, y, hot || frame === 2 ? 'u' : 't');
   }
+  // above the Nail the crack runs on as a hairline to the top of the stone
+  cx = 80;
+  for (let y = 33; y >= 16; y--) {
+    if (hash(y, 6, 29) < 0.3) cx += hash(y, 7, 29) < 0.5 ? -1 : 1;
+    p.set(cx, y, y > 24 ? 'u' : 't');
+  }
+  // the crack's foot spills into the pool
+  p.hline(78, 82, 67, 'u');
+  p.hline(79, 81, 67, 'v');
 
   // the Nail, driven in to the head
   p.rect(77, 34, 6, 5, 'a');
@@ -87,6 +129,9 @@ function tower(frame) {
   p.each((x, y) => (outer(x, y) && !glass(x, y) ? flat(RAMP.stone, x < 124 ? 2.4 : 1.2) : null), { x: 110, y: 6, w: 30, h: 44 });
   sky(p, 13, 34, 'a{{}', { x0: 115, x1: 133, inside: glass });
   stars(p, { x: 116, y: 14, w: 17, h: 16 }, { count: 6, seed: 43 });
+  // a low moon in the right-hand light, and its cold edge on the window's left reveal
+  p.ellipse(128.5, 20.5, 2.5, 2.5, (x, y) => (x + y < 147 ? 'f' : 'e'));
+  p.each((x, y) => (outer(x, y) && !glass(x, y) && glass(x + 2, y) && x < 124 ? 'e' : null), { x: 110, y: 6, w: 14, h: 44 });
   // the far shore and the mere under it
   p.each((x, y) => {
     if (!glass(x, y)) return null;
@@ -129,6 +174,11 @@ function tower(frame) {
   p.rect(54, 56, 28, 1, 'q');
   for (const [x0, y0] of [[57, 55], [60, 54], [63, 54], [71, 54], [74, 55], [77, 55]]) p.hline(x0, x0 + 2, y0, 'q');
   p.vline(68, 53, 56, 'q');
+  // a loose sheet and a quill beside it
+  p.poly([[84, 56], [94, 55], [97, 56], [86, 57]], 'r');
+  p.hline(87, 93, 56, 's');
+  p.line(98, 51, 101, 55, 'r');
+  p.set(98, 51, 's');
 
   // the lamp's light, held still; only the flame moves
   const lamp = { x: 92, y: 46 };
@@ -179,9 +229,10 @@ function courtyard(frame) {
   const belfry = arch(121, 8, 18, 34);
   p.each((x, y) => (belfry(x, y) ? 'a' : null), { x: 110, y: 18, w: 24, h: 17 });
   p.vline(121, 20, 22, 'b');
-  p.poly([[116, 31], [118, 23], [124, 23], [126, 31]], (x, y) => flat('OPQn', x < 120 ? 2.4 : 1.2 + (y > 29 ? 0.8 : 0)));
-  p.hline(115, 127, 31, 'P');
-  p.set(121, 33, 'Q');
+  const sway = frame === 3 ? 1 : 0;
+  p.poly([[116 + sway, 31], [118 + sway, 23], [124 + sway, 23], [126 + sway, 31]], (x, y) => flat('OPQn', x < 120 + sway ? 2.4 : 1.2 + (y > 29 ? 0.8 : 0)));
+  p.hline(115 + sway, 127 + sway, 31, 'P');
+  p.set(121 + sway, 33, 'Q');
   // the lit window and the door
   p.rect(132, 40, 3, 5, 'o');
   p.set(133, 41, 'p');
@@ -409,19 +460,27 @@ function vault(frame) {
         const row = Math.floor(t * 14);
         return flat(RAMP.stone, 0.6 + (hash(Math.floor(z * 3), row, 71) - 0.5) * 0.8 + (t * 14 - row < 0.15 ? -1 : 0) + t);
       }
-      const rows = 7;
+      // stacked long bones, ends out, sized in screen pixels so the near ones stay round;
+      // the top row of each of the two stacks is a line of skulls
+      const rows = 8;
+      const u = r.side(x, y).u;
+      const rowH = ((H + (r.back.y1 - H) * u) - r.back.y0 * u) * 0.6 / rows;
       const rt = (t - 0.4) / 0.6 * rows;
       const row = Math.floor(rt);
-      const cols = z * 3.4 + (row % 2) * 0.5;
+      const skull = row === 0 || row === 4;
+      const cellW = rowH * (skull ? 1.15 : 0.85);
+      const cols = x / cellW + (row % 2) * 0.5;
       const col = Math.floor(cols);
-      const fx = cols - col - 0.5;
-      const fy = rt - row - 0.5;
-      const skull = row % 4 === 1 && hash(col, row, 72) < 0.5;
-      const rad = skull ? 0.48 : 0.38;
-      const d = Math.hypot(fx * (skull ? 1 : 1.2), fy);
-      if (d > rad) return 'a';
-      if (skull && Math.abs(fy + 0.05) < 0.12 && Math.abs(Math.abs(fx) - 0.17) < 0.08) return 'a';
-      return flat('aBqrs', 1.6 - (fx + fy) * 1.6 - z * 0.45 + (hash(col, row, 73) - 0.5) * 0.6);
+      const fx = (cols - col - 0.5) * cellW;
+      const fy = (rt - row - 0.5) * rowH;
+      const rad = rowH * (skull ? 0.5 : 0.4);
+      const d = Math.hypot(fx, fy * (skull ? 1.1 : 1)) / rad;
+      if (d > 1) return 'a';
+      if (skull && rowH > 3.5 && fy > -rowH * 0.12 && fy < rowH * 0.12 && Math.abs(Math.abs(fx) - rad * 0.4) < rad * 0.2) return 'a';
+      if (!skull && rowH > 4 && d < 0.3) return 'q';
+      const lean = (fx + fy) / rad;
+      const tone = 1.2 - u * 0.9 + (hash(col, row, 73) - 0.5) * 0.5 + (lean < -0.55 ? 1 : lean > 0.5 ? -1 : 0) - (skull ? 0 : 0.2);
+      return flat('aBqrs', tone);
     });
   }
   // the barrel roof
@@ -459,6 +518,20 @@ function vault(frame) {
   p.rect(60, 55, 41, 2, 'P');
   for (let k = 0; k < 7; k++) p.ellipse(63 + k * 6, 58, 2.6, 2, (x, y) => (y < 58 ? 'e' : 'c'));
 
+  // seep water standing on the floor in front of the court, holding the niche's light
+  const seep = (x, y) => ((x - 80) / 22) ** 2 + ((y - 67) / 4.2) ** 2 <= 1;
+  p.each((x, y) => (seep(x, y) ? (seep(x, y - 1) ? 'a' : 'c') : null), { x: 57, y: 62, w: 46, h: 10 });
+  // the niche upside down in it, broken into dashes that slide with the frame
+  for (let y = 64; y <= 70; y++) {
+    if ((y + frame) % 3 === 0) continue;
+    const half = 1 + (y - 64) * 0.4;
+    const off = Math.round(Math.sin(y * 1.7 + frame * 1.6));
+    p.hline(Math.round(80 - half + off), Math.round(80 + half + off), y, y < 66 ? '6' : '5');
+  }
+  p.set(80 + (frame % 3) - 1, 64, 'A');
+  // the court's shields as a dark smear along the far edge
+  for (let x = 62; x < 99; x += 2) if (seep(x, 64)) p.set(x, 64, 'b');
+
   // the low arch two thirds down the vault
   const near = arch(80, 34, 20, 70);
   const inner = arch(80, 29, 25, 70);
@@ -475,6 +548,14 @@ function vault(frame) {
   dust(p, (x, y) => inner(x, y) && p.get(x, y) !== 'r', { x: 54, y: 28, w: 52, h: 36 }, { frame, count: 9, seed: 77, colour: 'd', fall: 6 });
 
   vignette(p, 1.2, 80, 46);
+
+  // a cobweb across the near top corner, catching the lamp
+  for (const [ex, ey] of [[0, 16], [7, 13], [13, 7], [17, 0]]) p.line(0, 0, ex, ey, 'c');
+  for (const k of [5, 10]) {
+    p.line(0, k + 1, Math.round(k * 0.45), Math.round(k * 0.85), 'b');
+    p.line(Math.round(k * 0.45), Math.round(k * 0.85), Math.round(k * 0.85), Math.round(k * 0.45), 'c');
+    p.line(Math.round(k * 0.85), Math.round(k * 0.45), k + 1, 0, 'b');
+  }
   return p;
 }
 
@@ -509,6 +590,13 @@ function undercroft(frame) {
   for (let x = 71; x < 90; x += 3) p.rect(x, 3, 2, 2, 'e');
   shaft(p, [[70, 6], [90, 6], [98, 60], [64, 60]], 0.9);
   shaft(p, [[64, 60], [98, 60], [104, 70], [58, 70]], 0.9);
+  // the arch's upper rim and inner edge catch the grey light
+  p.each((x, y) => {
+    if (!outer(x, y) || fill(x, y)) return null;
+    if (!outer(x, y - 1)) return 'f';
+    return fill(x + 1, y) && x < 80 ? 'e' : null;
+  }, { x: 64, y: 29, w: 32, h: 32 });
+  p.each((x, y) => (fill(x, y) && !fill(x, y - 1) ? 'c' : null), { x: 66, y: 32, w: 28, h: 4 });
 
   // peat stacked along the left wall, chairs heaped on the right
   for (let row = 0; row < 4; row++) {
@@ -694,6 +782,7 @@ function gatehouse(frame) {
   for (const sx of slits) {
     p.rect(sx - 2, 16, 5, 30, 'b');
     p.rect(sx, 18, 1, 26, 'f');
+    p.vline(sx + 1, 20, 42, 'd');
     p.set(sx, 17, 'e');
     p.vline(sx - 1, 18, 43, 'c');
     p.hline(sx - 2, sx + 2, 46, 'd');
@@ -726,7 +815,37 @@ function gatehouse(frame) {
     const y = 66 - s * 6;
     p.rect(x, y, W - x, 6, (xx, yy) => (yy === y ? 'e' : flat(RAMP.stone, 1.4 - (xx - x) / 60)));
     p.hline(x, W - 1, y + 5, 'a');
+    // the riser's front edge, toward the lamp
+    p.vline(x, y + 1, y + 4, 'd');
   }
+
+  // the portcullis chain: over a pulley hung from the vault, down to a ring in the floor
+  p.rect(112, 0, 3, 5, 'b');
+  p.vline(113, 0, 5, 'c');
+  p.ellipse(113.5, 10.5, 5, 5, (x, y) => {
+    const d = Math.hypot(x + 0.5 - 113.5, y + 0.5 - 10.5);
+    if (d < 1.6) return 'c';
+    if (d < 3.6) return (x + y) % 3 ? 'O' : 'a';
+    return x < 113 || y < 9 ? 'Q' : 'P';
+  });
+  for (let y = 15; y < 66; y++) p.set(108 + (y % 2), y, y % 2 ? 'd' : 'b');
+  for (let y = 15; y < 30; y++) p.set(118 + (y % 2), y, y % 2 ? 'c' : 'b');
+  p.rect(106, 66, 5, 2, 'b');
+  p.hline(106, 110, 66, 'd');
+
+  // a table by the stair foot with a lantern on it: someone lives here now
+  p.rect(90, 63, 22, 2, 'P');
+  p.hline(90, 111, 63, 'Q');
+  for (const x of [91, 109]) p.rect(x, 65, 2, 9, 'O');
+  p.rect(94, 61, 4, 2, 'c');
+  p.hline(94, 97, 61, 'd');
+  p.light(glow(103, 56, 46, 3.2, 0.75), warmed);
+  p.rect(101, 54, 5, 8, (x, y) => (x === 101 || x === 105 || y === 54 || y === 61 ? 'a' : null));
+  p.hline(102, 104, 53, 'b');
+  p.rect(102, 55, 3, 6, (x, y) => (y === 60 ? 'n' : x === 104 && y < 58 ? 'p' : 'o'));
+  p.vline(103, 57, 59, 'p');
+  p.set(103, frame === 2 ? 57 : 58, 's');
+  p.set(103, 52, 'b');
 
   vignette(p, 1.1, 84, 40);
   return p;
@@ -754,7 +873,13 @@ function gate(frame) {
   planks(p, { x: 60, y: 26, w: 41, h: 46 }, { width: 5, base: 0.8, vertical: true, seed: 114, inside: doors });
   for (const by of [38, 52, 64]) {
     p.each((x, y) => (doors(x, y) ? 'b' : null), { x: 60, y: by, w: 41, h: 2 });
-    for (let x = 62; x < 100; x += 5) p.set(x, by, 'd');
+    for (let x = 62; x < 100; x += 5) p.set(x, by, 'e');
+    // the band's top edge catches the torch on its own side
+    p.each((x, y) => (doors(x, y) && (x < 68 || x > 92) ? 'd' : null), { x: 60, y: by, w: 41, h: 1 });
+  }
+  // iron ring pulls either side of the join
+  for (const rx of [76, 84]) {
+    p.set(rx, 50, 'd'); p.set(rx - 1, 51, 'c'); p.set(rx + 1, 51, 'c'); p.set(rx, 52, 'b');
   }
   p.vline(80, 26, 71, 'a');
   p.rect(77, 46, 7, 3, 'c');

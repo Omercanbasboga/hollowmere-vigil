@@ -84,7 +84,7 @@ function makeParticles(group, rand, lightColor) {
   const at = () => [x0 + rand() * (x1 - x0), y0 + rand() * (y1 - y0)];
   const list = [];
   for (let i = 0; i < n; i++) {
-    const [x, y] = at();
+    const [x, y] = group.points?.[i] ?? at();
     const life = group.life ?? 40;
     list.push({ x, y, age: Math.floor(rand() * life), life, phase: rand() * 6.28, wait: 5 + Math.floor(rand() * 25), fall: 0, state: 'wait', col: group.xs ? group.xs[i % group.xs.length] : x });
   }
@@ -107,6 +107,8 @@ function makeParticles(group, rand, lightColor) {
       p.x += wind[0];
       if (p.x > x1 + 2) p.x = x0 - 2;
       if (p.x < x0 - 2) p.x = x1 + 2;
+    } else if (group.kind === 'twinkle') {
+      // fixed in place; only the brightness steps
     } else if (group.kind === 'drips') {
       if (p.state === 'wait') {
         if (--p.wait <= 0) { p.state = 'fall'; p.y = y0; p.fall = 0; }
@@ -136,6 +138,10 @@ function makeParticles(group, rand, lightColor) {
       ctx.fillStyle = group.color ?? '#aab4cc';
       ctx.globalAlpha = [0.1, 0.16, 0.22, 0.16][Math.floor(p.age / 12 + p.phase) & 3];
       ctx.fillRect(x, y, 2, 1);
+    } else if (group.kind === 'twinkle') {
+      ctx.globalAlpha = [0.2, 0.55, 0.9, 0.55, 0.2, 0, 0, 0.2][(Math.floor(p.age / 3) + Math.floor(p.phase * 4)) & 7];
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, 1, 1);
     } else if (group.kind === 'drips') {
       ctx.fillStyle = color;
       if (p.state === 'fall') {
@@ -163,6 +169,28 @@ function drawRay(ctx, ray, pulse) {
     ctx.globalAlpha = ray.alpha * pulse * (i < len * 0.5 ? 1 : i < len * 0.8 ? 0.65 : 0.35);
     ctx.fillStyle = ray.color;
     ctx.fillRect(x, y, ray.w, 1);
+  }
+}
+
+// A ring of light swelling out from a point and fading, one pixel wide, squashed flat
+// when it lies on water. t runs 0..1 over the pulse.
+function drawPulse(ctx, pulse, t) {
+  const r = 2 + t * (pulse.r - 2);
+  const squash = pulse.squash ?? 1;
+  ctx.globalAlpha = (pulse.alpha ?? 0.3) * (t < 0.5 ? 1 : t < 0.8 ? 0.6 : 0.3);
+  ctx.fillStyle = pulse.color;
+  const seen = new Set();
+  const n = Math.ceil(r * 7);
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const x = Math.round(pulse.x + Math.cos(a) * r);
+    const y = Math.round(pulse.y + Math.sin(a) * r * squash);
+    const key = y * 256 + x;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    // the far half of the ring is broken up, so it reads as lying on the surface
+    if (y < pulse.y && (x + y) % 2) continue;
+    ctx.fillRect(x, y, 1, 1);
   }
 }
 
@@ -240,6 +268,11 @@ export function createFx(host, {
     (def.rays ?? []).forEach((ray, i) => {
       const pulse = reduceMotion ? 1 : [1, 0.94, 1.06][level(tick >> 3, i + 20)];
       drawRay(ctx, ray, pulse);
+    });
+    (def.pulses ?? []).forEach((pulse) => {
+      const period = pulse.period ?? 30;
+      const t = reduceMotion ? 0.45 : ((tick + (pulse.offset ?? 0)) % period) / period;
+      drawPulse(ctx, pulse, t);
     });
     ctx.globalCompositeOperation = 'source-over';
     for (const group of built.parts) for (const p of group.list) group.draw(ctx, p);

@@ -112,6 +112,10 @@ test('lights, rays and particles stay inside 160x90', () => {
       inside(r.x, r.y, `${name} ray`);
       assert.ok(r.w >= 1 && r.w <= 20 && r.alpha > 0 && r.alpha <= 0.3, `${name} ray size`);
     }
+    for (const pulse of def.pulses ?? []) {
+      inside(pulse.x, pulse.y, `${name} pulse`);
+      assert.ok(pulse.r >= 4 && pulse.r <= 40 && pulse.alpha > 0 && pulse.alpha <= 0.4, `${name} pulse size`);
+    }
     let total = 0;
     for (const g of [].concat(def.particles ?? [])) {
       total += g.n;
@@ -121,6 +125,7 @@ test('lights, rays and particles stay inside 160x90', () => {
         assert.ok(x1 <= FX_SIZE.w && y1 <= FX_SIZE.h && x1 > x0 && y1 > y0, `${name} particle area`);
       }
       for (const x of g.xs ?? []) inside(x, 0, `${name} drip`);
+      for (const [x, y] of g.points ?? []) inside(x, y, `${name} point`);
     }
     assert.ok(total <= 24, `${name} has ${total} particles`);
   }

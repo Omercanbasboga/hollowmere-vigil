@@ -4,7 +4,9 @@
 //   vignette  edge darkening strength, 0.25 to 0.4
 //   lights    glow discs; flicker 0 (steady) to 1 (guttering)
 //   rays      slanted light shafts; dx/dy is the slant per row
-//   particles one group or a list of groups: dust, embers, drips or mist
+//   pulses    rings of light swelling out from a point; squash flattens them onto water
+//   particles one group or a list of groups: dust, embers, drips, mist or twinkle
+//             (twinkle stays put and only blinks; `points` pins particles to given spots)
 export const FX_SCENES = {
   gate: {
     grade: '#0d1018',
@@ -127,5 +129,61 @@ export const FX_SCENES = {
       { x: 108, y: 36, r: 8, color: '#ffa851', flicker: 0.5 },
     ],
     particles: { kind: 'dust', n: 10, area: [66, 26, 96, 88], wind: [0.08, -0.04], color: '#f0c890' },
+  },
+  wardstone: {
+    grade: '#0b1418',
+    vignette: 0.36,
+    lights: [
+      { x: 80, y: 52, r: 16, color: '#7fe0d0', flicker: 0.15 },
+      { x: 80, y: 72, r: 30, color: '#2f98a0', flicker: 0 },
+    ],
+    pulses: [
+      { x: 80, y: 70, r: 40, squash: 0.27, color: '#7fe0d0', alpha: 0.35, period: 36 },
+      { x: 80, y: 70, r: 40, squash: 0.27, color: '#7fe0d0', alpha: 0.35, period: 36, offset: 18 },
+    ],
+    particles: [
+      { kind: 'mist', n: 6, area: [42, 62, 118, 80], wind: [0.15, 0], color: '#7fe0d0' },
+      { kind: 'dust', n: 8, area: [66, 18, 96, 62], wind: [0.04, -0.06], color: '#a8f0e0' },
+    ],
+  },
+  vault: {
+    grade: '#110e18',
+    vignette: 0.38,
+    lights: [
+      { x: 80, y: 46, r: 16, color: '#b49ae0', flicker: 0.2 },
+      { x: 80, y: 67, r: 7, color: '#6a4f8f', flicker: 0 },
+      { x: 80, y: 89, r: 30, color: '#b07a48', flicker: 0.3 },
+    ],
+    particles: [
+      { kind: 'drips', n: 3, area: [70, 36, 92, 66], xs: [73, 86, 91], color: '#9aa3b8' },
+      { kind: 'dust', n: 8, area: [54, 28, 106, 64], wind: [0.03, 0.04], color: '#c4b4e4' },
+    ],
+  },
+  undercroft: {
+    grade: '#10121a',
+    vignette: 0.36,
+    lights: [
+      { x: 80, y: 6, r: 12, color: '#9aa3b8', flicker: 0 },
+      { x: 80, y: 50, r: 20, color: '#7d88a8', flicker: 0 },
+    ],
+    rays: [
+      { x: 71, y: 7, dx: -1, dy: 8, w: 7, len: 60, color: '#c8d0e0', alpha: 0.1 },
+      { x: 82, y: 7, dx: 1, dy: 5, w: 7, len: 60, color: '#c8d0e0', alpha: 0.12 },
+    ],
+    particles: { kind: 'dust', n: 16, area: [64, 8, 98, 68], wind: [0.04, 0.08], color: '#d6dcea' },
+  },
+  gatehouse: {
+    grade: '#100f16',
+    vignette: 0.35,
+    lights: [
+      { x: 103, y: 57, r: 20, color: '#ffb35a', flicker: 0.35 },
+      { x: 70, y: 31, r: 6, color: '#9bb6ff', flicker: 0 },
+      { x: 98, y: 31, r: 6, color: '#9bb6ff', flicker: 0 },
+    ],
+    rays: [
+      { x: 69, y: 47, dx: -3, dy: 4, w: 3, len: 39, color: '#c8d4ff', alpha: 0.12 },
+      { x: 97, y: 47, dx: -3, dy: 4, w: 3, len: 39, color: '#c8d4ff', alpha: 0.12 },
+    ],
+    particles: { kind: 'dust', n: 12, area: [34, 48, 100, 86], wind: [-0.06, 0.04], color: '#d0d8f0' },
   },
 };
