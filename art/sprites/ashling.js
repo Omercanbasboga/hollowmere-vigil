@@ -39,29 +39,20 @@ const face = rowsOf('ashling face', 22, [
   '........211100........',
 ]);
 
-// Hair burned down to a char cap, with a thread of smoke lifting off it that drifts
-// between two positions.
-const hair = [grid(`
-  .........C............
-  ........C.............
-  ........DC............
-  ......11122221110.....
-  ...112222222111111000.
-  ..12222222211111111100
-  ..1222222221111111110.
+// Hair burned down to a char cap over a round crown, lighter where the strands catch the
+// glow, with a thread of smoke lifting off it that drifts between two positions.
+const cap = grid(`
+  .........1221.........
+  ......1122222111......
+  ....11233222211111....
+  ...1123222222111111...
+  ..112222222211111110..
+  ..122222222111111110..
+  ..122222222111111110..
   ...1111.......11100...
   ...11...........110...
-`), grid(`
-  ..........C...........
-  ..........C...........
-  .........CD...........
-  ......11122221110.....
-  ...112222222111111000.
-  ..12222222211111111100
-  ..1222222221111111110.
-  ...1111.......11100...
-  ...11...........110...
-`)];
+`);
+const hair = [['..........C', '.........DC'], ['...........C', '..........CD']].map((smoke) => [...smoke, ...cap]);
 
 // The choir coat: a standing collar and a coat, cracked through with ember.
 const span = (from, to) => ({ from, to });
@@ -106,20 +97,24 @@ function smoke(rows) {
   });
 }
 
-// Sparks lifting off the shoulders: [x, y] in each frame.
+// Sparks lifting off the shoulders: [x, y, heat] in each frame, heat 5 when left out.
 const SPARKS = [
   [[8, 30], [8, 28], [9, 26], [9, 24], [10, 22], null],
   [[39, 27], [40, 25], null, [37, 31], [37, 29], [38, 28]],
   [null, [16, 6], [16, 4], [17, 2], null, null],
+  // Embers rising off the collar and cooling as they climb.
+  [[37, 28, 5], [38, 26, 5], [38, 24, 4], [37, 22, 4], [38, 20, 3], null],
+  [null, null, [11, 30, 5], [11, 28, 5], [10, 26, 4], [11, 24, 3]],
+  [[6, 22, 3], null, null, null, [7, 28, 5], [6, 25, 4]],
 ];
 
 function frame(f) {
-  let rows = paint([[13, 9, face], [13, 2, hair[f < 3 ? 0 : 1]]]);
+  let rows = paint([[13, 9, face], [13, 0, hair[f < 3 ? 0 : 1]]]);
   rows = paint([[0, 0, coat], [12, 28, collar], [5, 32, cracks]], rows);
   rows = smoke(rows);
   for (const path of SPARKS) {
     const at = path[f];
-    if (at) rows = put(rows.slice(), at[0], at[1], '5');
+    if (at) rows = put(rows.slice(), at[0], at[1], String(at[2] ?? 5));
   }
   // The cracks flare more than the char around them.
   const heat = (h) => HEAT[Math.min(HEAT.length - 1, h + (h >= 3 ? BREATH[f] : Math.min(1, BREATH[f])))];

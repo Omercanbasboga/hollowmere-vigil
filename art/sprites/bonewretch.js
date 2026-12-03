@@ -8,7 +8,7 @@ import { paint } from '../src/npc.js';
 // then the jaw moves: it is numbering off.
 
 const FRAMES = 6;
-// Jaw open on the third and fifth frames.
+// Jaw open on the third and fifth frames; the eye-lights flare as it speaks.
 const JAW = [0, 0, 1, 0, 1, 0];
 const BONE = ['B', 'q', 'r', 's'];
 
@@ -26,13 +26,14 @@ const helmet = grid(`
   ..bbbbbbnbbbbbbbbbbbbbbnbbbb.
 `);
 
-// The skull below the brim; the top rows sit in the hat's shadow.
+// The skull below the brim; the top rows sit in the hat's shadow. A point of cold light
+// stays lit deep in each socket.
 const skull = grid(`
   .qqqqqqqqqqqqqqqBBB.
   qrrrrrrrrrrrrqqqqqqB
-  rrrrrBaaarrBaaaqqqqB
-  rrrBaaaaaarraaaaaaqB
-  rrraaaaaarrrraaaaaqB
+  rrrrraaaarrraaaaqqqB
+  rrrraaaaaarraaaaaaqB
+  rrraaauaaarrraauaaqB
   srrraaaarrrrrqaaaqqB
   .srrrrrraBarrrrqqqB.
   .srrqrrraaarrrqqqqB.
@@ -118,7 +119,7 @@ const bodyRows = paint([[21, 27, spine]], body());
 function frame(f) {
   let rows = paint([[0, 40, rags]], bodyRows);
   rows = paint([[14, 12, skull], [14, 22 + JAW[f], jaw]], rows);
-  if (JAW[f]) rows = paint([[17, 22, ['BBBBBBBBBBBBB']]], rows);
+  if (JAW[f]) rows = paint([[17, 22, ['BBBBBBBBBBBBB']], [20, 16, ['v........v']]], rows);
   return paint([[9, 2, helmet], [13, 12, strap]], rows);
 }
 

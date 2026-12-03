@@ -144,7 +144,26 @@ function frame(f) {
   let rows = paint([[15, 22, Array(9).fill('R'.repeat(19))], [11, 4, hair], [13, 9, face]]);
   rows = paint([[21, 23, [lips]], [21, 24, [open]]], rows);
   rows = paint([[0, 0, cloak], [8, 28, front], [12, 29, hairFront], [27, 17, strand]], rows);
-  return drip(rows, f);
+  // Wet shine on the brow, the cheekbone, the nose and the hair. It slips by a pixel on
+  // the long notes, as the face moves under the water on it.
+  const shine = HUM[f] === 2 ? [[18, 12], [16, 20], [22, 21], [19, 8]] : [[18, 11], [17, 20], [22, 20], [19, 7]];
+  for (const [x, y] of shine) rows = put(rows, x, y, 'ν');
+  // The cheek hollows under the bone.
+  for (const x of [16, 17]) rows = put(rows, x, 22, 'S');
+  return float(drip(rows, f), f);
+}
+
+// Drops of water lift off it and drift upward beside the head, as if it were still under.
+const FLOAT = [[8, 27, 0], [40, 25, 2], [6, 17, 4]];
+function float(rows, f) {
+  let out = rows;
+  for (const [x, low, beat] of FLOAT) {
+    const step = (f + beat) % FRAMES;
+    const y = low - step * 2;
+    const sway = step % 3 === 1 ? 1 : 0;
+    out = put(put(out, x + sway, y, 'U'), x + sway, y + 1, step < 4 ? 'T' : 'S');
+  }
+  return out;
 }
 
 export default {

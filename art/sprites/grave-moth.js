@@ -1,13 +1,18 @@
 import { grid } from '../frames.js';
+import { put } from '../src/creature.js';
 
 // Grave Moth: what is left of a Warden, memory with wings. Grey as wet ash, a skull on the
 // back, and a hollow violet glow in the hindwings. Wings open, rising, high, beating down,
-// with a long hold while it rests on the air.
+// with a long hold while it rests on the air. The upstroke is slower than the beat down.
+// Each beat sheds a little dust that sinks away under it.
+const DUST = [[14, 27, 'E'], [18, 29, 'D'], [16, 28, 'D']];
+const shed = (rows, f) => DUST.reduce((out, [x, y, ch], i) => put(out, x + (i === 1 && f > 1 ? 1 : 0), y + ((f + i) % 4), ch), rows.slice());
+
 export default {
   name: 'grave-moth',
   size: [32, 32],
   palette: 'hollow',
-  durations: [320, 110, 130, 110],
+  durations: [360, 100, 150, 70],
   frames: [
     grid(`
       ................................
@@ -145,5 +150,5 @@ export default {
       ................................
       ................................
     `),
-  ],
+  ].map(shed),
 };
