@@ -37,6 +37,13 @@ const palettes = {
     R: '#28303f', S: '#46606a', T: '#7d9a96', U: '#c2d0b8',
     // madder wool, a faded soldier's red
     V: '#6e322e', W: '#985744',
+    // backgrounds
+    // dusk and dawn sky, from the high cold sky down to the weak-tea light on the horizon
+    '{': '#2a2638', '}': '#4b4256', '<': '#7a6670', '>': '#b08e7e', '~': '#d9b48a',
+    // pale dawn
+    '|': '#c3c6c2',
+    // dry reed and thatch
+    '[': '#5e5030', ']': '#94804c',
   },
 };
 
