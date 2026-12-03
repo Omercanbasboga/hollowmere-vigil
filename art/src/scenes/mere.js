@@ -1,6 +1,6 @@
 import {
   Pic, W, H, RAMP, hash, noise, flat, glow, masonry, rock, planks, water, flame, motes, mist,
-  vignette, warmed, shift, sky, smoke, reeds,
+  vignette, warmed, shift, sky, smoke, reeds, arch, shaft,
 } from '../scene-kit.js';
 
 // The keep on its rise, as seen from the mere or the village: a squat keep, a bell tower and a
@@ -278,57 +278,123 @@ function hut(frame) {
   return p;
 }
 
-// The way into the Reeve's house: the low passage coming up behind his wine racks, and through
-// the gap his study, lit by one candle on a desk with a ledger on it.
+// An upright cask: staves running up, two iron hoops, the belly lit from the left.
+function cask(p, x0, y0, w, h, light = 0) {
+  const cx = x0 + w / 2;
+  for (let y = y0; y < y0 + h; y++) {
+    const bulge = 1 + Math.sin(((y - y0) / h) * Math.PI) * 1.5; // wider in the middle
+    for (let x = Math.round(x0 - bulge + 1.5); x <= Math.round(x0 + w + bulge - 2.5); x++) {
+      const u = (x - cx) / (w / 2 + bulge);
+      let v = 1.3 - u * 0.9 + light - Math.abs(u) ** 3 * 0.8;
+      if (((x - x0 + 40) % 4) === 0) v -= 0.6;
+      p.set(x, y, flat(RAMP.wood, v));
+    }
+  }
+  for (const t of [0.18, 0.8]) {
+    const y = Math.round(y0 + h * t);
+    for (let x = x0 - 1; x <= x0 + w; x++) if (p.get(x, y) !== 'a') p.set(x, y, x < cx ? 'd' : 'b');
+  }
+  p.hline(x0, x0 + w - 1, y0, 'O');
+}
+
+// A crate of rough boards with a brace across its face.
+function crate(p, x0, y0, w, h, seed, light = 0) {
+  planks(p, { x: x0, y: y0, w, h }, { width: 4, base: 1 + light, seed });
+  p.line(x0 + 1, y0 + h - 2, x0 + w - 2, y0 + 1, 'P');
+  p.line(x0 + 1, y0 + h - 1, x0 + w - 2, y0 + 2, 'O');
+  p.rect(x0, y0, w, 2, 'P');
+  p.hline(x0, x0 + w - 1, y0, 'Q');
+  p.rect(x0, y0 + h - 2, w, 2, 'O');
+  p.vline(x0, y0, y0 + h - 1, 'O');
+  p.vline(x0 + w - 1, y0, y0 + h - 1, 'a');
+}
+
+// The way into the Reeve's house: the low passage comes up behind his wine racks into a vaulted
+// cellar of casks and crates, and through the arch at the far side his study, lit by one candle
+// on a desk with a ledger on it.
 function cellar(frame) {
   const p = new Pic('a');
-  masonry(p, { x: 0, y: 0, w: W, h: 76 }, { base: 0.8, course: 4, block: 8, seed: 251 });
-  p.each((x, y) => flat(RAMP.stone, 0.6 + (noise(x, y, 5, 252) - 0.5)), { x: 0, y: 76, w: W, h: 14 });
+  masonry(p, { x: 0, y: 0, w: W, h: 76 }, { base: 1, course: 5, block: 10, seed: 251 });
+  masonry(p, { x: 0, y: 76, w: W, h: 14 }, { base: 0.9, course: 4, block: 15, seed: 252 });
+  // the vault closes in overhead
+  p.each((x, y) => (((x - 80) / 92) ** 2 + ((y - 70) / 72) ** 2 > 1 ? 'a' : null), { x: 0, y: 0, w: W, h: 70 });
+  p.each((x, y) => {
+    const e = ((x - 80) / 92) ** 2 + ((y - 70) / 72) ** 2;
+    return e > 0.9 && e <= 1 ? 'b' : null;
+  }, { x: 0, y: 0, w: W, h: 70 });
 
-  // the study beyond the doorway
-  const door = { x: 64, y: 18, w: 40, h: 58 };
-  masonry(p, door, { ramp: 'aBB1', base: 1.7, course: 5, block: 11, seed: 253 });
-  planks(p, { x: door.x, y: 66, w: door.w, h: 10 }, { width: 2, base: 0.8, seed: 254 });
+  // the study beyond the arch
+  const door = arch(80, 15, 22, 76);
+  const study = { x: 65, y: 22, w: 30, h: 55 };
+  masonry(p, study, { ramp: 'aBB1', base: 1.7, course: 5, block: 11, seed: 253, inside: door });
+  planks(p, { x: 65, y: 68, w: 30, h: 9 }, { width: 2, base: 0.8, seed: 254, inside: door });
   // the desk, the ledger and the candle
-  p.rect(70, 54, 28, 2, 'Q');
-  p.rect(72, 56, 2, 10, 'O');
-  p.rect(94, 56, 2, 10, 'O');
-  p.rect(76, 52, 10, 2, 'P');
-  p.hline(76, 85, 52, 'O');
-  p.rect(77, 51, 8, 1, 'q');
-  p.rect(90, 47, 2, 7, 'r');
-  p.set(90, 47, 's');
+  p.rect(68, 56, 24, 2, 'Q');
+  p.rect(70, 58, 2, 10, 'O');
+  p.rect(88, 58, 2, 10, 'O');
+  p.rect(73, 54, 9, 2, 'P');
+  p.hline(73, 81, 54, 'O');
+  p.rect(74, 53, 7, 1, 'q');
+  p.set(77, 53, 'r');
+  p.rect(86, 49, 2, 7, 'r');
+  p.set(86, 49, 's');
   // a chair back, empty: he has gone to see to the fire
-  p.rect(66, 44, 2, 22, 'O');
-  p.rect(66, 44, 6, 2, 'P');
-  p.light(glow(91, 44, 40, 3, 0.9), warmed, door);
-  flame(p, 91, 46, 5, frame, { wide: 0.7 });
-  // the doorframe
-  p.rect(door.x - 3, door.y - 3, 3, door.h + 3, 'P');
-  p.rect(door.x + door.w, door.y - 3, 3, door.h + 3, 'O');
-  p.rect(door.x - 3, door.y - 3, door.w + 6, 3, 'O');
-  // a little of the candle's light reaches into the cellar
-  p.light(glow(84, 72, 46, 1.6, 0.6), warmed, { x: 20, y: 60, w: 120, h: 30 });
+  p.rect(68, 46, 2, 22, 'O');
+  p.rect(68, 46, 5, 2, 'P');
+  p.light(glow(87, 46, 30, 3, 0.9), warmed, study);
+  flame(p, 87, 48, 5, frame, { wide: 0.7 });
+  // the arch: a ring of dressed voussoirs
+  const ring = arch(80, 19, 18, 76);
+  p.each((x, y) => {
+    if (!ring(x, y) || door(x, y)) return null;
+    const a = Math.atan2(y + 0.5 - 37, x + 0.5 - 80);
+    const block = Math.floor((a + Math.PI) / 0.32);
+    const joint = ((a + Math.PI) / 0.32) % 1 < 0.14 && y < 38;
+    return joint ? 'a' : flat(RAMP.stone, 2.2 + (hash(block, 1, 256) - 0.5) * 0.8 + (x < 80 ? 0.3 : -0.3));
+  }, { x: 60, y: 17, w: 41, h: 60 });
+  // the candle's light out through the arch and across the cellar floor
+  shaft(p, [[66, 76], [95, 76], [112, 90], [48, 90]], 1.2, warmed);
+  shaft(p, [[71, 76], [90, 76], [100, 90], [60, 90]], 0.9, warmed);
 
-  // the wine racks either side, diamond lattice with bottle ends
-  const rack = (x0, x1) => {
-    p.each((x, y) => {
-      const a = (x + y) % 8;
-      const b = (x - y + 400) % 8;
-      if (a === 0 || b === 0) return (x + y) % 16 === 0 ? 'Q' : 'P';
-      const cxl = Math.floor((x + y) / 8);
-      const cyl = Math.floor((x - y + 400) / 8);
-      if (hash(cxl, cyl, 255) < 0.7 && a > 2 && a < 6 && b > 2 && b < 6) return a === 3 && b === 3 ? 'i' : 'g';
-      return 'a';
-    }, { x: x0, y: 8, w: x1 - x0, h: 70 });
-    p.rect(x0, 6, x1 - x0, 3, 'O');
-    p.hline(x0, x1 - 1, 6, 'P');
-  };
-  rack(0, 54);
-  rack(114, W);
-  p.light(glow(80, 50, 70, 1.4, 1), warmed, { x: 40, y: 0, w: 80, h: 90 });
+  // wine racks on the left wall: shelves of bottle ends, the passage comes up behind them
+  const rackX = [6, 44];
+  p.rect(rackX[0], 18, rackX[1] - rackX[0], 42, 'a');
+  for (const y of [18, 28, 38, 48, 58]) {
+    p.rect(rackX[0], y, rackX[1] - rackX[0], 2, 'P');
+    p.hline(rackX[0], rackX[1] - 1, y, 'Q');
+  }
+  for (const x of [rackX[0], 25, rackX[1] - 2]) p.rect(x, 18, 2, 42, 'O');
+  for (let y = 21; y < 58; y += 10) {
+    for (let x = rackX[0] + 3; x < rackX[1] - 3; x += 4) {
+      if (x >= 24 && x <= 27) continue;
+      if (hash(x, y, 257) < 0.15) continue; // an empty slot
+      p.rect(x, y + 1, 3, 3, 'g');
+      p.rect(x, y + 4, 3, 2, 'g');
+      p.set(x + 1, y + 2, 'h');
+      p.set(x + 2, y + 1, 'i');
+      p.set(x + 1, y + 1, 'a');
+      p.set(x + 1, y + 3, 'a');
+    }
+  }
 
-  vignette(p, 1, 84, 48);
+  // two casks in front of the racks, three crates stacked on the right
+  cask(p, 5, 60, 14, 26, 0.2);
+  cask(p, 24, 62, 14, 25, 0.5);
+  crate(p, 116, 68, 21, 20, 258, 0.3);
+  crate(p, 137, 64, 21, 24, 259, -0.1);
+  crate(p, 123, 50, 19, 18, 260, 0.1);
+
+  // a candle in a sconce on the wall either side of the arch
+  for (const [i, sx] of [[0, 52], [1, 108]]) {
+    p.rect(sx - 2, 40, 5, 1, 'O');
+    p.vline(sx, 41, 43, 'O');
+    p.rect(sx, 37, 1, 3, 'r');
+    p.set(sx, 37, 's');
+    p.light(glow(sx, 38, 18, 3, 0.85), warmed, { x: sx - 19, y: 20, w: 39, h: 36 });
+    flame(p, sx, 36, 4, (frame + i * 2) % 4, { wide: 0.6 });
+  }
+
+  vignette(p, 1, 80, 50);
   return p;
 }
 

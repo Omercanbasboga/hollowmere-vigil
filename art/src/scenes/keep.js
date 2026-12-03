@@ -225,61 +225,173 @@ function lancet(cx, halfW, top, bottom) {
   };
 }
 
-// The chapel of names: every block cut with names, grave moths asleep on them, cold light
-// from one lancet window and a single candle on the ledge.
-function chapel(frame) {
-  const p = new Pic('a');
-  const r = room({ x0: 28, y0: 4, x1: 132, y1: 64 });
-  masonry(p, { x: r.back.x0, y: r.back.y0, w: r.back.x1 - r.back.x0 + 1, h: r.back.y1 - r.back.y0 }, { base: 1.5, course: 6, block: 13, seed: 61 });
-  perspectiveMasonry(p, r, { base: 1.1, courses: 12, seed: 62 });
-  p.poly(r.ceiling, 'a');
-  flagstones(p, r, { base: 1.1, seed: 63 });
-  const win = lancet(80, 6, 8, 44);
+// Light on the chapel's violet stone: climbs the nave ramp, never past `cap`.
+const naveLift = (cap = 4) => (ch, n) => {
+  const i = RAMP.nave.indexOf(ch);
+  if (i < 0 || i > cap) return shift(ch, n);
+  return RAMP.nave[Math.max(0, Math.min(cap, i + n))];
+};
+// Candlelight on the same stone: the violet steps warm up instead of brightening.
+const naveCandle = (ch, n) => {
+  const i = RAMP.nave.indexOf(ch);
+  if (i < 0 || i > 3) return shift(ch, n);
+  return RAMP.warm[Math.max(0, Math.min(3, i + n - 1))];
+};
 
-  // names, cut into each block of the back wall in short dark strokes
-  for (let y = r.back.y0 + 2; y < r.back.y1 - 2; y += 3) {
-    for (let x = r.back.x0 + 2; x < r.back.x1 - 6; x += 1) {
-      if (hash(x, y, 64) < 0.16) {
-        const len = 2 + Math.floor(hash(x, y, 65) * 4);
+// The chapel of names: one tall window of white glass in the end wall, the walls either side
+// cut with names from floor to vault, an altar under the window and a candle each side of it.
+function chapel(frame) {
+  const p = new Pic('κ');
+  const VY = 30; // the floor runs away to a point under the window
+  const outer = lancet(80, 19, 2, 60);
+  const order = lancet(80, 17, 4, 60);
+  const reveal = lancet(80, 15, 6, 58);
+  const panes = [lancet(71, 3.8, 24, 55), lancet(80, 3.8, 20, 55), lancet(89, 3.8, 24, 55)];
+  const rose = (x, y) => Math.hypot(x + 0.5 - 80, y + 0.5 - 13) <= 5.6;
+  const glass = (x, y) => panes.some((f) => f(x, y)) || rose(x, y);
+
+  // the end wall: big worn blocks, lit hard by the window and falling to near black at the edges
+  const wallLight = (x, y) => {
+    const d = Math.hypot((x - 80) / 1.15, (y - 30) * 1.1);
+    return Math.max(0, 3.4 - d / 16) + (noise(x, y, 4, 61) - 0.5) * 0.6;
+  };
+  // Big ashlar blocks whose joints come and go: worn mortar, not a drawn grid.
+  p.each((x, y) => {
+    const row = Math.floor(y / 7);
+    const ly = y - row * 7;
+    const xx = x + (row % 2) * 7 + Math.floor(hash(row, 3, 61) * 5);
+    const col = Math.floor(xx / 15);
+    const lx = xx - col * 15;
+    let v = 0.5 + wallLight(x, y) + (hash(col, row, 61) - 0.5) * 0.8;
+    const joint = (ly === 0 && hash(x >> 2, row, 63) > 0.25) || (lx === 0 && hash(col, y >> 1, 63) > 0.2);
+    if (joint) v -= 1.2;
+    else if (ly === 1) v += 0.35;
+    return flat(RAMP.nave.slice(0, 5), v);
+  }, { x: 0, y: 0, w: W, h: 64 });
+  // worn faces: lighter flecks where the stone has spalled, only where the light reaches
+  p.each((x, y, old) => {
+    if (outer(x, y) || wallLight(x, y) < 0.9) return null;
+    return noise(x, y, 3, 62) > 0.68 && old !== 'a' ? naveLift(4)(old, 1) : null;
+  }, { x: 0, y: 0, w: W, h: 64 });
+
+  // names: cut in lines across every block, each stroke dark with the lit lip of the cut under it
+  for (let y = 3; y < 62; y += 7) {
+    for (const dy of [0, 3]) {
+      for (let x = 1; x < W - 5; x++) {
+        if (hash(x, y + dy, 64) > 0.3) continue;
+        const len = 3 + Math.floor(hash(x, y + dy, 65) * 5);
         for (let i = 0; i < len; i++) {
-          if (!win(x + i, y) && p.get(x + i, y) !== 'a') p.set(x + i, y, (xx, yy, old) => shift(old, -1));
+          if (hash(x + i, y + dy, 67) < 0.18) continue; // gaps between letters
+          const c = p.get(x + i, y + dy);
+          if (outer(x + i, y + dy) || c === 'a' || c === 'κ') continue;
+          p.set(x + i, y + dy, naveLift(4)(c, -1));
+          p.set(x + i, y + dy + 1, (xx, yy, o) => (o === c ? naveLift(4)(o, 1) : null));
         }
-        x += len + 1;
+        x += len + 2;
       }
     }
   }
-  // the side walls carry names too, smaller
-  p.poly(r.leftWall, (x, y, old) => (hash(x, y, 66) < 0.08 && (y % 3 === 0) ? shift(old, -1) : null));
-  p.poly(r.rightWall, (x, y, old) => (hash(x, y, 67) < 0.08 && (y % 3 === 0) ? shift(old, -1) : null));
 
-  // the lancet and the light it lets in
-  p.each((x, y) => (win(x, y) ? flat('def', 2.2 - (y - 8) / 30 + (x < 80 ? 0.3 : 0)) : null), { x: 72, y: 6, w: 16, h: 40 });
-  p.vline(80, 20, 44, 'c');
-  p.hline(74, 86, 45, 'e');
-  shaft(p, [[74, 46], [87, 46], [74, 90], [50, 90]], 1.1);
-
-  // grave moths on the names
-  for (let k = 0; k < 46; k++) {
-    const x = r.back.x0 + 2 + Math.floor(hash(k, 1, 68) * (r.back.x1 - r.back.x0 - 6));
-    const y = r.back.y0 + 3 + Math.floor(hash(k, 2, 68) * (r.back.y1 - r.back.y0 - 8));
-    if (win(x, y) || win(x + 2, y) || Math.abs(x - 80) < 9) continue;
-    moth(p, x, y, (k === 7 && frame === 1) || (k === 19 && frame === 2));
+  // the window: two orders of moulding, a deep reveal, three lancets and a rose of white glass
+  p.each((x, y) => {
+    if (!outer(x, y)) return null;
+    if (!order(x, y)) return x < 80 ? '6' : 'μ';
+    if (!reveal(x, y)) return 'κ';
+    return x < 80 ? 'μ' : 'λ';
+  }, { x: 58, y: 0, w: 44, h: 62 });
+  p.each((x, y) => {
+    if (!glass(x, y)) return null;
+    const edge = !glass(x - 1, y) || !glass(x + 1, y) || !glass(x, y - 1) || !glass(x, y + 1);
+    if (edge) return 'A';
+    if (!rose(x, y) && (y - 25) % 8 === 0) return 'A'; // lead cames
+    return 'ν';
+  }, { x: 60, y: 6, w: 40, h: 52 });
+  // the rose's tracery: a cross of stone with a boss in the middle
+  p.hline(76, 84, 13, 'μ');
+  p.vline(80, 9, 17, 'μ');
+  p.set(80, 13, 'λ');
+  // one pane catches the light a shade differently each frame
+  for (let y = 30 + frame * 6; y < 33 + frame * 6; y++) {
+    for (let x = 87; x <= 92; x++) if (p.get(x, y) === 'ν' && (x + y) % 2) p.set(x, y, 'A');
   }
-  for (let k = 0; k < 14; k++) {
-    const x = 4 + Math.floor(hash(k, 3, 69) * 20);
-    const y = 10 + Math.floor(hash(k, 4, 69) * 60);
-    moth(p, x, y);
+  // the sill
+  p.hline(61, 99, 58, '6');
+  p.hline(61, 99, 59, 'μ');
+  p.hline(61, 99, 60, 'κ');
+
+  // the floor: flagstones running to a point under the window
+  p.each((x, y) => {
+    const d = y - VY;
+    const row = 140 / d;
+    const r = Math.floor(row);
+    const lat = (x - 80) / d * 2.2 + (r % 2) * 0.5;
+    const c = Math.floor(lat);
+    let v = 1.9 - Math.abs(x - 80) / 70 + (hash(c, r, 66) - 0.5) * 0.7 - (y < 70 ? 0.4 : 0);
+    if (row - r > 1 - 4 / d) v -= 1.1;
+    else if (lat - c < 4 / d) v -= 1;
+    return flat(RAMP.nave.slice(0, 4), v);
+  }, { x: 0, y: 64, w: W, h: H - 64 });
+  // the window laid out on the floor, three pale strips leaning the way the light falls
+  for (const [l, r] of [[66, 75], [77, 83], [85, 94]]) {
+    shaft(p, [[l, 64], [r + 1, 64], [r + 15, 90], [l + 12, 90]], 1.3, naveLift(5));
+    shaft(p, [[l + 2, 64], [r - 1, 64], [r + 12, 90], [l + 15, 90]], 1.1, naveLift(5));
   }
 
-  // the candle on the ledge
-  p.rect(36, 60, 14, 2, 'd');
-  p.hline(36, 49, 60, 'e');
-  p.rect(42, 55, 2, 5, 'r');
-  p.set(42, 55, 's');
-  p.light(glow(43, 54, 16, 2.5, 0.9), warmed, { x: 26, y: 38, w: 36, h: 36 });
-  flame(p, 43, 54, 5, frame, { wide: 0.7 });
+  // the altar under the window
+  p.rect(66, 61, 29, 2, '6');
+  p.hline(66, 94, 61, 'A');
+  p.rect(67, 63, 27, 6, 'λ');
+  p.rect(67, 63, 27, 1, 'κ');
+  p.vline(67, 63, 68, 'μ');
+  p.rect(77, 64, 7, 4, 'κ');
+  p.hline(78, 82, 65, 'μ');
 
-  vignette(p, 1.2, 80, 40);
+  // pews, nearest the eye, dark against the floor with the window catching their tops
+  // and the inner ends. Drawn on the left, then mirrored.
+  const pew = (q, end, top, foot) => {
+    q.poly([[0, top - 5], [end, top], [end, foot], [0, foot]], 'a');
+    q.line(0, top - 5, end - 1, top, 'μ');
+    q.line(0, top - 4, end - 1, top + 1, 'κ');
+    q.rect(end, top - 2, 4, foot - top + 2, 'κ');
+    q.hline(end, end + 3, top - 2, '6');
+    q.vline(end + 3, top - 1, foot, 'μ');
+    q.vline(end + 2, top - 1, foot, 'λ');
+  };
+  const pews = new Pic('.');
+  pew(pews, 28, 72, 84);
+  pew(pews, 40, 80, 90);
+  for (let y = 60; y < H; y++) {
+    for (let x = 0; x < 48; x++) {
+      const c = pews.get(x, y);
+      if (c === '.') continue;
+      p.set(x, y, c);
+      p.set(W - 1 - x, y, c === 'λ' || c === 'μ' || c === '6' ? shift(c, -1) : c);
+    }
+  }
+
+  // two candles on iron prickets, one each side of the altar
+  for (const [i, cx] of [[0, 54], [1, 106]]) {
+    p.vline(cx, 62, 74, 'a');
+    p.hline(cx - 2, cx + 2, 74, 'a');
+    p.hline(cx - 1, cx + 1, 62, 'a');
+    p.rect(cx, 58, 1, 4, 's');
+    p.set(cx + (i ? -1 : 1), 59, 'r');
+    p.set(cx + (i ? -1 : 1), 60, 'r');
+    p.set(cx + (i ? -1 : 1), 61, 'q');
+    p.set(cx + (i ? -1 : 1), 58, 'r');
+    p.light(glow(cx, 56, 9, 1.3), naveCandle, { x: cx - 10, y: 46, w: 21, h: 21 });
+    flame(p, cx, 57, 4, (frame + i * 2) % 4, { wide: 0.6 });
+  }
+
+  // grave moths asleep on the names
+  for (let k = 0; k < 22; k++) {
+    const x = 4 + Math.floor(hash(k, 1, 68) * (W - 8));
+    const y = 6 + Math.floor(hash(k, 2, 68) * 50);
+    if (outer(x, y) || outer(x - 2, y) || outer(x + 2, y) || wallLight(x, y) < 0.5) continue;
+    moth(p, x, y, (k === 3 && frame === 1) || (k === 11 && frame === 3));
+  }
+
+  vignette(p, 1.0, 80, 36);
   return p;
 }
 
@@ -427,51 +539,174 @@ function undercroft(frame) {
   return p;
 }
 
-// The Wardens' Gallery: a low passage of niches, a Warden in each, everything furred with grave moths,
-// the far end in the dark. Our lamp lights the near walls.
-function gallery(frame) {
-  const p = new Pic('a');
-  const r = room({ x0: 68, y0: 34, x1: 92, y1: 54 });
-  perspectiveMasonry(p, r, { base: 1.2, courses: 6, seed: 91, blocks: 1.6 });
-  p.poly(r.ceiling, (x, y) => {
-    const u = y / r.back.y0;
-    return flat(RAMP.stone, 0.9 - u * 0.6 + ((1 / (1 - u * 0.75)) * 2 % 1 < 0.15 ? -0.8 : 0));
-  });
-  flagstones(p, r, { base: 1, seed: 93 });
-  p.rect(68, 34, 25, 21, 'a');
+// Candlelight on the gallery's teal stone turns it brown, then warm.
+const hallCandle = (ch, n) => {
+  const i = RAMP.hall.indexOf(ch);
+  if (i < 0 || i > 2) return warmed(ch, n);
+  return RAMP.warm[Math.max(0, Math.min(3, i + n))];
+};
 
-  // niches: deep slots along each wall with a lip of lighter stone, a Warden lying in each
-  for (const side of ['left', 'right']) {
-    p.poly(side === 'left' ? r.leftWall : r.rightWall, (x, y) => {
-      const { z, t } = r.side(x, y);
-      const slot = (z * 0.9) % 1;
-      if (t < 0.34 || t > 0.7 || slot < 0.3) return null;
-      if (t < 0.38) return flat(RAMP.stone, 2.4 - z * 0.5);
-      if (t > 0.66) return flat(RAMP.stone, 1.8 - z * 0.5);
-      if (t > 0.54 && slot > 0.4 && slot < 0.92) return flat('aqr', 2 - z * 0.7 - (t > 0.6 ? 0.6 : 0));
-      return 'a';
-    });
+// A fluted column from y0 to y1, lit on one edge. `rim` is the side the light comes from.
+function column(p, x0, w, y0, y1, { rim = 'right', flute = 3, edge = 'ο' } = {}) {
+  for (let x = x0; x < x0 + w; x++) {
+    const u = (x - x0 + 0.5) / w; // 0..1 across the shaft
+    const lit = rim === 'right' ? u : 1 - u;
+    let v = 0.6 + lit * 1.9;
+    if ((x - x0) % flute === 0 && x > x0 && x < x0 + w - 1) v -= 0.9;
+    for (let y = y0; y <= y1; y++) p.set(x, y, flat('ξklz', v));
+  }
+  p.vline(rim === 'right' ? x0 + w - 1 : x0, y0, y1, edge);
+}
+
+// The Wardens' Gallery: a long hall of columns under the stair, a Warden's portrait between
+// each pair, a stone watcher on its plinth, and at the far end one window with a little light.
+function gallery(frame) {
+  const p = new Pic('ξ');
+  const r = room({ x0: 40, y0: 14, x1: 120, y1: 62 });
+  const arch = lancet(80, 10, 22, 62);
+  const win = lancet(80, 4, 30, 52);
+
+  // walls, ceiling and the far wall, all in the dark teal; the far wall warms near the window
+  const nearArch = (x, y) => Math.max(0, 1.6 - Math.hypot(x - 80, (y - 42) * 1.3) / 22);
+  perspectiveMasonry(p, r, { ramp: 'ξkl', base: 0.55, courses: 9, blocks: 1.4, seed: 91 });
+  masonry(p, { x: 40, y: 14, w: 81, h: 48 }, { ramp: 'ξkl', base: 0.6, course: 5, block: 11, seed: 92, lit: nearArch });
+  p.poly(r.ceiling, (x, y) => (Math.abs(((x - 80) / Math.max(1, 14 - y)) % 4) < 0.25 ? 'k' : 'ξ'));
+
+  // the far arch, the passage beyond it, and the window at the end of the passage
+  p.each((x, y) => {
+    if (!arch(x, y)) return null;
+    const d = Math.hypot(x - 80, (y - 42) * 0.9);
+    return pick('ξB1<', 3.2 - d / 4.5, x, y);
+  }, { x: 69, y: 22, w: 23, h: 41 });
+  p.each((x, y) => {
+    if (!win(x, y)) return null;
+    if ((x === 80 || (y - 34) % 5 === 0) && y > 33) return '>';
+    return y < 40 ? 's' : '~';
+  }, { x: 75, y: 30, w: 11, h: 23 });
+  // the arch's moulding, moonlit on the left
+  p.each((x, y) => {
+    if (arch(x, y) || !lancet(80, 12, 20, 62)(x, y)) return null;
+    return x < 80 ? 'z' : 'l';
+  }, { x: 66, y: 18, w: 29, h: 45 });
+
+  // planked floor running away to the arch, a worn red runner down the middle
+  p.poly(r.floor, (x, y) => {
+    const d = y - 42;
+    const lat = (x - 80) / d;
+    const board = Math.floor(lat * 6);
+    const fl = lat * 6 - board;
+    let v = 0.55 + (hash(board, 1, 94) - 0.5) * 0.6 + Math.max(0, 1 - Math.abs(x - 80) / 30) * 0.6 + (y - 62) / 40;
+    if (y < 67) return Math.abs(lat) < 0.42 ? 'm' : 'O'; // too far to see the boards
+    if (Math.abs(lat) < 0.42) {
+      if (Math.abs(lat) > 0.36) return 'm';
+      return flat('mVW', v + (Math.floor(140 / d) % 2 ? 0.2 : 0));
+    }
+    if (fl < 0.12) return 'a';
+    return flat(RAMP.wood, v);
+  });
+  // the window, broken into streaks on the polish
+  for (let y = 64; y < H; y++) {
+    for (const x of [78, 80, 82]) {
+      const off = Math.round((x - 80) * (y - 42) / 22);
+      if (hash(x, y >> 1, 95 + frame) < 0.45 - (y - 64) / 60) p.set(x + off, y, y < 74 ? '~' : '>');
+    }
   }
 
-  // grave moths, thick on the niches and the walls, thinning toward the dark end
-  // They crowd the lips of the niches, so the slots look furred.
-  let placed = 0;
-  for (let k = 0; k < 2000 && placed < 120; k++) {
-    const x = Math.floor(hash(k, 1, 96) * W);
-    const y = Math.floor(hash(k, 2, 96) * H);
-    if (x >= 66 && x <= 94) continue;
-    const { z, t } = r.side(x, y);
-    const slot = (z * 0.9) % 1;
-    const onLip = slot > 0.28 && ((t > 0.3 && t < 0.4) || (t > 0.63 && t < 0.73));
-    if (!onLip && hash(k, 3, 96) > 0.08) continue;
-    if (z > 2.6) continue;
-    moth(p, x, y, k % 13 === frame * 3 || k % 17 === frame * 4 + 1, z > 1.8 ? 1 : 0);
+  // grave moths asleep on every wall, thinning toward the far end
+  for (let k = 0, placed = 0; k < 400 && placed < 44; k++) {
+    const x = 2 + Math.floor(hash(k, 1, 97) * (W - 4));
+    const y = 4 + Math.floor(hash(k, 2, 97) * 56);
+    const far = x > 38 && x < 122;
+    if (Math.abs(x - 80) < 15 || (far && hash(k, 3, 97) < 0.6)) continue;
+    moth(p, x, y, (k % 11 === frame * 2) || (k % 13 === frame * 3 + 1), far ? 1 : 0);
     placed++;
   }
 
-  // lamplight from the bottom of the frame
-  p.light(glow(80, 98, 90, 3.4, 0.85), warmed);
-  vignette(p, 1, 80, 60);
+  // portraits: one big frame on each near wall in perspective, smaller ones on the far wall
+  const portrait = (pts, face) => {
+    p.poly(pts, 'O');
+    const [[ax, ay], [bx, by], [cx, cy], [dx, dy]] = pts;
+    const inset = [[ax + 2, ay + 2], [bx - 2, by + 2], [cx - 2, cy - 2], [dx + 2, dy - 2]];
+    p.poly(inset, 'Q');
+    const inner = [[ax + 3, ay + 3], [bx - 3, by + 3], [cx - 3, cy - 3], [dx + 3, dy - 3]];
+    p.poly(inner, 'k');
+    // a sitter in the dark of the paint, too far gone to make out
+    const [fx, fy, fr] = face;
+    const canvas = new Pic('.');
+    canvas.poly(inner, 'x');
+    const sitter = (x, y, o) => (canvas.get(x, y) === 'x' ? 'l' : null);
+    p.ellipse(fx, fy, fr, fr * 1.2, sitter);
+    p.ellipse(fx, fy + fr * 3.2, fr * 2.4, fr * 1.8, sitter);
+  };
+  portrait([[14, 20], [32, 24], [32, 48], [14, 54]], [23, 31, 2.5]);
+  portrait([[128, 24], [146, 20], [146, 54], [128, 48]], [137, 31, 2.5]);
+  portrait([[44, 20], [55, 20], [55, 35], [44, 35]], [49.5, 25, 1.6]);
+  portrait([[58, 23], [66, 23], [66, 34], [58, 34]], [62, 27, 1.3]);
+  portrait([[94, 17], [102, 17], [102, 28], [94, 28]], [98, 21, 1.3]);
+  portrait([[106, 16], [117, 16], [117, 30], [106, 30]], [111.5, 21, 1.5]);
+
+  // the columns: the far pair at the corners of the far wall, the near pair framing the view
+  column(p, 34, 7, 8, 70, { rim: 'left', edge: 'z' });
+  column(p, 120, 7, 8, 70, { rim: 'left', edge: 'z' });
+  for (const cx of [37.5, 123.5]) {
+    const x0 = Math.round(cx - 5);
+    p.rect(x0, 6, 10, 3, 'l');
+    p.hline(x0, x0 + 9, 6, 'z');
+    p.rect(x0, 70, 10, 3, 'k');
+    p.hline(x0, x0 + 9, 70, 'l');
+  }
+  column(p, 0, 12, 0, 82, { rim: 'right' });
+  column(p, 148, 12, 0, 82, { rim: 'left' });
+  p.rect(0, 82, 15, 8, 'k');
+  p.hline(0, 14, 82, 'z');
+  p.vline(14, 83, 89, 'l');
+  p.rect(145, 82, 15, 8, 'k');
+  p.hline(145, 159, 82, 'l');
+  p.vline(145, 83, 89, 'z');
+
+  // the stone watcher: a winged figure on a plinth, its edge caught by the window
+  const fig = new Pic('.');
+  fig.poly([[108, 40], [114, 40], [116, 50], [117, 64], [105, 64], [106, 50]], 'z'); // robe
+  fig.ellipse(111, 37, 2.6, 3, 'z'); // head
+  // wings raised and half open, the long feathers hanging in points
+  const wing = [[108, 42], [104, 34], [97, 23], [98, 31], [95, 39], [98, 39], [96, 46], [100, 44], [100, 51], [103, 47], [106, 49]];
+  fig.poly(wing, 'z');
+  fig.poly(wing.map(([x, y]) => [223 - x, y]), 'l');
+  for (const [x0, y0, x1, y1] of [[103, 36, 99, 44], [105, 39, 102, 48]]) {
+    fig.line(x0, y0, x1, y1, 'l');
+    fig.line(222 - x0, y0, 222 - x1, y1, 'k');
+  }
+  fig.vline(112, 45, 63, 'k'); // the fold of the robe
+  for (let y = 22; y < 66; y++) {
+    for (let x = 94; x < 129; x++) {
+      const c = fig.get(x, y);
+      if (c === '.') continue;
+      // lit from the window on the left, dark on the right, tops of the wings catching the moon
+      let out = c;
+      if (fig.get(x - 1, y) === '.') out = y < 46 ? 'ο' : 'z';
+      else if (fig.get(x, y - 1) === '.') out = x < 111 ? 'ο' : 'z';
+      else if (x > 113 && c === 'z') out = 'l';
+      p.set(x, y, out);
+    }
+  }
+  p.set(110, 37, frame === 3 ? 'p' : 'ξ'); // an eye that sometimes catches the light
+  p.set(112, 37, 'ξ');
+  p.rect(104, 64, 15, 7, 'k');
+  p.rect(103, 64, 17, 2, 'l');
+  p.hline(103, 119, 64, 'z');
+  p.vline(103, 66, 70, 'l');
+
+  // a candle in a sconce between the far portraits on the left
+  p.rect(53, 44, 5, 1, 'P');
+  p.vline(55, 45, 47, 'O');
+  p.rect(55, 41, 1, 3, 'r');
+  p.set(55, 41, 's');
+  p.light(glow(55, 41, 11, 1.5), hallCandle, { x: 42, y: 28, w: 27, h: 27 });
+  flame(p, 55, 40, 4, frame, { wide: 0.6 });
+
+  // moonlight from high on the left catches the column tops and the near wall
+  p.light(glow(10, 0, 50, 0.9), shift, { x: 0, y: 0, w: 70, h: 40 });
+  vignette(p, 0.9, 80, 46);
   return p;
 }
 

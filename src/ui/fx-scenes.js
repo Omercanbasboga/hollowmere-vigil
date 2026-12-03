@@ -91,4 +91,41 @@ export const FX_SCENES = {
     ],
     particles: { kind: 'mist', n: 8, area: [0, 44, 160, 60], wind: [0.2, 0] },
   },
+  chapel: {
+    grade: '#151530',
+    vignette: 0.35,
+    lights: [
+      { x: 80, y: 36, r: 30, color: '#b3c2ff', flicker: 0 },
+      { x: 54, y: 56, r: 9, color: '#ffb35a', flicker: 0.4 },
+      { x: 106, y: 56, r: 9, color: '#ffb35a', flicker: 0.4 },
+    ],
+    rays: [
+      { x: 69, y: 38, dx: 1, dy: 3, w: 3, len: 50, color: '#d6e0ff', alpha: 0.12 },
+      { x: 78, y: 34, dx: 1, dy: 3, w: 3, len: 54, color: '#d6e0ff', alpha: 0.14 },
+      { x: 87, y: 38, dx: 1, dy: 3, w: 3, len: 50, color: '#d6e0ff', alpha: 0.12 },
+    ],
+    particles: { kind: 'dust', n: 18, area: [64, 30, 104, 86], wind: [0.12, 0.06], color: '#e4ebff' },
+  },
+  gallery: {
+    grade: '#0b1416',
+    vignette: 0.36,
+    lights: [
+      { x: 80, y: 42, r: 20, color: '#ffd59a', flicker: 0 },
+      { x: 55, y: 39, r: 8, color: '#ffa851', flicker: 0.45 },
+    ],
+    particles: [
+      { kind: 'dust', n: 12, area: [70, 30, 92, 80], wind: [0.05, 0.08], color: '#f2dcb0' },
+      { kind: 'mist', n: 3, area: [20, 80, 140, 88], wind: [0.15, 0], color: '#8fb0a8' },
+    ],
+  },
+  cellar: {
+    grade: '#140e0c',
+    vignette: 0.34,
+    lights: [
+      { x: 87, y: 46, r: 18, color: '#ffb35a', flicker: 0.4 },
+      { x: 52, y: 36, r: 8, color: '#ffa851', flicker: 0.5 },
+      { x: 108, y: 36, r: 8, color: '#ffa851', flicker: 0.5 },
+    ],
+    particles: { kind: 'dust', n: 10, area: [66, 26, 96, 88], wind: [0.08, -0.04], color: '#f0c890' },
+  },
 };

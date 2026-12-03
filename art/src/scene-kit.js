@@ -72,6 +72,8 @@ export const RAMP = {
   dusk: '{}<>~',
   reed: '[]',
   blood: 'wxy',
+  nave: 'aκλμ6Aν', // chapel stone, deep violet up to the window's white
+  hall: 'ξklzο', // the gallery's teal, void to moonlit edge
 };
 const home = new Map();
 for (const ramp of Object.values(RAMP)) {

@@ -49,6 +49,11 @@ const palettes = {
     'α': '#4a3550', 'β': '#7d4f63', 'γ': '#b8706a', 'δ': '#e0a07a', 'ε': '#f4d6a4',
     // open water and morning haze
     'ζ': '#22384a', 'η': '#3d5d70', 'θ': '#6c8f9c', 'ι': '#b9c9c8',
+    // batch 2
+    // chapel stone, deep blue-violet, and the white of its window
+    'κ': '#1d2140', 'λ': '#2d3361', 'μ': '#4a4f8a', 'ν': '#dfeaff',
+    // gallery: the dark teal of the hall and the moonlit edge of its stone
+    'ξ': '#0e1719', 'ο': '#86ad9f',
   },
 };
 
