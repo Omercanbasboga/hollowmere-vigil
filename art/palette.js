@@ -32,6 +32,13 @@ const palettes = {
     K: '#2a2a40', L: '#615a78', M: '#a49bae', N: '#e0d6d9',
     // leather and brown hair
     O: '#2e211d', P: '#5a3f2e', Q: '#8c6440',
+    // backgrounds
+    // dusk and dawn sky, from the high cold sky down to the weak-tea light on the horizon
+    '{': '#2a2638', '}': '#4b4256', '<': '#7a6670', '>': '#b08e7e', '~': '#d9b48a',
+    // pale dawn
+    '|': '#c3c6c2',
+    // dry reed and thatch
+    '[': '#5e5030', ']': '#94804c',
   },
 };
 
