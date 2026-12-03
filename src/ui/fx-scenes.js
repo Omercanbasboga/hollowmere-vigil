@@ -207,4 +207,40 @@ export const FX_SCENES = {
     ],
     particles: { kind: 'mist', n: 6, area: [0, 64, 160, 86], wind: [0.2, 0] },
   },
+  tunnel: {
+    grade: '#0b1214',
+    vignette: 0.36,
+    lights: [
+      { x: 54, y: 89, r: 26, color: '#a87444', flicker: 0.35 },
+      { x: 72, y: 54, r: 5, color: '#ff9a4a', flicker: 0.3 },
+    ],
+    particles: [
+      { kind: 'drips', n: 4, area: [60, 33, 100, 50], xs: [67, 74, 88, 94], color: '#9aa3b8' },
+      { kind: 'mist', n: 6, area: [0, 50, 160, 66], wind: [0.15, 0], color: '#6a8a88' },
+    ],
+  },
+  sluice: {
+    grade: '#0b1216',
+    vignette: 0.36,
+    lights: [
+      { x: 30, y: 89, r: 28, color: '#a87444', flicker: 0.3 },
+      { x: 80, y: 72, r: 18, color: '#5f8a8a', flicker: 0 },
+    ],
+    pulses: [
+      { x: 80, y: 38, r: 30, color: '#7fe0d0', alpha: 0.14, period: 60 },
+    ],
+    particles: { kind: 'mist', n: 10, area: [44, 62, 116, 76], wind: [0.3, 0], color: '#c8d8d8' },
+  },
+  hill: {
+    grade: '#0d0f18',
+    vignette: 0.32,
+    lights: [
+      { x: 102, y: 44, r: 12, color: '#ff8a3a', flicker: 0.35 },
+      { x: 26, y: 35, r: 4, color: '#ffa851', flicker: 0.2 },
+    ],
+    particles: [
+      { kind: 'twinkle', n: 9, points: [[116, 2], [94, 5], [153, 6], [127, 7], [113, 12], [50, 18], [20, 8], [70, 4], [140, 15]], color: '#dfe6ff' },
+      { kind: 'embers', n: 3, area: [96, 30, 108, 48], life: 30 },
+    ],
+  },
 };

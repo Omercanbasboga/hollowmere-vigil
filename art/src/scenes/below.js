@@ -1,6 +1,6 @@
 import {
   Pic, W, H, RAMP, hash, noise, flat, glow, masonry, rock, planks, water, flame, motes,
-  room, perspectiveMasonry, vignette, warmed, shift, arch, sky, stars, dust,
+  room, perspectiveMasonry, vignette, warmed, shift, arch, sky, stars, dust, bayer,
 } from '../scene-kit.js';
 
 // Cuts the top corners of a room into a barrel roof.
@@ -23,7 +23,11 @@ function tunnel(frame) {
   p.each((x, y, old) => {
     if (x >= 64 && x <= 96) return null;
     const { t } = r.side(x, y);
-    if (t > level - 0.16 && t < level) return hash(x, 0, 303) < 0.55 ? flat('ghi', (level - t) * 8 - 0.6 + hash(x, y, 304)) : shift(old, -1);
+    // weed hangs in strands of uneven length from a wet line, darker as it nears the water
+    const len = 0.05 + hash(x, 0, 303) * 0.13;
+    if (t > level - 0.2 && t < level - 0.2 + 0.012) return 'd';
+    if (t > level - len && t < level) return hash(x, 7, 303) < 0.75 ? flat('ghi', (level - t) * 14 - 0.4 + hash(x >> 1, 1, 304) * 0.8) : shift(old, -1);
+    if (t > level - 0.2 && t < level) return shift(old, -1);
     return null;
   });
 
@@ -39,6 +43,23 @@ function tunnel(frame) {
     lit: (x, y) => (y - far) / 60,
     reflect: [{ x: 72, top: far + 2, bottom: H, colours: 'nmm', width: 1 }],
   });
+
+  // our lamp caught in the near water: bright dashes that slide along their rows each frame
+  for (let k = 0; k < 9; k++) {
+    const y = near + 4 + Math.floor(hash(k, 1, 307) * (H - near - 6));
+    const x = 30 + Math.floor(hash(k, 2, 307) * 50) + ((frame * (k % 2 ? 2 : -2)) % 6);
+    const len = 2 + Math.floor((y - near) / 8);
+    p.hline(x, x + len, y, y > 80 ? 'o' : 'z');
+    if (y > 80) p.set(x + len + 1, y, 'n');
+  }
+  // the last lamp bracket on the left wall, cold, its reflection the only light ahead
+  p.rect(70, 44, 3, 2, 'c');
+  p.set(71, 43, 'd');
+  p.set(71, 46, 'n');
+  for (let k = 0; k < 2; k++) {
+    const gy = far + 3 + ((k * 7 + frame * 2) % 12);
+    p.set(72 + ((gy + k) % 2), gy, 'o');
+  }
 
   // the water stair going under, bottom left
   for (let s = 0; s < 3; s++) p.rect(0, 64 + s * 6, 16 - s * 5, 2, s === 0 ? 'd' : 'c');
@@ -91,9 +112,24 @@ function sluice(frame) {
 
   // the pool, foam at the foot of the gate
   water(p, { x: 0, y: 72, w: W, h: 18 }, { frame, ramp: 'akl', base: 0.6, seed: 317, density: 0.2, lit: (x) => 0.6 - Math.abs(x - 80) / 80 });
-  for (let x = g.x - 4; x < g.x + g.w + 4; x++) {
-    const h = 1 + Math.floor(hash(x, frame, 318) * 3);
-    for (let y = 72; y < 72 + h; y++) if (hash(x, y + frame * 7, 319) < 0.7) p.set(x, y, y === 72 ? 'f' : 'e');
+  // foam: a churned band along the gate's foot, piled highest where each sheet lands,
+  // lit on top, with spray thrown up off the heaps
+  for (let x = g.x - 6; x < g.x + g.w + 6; x++) {
+    const heap = Math.max(...sheets.map((sx) => 4 - Math.abs(x - sx - 1) * 0.6), 1.2);
+    const h = Math.max(1, Math.round(heap + Math.sin(x * 0.9 + frame * 1.7) * 0.8));
+    for (let j = 0; j < h; j++) {
+      const y = 73 - j;
+      if (j === h - 1) p.set(x, y, (x + frame) % 3 ? 'f' : 'e');
+      else p.set(x, y, j === 0 ? 'z' : 'e');
+    }
+    p.set(x, 74, hash(x, frame, 318) < 0.5 ? 'z' : 'l');
+    if ((x + 2 * frame) % 4 === 0 && hash(x, 1, 319) < 0.6 && heap > 2) p.set(x, 73 - h - 1 - (frame % 2), 'e');
+  }
+  // foam trails drifting out across the pool
+  for (let k = 0; k < 10; k++) {
+    const y = 76 + Math.floor(hash(k, 1, 320) * 12);
+    const x = 40 + Math.floor(hash(k, 2, 320) * 80) + (frame % 2);
+    p.hline(x, x + 1 + Math.floor(hash(k, 3, 320) * 3), y, y < 82 ? 'z' : 'l');
   }
 
   p.light(glow(30, 96, 90, 2.6, 0.8), warmed);
@@ -115,6 +151,9 @@ function shrine(frame) {
   const apse = arch(80, 10, 26, 58);
   p.each((x, y) => (apse(x, y) ? flat(RAMP.stone, 0.4 + (y - 26) / 40) : null), { x: 68, y: 24, w: 24, h: 35 });
   p.rect(73, 50, 15, 8, (x, y) => flat(RAMP.stone, y === 50 ? 2.6 : 1.6));
+  // two shallow steps up to it, their edges catching the flame
+  p.rect(70, 58, 21, 2, (x, y) => (y === 58 ? 'e' : 'c'));
+  p.rect(67, 60, 27, 2, (x, y) => (y === 60 ? 'd' : 'b'));
 
   // pillars, walking back in pairs
   const sBack = (r.back.y1 - r.back.y0) / H;
@@ -184,10 +223,18 @@ function hill(frame) {
   // ember light in the seams: the hill is warm from inside
   const beat = [0, 1, 2, 1][frame];
   for (let y = dy + 1; y < dy + 23; y++) {
-    for (const sx of [dx - 7, dx - 4, dx - 1, dx + 2, dx + 5]) if (hash(sx, y, 338) < 0.3 + beat * 0.12) p.set(sx, y, beat > 1 && hash(sx, y, 339) < 0.3 ? 'o' : 'n');
+    for (const sx of [dx - 4, dx - 1, dx + 2]) if (hash(sx, y, 338) < 0.2 + beat * 0.1) p.set(sx, y, beat > 1 && hash(sx, y, 339) < 0.2 ? 'o' : y > dy + 14 ? 'n' : 'm');
   }
   p.hline(dx - 7, dx + 7, dy + 23, beat ? 'o' : 'n');
-  p.light(glow(dx, dy + 24, 26, 1.8 + beat * 0.3, 0.6), warmed, { x: dx - 30, y: dy, w: 60, h: 40 });
+  // the warmth spills down the slope in three clean steps, dithered only where they meet
+  const spill = glow(dx, dy + 24, 36, 3.4 + beat * 0.25, 0.55);
+  p.each((x, y, old) => {
+    if (y < dy + 22) return null;
+    const a = spill(x, y);
+    if (a <= 0.3) return null;
+    const n = Math.floor(a) + (Math.min(1, Math.max(0, (a % 1 - 0.44) / 0.12)) > bayer(x, y) ? 1 : 0);
+    return n ? warmed(old, n) : null;
+  });
 
   // the path climbing to it, between two field walls
   p.poly([[34, 90], [56, 90], [dx + 2, dy + 24], [dx - 4, dy + 24]], (x, y) => flat('bcd', 1.2 + (hash(x >> 1, y, 340) - 0.5) * 1.2));
