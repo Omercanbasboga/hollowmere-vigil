@@ -385,5 +385,5 @@ Under the mere, the bell rings once. # ending:ending_01
 -> END
 
 = plain_dawn
-The sun comes up over the far reeds, the same as it always has. # bg:causeway # portrait:none # ending:ending_01
+The sun comes up over the far reeds, the same as it always has. # bg:causeway-dawn # portrait:none # ending:ending_01
 -> END

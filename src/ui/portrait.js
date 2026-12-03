@@ -77,6 +77,8 @@ function drawSilhouette(ctx, w, h) {
 // Draws one or more layers into a canvas at an integer scale.
 // `size` is the frame size of the first layer, used when nothing loads.
 export function createSprite({ layers, scale = 4, size = { w: 48, h: 48 }, silhouette = true }) {
+  // With reduced motion every sprite holds its first frame and never joins the animation loop.
+  const still = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const canvas = document.createElement('canvas');
   canvas.className = 'sprite';
   const state = { sheets: [], canvas };
@@ -102,7 +104,7 @@ export function createSprite({ layers, scale = 4, size = { w: 48, h: 48 }, silho
       return;
     }
     const lead = state.sheets[0];
-    const frame = frameAt(lead.durations, now);
+    const frame = still ? 0 : frameAt(lead.durations, now);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const s of state.sheets) {
       const f = Math.min(frame, s.meta.frames - 1);
@@ -122,7 +124,7 @@ export function createSprite({ layers, scale = 4, size = { w: 48, h: 48 }, silho
     return state;
   });
   state.draw(performance.now());
-  start(state);
+  if (!still) start(state);
   return state;
 }
 

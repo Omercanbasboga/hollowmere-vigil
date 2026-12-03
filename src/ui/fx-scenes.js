@@ -82,7 +82,7 @@ export const FX_SCENES = {
   },
   causeway: {
     grade: '#0c1219',
-    vignette: 0.35,
+    vignette: 0.33,
     lights: [
       { x: 127, y: 21, r: 8, color: '#ff9a4a', flicker: 0.3 },
       { x: 110, y: 27, r: 6, color: '#ff9a4a', flicker: 0.3 },
@@ -91,9 +91,20 @@ export const FX_SCENES = {
     ],
     particles: { kind: 'mist', n: 8, area: [0, 46, 160, 66], wind: [0.25, 0] },
   },
+  'causeway-dawn': {
+    grade: '#16101a',
+    vignette: 0.25,
+    lights: [
+      { x: 66, y: 45, r: 18, color: '#ffd9a0', flicker: 0 },
+    ],
+    particles: [
+      { kind: 'mist', n: 8, area: [0, 52, 160, 68], wind: [0.2, 0], color: '#d8c2b0' },
+      { kind: 'twinkle', n: 6, points: [[65, 55], [68, 59], [64, 63], [67, 67], [63, 71], [69, 75]], color: '#fff4d0' },
+    ],
+  },
   fen: {
     grade: '#10121c',
-    vignette: 0.3,
+    vignette: 0.25,
     lights: [
       { x: 52, y: 40, r: 15, color: '#dfe6ff', flicker: 0 },
     ],
@@ -119,7 +130,7 @@ export const FX_SCENES = {
   },
   gallery: {
     grade: '#0b1416',
-    vignette: 0.38,
+    vignette: 0.32,
     lights: [
       { x: 80, y: 89, r: 26, color: '#9a6a36', flicker: 0.25 },
       { x: 80, y: 51, r: 7, color: '#7f9a94', flicker: 0 },
@@ -141,7 +152,7 @@ export const FX_SCENES = {
   },
   wardstone: {
     grade: '#0b1418',
-    vignette: 0.36,
+    vignette: 0.33,
     lights: [
       { x: 80, y: 52, r: 16, color: '#7fe0d0', flicker: 0.15 },
       { x: 80, y: 72, r: 30, color: '#2f98a0', flicker: 0 },
@@ -157,7 +168,7 @@ export const FX_SCENES = {
   },
   vault: {
     grade: '#110e18',
-    vignette: 0.38,
+    vignette: 0.33,
     lights: [
       { x: 80, y: 46, r: 16, color: '#b49ae0', flicker: 0.2 },
       { x: 80, y: 67, r: 7, color: '#6a4f8f', flicker: 0 },
@@ -170,7 +181,7 @@ export const FX_SCENES = {
   },
   undercroft: {
     grade: '#10121a',
-    vignette: 0.36,
+    vignette: 0.32,
     lights: [
       { x: 80, y: 6, r: 12, color: '#9aa3b8', flicker: 0 },
       { x: 80, y: 50, r: 20, color: '#7d88a8', flicker: 0 },
@@ -209,7 +220,7 @@ export const FX_SCENES = {
   },
   tunnel: {
     grade: '#0b1214',
-    vignette: 0.36,
+    vignette: 0.3,
     lights: [
       { x: 54, y: 89, r: 26, color: '#a87444', flicker: 0.35 },
       { x: 72, y: 54, r: 5, color: '#ff9a4a', flicker: 0.3 },
@@ -221,7 +232,7 @@ export const FX_SCENES = {
   },
   sluice: {
     grade: '#0b1216',
-    vignette: 0.36,
+    vignette: 0.33,
     lights: [
       { x: 30, y: 89, r: 28, color: '#a87444', flicker: 0.3 },
       { x: 80, y: 72, r: 18, color: '#5f8a8a', flicker: 0 },
@@ -233,7 +244,7 @@ export const FX_SCENES = {
   },
   hill: {
     grade: '#0d0f18',
-    vignette: 0.32,
+    vignette: 0.3,
     lights: [
       { x: 102, y: 44, r: 12, color: '#ff8a3a', flicker: 0.35 },
       { x: 26, y: 35, r: 4, color: '#ffa851', flicker: 0.2 },

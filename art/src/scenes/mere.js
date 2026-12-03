@@ -39,31 +39,58 @@ function cottage(p, x, ground, w, h, { lit = false, seed = 1, roof = 8 } = {}) {
 }
 
 // Dusk over the mere from the shore below the village: the causeway running out across the water
-// to the keep on its rock, one window lit, the village at the near end.
-function causeway(frame) {
+// to the keep on its rock, one window lit, the village at the near end. With `dawn` the same view
+// at sunrise: the sun coming up over the far shore and the lamps out.
+function causeway(frame, { dawn = false } = {}) {
   const p = new Pic('a');
-  sky(p, 0, 50, '{{}}<>~', { bias: (x) => -Math.abs(x - 112) / 120 });
+  const SUN = { x: 66, y: 46 };
+  if (dawn) {
+    sky(p, 0, 50, '{}<>~~|', { bias: (x, y) => 0.6 - Math.hypot(x - SUN.x, (y - SUN.y) * 2) / 70 });
+  } else {
+    sky(p, 0, 50, '{{}}<>~', { bias: (x) => -Math.abs(x - 112) / 120 });
+  }
   p.each((x, y, old) => (noise(x * 0.5, y * 4, 8, 202) > 0.64 ? shift(old, -1) : null), { x: 0, y: 8, w: W, h: 22 });
   // the far shore, a low line of fen
-  p.each((x, y) => (y >= 49 - Math.round(noise(x, 0, 14, 203) * 3) ? '{' : null), { x: 0, y: 45, w: W, h: 6 });
+  const shore = (x) => 49 - Math.round(noise(x, 0, 14, 203) * 3);
+  p.each((x, y) => (y >= shore(x) ? (dawn ? '}' : '{') : null), { x: 0, y: 45, w: W, h: 6 });
+  if (dawn) {
+    // the sun, half up over the far shore, in a ring of its own light
+    const up = (x, y) => y < shore(x);
+    p.ellipse(SUN.x, SUN.y, 12, 9, (x, y) => (up(x, y) && bayer(x, y) < 0.5 ? '|' : null));
+    p.ellipse(SUN.x, SUN.y, 7, 6, (x, y) => (up(x, y) ? '|' : null));
+    p.ellipse(SUN.x, SUN.y, 5, 4, (x, y) => (up(x, y) ? 's' : null));
+  }
 
   // the mere, taking the sky's colour near the horizon
-  water(p, { x: 0, y: 51, w: W, h: 39 }, {
+  water(p, { x: 0, y: 51, w: W, h: 39 }, dawn ? {
+    frame, ramp: 'akl<>', base: 1.4, density: 0.14, seed: 204,
+    lit: (x, y) => Math.max(-0.2, 1.4 - Math.hypot((x - SUN.x) / 50, (y - 51) / 20)),
+    reflect: [{ x: SUN.x, top: 52, bottom: 80, colours: '|~>', width: 3 }],
+  } : {
     frame, ramp: 'akl<', base: 1.2, density: 0.14, seed: 204,
     lit: (x, y) => (y < 58 ? 0.6 - Math.abs(x - 112) / 200 : -0.2),
     reflect: [{ x: 127, top: 52, bottom: 78, colours: 'onmm', width: 1 }, { x: 34, top: 66, bottom: 84, colours: 'nmm', width: 1 }],
   });
 
-  // the lit window's light breaking up on the water: three glints that wander down the streak
-  for (let k = 0; k < 3; k++) {
-    const gy = 55 + ((k * 8 + frame * 3) % 22);
-    const gx = 127 + Math.round(Math.sin(gy * 0.7 + k) * (1 + (gy - 55) / 10));
-    p.set(gx, gy, 'p');
-    p.set(gx + (k % 2 ? -1 : 1), gy, 'o');
+  if (dawn) {
+    // the sun's road breaking up: a different few glints each frame
+    for (let k = 0; k < 5; k++) {
+      const gy = 54 + Math.floor(hash(k, frame, 214) * 22);
+      const gx = SUN.x + Math.round((hash(k, frame + 9, 214) - 0.5) * (6 + (gy - 54) * 0.6));
+      p.hline(gx, gx + 1, gy, '|');
+    }
+  } else {
+    // the lit window's light breaking up on the water: three glints that wander down the streak
+    for (let k = 0; k < 3; k++) {
+      const gy = 55 + ((k * 8 + frame * 3) % 22);
+      const gx = 127 + Math.round(Math.sin(gy * 0.7 + k) * (1 + (gy - 55) / 10));
+      p.set(gx, gy, 'p');
+      p.set(gx + (k % 2 ? -1 : 1), gy, 'o');
+    }
   }
 
   // the keep on its rock
-  keepSilhouette(p, 112, 52, 0.85);
+  keepSilhouette(p, 112, 52, 0.85, { window: !dawn });
   // the causeway: a long low wall of stones running from the near shore to the keep
   for (let x = 0; x < 100; x++) {
     const t = x / 100;
@@ -78,19 +105,20 @@ function causeway(frame) {
   // the village at the near end, on the left
   const ground = 70;
   p.rect(0, ground - 1, 44, 21, 'a');
-  cottage(p, 2, ground, 14, 8, { lit: true, seed: 207 });
+  cottage(p, 2, ground, 14, 8, { lit: !dawn, seed: 207 });
   cottage(p, 22, ground - 2, 12, 7, { seed: 208, roof: 6 });
-  cottage(p, 33, ground + 1, 10, 6, { lit: true, seed: 209, roof: 5 });
-  p.light(glow(34, 72, 12, 1.6), warmed, { x: 20, y: 60, w: 30, h: 24 });
+  cottage(p, 33, ground + 1, 10, 6, { lit: !dawn, seed: 209, roof: 5 });
+  if (!dawn) p.light(glow(34, 72, 12, 1.6), warmed, { x: 20, y: 60, w: 30, h: 24 });
   smoke(p, 8, 52, frame, { rise: 14, lean: 8, ramp: '{}' });
 
-  // mist on the water near the causeway
-  mist(p, { x: 0, y: 54, w: W, h: 16 }, { frame, strength: 0.9, seed: 210, wavelength: 50 });
+  // mist on the water near the causeway, thicker in the morning
+  mist(p, { x: 0, y: 54, w: W, h: 16 }, { frame, strength: dawn ? 1.1 : 0.9, seed: 210, wavelength: 50 });
   // reeds on the near shore
   reeds(p, 44, 159, (x) => 89 - Math.round(noise(x, 0, 10, 211) * 3), { height: 10, seed: 212, ramp: 'a', dark: true, thin: 0.55 });
   reeds(p, 0, 159, 90, { height: 6, seed: 213, ramp: 'a', dark: true, thin: 0.3 });
 
-  vignette(p, 0.6, 112, 40);
+  if (dawn) vignette(p, 0.45, SUN.x, 46);
+  else vignette(p, 0.6, 112, 40);
   return p;
 }
 
@@ -498,6 +526,7 @@ function fen(frame) {
 
 export default [
   { name: 'causeway', paint: causeway, frames: 4, durations: [240, 240, 240, 240] },
+  { name: 'causeway-dawn', paint: (f) => causeway(f, { dawn: true }), frames: 4, durations: [240, 240, 240, 240] },
   { name: 'village', paint: village, frames: 4, durations: [200, 160, 220, 160] },
   { name: 'well', paint: well, frames: 4, durations: [160, 140, 180, 140] },
   { name: 'hut', paint: hut, frames: 4, durations: [110, 100, 120, 100] },

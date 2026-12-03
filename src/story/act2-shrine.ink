@@ -619,7 +619,7 @@ Ilse sits upright on the step with her slate in her lap.
 -> daylight
 
 = daylight
-The sun comes up over the far side of the mere. From the hill you can see the whole causeway, the keep at the top of it and the village at the foot. # bg:causeway
+The sun comes up over the far side of the mere. From the hill you can see the whole causeway, the keep at the top of it and the village at the foot. # bg:causeway-dawn
 {
 - smother_it:
     For the first time in two hundred years there is no smoke going up from the hill behind you. Down on the causeway people have come out of their doors to stare up at it.
