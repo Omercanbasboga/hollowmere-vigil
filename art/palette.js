@@ -44,6 +44,11 @@ const palettes = {
     '|': '#c3c6c2',
     // dry reed and thatch
     '[': '#5e5030', ']': '#94804c',
+    // endings
+    // dawn and dusk sky, plum through rose to pale gold
+    'α': '#4a3550', 'β': '#7d4f63', 'γ': '#b8706a', 'δ': '#e0a07a', 'ε': '#f4d6a4',
+    // open water and morning haze
+    'ζ': '#22384a', 'η': '#3d5d70', 'θ': '#6c8f9c', 'ι': '#b9c9c8',
   },
 };
 
