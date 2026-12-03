@@ -5,8 +5,8 @@ import { HOOD, HOOD_OPENING, blank, cut, edge, fill, outfit, torso } from '../sr
 // Shadow: a deep charcoal hood and jerkin, a wine-dark scarf pulled down off the face and
 // bunched at the throat, and a leather lock-pick roll on a strap across the chest.
 let rows = blank();
-rows = fill(rows, HOOD, ['a', 'b', 'c'], { rim: 'd' });
-rows = fill(rows, torso, ['a', 'b', 'c'], { rim: 'd' });
+rows = fill(rows, HOOD, ['a', 'b', 'c']);
+rows = fill(rows, torso, ['a', 'b', 'c']);
 rows = cut(rows, HOOD_OPENING);
 rows = edge(rows, HOOD_OPENING, 'c', 'a');
 
@@ -20,6 +20,20 @@ rows = overlay(rows, 12, 6, grid(`
   aa....................aa
 `));
 
+// The jerkin's shoulders: the top of each one rounds over into shadow, with a crease
+// running down from the seam on either side.
+rows = overlay(rows, 1, 30, grid(`
+  .......cb..........................bbbbbb....
+  .....cccb.........................bbbbbbbbb..
+  ....ccbbb..........................aaabbbbbbb
+  ...cb................................aab..aab
+  ..cb..................................ab...ab
+  ..b....................................b...ab
+  .cb....................................b....a
+  .b......................................b...a
+  .b......................................b....
+  .b......................................b....
+`));
 // Scarf pulled down to the throat, gathered in folds.
 rows = overlay(rows, 13, 27, grid(`
   ..mx..............wm..
@@ -54,4 +68,4 @@ rows = overlay(rows, 6, 34, grid(`
   .............OPO..........................
 `));
 
-export default outfit('shadow-outfit', rows);
+export default outfit('shadow-outfit', rows, { a: 'd', b: 'd', c: 'd' });

@@ -17,8 +17,8 @@ const face = rowsOf('corran face', 28, [
   ['23', '233', 'POOOOOO', '332', 'OOOOOOP', '2111', '21'],
   ['34', '23433', '222222', '43', '222222', '22111', '21'],
   ['34', '23433', '2', 'aaaa', '4332', 'aaaa', '2', '22111', '21'],
-  ['32', '23433', '2', 'fQPa', '4322', 'eQPa', '2', '22111', '21'],
-  ['32', '23444', '3', 'mOOm', '4322', 'mOOm', '2', '22111', '21'],
+  ['32', '23433', '2', 'rsPa', '4322', 'qsPa', '2', '22111', '21'],
+  ['32', '23444', '3', 'mQPm', '4322', 'mQPm', '2', '22111', '21'],
   ['.2', '234444', '2222', '4421', '2222', '222111', '1.'],
   ['..', '234443333', '3442111', '33222111', '..'],
   ['..', '23444333333', '22111', '33322111', '..'],
@@ -113,7 +113,8 @@ const shoulderBadge = grid(`
 `);
 
 let rest = paint([[18, 33, shirt], [10, 7, face]]);
-rest = shade(rest, [12, 24, 35, 28], { 3: '2' }, { checker: true });
+// A short beard, close-cropped: one flat tone with a darker edge, lighter where the light catches the jaw.
+rest = shade(rest, [12, 24, 35, 28], { 4: 'Q', 3: 'P', 2: 'P', 1: 'O' });
 rest = paint([[0, 0, coat], [6, 28, collar], [6, 37, chestBadge], [38, 33, shoulderBadge], [9, 3, hair]], rest);
 
 export default npc({
@@ -124,4 +125,9 @@ export default npc({
     2333....2222
     aaaa....aaaa
   `)]],
+  half: [[18, 18, grid(`
+    3333....3333
+    aaaa....aaaa
+  `)]],
+  rim: { O: ']', P: ']', Q: ']', E: 's', m: 'W', V: 'W', 2: 'π', 3: 'π' },
 });

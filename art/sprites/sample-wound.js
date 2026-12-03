@@ -1,5 +1,5 @@
 import { grid } from '../frames.js';
-import { idle, WOUNDED_DURATIONS } from '../portrait.js';
+import { idle, IDLE_DURATIONS } from '../portrait.js';
 
 // Hurt and worn out: a bleeding temple, a bruise, a split lip, heavy lids, blood on the cloak.
 const rest = grid(`
@@ -109,6 +109,6 @@ export default {
   name: 'sample-wound',
   size: [48, 48],
   palette: 'hollow',
-  durations: WOUNDED_DURATIONS,
+  durations: IDLE_DURATIONS,
   frames: idle(rest, blink),
 };

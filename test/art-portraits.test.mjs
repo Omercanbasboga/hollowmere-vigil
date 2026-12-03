@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSheet } from '../art/sprite.js';
-import { IDLE_DURATIONS, WOUNDED_DURATIONS } from '../art/portrait.js';
+import { IDLE_DURATIONS } from '../art/portrait.js';
 
 const RACES = ['keepborn', 'fenfolk', 'ashen', 'barrowkin', 'hollowtouched'];
 const CLASSES = ['blade', 'rite', 'shadow', 'speaker', 'mender'];
@@ -20,22 +20,34 @@ test('each race and calling has a 48x48 sheet named the way the game loads it', 
   assert.equal(wound.name, 'wound');
   for (const sprite of [...Object.values(bases), ...Object.values(outfits), wound]) {
     const { meta } = buildSheet(sprite);
-    assert.deepEqual([meta.frameW, meta.frameH, meta.frames], [48, 48, 4], sprite.name);
+    assert.deepEqual([meta.frameW, meta.frameH, meta.frames], [48, 48, 6], sprite.name);
   }
 });
 
+// The game times every layer off the first one, so they all have to agree or a composite tears.
 test('portrait layers share the breathing timing', () => {
-  for (const sprite of [...Object.values(bases), ...Object.values(outfits)]) {
+  for (const sprite of [...Object.values(bases), ...Object.values(outfits), wound]) {
     assert.deepEqual(sprite.durations, IDLE_DURATIONS, sprite.name);
   }
-  assert.deepEqual(wound.durations, WOUNDED_DURATIONS);
+});
+
+test('the breath rises and falls through the loop, and the blink comes after it', () => {
+  for (const sprite of [...Object.values(bases), ...Object.values(outfits)]) {
+    const [rest, up, full, down, shut, half] = sprite.frames;
+    assert.deepEqual(up, down, `${sprite.name} breathes out the way it breathed in`);
+    for (const breath of [up, full]) assert.notDeepEqual(breath, rest, `${sprite.name} breath`);
+    assert.notDeepEqual(full, up, `${sprite.name} full breath`);
+    // The head holds still while the chest moves.
+    assert.deepEqual(full.slice(0, 32), rest.slice(0, 32), `${sprite.name} head moves with the breath`);
+    for (const lids of [shut, half]) assert.deepEqual(lids.slice(24), rest.slice(24), `${sprite.name} blink moves more than the eyes`);
+  }
 });
 
 test('every race and calling composite builds, wounded too', () => {
   for (const r of RACES) {
     for (const c of CLASSES) {
       const { meta } = buildSheet({ name: `${r}-${c}`, layers: [bases[r], outfits[c], wound] });
-      assert.equal(meta.frames, 4);
+      assert.equal(meta.frames, 6);
     }
   }
 });
@@ -46,8 +58,11 @@ test('every race has its eyes on the same pixels, so the wound and outfits line 
     for (const x of [18, 19, 20, 21, 26, 27, 28, 29]) {
       assert.ok(filled(open, x, 19) && filled(open, x, 20), `${r} eye at ${x}`);
     }
-    // The blink frame really closes the eyes.
-    assert.notDeepEqual(bases[r].frames[3].slice(18, 21), open.slice(18, 21), `${r} blink`);
+    // The blink really closes the eyes, and the frame after it has them half open.
+    const [shut, half] = bases[r].frames.slice(4);
+    assert.notDeepEqual(shut.slice(18, 21), open.slice(18, 21), `${r} blink`);
+    assert.notDeepEqual(half.slice(18, 21), open.slice(18, 21), `${r} half open`);
+    assert.notDeepEqual(half.slice(18, 21), shut.slice(18, 21), `${r} half open is not shut`);
   }
 });
 

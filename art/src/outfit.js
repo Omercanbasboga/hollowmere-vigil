@@ -1,5 +1,5 @@
 import { idle, IDLE_DURATIONS } from '../portrait.js';
-import { SIZE, blank } from './player.js';
+import { SIZE, blank, heads, rimLight } from './player.js';
 
 // Shared shapes for outfit layers. Every outfit has to sit over every race base, so the
 // hood opening and the neckline are fixed here: wide enough for the Barrowkin jaw and
@@ -36,8 +36,9 @@ export const NECKLINE = {
 };
 
 // Fills a shape row by row, lit from the left: light, mid and dark bands across each row.
-// ramp is [dark, mid, light]; rim (optional) is drawn on the far right pixel of each row.
-export function fill(rows, shape, ramp, { light = 0.28, shade = 0.7, rim } = {}) {
+// ramp is [dark, mid, light]; back (optional) is drawn on the far right pixel of each row,
+// the edge turned away from the light.
+export function fill(rows, shape, ramp, { light = 0.28, shade = 0.7, back } = {}) {
   const [dark, mid, lit] = ramp;
   return rows.map((row, y) => {
     const s = typeof shape === 'function' ? shape(y) : shape[y];
@@ -47,7 +48,7 @@ export function fill(rows, shape, ramp, { light = 0.28, shade = 0.7, rim } = {})
       if (x < s.from || x > s.to) { out += row[x]; continue; }
       const t = (x - s.from) / Math.max(1, s.to - s.from);
       let ch = t < light ? lit : t < shade ? mid : dark;
-      if (rim && x === s.to) ch = rim;
+      if (back && x === s.to) ch = back;
       out += ch;
     }
     return out;
@@ -76,9 +77,15 @@ export function edge(rows, shape, left, right = left) {
 // The body below the neck: the full width from row 34 down, tapering up to the shoulders.
 export const torso = (y) => SHOULDERS[y] ?? (y > 33 ? span(0, SIZE - 1) : null);
 
-// Puts a single drawn frame through the shared breathing loop.
-export function outfit(name, rest) {
-  return { name, size: [SIZE, SIZE], palette: 'hollow', durations: IDLE_DURATIONS, frames: idle(rest) };
+// The bare head and shirt every outfit is worn over. An outfit edge against the head is not
+// an outer edge, so it gets no rim light.
+const wearer = heads()[0];
+
+// Puts a single drawn frame through the shared breathing loop, with the light from the upper
+// left catching its outer edge. rim maps each cloth colour to its lit edge colour.
+export function outfit(name, rest, rim = {}) {
+  const lit = rimLight(rest, rim, wearer);
+  return { name, size: [SIZE, SIZE], palette: 'hollow', durations: IDLE_DURATIONS, frames: idle(lit) };
 }
 
 export { blank };

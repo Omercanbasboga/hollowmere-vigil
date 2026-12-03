@@ -10,10 +10,10 @@ const face = rowsOf('agathe face', 24, [
   '......334444333222......',
   '....3344444333322221....',
   '...334444433333222211...',
-  '..33424443332333222111..',
-  '..34444433333333222211..',
-  '.2344233333322332222111.',
-  '.234443333333333222211..',
+  '..33444443333333222111..',
+  '..34433333322223222211..',
+  '.2344433333333332222111.',
+  '.234444333332222222211..',
   '2234Drrr3433332rrrD21121',
   '3234322223433322222D1121',
   '3234332aaa4322aaa2221121',
@@ -57,9 +57,9 @@ const hug = Object.fromEntries(Object.entries(FACE_OPENING).map(([y, { from, to 
 }));
 shawl = cut(shawl, hug);
 
-// White wisps of hair under the wool, folds and a fringe where the ends cross on her chest.
+// A band of white hair showing under the wool, folds and a fringe where the ends cross on her chest.
 const folds = grid(`
-  ..........rsr.s..rr.........
+  .........qrssrrrrrrq........
   .........r..........r........
   ............................
   ..k........................k
@@ -92,6 +92,12 @@ const trough = grid(`
 
 let rest = paint([[12, 9, face]]);
 rest = paint([[0, 0, shawl], [10, 13, folds], [11, 34, ends], [0, 39, trough]], rest);
+// Lantern light from the left catches the edge of her cheek inside the shawl.
+rest = rest.map((row, y) => {
+  if (y < 17 || y > 24) return row;
+  const x = row.slice(12).search(/[1-4]/) + 12;
+  return row.slice(0, x) + 'π' + row.slice(x + 1);
+});
 
 export default npc({
   name: 'agathe-calm',
@@ -101,4 +107,5 @@ export default npc({
     332....222
     aaa....aaa
   `)]],
+  rim: { k: 'T', l: 'T', z: 'T' },
 });

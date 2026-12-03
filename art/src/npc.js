@@ -1,5 +1,5 @@
 import { idle, IDLE_DURATIONS } from '../portrait.js';
-import { SIZE, blank, overlay } from './player.js';
+import { SIZE, blank, overlay, rimLight } from './player.js';
 
 // Village portraits. They are drawn straight in palette characters, one layer at a time,
 // and breathe and blink on the same clock as the player so two portraits side by side
@@ -33,13 +33,16 @@ export function paint(patches, base = blank()) {
   return patches.reduce((rows, [x, y, patch]) => overlay(rows, x, y, patch), base);
 }
 
-// The idle loop for a village portrait: rest, breath in, rest, blink.
+// The idle loop for a village portrait: rest, breathing in, full breath, breathing out, eyes
+// shut, lids lifting.
 //   rest:   the drawn frame
 //   blink:  patches drawn over rest for the shut-eyed frame
+//   half:   patches for the half-open frame after it (the blink again if left out)
+//   rim:    palette character -> its lit colour, for edges that face the light (upper left)
 //   still:  rows from here down stay put while the chest rises (something the sitter leans on)
-export function npc({ name, rest, blink = [], still }) {
-  const frames = idle(rest, paint(blink, rest));
-  if (still !== undefined) frames[1] = [...frames[1].slice(0, still), ...rest.slice(still)];
+export function npc({ name, rest, blink = [], half = blink, rim, still }) {
+  const lit = rim ? rimLight(rest, rim) : rest;
+  const frames = idle(lit, paint(blink, lit), paint(half, lit), still);
   return {
     name,
     size: [SIZE, SIZE],

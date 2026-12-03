@@ -46,13 +46,18 @@ test('village portraits are 48x48 sheets named <who>-calm, breathing on the play
     const sprite = npcs[n];
     assert.equal(sprite.name, `${n}-calm`);
     const { meta } = buildSheet(sprite);
-    assert.deepEqual([meta.frameW, meta.frameH, meta.frames], [48, 48, 4], n);
+    assert.deepEqual([meta.frameW, meta.frameH, meta.frames], [48, 48, 6], n);
     assert.deepEqual(sprite.durations, IDLE_DURATIONS, n);
-    // Frame 1 is the breath, frame 3 the blink: both differ from the rest frame.
-    assert.notDeepEqual(sprite.frames[1], sprite.frames[0], `${n} breath`);
-    assert.notDeepEqual(sprite.frames[3], sprite.frames[0], `${n} blink`);
-    // The blink touches the eyes only, so nothing below the face moves with it.
-    assert.deepEqual(sprite.frames[3].slice(24), sprite.frames[0].slice(24), `${n} blink moves more than the eyes`);
+    // Frames 1 to 3 are the breath, 4 and 5 the blink: all differ from the rest frame.
+    const [rest, up, full, down, shut, half] = sprite.frames;
+    assert.notDeepEqual(up, rest, `${n} breath`);
+    assert.notDeepEqual(full, up, `${n} full breath`);
+    assert.deepEqual(down, up, `${n} breath out`);
+    for (const lids of [shut, half]) {
+      assert.notDeepEqual(lids, rest, `${n} blink`);
+      // The blink touches the eyes only, so nothing below the face moves with it.
+      assert.deepEqual(lids.slice(24), rest.slice(24), `${n} blink moves more than the eyes`);
+    }
   }
 });
 

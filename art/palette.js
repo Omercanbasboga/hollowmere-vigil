@@ -54,6 +54,9 @@ const palettes = {
     'κ': '#1d2140', 'λ': '#2d3361', 'μ': '#4a4f8a', 'ν': '#dfeaff',
     // gallery: the dark teal of the hall and the moonlit edge of its stone
     'ξ': '#0e1719', 'ο': '#86ad9f',
+    // batch 4
+    // rim light on skin where the light catches an edge: ruddy keep skin, grey-green fen skin
+    'π': '#f7d8a8', 'ρ': '#cbd49c',
   },
 };
 

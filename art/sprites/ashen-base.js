@@ -34,4 +34,5 @@ export default raceBase({
   map: { 1: 'C', 2: 'D', 3: 'E', 4: 'F', '=': 'C', ',': 'C', ';': 'D', ':': 'q', '@': 'm', '^': 'p', '*': 'o', '%': 'n' },
   behind: [[LONG_HAIR.x, LONG_HAIR.y, LONG_HAIR.rows]],
   over: [[8, 3, hair], [17, 21, soot]],
+  rim: { C: 'r', D: 'r', q: 'r', E: 's', F: 's' },
 });

@@ -14,7 +14,8 @@ export function stamp(rows, x, y, patch) {
   return out;
 }
 
-// Moves everything from row `from` down up by one pixel. The bottom row repeats so the edge stays filled.
-export function lift(rows, from) {
-  return [...rows.slice(0, from - 1), ...rows.slice(from), rows[rows.length - 1]];
+// Moves rows `from` to `to - 1` up by one pixel; row `to - 1` repeats so no gap opens, and the
+// rows from `to` down stay where they are. By default everything below `from` moves.
+export function lift(rows, from, to = rows.length) {
+  return [...rows.slice(0, from - 1), ...rows.slice(from, to), rows[to - 1], ...rows.slice(to)];
 }

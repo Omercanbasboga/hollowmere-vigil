@@ -74,15 +74,21 @@ const face = rowsOf(26, [
 ]);
 
 // Eyes shut: the lid comes down to the lash line. left and right are the eye columns in the face rows.
-export function closeEyes(rows, left = 7, right = 15) {
+// With half set, the lid stops across the middle of the eye, showing the bottom of the iris.
+export function closeEyes(rows, left = 7, right = 15, { half = false } = {}) {
   const put = (row, x, part) => row.slice(0, x) + part + row.slice(x + part.length);
   const out = rows.slice();
   out[11] = put(put(out[11], left, '3333'), right, '3332');
-  out[12] = put(put(out[12], left, '3333'), right, '3322');
-  out[13] = put(put(out[13], left, '2@@@'), right, '@@@2');
+  if (half) {
+    out[12] = put(put(out[12], left, '@@@@'), right, '@@@@');
+  } else {
+    out[12] = put(put(out[12], left, '3333'), right, '3322');
+    out[13] = put(put(out[13], left, '2@@@'), right, '@@@2');
+  }
   return out;
 }
 const faceShut = closeEyes(face);
+const faceHalf = closeEyes(face, 7, 15, { half: true });
 
 // A plain shirt under whatever the outfit is. Outfits cover all of this.
 // The neck carries on from the last face row and narrows into a v at the collar.
@@ -103,11 +109,25 @@ function body(rows, neckRow) {
   return out;
 }
 
-// Builds the two face states (open, shut) on an empty canvas with the shirt underneath.
-export function heads({ faceRows = face, shutRows = faceShut, x = FACE_X } = {}) {
+// Builds the three face states (open, shut, half shut) on an empty canvas with the shirt underneath.
+export function heads({ faceRows = face, shutRows = faceShut, halfRows = faceHalf, x = FACE_X } = {}) {
   const neckRow = overlay(blank(), x, 0, [faceRows[faceRows.length - 1]])[0];
-  return [faceRows, shutRows].map((f) => overlay(body(blank(), neckRow), x, FACE_Y, f));
+  return [faceRows, shutRows, halfRows].map((f) => overlay(body(blank(), neckRow), x, FACE_Y, f));
 }
+
+// Light from the upper left catches the outer edge of a figure: a pixel with open air to its
+// left or above it takes the lighter colour colours[ch]. open is the silhouette that counts
+// as solid, when something else will be drawn underneath.
+export function rimLight(rows, colours, open = rows) {
+  const air = (x, y) => (open[y]?.[x] ?? '.') === '.' && (rows[y]?.[x] ?? '.') === '.';
+  return rows.map((row, y) => [...row].map((ch, x) => {
+    const rim = colours[ch];
+    return rim && (air(x - 1, y) || air(x, y - 1)) ? rim : ch;
+  }).join(''));
+}
+
+// Where the eye takes the light: the top-left pixel of each iris.
+const CATCHLIGHTS = [[19, 19, ['s']], [27, 19, ['s']]];
 
 // Long hair hanging down the back and around the neck, drawn behind the head.
 // , ; : are dark, mid and light hair; each race maps them to its own colours.
@@ -135,25 +155,29 @@ export const LONG_HAIR = { x: 12, y: 14, rows: [
   '....,,............,,....',
 ] };
 
-// Turns a race description into a 4-frame base sprite.
+// Turns a race description into the idle sprite.
 //   map:     stand-in character -> palette character
 //   behind:  [x, y, rows] patches drawn before the head (long hair at the back)
 //   over:    patches drawn after the head (hair, fins, marks)
 //   eyes:    patches drawn on the open-eyed frames only
-//   head:    optional (open, shut) rows from heads() for races with their own build
-export function raceBase({ name, map, behind = [], over = [], eyes = [], head = heads() }) {
-  const [open, closed] = head.map((h, shut) => {
+//   rim:     palette character -> the lighter colour it takes on an edge facing the light
+//   catchlight: false for eyes that should stay dull
+//   head:    optional (open, shut, half shut) rows from heads() for races with their own build
+export function raceBase({ name, map, behind = [], over = [], eyes = [], rim = {}, catchlight = true, head = heads() }) {
+  const [open, shut, half] = head.map((h, i) => {
     let rows = blank();
     for (const [x, y, patch] of behind) rows = overlay(rows, x, y, patch);
     rows = overlay(rows, 0, 0, h);
-    for (const [x, y, patch] of [...over, ...(shut ? [] : eyes)]) rows = overlay(rows, x, y, patch);
-    return recolor(rows, map);
+    for (const [x, y, patch] of [...over, ...(i === 0 ? eyes : [])]) rows = overlay(rows, x, y, patch);
+    rows = rimLight(recolor(rows, map), rim);
+    if (i === 0 && catchlight) for (const [x, y, patch] of CATCHLIGHTS) rows = overlay(rows, x, y, patch);
+    return rows;
   });
   return {
     name,
     size: [SIZE, SIZE],
     palette: 'hollow',
     durations: IDLE_DURATIONS,
-    frames: idle(open, closed),
+    frames: idle(open, shut, half),
   };
 }

@@ -69,20 +69,21 @@ const collar = grid(`
   .........d...........
 `);
 
-// The slate hangs on a string round her neck: a wooden frame, a crossed-out word in chalk.
+// The slate hangs on a string round her neck: a wooden frame catching the light at its corner,
+// two lines of chalk writing, the last word struck through.
 const slate = grid(`
   ..q...............q..
   ...q.............q...
   ....q...........q....
   .....q.........q.....
-  ..QQQQQQQQQQQQQQQQP..
-  ..QaaaaaaaaaaaaaaaP..
+  ..ppQQQQQQQQQQQQQQP..
+  ..paaaaaaaaaaaaaaaP..
   ..QabbbbbbbbbbbbbaP..
-  ..QabfffbfbfbffbbaP..
+  ..QabfbfffbbffbfbaP..
+  ..QabffbfbbfbfbfbaP..
   ..QabbbbbbbbbbbbbaP..
-  ..QabffefffffbbbbaP..
-  ..QabbbbbbbbbbbbbaP..
-  ..QabbbbbbbbbbbbbaP..
+  ..QabfbbfbffbfbbbaP..
+  ..QabffeeeeebfbbbaP..
 `);
 
 let rest = paint([[11, 7, face]]);
@@ -96,4 +97,9 @@ export default npc({
     3333....3222
     2aaa....aaa2
   `)]],
+  half: [[18, 18, grid(`
+    3333....3322
+    aaaa....aaaa
+  `)]],
+  rim: { C: 'r', D: 'r', E: 'r', a: 'd', b: 'd', c: 'd', 2: 'π', 3: 'π' },
 });

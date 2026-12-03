@@ -35,4 +35,5 @@ export default raceBase({
   name: 'keepborn-base',
   map: { '=': 'O', '@': 'a', '^': 'Q', '*': 'P', '%': 'O' },
   over: [[8, 2, hair], [17, 16, weather]],
+  rim: { 1: 'π', 2: 'π', 3: 'π', 4: 'π', O: ']', P: ']', Q: ']' },
 });

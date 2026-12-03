@@ -5,7 +5,7 @@ import { NECKLINE, blank, cut, fill, outfit, torso } from '../src/outfit.js';
 // Mender: an undyed linen coif over the hair, a moss-brown tunic under a linen apron,
 // a herb satchel, and a red thread knotted round the bandaged wrist for the blood oath.
 let rows = blank();
-rows = fill(rows, torso, ['g', 'h', 'i'], { rim: 'g' });
+rows = fill(rows, torso, ['g', 'h', 'i'], { back: 'g' });
 rows = cut(rows, NECKLINE);
 
 // The coif sits back on the crown and stops above the ears, so fins and ears stay clear.
@@ -75,4 +75,4 @@ rows = overlay(rows, 1, 41, grid(`
   ..gggggg...qqq..
 `));
 
-export default outfit('mender-outfit', rows);
+export default outfit('mender-outfit', rows, { g: 'j', h: 'j', i: 'j', q: 's', r: 's', O: ']', P: ']' });

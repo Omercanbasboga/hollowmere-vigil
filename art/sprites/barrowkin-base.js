@@ -39,7 +39,7 @@ const face = [
   return row;
 });
 
-const head = heads({ faceRows: face, shutRows: closeEyes(face, 8, 16), x: 10 });
+const head = heads({ faceRows: face, shutRows: closeEyes(face, 8, 16), halfRows: closeEyes(face, 8, 16, { half: true }), x: 10 });
 
 // Stone grain: faint cracks over the scalp and one down the cheek.
 const grain = grid(`
@@ -59,5 +59,6 @@ export default raceBase({
   name: 'barrowkin-base',
   map: { 1: 'G', 2: 'H', 3: 'I', 4: 'J', '=': 'G', '@': 'a', '^': 'f', '*': 'd', '%': 'c' },
   head,
+  rim: { G: 's', H: 's', I: 's', J: 's' },
   over: [[14, 8, grain], [32, 21, crack]],
 });

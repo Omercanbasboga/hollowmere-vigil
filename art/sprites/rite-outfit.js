@@ -5,7 +5,7 @@ import { NECKLINE, blank, cut, fill, outfit, torso } from '../src/outfit.js';
 // Rite: a ward-keeper's slate robe with the cowl down, a teal stole chalked with ward
 // signs that still give off a little light, and a small ledger hung at the chest.
 let rows = blank();
-rows = fill(rows, torso, ['b', 'c', 'd'], { rim: 't' });
+rows = fill(rows, torso, ['b', 'c', 'd']);
 rows = cut(rows, NECKLINE);
 
 // Cowl lying in folds round the neck and shoulders.
@@ -53,12 +53,12 @@ rows = overlay(rows, 18, 36, grid(`
   q.........
   .q........
   ..q.......
-  ..OPPPPO..
-  ..PQQQPrr.
+  ..OQQPPO..
+  ..Q]QQPrr.
   ..PQpQPsr.
   ..PQQQPsr.
   ..PQQQPrr.
   ..OPPPPO..
 `));
 
-export default outfit('rite-outfit', rows);
+export default outfit('rite-outfit', rows, { b: 'e', c: 'e', d: 'e', a: 'd' });

@@ -156,6 +156,11 @@ test('lift raises the rows below a line by one and keeps the height', async () =
   assert.deepEqual(lift(['a', 'b', 'c', 'd'], 2), ['a', 'c', 'd', 'd']);
 });
 
+test('lift can stop above a row, leaving the rows below it in place', async () => {
+  const { lift } = await import('../art/frames.js');
+  assert.deepEqual(lift(['a', 'b', 'c', 'd', 'e'], 2, 4), ['a', 'c', 'd', 'd', 'e']);
+});
+
 test('a frame that is not a list of strings gets a named error', () => {
   assert.throws(() => buildSheet(base({ frames: ['a...'] })), /dot.*frame 0.*rows/s);
   assert.throws(() => buildSheet(base({ frames: [rows('a...', 4, '..a.', '...a')] })), /dot.*frame 0.*row 1/s);

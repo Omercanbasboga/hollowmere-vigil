@@ -5,7 +5,7 @@ import { NECKLINE, blank, cut, fill, outfit, torso } from '../src/outfit.js';
 // Blade: a quilted gambeson under a mail mantle, a baldric, and a sword worn on the back
 // with the hilt standing up over the right shoulder.
 let rows = blank();
-rows = fill(rows, torso, ['O', 'P', 'Q'], { rim: 'O' });
+rows = fill(rows, torso, ['O', 'P', 'Q'], { back: 'O' });
 rows = cut(rows, NECKLINE);
 
 // The hilt goes on first so the mail mantle covers where it meets the shoulder.
@@ -67,4 +67,4 @@ rows = overlay(rows, 10, 36, grid(`
   OOPO......................
 `));
 
-export default outfit('blade-outfit', rows);
+export default outfit('blade-outfit', rows, { e: 'f', d: 'f', c: 'e', O: ']', P: ']', Q: ']' });

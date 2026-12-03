@@ -53,4 +53,6 @@ export default raceBase({
   behind: [[LONG_HAIR.x, LONG_HAIR.y, LONG_HAIR.rows]],
   over: [[8, 3, hair], [28, 11, mark]],
   eyes: [[18, 19, eyes]],
+  rim: { a: '6', 5: '6', K: 's', L: 's', M: 's', N: 's' },
+  catchlight: false,
 });
