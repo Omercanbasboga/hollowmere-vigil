@@ -108,13 +108,13 @@ export const FX_SCENES = {
   },
   gallery: {
     grade: '#0b1416',
-    vignette: 0.36,
+    vignette: 0.38,
     lights: [
-      { x: 80, y: 42, r: 20, color: '#ffd59a', flicker: 0 },
-      { x: 55, y: 39, r: 8, color: '#ffa851', flicker: 0.45 },
+      { x: 80, y: 89, r: 26, color: '#9a6a36', flicker: 0.25 },
+      { x: 80, y: 51, r: 7, color: '#7f9a94', flicker: 0 },
     ],
     particles: [
-      { kind: 'dust', n: 12, area: [70, 30, 92, 80], wind: [0.05, 0.08], color: '#f2dcb0' },
+      { kind: 'dust', n: 10, area: [40, 50, 120, 88], wind: [0.05, -0.04], color: '#f0d0a0' },
       { kind: 'mist', n: 3, area: [20, 80, 140, 88], wind: [0.15, 0], color: '#8fb0a8' },
     ],
   },
