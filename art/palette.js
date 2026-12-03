@@ -32,6 +32,11 @@ const palettes = {
     K: '#2a2a40', L: '#615a78', M: '#a49bae', N: '#e0d6d9',
     // leather and brown hair
     O: '#2e211d', P: '#5a3f2e', Q: '#8c6440',
+    // endings
+    // dawn and dusk sky, plum through rose to pale gold
+    'α': '#4a3550', 'β': '#7d4f63', 'γ': '#b8706a', 'δ': '#e0a07a', 'ε': '#f4d6a4',
+    // open water and morning haze
+    'ζ': '#22384a', 'η': '#3d5d70', 'θ': '#6c8f9c', 'ι': '#b9c9c8',
   },
 };
 
