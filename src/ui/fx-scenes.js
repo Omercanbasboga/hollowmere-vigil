@@ -1,0 +1,94 @@
+// Per-scene light and air for the banner. Keys are the bg names used in the ink tags;
+// a scene with no entry gets no effects. Coordinates are in banner pixels (160x90).
+//   grade     tint and vignette colour
+//   vignette  edge darkening strength, 0.25 to 0.4
+//   lights    glow discs; flicker 0 (steady) to 1 (guttering)
+//   rays      slanted light shafts; dx/dy is the slant per row
+//   particles one group or a list of groups: dust, embers, drips or mist
+export const FX_SCENES = {
+  gate: {
+    grade: '#0d1018',
+    vignette: 0.32,
+    lights: [
+      { x: 50, y: 36, r: 13, color: '#ffa851', flicker: 0.5 },
+      { x: 110, y: 36, r: 13, color: '#ffa851', flicker: 0.5 },
+    ],
+    particles: [
+      { kind: 'embers', n: 3, area: [48, 30, 53, 34], life: 34 },
+      { kind: 'embers', n: 3, area: [108, 30, 113, 34], life: 34 },
+    ],
+  },
+  shrine: {
+    grade: '#120d14',
+    vignette: 0.35,
+    lights: [
+      { x: 81, y: 46, r: 24, color: '#ff9f45', flicker: 0.45 },
+      { x: 57, y: 55, r: 7, color: '#ff8a3a', flicker: 0.3 },
+      { x: 104, y: 55, r: 7, color: '#ff8a3a', flicker: 0.3 },
+      { x: 39, y: 61, r: 6, color: '#ff8a3a', flicker: 0.2 },
+      { x: 121, y: 61, r: 6, color: '#ff8a3a', flicker: 0.2 },
+    ],
+    particles: { kind: 'embers', n: 10, area: [76, 40, 88, 48], life: 40 },
+  },
+  tower: {
+    grade: '#140f12',
+    vignette: 0.3,
+    lights: [
+      { x: 92, y: 45, r: 20, color: '#ffc46b', flicker: 0.25 },
+      { x: 124, y: 22, r: 9, color: '#9bb6ff', flicker: 0 },
+    ],
+    particles: { kind: 'dust', n: 14, area: [50, 14, 130, 60], wind: [0.15, -0.05], color: '#f0d9a8' },
+  },
+  well: {
+    grade: '#14111c',
+    vignette: 0.3,
+    lights: [
+      { x: 85, y: 28, r: 30, color: '#ffb877', flicker: 0 },
+      { x: 57, y: 38, r: 8, color: '#ffa851', flicker: 0.35 },
+      { x: 22, y: 40, r: 6, color: '#ffa851', flicker: 0.2 },
+      { x: 120, y: 40, r: 6, color: '#ffa851', flicker: 0.2 },
+    ],
+    particles: { kind: 'mist', n: 6, area: [0, 50, 160, 62], wind: [0.4, 0] },
+  },
+  hut: {
+    grade: '#150e0c',
+    vignette: 0.32,
+    lights: [
+      { x: 75, y: 59, r: 22, color: '#ff9d4a', flicker: 0.5 },
+      { x: 130, y: 30, r: 14, color: '#8d9bd6', flicker: 0 },
+    ],
+    particles: [
+      { kind: 'embers', n: 6, area: [68, 50, 82, 56], life: 30 },
+      { kind: 'dust', n: 8, area: [40, 20, 120, 70], wind: [0.1, -0.05], color: '#f0c890' },
+    ],
+  },
+  courtyard: {
+    grade: '#0f0f1a',
+    vignette: 0.33,
+    lights: [
+      { x: 37, y: 56, r: 10, color: '#ffa851', flicker: 0.25 },
+      { x: 104, y: 57, r: 9, color: '#ffa851', flicker: 0.45 },
+      { x: 133, y: 42, r: 6, color: '#ffa851', flicker: 0.15 },
+    ],
+    particles: { kind: 'mist', n: 5, area: [0, 70, 160, 84], wind: [0.3, 0] },
+  },
+  causeway: {
+    grade: '#0c1219',
+    vignette: 0.35,
+    lights: [
+      { x: 127, y: 21, r: 8, color: '#ff9a4a', flicker: 0.3 },
+      { x: 110, y: 27, r: 6, color: '#ff9a4a', flicker: 0.3 },
+      { x: 11, y: 62, r: 6, color: '#ffa851', flicker: 0.2 },
+      { x: 41, y: 64, r: 6, color: '#ffa851', flicker: 0.2 },
+    ],
+    particles: { kind: 'mist', n: 8, area: [0, 46, 160, 66], wind: [0.25, 0] },
+  },
+  fen: {
+    grade: '#10121c',
+    vignette: 0.3,
+    lights: [
+      { x: 52, y: 40, r: 15, color: '#dfe6ff', flicker: 0 },
+    ],
+    particles: { kind: 'mist', n: 8, area: [0, 44, 160, 60], wind: [0.2, 0] },
+  },
+};

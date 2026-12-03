@@ -3,6 +3,7 @@ import { createSprite, layersFor, loadSheet } from './portrait.js';
 import { statsOf, STAT_NAMES } from '../rules/traits.js';
 import { tagValue } from '../engine.js';
 import { reveal } from './reveal.js';
+import { createFx } from './fx.js';
 import { viewFrom } from '../save.js';
 import en, { t } from '../text/en.js';
 
@@ -36,12 +37,16 @@ export function renderScene(root, { game, character, resumed = false, view: save
 
   let bannerSprite = null;
   let bannerName = null;
+  const fx = createFx(banner, { reduceMotion, isAlive: () => banner.isConnected && sceneIsShown() });
 
   function fitBanner() {
-    if (!banner.isConnected) { window.removeEventListener('resize', fitBanner); return; }
+    if (!banner.isConnected) { window.removeEventListener('resize', fitBanner); fx.destroy(); return; }
     if (!bannerSprite) return;
-    const room = banner.clientWidth || BANNER.w;
-    bannerSprite.setScale(Math.min(room, 960) / BANNER.w);
+    // The box shrinks to the picture, so measure the column it sits in (minus the 2px borders).
+    const room = (banner.parentElement?.clientWidth || BANNER.w + 4) - 4;
+    const scale = Math.max(1, Math.min(6, Math.floor(room / BANNER.w)));
+    bannerSprite.setScale(scale);
+    fx.setScale(scale);
   }
   window.addEventListener('resize', fitBanner);
 
@@ -50,8 +55,10 @@ export function renderScene(root, { game, character, resumed = false, view: save
     bannerName = name;
     view.bg = name;
     const sprite = createSprite({ layers: [name], scale: 1, size: BANNER, silhouette: false });
+    bannerSprite?.canvas.remove();
     bannerSprite = sprite;
-    banner.replaceChildren(sprite.canvas);
+    banner.prepend(sprite.canvas);
+    fx.setScene(name);
     sprite.ready.then(() => {
       if (bannerSprite !== sprite) return;
       const found = sprite.sheets.length > 0;
