@@ -1,6 +1,6 @@
 import { h } from './dom.js';
-import { SPEEDS, MUSIC } from '../settings.js';
-import en from '../text/en.js';
+import { SPEEDS, MUSIC, LANGS } from '../settings.js';
+import copy from '../text/index.js';
 
 const cap = (word) => word[0].toUpperCase() + word.slice(1);
 
@@ -19,7 +19,7 @@ function choiceRow(label, options, current, onPick) {
           type: 'button',
           role: 'radio',
           class: 'seg',
-          'data-key': `${label}:${value}`,
+          'data-key': `${options.map((o) => o.value).join()}:${value}`,
           'aria-checked': value === current ? 'true' : 'false',
           onClick: () => onPick(value),
         },
@@ -33,7 +33,7 @@ function choiceRow(label, options, current, onPick) {
 // player confirms; the confirmation happens inside the dialog.
 export function mountSettings({ settings, audio, onForget }) {
   const dialog = h('dialog', { class: 'settings', 'aria-labelledby': 'settings-title' });
-  const opener = h('button', { type: 'button', class: 'settings-open', onClick: open }, en['settings.open']);
+  const opener = h('button', { type: 'button', class: 'settings-open', onClick: open }, copy['settings.open']);
   let asking = false;
   let forgotten = false;
 
@@ -48,6 +48,7 @@ export function mountSettings({ settings, audio, onForget }) {
   function draw() {
     const keep = dialog.querySelector(':focus')?.dataset.key;
     const v = settings.values;
+    opener.textContent = copy['settings.open'];
     const change = (patch) => { settings.update(patch); draw(); };
     const volume = h('input', {
       id: 'setting-volume',
@@ -63,54 +64,60 @@ export function mountSettings({ settings, audio, onForget }) {
     const forget = asking
       ? h(
         'div',
-        { class: 'forget-ask', role: 'alertdialog', 'aria-label': en['settings.forget'] },
-        h('p', {}, en['settings.forgetAsk']),
+        { class: 'forget-ask', role: 'alertdialog', 'aria-label': copy['settings.forget'] },
+        h('p', {}, copy['settings.forgetAsk']),
         h(
           'div',
           { class: 'forget-actions' },
-          h('button', { type: 'button', class: 'btn danger', id: 'forget-yes', onClick: () => { forgotten = true; asking = false; onForget(); draw(); } }, en['settings.forgetConfirm']),
-          h('button', { type: 'button', class: 'btn', id: 'forget-no', onClick: () => { asking = false; draw(); document.getElementById('forget-start')?.focus(); } }, en['settings.forgetCancel']),
+          h('button', { type: 'button', class: 'btn danger', id: 'forget-yes', onClick: () => { forgotten = true; asking = false; onForget(); draw(); } }, copy['settings.forgetConfirm']),
+          h('button', { type: 'button', class: 'btn', id: 'forget-no', onClick: () => { asking = false; draw(); document.getElementById('forget-start')?.focus(); } }, copy['settings.forgetCancel']),
         ),
       )
       : h(
         'div',
         { class: 'forget' },
-        h('button', { type: 'button', class: 'btn danger-quiet', id: 'forget-start', onClick: () => { asking = true; draw(); document.getElementById('forget-no')?.focus(); } }, en['settings.forget']),
-        h('p', { class: 'note', role: 'status' }, forgotten ? en['settings.forgotten'] : en['settings.forgetNote']),
+        h('button', { type: 'button', class: 'btn danger-quiet', id: 'forget-start', onClick: () => { asking = true; draw(); document.getElementById('forget-no')?.focus(); } }, copy['settings.forget']),
+        h('p', { class: 'note', role: 'status' }, forgotten ? copy['settings.forgotten'] : copy['settings.forgetNote']),
       );
 
     dialog.replaceChildren(
       h(
         'div',
         { class: 'settings-body' },
-        h('h2', { id: 'settings-title' }, en['settings.heading']),
+        h('h2', { id: 'settings-title' }, copy['settings.heading']),
         choiceRow(
-          en['settings.sound'],
-          [{ value: true, text: en['settings.soundOn'] }, { value: false, text: en['settings.soundOff'] }],
+          copy['settings.language'],
+          LANGS.map((value) => ({ value, text: copy[`settings.lang${cap(value)}`] })),
+          v.lang,
+          (lang) => change({ lang }),
+        ),
+        choiceRow(
+          copy['settings.sound'],
+          [{ value: true, text: copy['settings.soundOn'] }, { value: false, text: copy['settings.soundOff'] }],
           v.sound,
           (sound) => change({ sound }),
         ),
         h(
           'div',
           { class: 'setting' },
-          h('label', { class: 'setting-label', for: 'setting-volume' }, en['settings.volume']),
+          h('label', { class: 'setting-label', for: 'setting-volume' }, copy['settings.volume']),
           volume,
         ),
         choiceRow(
-          en['settings.music'],
-          MUSIC.map((value) => ({ value, text: en[`settings.music${cap(value)}`] })),
+          copy['settings.music'],
+          MUSIC.map((value) => ({ value, text: copy[`settings.music${cap(value)}`] })),
           v.music,
           (music) => change({ music }),
         ),
         choiceRow(
-          en['settings.speed'],
-          SPEEDS.map((value) => ({ value, text: en[`settings.speed${cap(value)}`] })),
+          copy['settings.speed'],
+          SPEEDS.map((value) => ({ value, text: copy[`settings.speed${cap(value)}`] })),
           v.speed,
           (speed) => change({ speed }),
         ),
-        h('p', { class: 'note' }, en['settings.speedNote']),
+        h('p', { class: 'note' }, copy['settings.speedNote']),
         forget,
-        h('button', { type: 'button', class: 'btn primary', id: 'settings-close', onClick: close }, en['settings.close']),
+        h('button', { type: 'button', class: 'btn primary', id: 'settings-close', onClick: close }, copy['settings.close']),
       ),
     );
     if (keep) [...dialog.querySelectorAll('[data-key]')].find((el) => el.dataset.key === keep)?.focus();

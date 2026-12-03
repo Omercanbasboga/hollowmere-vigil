@@ -5,13 +5,13 @@ import { tagValue } from '../engine.js';
 import { reveal } from './reveal.js';
 import { createFx } from './fx.js';
 import { viewFrom } from '../save.js';
-import en, { t } from '../text/en.js';
+import copy, { t } from '../text/index.js';
 
 const BANNER = { w: 160, h: 90 };
 
 function rollLine(r) {
   return t('scene.rollLine', {
-    stat: en[`stat.${r.stat}`] ?? r.stat,
+    stat: copy[`stat.${r.stat}`] ?? r.stat,
     d20: r.d20,
     bonus: r.bonus,
     total: r.total,
@@ -33,6 +33,9 @@ export function renderScene(root, { game, character, resumed = false, view: save
   const banner = h('div', { class: 'banner', 'aria-hidden': 'true' });
   const log = h('div', { class: 'log', 'aria-live': 'polite' });
   const choiceList = h('ol', { class: 'choice-list' });
+  const heroKind = h('p', { class: 'hero-kind' });
+  const statList = h('dl', { class: 'stat-list compact' });
+  let endingStep = null;
   const portraitFrame = h('div', { class: 'portrait-frame' }, playerSprite.canvas);
 
   let bannerSprite = null;
@@ -117,19 +120,26 @@ export function renderScene(root, { game, character, resumed = false, view: save
     return block;
   }
 
+  // Everything on the rail that is words, so a language switch can redo it.
+  function drawRail() {
+    heroKind.textContent = `${copy[`race.${character.race}`]} ${copy[`class.${character.cls}`]}`;
+    statList.replaceChildren(...STAT_NAMES.flatMap((n) => [h('dt', {}, copy[`stat.${n}`]), h('dd', {}, String(stats[n]))]));
+  }
+
   function addEnding(step) {
+    endingStep = step;
     const id = step.ending;
     const n = String(Number(id.replace(/\D/g, '')) || 0).padStart(2, '0');
     log.append(h(
       'div',
       { class: 'ending-panel' },
-      h('h2', {}, en['ending.heading']),
-      h('p', { class: 'ending-slot' }, en[`ending.${n}.title`] ?? t('ending.slot', { n: Number(n) })),
+      h('h2', {}, copy['ending.heading']),
+      h('p', { class: 'ending-slot' }, copy[`ending.${n}.title`] ?? t('ending.slot', { n: Number(n) })),
       h(
         'div',
         { class: 'ending-actions' },
-        h('button', { type: 'button', class: 'btn primary', onClick: onAgain }, en['ending.again']),
-        h('button', { type: 'button', class: 'btn', onClick: onGallery }, en['ending.gallery']),
+        h('button', { type: 'button', class: 'btn primary', onClick: onAgain }, copy['ending.again']),
+        h('button', { type: 'button', class: 'btn', onClick: onGallery }, copy['ending.gallery']),
       ),
     ));
   }
@@ -196,6 +206,7 @@ export function renderScene(root, { game, character, resumed = false, view: save
   };
   document.addEventListener('keydown', onKey);
 
+  drawRail();
   root.replaceChildren(
     h(
       'section',
@@ -205,8 +216,8 @@ export function renderScene(root, { game, character, resumed = false, view: save
         { class: 'rail' },
         portraitFrame,
         h('p', { class: 'hero-name' }, character.name),
-        h('p', { class: 'hero-kind' }, `${en[`race.${character.race}`]} ${en[`class.${character.cls}`]}`),
-        h('dl', { class: 'stat-list compact' }, STAT_NAMES.flatMap((n) => [h('dt', {}, en[`stat.${n}`]), h('dd', {}, String(stats[n]))])),
+        heroKind,
+        statList,
         otherSlot,
       ),
       h('div', { class: 'main', onClick: skipReveal }, banner, log, choiceList),
@@ -220,9 +231,29 @@ export function renderScene(root, { game, character, resumed = false, view: save
   }
 
   if (resumed) {
-    log.append(h('div', { class: 'block' }, h('p', { class: 'line' }, en['scene.resumed'])));
-    show({ lines: [], tags: [], rolls: [], choices: game.story.currentChoices.map((c) => ({ index: c.index, text: c.text, tags: [] })) });
+    log.append(h('div', { class: 'block' }, h('p', { class: 'line' }, copy['scene.resumed'])));
+    show({ lines: [], tags: [], rolls: [], choices: game.currentChoices() });
   } else {
     show(game.step());
   }
+
+  return {
+    // Moves the run into the other language's story and redraws the words on screen.
+    // The text already in the log stays as it was written.
+    switchLanguage(storyJson) {
+      skipReveal();
+      const how = game.switchStory(storyJson);
+      drawRail();
+      if (endingStep) {
+        log.querySelector('.ending-panel')?.remove();
+        addEnding(endingStep);
+      } else if (how === 'restarted') {
+        show(game.step());
+      } else {
+        const choices = game.currentChoices();
+        showChoices(choices);
+        onStep?.(game, { lines: [], tags: [], rolls: [], choices }, view);
+      }
+    },
+  };
 }

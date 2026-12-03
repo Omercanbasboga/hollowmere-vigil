@@ -1,7 +1,7 @@
 import { h } from './dom.js';
 import { createSprite, layersFor } from './portrait.js';
 import { TRAITS, statsOf, STAT_NAMES } from '../rules/traits.js';
-import en, { t } from '../text/en.js';
+import copy, { t } from '../text/index.js';
 
 const RACES = ['keepborn', 'fenfolk', 'ashen', 'barrowkin', 'hollowtouched'];
 const CLASSES = ['blade', 'rite', 'shadow', 'speaker', 'mender'];
@@ -18,9 +18,9 @@ function traitCard(kind, id, selected, onPick) {
       'data-id': id,
       onClick: () => onPick(id),
     },
-    h('span', { class: 'trait-name' }, en[`${kind}.${id}`]),
-    h('span', { class: 'trait-line strength' }, h('b', {}, t('create.strength')), ' ', en[trait.strength]),
-    h('span', { class: 'trait-line weakness' }, h('b', {}, t('create.weakness')), ' ', en[trait.weakness]),
+    h('span', { class: 'trait-name' }, copy[`${kind}.${id}`]),
+    h('span', { class: 'trait-line strength' }, h('b', {}, t('create.strength')), ' ', copy[trait.strength]),
+    h('span', { class: 'trait-line weakness' }, h('b', {}, t('create.weakness')), ' ', copy[trait.weakness]),
   );
 }
 
@@ -34,7 +34,7 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
     type: 'text',
     maxlength: '24',
     autocomplete: 'off',
-    placeholder: en['create.namePlaceholder'],
+    placeholder: copy['create.namePlaceholder'],
     value: name,
     onInput: (e) => { name = e.target.value; },
     onKeydown: (e) => { if (e.key === 'Enter') begin(); },
@@ -55,7 +55,7 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
     stage.replaceChildren(sprite.canvas);
     const stats = statsOf(pick);
     statList.replaceChildren(...STAT_NAMES.flatMap((n) => [
-      h('dt', {}, en[`stat.${n}`]),
+      h('dt', {}, copy[`stat.${n}`]),
       h('dd', {}, h('span', { class: 'pips', 'aria-label': String(stats[n]) }, '▮'.repeat(stats[n]) || '·'), ' ', String(stats[n])),
     ]));
   }
@@ -76,14 +76,14 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
       h(
         'header',
         { class: 'masthead' },
-        h('h1', {}, en['game.title']),
-        h('p', { class: 'tagline' }, en['game.tagline']),
+        h('h1', {}, copy['game.title']),
+        h('p', { class: 'tagline' }, copy['game.tagline']),
       ),
       onContinue && h(
         'div',
         { class: 'resume' },
-        h('span', {}, en['create.continueNote']),
-        h('button', { type: 'button', class: 'btn', onClick: onContinue }, en['create.continue']),
+        h('span', {}, copy['create.continueNote']),
+        h('button', { type: 'button', class: 'btn', onClick: onContinue }, copy['create.continue']),
       ),
       h(
         'div',
@@ -92,18 +92,18 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
           'aside',
           { class: 'preview' },
           stage,
-          h('label', { for: 'hero-name' }, en['create.name']),
+          h('label', { for: 'hero-name' }, copy['create.name']),
           nameInput,
           statList,
         ),
-        h('div', { class: 'choices-col' }, h('h2', {}, en['create.race']), raceGroup),
-        h('div', { class: 'choices-col' }, h('h2', {}, en['create.class']), classGroup),
+        h('div', { class: 'choices-col' }, h('h2', {}, copy['create.race']), raceGroup),
+        h('div', { class: 'choices-col' }, h('h2', {}, copy['create.class']), classGroup),
       ),
       h(
         'footer',
         { class: 'creation-foot' },
-        h('button', { type: 'button', class: 'btn primary', onClick: begin }, en['create.begin']),
-        onGallery && h('button', { type: 'button', class: 'btn quiet', onClick: onGallery }, en['gallery.heading']),
+        h('button', { type: 'button', class: 'btn primary', onClick: begin }, copy['create.begin']),
+        onGallery && h('button', { type: 'button', class: 'btn quiet', onClick: onGallery }, copy['gallery.heading']),
       ),
     ),
   );

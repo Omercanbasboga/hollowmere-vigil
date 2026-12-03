@@ -8,12 +8,12 @@ import { createSettings } from './settings.js';
 import { createAudio } from './audio.js';
 import { mountSettings } from './ui/settings.js';
 import { h } from './ui/dom.js';
-import en, { t } from './text/en.js';
+import copy, { t, setLanguage } from './text/index.js';
 
 const SAVE_KEY = 'vigil-run-v2';
 const root = document.getElementById('story');
 const memory = createMemory();
-const settings = createSettings();
+const settings = createSettings(undefined, navigator.language);
 const audio = createAudio(settings);
 
 // Storage can be missing or blocked, the game still runs without it.
@@ -31,19 +31,39 @@ function showError(detail) {
   root.replaceChildren(h('p', { class: 'load-error', role: 'alert' }, t('error.story', { detail })));
 }
 
+// One compiled story per language, fetched when first needed.
+const storyFiles = { en: './story.json', tr: './story-tr.json' };
+const stories = {};
+async function loadStory(lang) {
+  if (!stories[lang]) {
+    const res = await fetch(storyFiles[lang]);
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`.trim());
+    stories[lang] = await res.text();
+  }
+  return stories[lang];
+}
+
+function applyLanguageToPage(lang) {
+  setLanguage(lang);
+  document.documentElement.lang = lang;
+}
+
+let lang = settings.values.lang;
+applyLanguageToPage(lang);
 let storyJson;
 try {
-  const res = await fetch('./story.json');
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`.trim());
-  storyJson = await res.text();
+  storyJson = await loadStory(lang);
 } catch (e) {
   showError(e.message);
 }
 
+// What is on screen, so a language switch can redraw it.
+let screen = { redraw: null, switchStory: null };
+
 function play(character, saved, viewOf) {
-  const game = startGame({ storyJson, character, memory });
+  const game = startGame({ storyJson: stories[lang], character, memory });
   if (saved) game.loadState(saved);
-  renderScene(root, {
+  const scene = renderScene(root, {
     game,
     character,
     resumed: Boolean(saved),
@@ -54,13 +74,17 @@ function play(character, saved, viewOf) {
     onAgain: () => { clearSave(); home(); },
     onGallery: () => { clearSave(); gallery(home); },
   });
+  screen = { redraw: null, switchStory: (json) => scene.switchLanguage(json) };
 }
 
 function gallery(back) {
-  renderGallery(root, { memory, onBack: back });
+  const draw = () => renderGallery(root, { memory, onBack: back });
+  draw();
+  screen = { redraw: draw, switchStory: null };
 }
 
 function home(initial) {
+  screen = { redraw: () => home(initial), switchStory: null };
   const saved = readSave();
   let onContinue;
   if (usableSave(saved)) {
@@ -77,21 +101,49 @@ function home(initial) {
   });
 }
 
-if (storyJson) {
+function creditsContent() {
   const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
-  document.body.append(h(
-    'footer',
-    { class: 'credits' },
-    en['credits.sounds'],
-    link('https://opengameart.org/content/8-bit-sound-effects-library', en['credits.sfxTitle']),
-    en['credits.by'],
-    link('https://www.littlerobotsoundfactory.com', en['credits.sfxAuthor']),
-    en['credits.under'],
-    link('https://creativecommons.org/licenses/by/3.0/', en['credits.licence']),
-    en['credits.music'],
-    link('./assets/CREDITS.md', en['credits.all']),
+  return [
+    copy['credits.sounds'],
+    link('https://opengameart.org/content/8-bit-sound-effects-library', copy['credits.sfxTitle']),
+    copy['credits.by'],
+    link('https://www.littlerobotsoundfactory.com', copy['credits.sfxAuthor']),
+    copy['credits.under'],
+    link('https://creativecommons.org/licenses/by/3.0/', copy['credits.licence']),
+    copy['credits.music'],
+    link('./assets/CREDITS.md', copy['credits.all']),
     '.',
-  ));
+  ];
+}
+
+// Called by the settings panel's language buttons; the other screens redraw in place.
+async function changeLanguage(next) {
+  const previous = lang;
+  try {
+    const json = await loadStory(next);
+    lang = next;
+    applyLanguageToPage(next);
+    credits.replaceChildren(...creditsContent());
+    if (screen.switchStory) screen.switchStory(json);
+    else screen.redraw?.();
+  } catch (e) {
+    // The old story is still running, so keep its language.
+    applyLanguageToPage(previous);
+    settings.update({ lang: previous });
+    root.prepend(h('p', { class: 'load-error', role: 'alert' }, t('error.story', { detail: e.message })));
+  }
+}
+
+const credits = h('footer', { class: 'credits' });
+if (storyJson) {
+  credits.replaceChildren(...creditsContent());
+  document.body.append(credits);
+  settings.onChange((v) => {
+    if (v.lang === lang) return;
+    // Words on the settings panel change at once, the story follows when it has loaded.
+    applyLanguageToPage(v.lang);
+    changeLanguage(v.lang);
+  });
   mountSettings({
     settings,
     audio,

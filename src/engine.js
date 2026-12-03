@@ -36,7 +36,7 @@ export function startGame({
   maxLinesPerStep = 2000, reuseStory = null,
 }) {
   // reuseStory lets a caller that plays many runs parse the story once.
-  const story = reuseStory ?? new Story(storyJson);
+  let story = reuseStory ?? new Story(storyJson);
   if (reuseStory) {
     story.ResetState();
     for (const name of [...story._externals.keys()]) story.UnbindExternalFunction(name);
@@ -47,7 +47,17 @@ export function startGame({
   let ended = null;
   let endingErrors = 0;
 
-  const vars = story.variablesState;
+  let vars = story.variablesState;
+  // The state just after the last choice was taken, and the dice it drew since.
+  // Choice text is stored in the saved state, so a language switch replays from here.
+  let checkpoint = null;
+  let replayDraws = null;
+  const draw = () => {
+    if (replayDraws) return replayDraws.shift();
+    const value = rng();
+    checkpoint?.draws.push(value);
+    return value;
+  };
   const readVars = (names) => Object.fromEntries(
     names.filter((n) => story.variablesState.GlobalVariableExistsWithName(n)).map((n) => [n, vars[n]]),
   );
@@ -63,38 +73,42 @@ export function startGame({
     }
   }
 
-  story.onError = (message) => { throw new Error(`Ink: ${message}`); };
+  const bind = (target) => {
+    target.onError = (message) => { throw new Error(`Ink: ${message}`); };
 
-  story.BindExternalFunction('has_tag', (tag) => (
-    hasTag({ ...character, blood_spilled: truthy(vars.blood_spilled) }, String(tag))
-  ), true);
+    target.BindExternalFunction('has_tag', (tag) => (
+      hasTag({ ...character, blood_spilled: truthy(vars.blood_spilled) }, String(tag))
+    ), true);
 
-  story.BindExternalFunction('roll', (stat, dc) => {
-    const bonus = typeof vars[stat] === 'number' ? vars[stat] : 0;
-    lastRoll = { ...rollDice(bonus, dc, rng), dc, stat, bonus };
-    rolls.push(lastRoll);
-    return lastRoll.success ? 1 : 0;
-  }, rollLookaheadSafe);
+    target.BindExternalFunction('roll', (stat, dc) => {
+      const bonus = typeof vars[stat] === 'number' ? vars[stat] : 0;
+      lastRoll = { ...rollDice(bonus, dc, draw), dc, stat, bonus };
+      rolls.push(lastRoll);
+      return lastRoll.success ? 1 : 0;
+    }, rollLookaheadSafe);
 
-  story.BindExternalFunction('remembers', (key) => memory.remembers(String(key)), true);
+    target.BindExternalFunction('remembers', (key) => memory.remembers(String(key)), true);
 
-  story.BindExternalFunction('learn_secret', (key) => {
-    runSecrets.add(String(key));
-  }, false);
+    target.BindExternalFunction('learn_secret', (key) => {
+      runSecrets.add(String(key));
+    }, false);
 
-  story.BindExternalFunction('resolve_ending', () => {
-    const names = [...new Set([...ENDING_VARS, ...Object.keys(vars)])];
-    try {
-      return resolveEnding(readVars(names));
-    } catch (e) {
-      // A broken rule must not strand the player; the fuzz test fails on this counter.
-      endingErrors += 1;
-      console.error(e);
-      return 'ending_01';
-    }
-  }, false);
+    target.BindExternalFunction('resolve_ending', () => {
+      const names = [...new Set([...ENDING_VARS, ...Object.keys(vars)])];
+      try {
+        return resolveEnding(readVars(names));
+      } catch (e) {
+        // A broken rule must not strand the player; the fuzz test fails on this counter.
+        endingErrors += 1;
+        console.error(e);
+        return 'ending_01';
+      }
+    }, false);
+  };
+  bind(story);
 
   seedVariables();
+  checkpoint = { state: story.state.ToJson(), draws: [] };
 
   function fates() {
     const out = {};
@@ -104,8 +118,28 @@ export function startGame({
     return out;
   }
 
+  // Choice text is baked into a saved state, so play the last step again to get it
+  // in this story's language. The same dice are fed back so nothing changes.
+  function refreshChoices(target, savedJson, expected) {
+    if (!checkpoint) return;
+    const keepRoll = lastRoll;
+    const keepRolls = rolls;
+    try {
+      target.state.LoadJson(checkpoint.state);
+      replayDraws = [...checkpoint.draws];
+      while (target.canContinue) target.Continue();
+      if (target.currentChoices.length !== expected) throw new Error('choices differ after replay');
+    } catch {
+      target.state.LoadJson(savedJson);
+    } finally {
+      replayDraws = null;
+      lastRoll = keepRoll;
+      rolls = keepRolls;
+    }
+  }
+
   const game = {
-    story,
+    get story() { return story; },
     character,
 
     get lastRoll() { return lastRoll; },
@@ -150,11 +184,18 @@ export function startGame({
 
     choose(index) {
       story.ChooseChoiceIndex(index);
+      checkpoint = { state: story.state.ToJson(), draws: [] };
+    },
+
+    // The choices the story is waiting on, as step() reports them.
+    currentChoices() {
+      return story.currentChoices.map((c) => ({ index: c.index, text: c.text, tags: c.tags ?? [] }));
     },
 
     saveState() {
       return JSON.stringify({
         story: story.state.ToJson(),
+        checkpoint,
         character,
         secrets: [...runSecrets],
       });
@@ -163,9 +204,38 @@ export function startGame({
     loadState(text) {
       const data = JSON.parse(text);
       story.state.LoadJson(data.story);
+      checkpoint = data.checkpoint ?? null;
+      refreshChoices(story, data.story, story.currentChoices.length);
       runSecrets.clear();
       for (const s of data.secrets ?? []) runSecrets.add(s);
       ended = null;
+    },
+
+    // Moves the run into another compilation of the story (the other language).
+    // Returns 'kept' when the state carried over, 'restarted' when the current
+    // knot had to be started again; then step() plays it to the next choices.
+    switchStory(otherJson) {
+      const current = story.state.ToJson();
+      const expected = story.currentChoices.length;
+      const next = new Story(otherJson);
+      const previous = { story, vars };
+      story = next;
+      vars = next.variablesState;
+      bind(next);
+      try {
+        next.state.LoadJson(current);
+        refreshChoices(next, current, expected);
+        return 'kept';
+      } catch {
+        const knot = previous.story.currentChoices[0]?.sourcePath?.split('.')[0];
+        next.ResetState();
+        for (const name of Object.keys(previous.vars)) {
+          if (next.variablesState.GlobalVariableExistsWithName(name)) next.variablesState[name] = previous.vars[name];
+        }
+        if (knot) next.ChoosePathString(knot);
+        checkpoint = { state: next.state.ToJson(), draws: [] };
+        return 'restarted';
+      }
     },
   };
   return game;

@@ -1,7 +1,7 @@
 import { h } from './dom.js';
 import { createSprite } from './portrait.js';
 import { ENDING_RULES } from '../rules/endings.js';
-import en, { t } from '../text/en.js';
+import copy, { t } from '../text/index.js';
 
 const ART_SIZE = { w: 160, h: 90 };
 // These two need earlier vigils to be reachable at all.
@@ -17,15 +17,15 @@ export function galleryCards(memory) {
       n,
       found,
       hidden: HIDDEN.has(id),
-      title: en[`ending.${n}.title`],
-      hint: en[`ending.${n}.hint`],
+      title: copy[`ending.${n}.title`],
+      hint: copy[`ending.${n}.hint`],
     };
   });
 }
 
 export function runsLine(runs) {
-  if (runs <= 0) return en['gallery.runs.none'];
-  return runs === 1 ? en['gallery.runs.one'] : t('gallery.runs.many', { runs });
+  if (runs <= 0) return copy['gallery.runs.none'];
+  return runs === 1 ? copy['gallery.runs.one'] : t('gallery.runs.many', { runs });
 }
 
 function foundCard(card) {
@@ -38,7 +38,7 @@ function foundCard(card) {
     // No sheet yet: keep the frame, say so quietly.
     if (sprite.sheets.length) return;
     art.classList.add('missing');
-    art.replaceChildren(h('span', {}, en['gallery.artMissing']));
+    art.replaceChildren(h('span', {}, copy['gallery.artMissing']));
   });
   return h(
     'li',
@@ -56,16 +56,16 @@ function lockedCard(card) {
     { class: 'card locked', 'aria-label': t('gallery.lockedLabel', { n: Number(card.n), hint: card.hint }) },
     h('div', { class: 'ending-art silhouette', 'aria-hidden': 'true' }, h('span', { class: 'shape' })),
     h('p', { class: 'card-no' }, t('ending.slot', { n: Number(card.n) })),
-    h('h2', { class: 'card-title' }, en['gallery.locked']),
+    h('h2', { class: 'card-title' }, copy['gallery.locked']),
     h('p', { class: 'card-hint' }, card.hint),
-    card.hidden && h('p', { class: 'card-note' }, en['gallery.hiddenNote']),
+    card.hidden && h('p', { class: 'card-note' }, copy['gallery.hiddenNote']),
   );
 }
 
 export function renderGallery(root, { memory, onBack }) {
   const cards = galleryCards(memory);
   const found = cards.filter((c) => c.found).length;
-  const back = h('button', { type: 'button', class: 'btn', onClick: onBack }, en['gallery.back']);
+  const back = h('button', { type: 'button', class: 'btn', onClick: onBack }, copy['gallery.back']);
   root.replaceChildren(
     h(
       'section',
@@ -73,7 +73,7 @@ export function renderGallery(root, { memory, onBack }) {
       h(
         'header',
         { class: 'gallery-head' },
-        h('div', {}, h('h1', {}, en['gallery.heading']), h('p', { class: 'tagline' }, t('gallery.found', { found, total: cards.length }), ' · ', runsLine(memory.runs))),
+        h('div', {}, h('h1', {}, copy['gallery.heading']), h('p', { class: 'tagline' }, t('gallery.found', { found, total: cards.length }), ' · ', runsLine(memory.runs))),
         back,
       ),
       h('ul', { class: 'cards' }, cards.map((c) => (c.found ? foundCard(c) : lockedCard(c)))),

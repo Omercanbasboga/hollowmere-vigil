@@ -61,6 +61,9 @@ const en = {
   'settings.open': 'Settings',
   'settings.heading': 'Settings',
   'settings.close': 'Close',
+  'settings.language': 'Language',
+  'settings.langEn': 'English',
+  'settings.langTr': 'Türkçe',
   'settings.sound': 'Sound',
   'settings.soundOn': 'On',
   'settings.soundOff': 'Off',
@@ -123,10 +126,3 @@ const en = {
 };
 
 export default en;
-
-// Looks up a line and fills {placeholders}.
-export function t(key, values = {}) {
-  const line = en[key];
-  if (line === undefined) throw new Error(`Missing text: ${key}`);
-  return line.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ''));
-}
