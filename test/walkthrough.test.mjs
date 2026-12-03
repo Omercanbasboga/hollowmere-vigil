@@ -19,7 +19,11 @@ const REPEATABLE_LINES = new Map([
 
 const RUNS = Number.parseInt(process.env.FUZZ_RUNS ?? '', 10) || 40;
 
+// The Turkish story is walked too, with fewer runs, so a broken translation cannot ship.
+const TR_RUNS = Number.parseInt(process.env.FUZZ_RUNS_TR ?? '', 10) || 5;
+
 const { json: storyJson, problems: compileProblems } = compileInk();
+const { json: trStoryJson, problems: trCompileProblems } = compileInk('tr');
 
 function report(problems) {
   const shown = problems.slice(0, 8).join('\n');
@@ -28,6 +32,7 @@ function report(problems) {
 
 test('story compiles', () => {
   assert.deepEqual(compileProblems, []);
+  assert.deepEqual(trCompileProblems, []);
 });
 
 const reached = new Set();
@@ -39,6 +44,16 @@ for (const [label, memoryKind, expectDejavu] of [
   test(`${RACES.length * CLASSES.length} combos x ${RUNS} runs, ${label}`, async () => {
     const { problems, endings } = await walkAllParallel({ storyJson, memoryKind, runs: RUNS, expectDejavu, repeatable: REPEATABLE_LINES });
     for (const e of endings) reached.add(e);
+    assert.equal(problems.length, 0, report(problems));
+  });
+}
+
+for (const [label, memoryKind, expectDejavu] of [
+  ['empty memory', 'emptyMemory', false],
+  ['veteran memory', 'veteranMemory', true],
+]) {
+  test(`Turkish story: ${RACES.length * CLASSES.length} combos x ${TR_RUNS} runs, ${label}`, async () => {
+    const { problems } = await walkAllParallel({ storyJson: trStoryJson, memoryKind, runs: TR_RUNS, expectDejavu, repeatable: REPEATABLE_LINES });
     assert.equal(problems.length, 0, report(problems));
   });
 }

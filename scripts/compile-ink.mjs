@@ -9,11 +9,12 @@ const require = createRequire(import.meta.url);
 const { PosixFileHandler } = require('inkjs/compiler/FileHandler/PosixFileHandler');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const storyDir = resolve(root, 'src/story') + '/';
-const outFile = resolve(root, 'dist/story.json');
+const storyRoot = resolve(root, 'src/story');
+export const LANGS = { en: { dir: storyRoot, out: 'dist/story.json' }, tr: { dir: resolve(storyRoot, 'tr'), out: 'dist/story-tr.json' } };
 
-// Compiles src/story/main.ink. Warnings count as problems.
-export function compileInk() {
+// Compiles main.ink of one language. Warnings count as problems.
+export function compileInk(lang = 'en') {
+  const storyDir = LANGS[lang].dir + '/';
   const source = readFileSync(storyDir + 'main.ink', 'utf8').replace(/^\uFEFF/, '');
   const problems = [];
   const options = new CompilerOptions(
@@ -33,12 +34,17 @@ export function compileInk() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { json, problems } = compileInk();
-  if (problems.length || !json) {
-    console.error(problems.join('\n'));
-    process.exit(1);
+  let failed = false;
+  for (const [lang, { out }] of Object.entries(LANGS)) {
+    const { json, problems } = compileInk(lang);
+    if (problems.length || !json) {
+      console.error(`${lang}:\n${problems.join('\n')}`);
+      failed = true;
+      continue;
+    }
+    mkdirSync(dirname(resolve(root, out)), { recursive: true });
+    writeFileSync(resolve(root, out), json);
+    console.log(`${out} written`);
   }
-  mkdirSync(dirname(outFile), { recursive: true });
-  writeFileSync(outFile, json);
-  console.log('dist/story.json written');
+  if (failed) process.exit(1);
 }
