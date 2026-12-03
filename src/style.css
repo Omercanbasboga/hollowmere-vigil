@@ -145,7 +145,7 @@ canvas.sprite { display: block; image-rendering: pixelated; }
 
 .main { max-width: 760px; min-width: 0; }
 .banner {
-  position: relative; width: fit-content; max-width: 100%; margin-inline: auto;
+  position: relative; width: fit-content; max-width: 100%;
   display: grid; place-items: center;
   background: var(--stone-0);
   border: 2px solid var(--stone-3);
@@ -197,7 +197,9 @@ canvas.sprite { display: block; image-rendering: pixelated; }
 .ending-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Gallery */
-.gallery { padding: 28px 0 40px; }
+/* The settings button stays pinned top right, so keep the cards clear of it while they scroll
+   under: about 116px from the window edge, less whatever margin the page already has. */
+.gallery { padding: 28px max(0px, calc(116px - var(--gutter) - max(0px, (100vw - 1240px) / 2))) 40px 0; }
 .gallery-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; }
 .gallery h1 { font-size: clamp(2rem, 5vw, 3rem); }
 .cards { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 18px; }
@@ -225,7 +227,7 @@ canvas.sprite { display: block; image-rendering: pixelated; }
 
 /* Settings */
 .settings-open {
-  position: absolute; top: 12px; right: 12px; z-index: 5;
+  position: fixed; top: 12px; right: 12px; z-index: 5;
   font: 600 14px/1 var(--serif); color: var(--mist);
   background: var(--stone-0); border: 2px solid var(--stone-3);
   padding: 12px 16px; min-height: 44px; cursor: pointer;
@@ -291,6 +293,7 @@ dialog.settings::backdrop { background: rgba(6, 8, 12, 0.78); }
   .btn { width: 100%; }
   .seg { min-width: 0; }
   .gallery-head .btn { width: 100%; }
+  .gallery { padding-right: 0; }
   .ending-actions .btn { width: 100%; }
 }
 
