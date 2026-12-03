@@ -1,6 +1,6 @@
 import {
   Pic, W, H, RAMP, hash, noise, flat, glow, masonry, rock, planks, water, flame, motes, mist,
-  vignette, warmed, shift, sky, smoke, reeds, arch, shaft,
+  vignette, warmed, shift, sky, smoke, reeds, arch, shaft, bayer,
 } from '../scene-kit.js';
 
 // The keep on its rise, as seen from the mere or the village: a squat keep, a bell tower and a
@@ -54,6 +54,14 @@ function causeway(frame) {
     reflect: [{ x: 127, top: 52, bottom: 78, colours: 'onmm', width: 1 }, { x: 34, top: 66, bottom: 84, colours: 'nmm', width: 1 }],
   });
 
+  // the lit window's light breaking up on the water: three glints that wander down the streak
+  for (let k = 0; k < 3; k++) {
+    const gy = 55 + ((k * 8 + frame * 3) % 22);
+    const gx = 127 + Math.round(Math.sin(gy * 0.7 + k) * (1 + (gy - 55) / 10));
+    p.set(gx, gy, 'p');
+    p.set(gx + (k % 2 ? -1 : 1), gy, 'o');
+  }
+
   // the keep on its rock
   keepSilhouette(p, 112, 52, 0.85);
   // the causeway: a long low wall of stones running from the near shore to the keep
@@ -101,7 +109,8 @@ function village(frame) {
   cottage(p, 34, 56, 20, 14, { seed: 223, roof: 10 });
   cottage(p, 94, 60, 22, 16, { lit: true, seed: 224, roof: 11 });
   cottage(p, 124, 60, 30, 14, { seed: 225, roof: 9 });
-  smoke(p, 16, 32, frame, { rise: 16, lean: 9, ramp: '{}' });
+  smoke(p, 16, 32, frame, { rise: 16, lean: 9, ramp: '}<' });
+  smoke(p, 104, 38, (frame + 2) % 4, { rise: 14, lean: -8, ramp: '}<', seed: 19 });
 
   // the street, cobbled and wet
   p.each((x, y) => {
@@ -141,6 +150,14 @@ function village(frame) {
   p.rect(68, 52, 4, 4, 'a');
   p.rect(69, 53, 2, 2, frame % 2 ? 'p' : 'o');
   p.set(69, 53, frame === 2 ? 's' : 'p');
+
+  // a puddle in the street holding the sky and the lantern
+  p.ellipse(68, 80, 11, 2.4, (x, y) => (y < 79 ? '{' : 'a'));
+  for (let y = 79; y <= 82; y++) {
+    if ((y + frame) % 3 === 0) continue;
+    const off = Math.round(Math.sin(y * 2.1 + frame * 1.6));
+    p.hline(69 + off, 71 + off - (y > 80 ? 1 : 0), y, y < 81 ? 'o' : 'n');
+  }
 
   // a shutter coming down, a handcart left in the street
   p.rect(132, 52, 10, 8, 'P');
@@ -191,20 +208,42 @@ function well(frame) {
   p.vline(cx - 17, 30, 61, 'Q');
   p.rect(cx - 19, 28, 39, 3, 'P');
   p.hline(cx - 19, cx + 19, 28, 'Q');
-  p.rect(cx - 6, 34, 13, 4, 'O');
-  p.hline(cx - 6, cx + 6, 34, 'P');
-  p.vline(cx, 38, 47, 'q');
-  p.rect(cx - 3, 47, 7, 5, 'P');
-  p.hline(cx - 3, cx + 3, 47, 'Q');
-  p.hline(cx - 3, cx + 3, 49, 'a');
+  // the windlass drum, rope wound round it in slanting turns, a crank on the right
+  p.rect(cx - 7, 33, 15, 6, (x, y) => {
+    if (y === 33 || y === 38) return 'O';
+    const turn = (x * 2 + y) % 4;
+    return turn === 0 ? 'P' : y === 34 ? 'r' : y < 37 ? 'q' : 'P';
+  });
+  p.vline(cx - 8, 33, 38, 'Q');
+  p.vline(cx + 8, 33, 38, 'O');
+  p.hline(cx + 9, cx + 11, 35, 'b');
+  p.vline(cx + 11, 36, 40, 'c');
+  p.set(cx + 11, 40, 'd');
+  // the rope down to the bucket
+  p.vline(cx, 39, 46, 'q');
+  p.set(cx, 41, 'r');
+  // the bucket: staves, two iron hoops, lit from the lantern side
+  p.rect(cx - 3, 47, 7, 6, (x) => (x === cx - 3 ? 'Q' : x === cx + 3 ? 'O' : 'P'));
+  p.hline(cx - 3, cx + 3, 47, 'r');
+  for (const y of [49, 51]) p.hline(cx - 3, cx + 3, y, 'c');
+  p.set(cx - 3, 49, 'e');
+  p.set(cx - 3, 51, 'd');
+  p.line(cx - 3, 47, cx, 44, 'b');
+  p.line(cx + 3, 47, cx, 44, 'b');
+  // the right-hand post's inner edge takes the lantern too
+  p.vline(cx + 15, 30, 61, 'P');
 
   // the lantern on the post and its light
   p.light(glow(cx - 22, 40, 44, 2.8, 0.9), warmed);
-  p.rect(cx - 24, 36, 4, 5, 'a');
-  p.rect(cx - 23, 37, 2, 3, 'o');
-  p.set(cx - 23, 37, frame % 2 ? 's' : 'p');
-  p.set(cx - 22, 38, 'oopo'[frame]);
-  p.set(cx - 23, 39, 'onoo'[frame]);
+  const lx = cx - 24 + (frame === 1 ? 1 : frame === 3 ? -1 : 0);
+  p.hline(cx - 22, cx - 18, 33, 'a');
+  p.set(lx + 2, 34, 'a');
+  p.set(lx + 2, 35, 'b');
+  p.rect(lx, 36, 4, 5, 'a');
+  p.rect(lx + 1, 37, 2, 3, 'o');
+  p.set(lx + 1, 37, frame % 2 ? 's' : 'p');
+  p.set(lx + 2, 38, 'oopo'[frame]);
+  p.set(lx + 1, 39, 'onoo'[frame]);
 
   // the crowd, heads and shoulders along the bottom edge
   for (let k = 0; k < 9; k++) {
@@ -224,8 +263,13 @@ function well(frame) {
 // open on the reeds and the dusk.
 function hut(frame) {
   const p = new Pic('a');
-  // daub walls on a timber frame
-  p.each((x, y) => flat('aB1', 1.1 + (noise(x, y, 4, 241) - 0.5) * 0.5), { x: 0, y: 0, w: W, h: 70 });
+  // daub walls on a timber frame, smooth but for a few short cracks in the daub
+  p.each(() => 'B', { x: 0, y: 0, w: W, h: 70 });
+  for (let k = 0; k < 26; k++) {
+    const x = Math.floor(hash(k, 1, 241) * W);
+    const y = 14 + Math.floor(hash(k, 2, 241) * 54);
+    p.hline(x, x + 2 + Math.floor(hash(k, 3, 241) * 3), y, 'a');
+  }
   for (const x of [0, 50, 108, 156]) p.rect(x, 0, 4, 70, (xx) => (xx === x ? 'P' : 'O'));
   p.rect(0, 10, W, 3, 'O');
   p.hline(0, W - 1, 10, 'P');
@@ -242,16 +286,20 @@ function hut(frame) {
   p.rect(door.x - 3, door.y - 3, door.w + 6, 3, 'P');
   p.hline(door.x - 3, door.x + door.w + 2, door.y - 3, 'Q');
 
-  // a net hung on the wall to mend, sagging in loops
+  // a net hung on the wall to mend: a coarse mesh sagging from its pegs, floats along the foot
   for (let x = 6; x < 46; x++) {
-    for (let y = 16; y < 50; y++) {
-      const sag = Math.sin(((x - 6) / 40) * Math.PI) * 6;
+    const sag = Math.sin(((x - 6) / 39) * Math.PI) * 6;
+    for (let y = 17; y < 48; y++) {
       const yy = y - sag;
-      if (yy < 16) continue;
-      if ((x + Math.floor(yy)) % 5 === 0 || (x - Math.floor(yy) + 100) % 5 === 0) p.set(x, y, yy < 22 ? 'Q' : 'P');
+      if (yy < 17 || yy > 42) continue;
+      const a = (x + Math.floor(yy)) % 7;
+      const b = (x - Math.floor(yy) + 140) % 7;
+      if (a === 0 || b === 0) p.set(x, y, a === 0 && b === 0 ? 'Q' : 'P');
     }
+    if (x % 6 === 2) p.rect(x, Math.round(43 + sag), 2, 2, (xx, yy) => (yy === Math.round(43 + sag) ? 'Q' : 'P'));
   }
   p.hline(6, 45, 16, 'P');
+  for (const x of [6, 25, 45]) p.set(x, 16, 'Q');
 
   // the hearth: a stone kerb, the peat fire, a pot on a chain
   const fx = 76;
@@ -262,7 +310,14 @@ function hut(frame) {
   p.hline(fx - 6, fx + 6, 41, 'd');
 
   // firelight over everything, then the fire itself
-  p.light(glow(fx, 60, 84, 2.3, 0.75), warmed);
+  // firelight in clean bands, dithered only along a narrow seam between them
+  const fire = glow(fx, 60, 84, 2.3, 0.75);
+  p.each((x, y, old) => {
+    const a = fire(x, y);
+    if (a <= 0) return null;
+    const n = Math.floor(a) + (Math.min(1, Math.max(0, (a % 1 - 0.44) / 0.12)) > bayer(x, y) ? 1 : 0);
+    return n ? warmed(old, n) : null;
+  });
   flame(p, fx - 4, 63, 12, frame, { wide: 1 });
   flame(p, fx + 3, 63, 9, (frame + 2) % 4, { wide: 0.9 });
   motes(p, fx, 52, { count: 4, spread: 10, rise: 12, frame, seed: 246 });
@@ -417,6 +472,12 @@ function fen(frame) {
     reflect: [{ x: 51, top: 47, bottom: 72, colours: '|~>', width: 3 }],
   });
   mist(p, { x: 0, y: 44, w: W, h: 14 }, { frame, strength: 1, seed: 263, wavelength: 60 });
+  // bright glints on the sun's road, a different few each frame
+  for (let k = 0; k < 5; k++) {
+    const gy = 50 + Math.floor(hash(k, frame, 268) * 20);
+    const gx = 51 + Math.round((hash(k, frame + 9, 268) - 0.5) * (6 + (gy - 50) * 0.6));
+    p.hline(gx, gx + 1, gy, '|');
+  }
 
   // the landing stage
   p.poly([[84, 66], [100, 66], [126, 90], [92, 90]], (x, y) => {

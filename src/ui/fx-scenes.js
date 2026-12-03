@@ -45,12 +45,15 @@ export const FX_SCENES = {
     grade: '#14111c',
     vignette: 0.3,
     lights: [
-      { x: 85, y: 28, r: 30, color: '#ffb877', flicker: 0 },
+      { x: 50, y: 32, r: 26, color: '#b8805a', flicker: 0 },
       { x: 57, y: 38, r: 8, color: '#ffa851', flicker: 0.35 },
       { x: 22, y: 40, r: 6, color: '#ffa851', flicker: 0.2 },
       { x: 120, y: 40, r: 6, color: '#ffa851', flicker: 0.2 },
     ],
-    particles: { kind: 'mist', n: 6, area: [0, 50, 160, 62], wind: [0.4, 0] },
+    particles: [
+      { kind: 'mist', n: 6, area: [0, 50, 160, 62], wind: [0.4, 0] },
+      { kind: 'mist', n: 6, area: [0, 8, 160, 30], wind: [0.2, 0], color: '#b08e7e' },
+    ],
   },
   hut: {
     grade: '#150e0c',
@@ -62,6 +65,9 @@ export const FX_SCENES = {
     particles: [
       { kind: 'embers', n: 6, area: [68, 50, 82, 56], life: 30 },
       { kind: 'dust', n: 8, area: [40, 20, 120, 70], wind: [0.1, -0.05], color: '#f0c890' },
+    ],
+    rays: [
+      { x: 114, y: 62, dx: -3, dy: 1, w: 7, len: 26, color: '#b08e7e', alpha: 0.1 },
     ],
   },
   courtyard: {
@@ -91,7 +97,10 @@ export const FX_SCENES = {
     lights: [
       { x: 52, y: 40, r: 15, color: '#dfe6ff', flicker: 0 },
     ],
-    particles: { kind: 'mist', n: 8, area: [0, 44, 160, 60], wind: [0.2, 0] },
+    particles: [
+      { kind: 'mist', n: 8, area: [0, 44, 160, 60], wind: [0.2, 0] },
+      { kind: 'twinkle', n: 7, points: [[50, 49], [54, 52], [48, 55], [53, 58], [57, 61], [46, 64], [52, 67]], color: '#fff4d0' },
+    ],
   },
   chapel: {
     grade: '#151530',
@@ -185,5 +194,17 @@ export const FX_SCENES = {
       { x: 97, y: 47, dx: -3, dy: 4, w: 3, len: 39, color: '#c8d4ff', alpha: 0.12 },
     ],
     particles: { kind: 'dust', n: 12, area: [34, 48, 100, 86], wind: [-0.06, 0.04], color: '#d0d8f0' },
+  },
+  village: {
+    grade: '#0f0e18',
+    vignette: 0.33,
+    lights: [
+      { x: 70, y: 54, r: 14, color: '#ffb35a', flicker: 0.4 },
+      { x: 19, y: 44, r: 6, color: '#ffa851', flicker: 0.2 },
+      { x: 108, y: 48, r: 6, color: '#ffa851', flicker: 0.2 },
+      { x: 135, y: 13, r: 4, color: '#ff9a4a', flicker: 0.3 },
+      { x: 70, y: 80, r: 5, color: '#ff9a4a', flicker: 0.4 },
+    ],
+    particles: { kind: 'mist', n: 6, area: [0, 64, 160, 86], wind: [0.2, 0] },
   },
 };
