@@ -87,3 +87,7 @@
 { names_known < 10:
     ~ names_known = names_known + 1
 }
+
+// Yanında biri var: Corran, Pip ya da Ilse.
+=== function has_company() ===
+~ return fate_corran == "with" || fate_pip == "with" || fate_ilse == "with"

@@ -1,4 +1,4 @@
-// İkinci perde, Duvara Örülmüş Garnizon: kalenin altındaki mahzen, kemik divanı ve Yüzbaşı Hesk'in mührü.
+// İkinci perde, Duvara Örülmüş Garnizon: kalenin altındaki mahzen, kemik divanı ve Yüzbaşı Hesk'in bağı.
 
 === vault ===
 Alt kat, salonun altında kalenin bir ucundan öbür ucuna uzanıyor. Aldous turbayı burada tutardı, elmaları da, bir gün tamir ederim dediği kırk yıllık sandalyeleri de. # bg:undercroft # portrait:none
@@ -81,7 +81,7 @@ Son ad ötekilerden küçük bir yazıyla en alta sıkıştırılmış. DUNSTAN 
 
 // Garnizon ayağa kalkıyor.
 = the_rising
-Mahzenin ortasına geldiğinizde yığınlar kıpırdıyor. # portrait:bonewretch:calm
+Mahzenin ortasına geldiğinde yığınlar kıpırdıyor. # portrait:bonewretch:calm
 Önce tepeden başlıyor. Bir kafatası yığından yuvarlanıyor, altındaki uzun kemikler kayıp dışarı çıkıyor ve kemikler havada, hızla ve hiç ses çıkarmadan birbirini bulup birleşiyor. Bu, iki duvar boyunca her yerde aynı anda oluyor. Bittiğinde mahzen boyunca iki yanında, iki saf hâlinde askerler dikiliyor. Kemikten yapılmışlar, insan biçiminde; tokalarının olduğu yerlerde pas izi var.
 Hepsi birden hazırola geçiyor. Önce topuklar, sonra eller; bir sehpa dolusu sırık devrilmiş gibi bir ses çıkıyor.
 Yüzleri sana dönük, teftişte subayın karşısına dikilen askerler gibi.
@@ -131,7 +131,7 @@ Asker safına dönüyor.
 Alçak kemerin altından geçiyorsun. Lentosu tek, uzun bir taş; ortasından çatlamış ama dayanıyor. # portrait:none
 Masada yedi kişi oturuyor. Başta ötekilerden iri biri var, kaburgalarının üstünde bir subay kuşağının paçavraları. Başı yok. Başı arkasındaki duvarda, girintide. Sağ eli masadaki bir kâğıdın üstünde dümdüz duruyor, kâğıdın yanında da kınında bir kılıç.
 Ses geldiğinde girintiden geliyor. Kuru bir ses, yükselmeden her yere ulaşıyor.
-"Hesk, Göl Kapısı nöbetçilerinin yüzbaşısı. Bu divan duvar örüldüğünden beri toplantıdadır. Bir emrin hesabını veren çıkana dek de dağılmaz. O hesap verilmeden hiçbir canlı buradan mühre geçemez."
+"Hesk, Göl Kapısı nöbetçilerinin yüzbaşısı. Bu divan duvar örüldüğünden beri toplantıdadır. Bir emrin hesabını veren çıkana dek de dağılmaz. O hesap verilmeden hiçbir canlı bu divanı geçip girintiye varamaz."
 ~ add_name(name_hesk)
 { fate_corran == "with":
     -> corran_called
@@ -146,7 +146,7 @@ Corran öne çıkıyor. Bunu önce ayakları yapıyor, gerisi daha razı olmadan
     -> trial
 * [Önüne geç, sen cevap ver]
     -> shield
-* {not has_tag("no_combat")} [Silahını çek, mühre yürü]
+* {not has_tag("no_combat")} [Silahını çek, girintiye yürü]
     -> fight_court
 
 = shield
@@ -331,7 +331,7 @@ Sonra subayın eli kâğıttan kalkıyor. Sayfayı alıp girintiye doğru kaldı
 Girintideki boş göz çukurları seni buluyor. "Bekçi. Bu mahzeni senin makamın mühürledi. Hesabını ver."
 * [Hesabını ver]
     -> warden_trial
-* {not has_tag("no_combat")} [Silahını çek, mühre yürü]
+* {not has_tag("no_combat")} [Silahını çek, girintiye yürü]
     -> fight_court
 
 = warden_trial
@@ -352,7 +352,7 @@ Girintideki boş göz çukurları seni buluyor. "Bekçi. Bu mahzeni senin makam�
     -> advocate
 - -> after_court
 
-// Bekçi mühre kadar dövüşerek ilerler. Kırılırlar, yeniden kalkarlar, ama bu kadarı yeter.
+// Bekçi girintiye kadar dövüşerek ilerler. Kırılırlar, yeniden kalkarlar, ama bu kadarı yeter.
 = fight_court
 { has_tag("fighter"):
     Silahın elinde, masaya yürüyorsun.
@@ -439,7 +439,7 @@ Pip gözünü dikip sana bakıyor. Sonra gidip merdivenin en alt basamağına, s
 
 // ----------------------------------------------------------------------------
 
-// Masadaki emir ve arkasındaki mühür.
+// Masadaki emir ve arkasındaki bağ.
 = seal
 { advocate:
     Emri masadan alıyorsun. Okunduğunu duydun.
@@ -517,7 +517,7 @@ Yüzbaşının kılıcı masada, elinin yanında duruyor. Kınının ağzı yeş
     Elinin yanında bırakıyorsun.
 - -> seal_knot
 
-// Yüzbaşı Hesk'in Mührü.
+// Yüzbaşı Hesk'in bağı.
 = seal_knot
 Çapa girintinin kendisi. Mühür ipliği zeminden çıkıyor, tuğladan içeri girip kafatasının içinden geçiyor, yeniden dışarı çıkıyor ve öbür yandan taşa doğru zemine iniyor. Kafatasının içinden geçtiği yerde kıl kadar incelmiş.
 { has_tag("sense_wards"): İpliği tutan kafatası. Yüzbaşıları hâlâ duvarda olduğu için nöbetçiler hâlâ görevde, nöbetçiler görevde oldukça da iplik gergin kalıyor. }
@@ -525,12 +525,12 @@ Yüzbaşının kılıcı masada, elinin yanında duruyor. Kınının ağzı yeş
 -> voices_on_the_seal ->
 * [Kafatasını taşa götür]
     -> take_skull
-* [Mührü boz, dinlensinler]
+* [Bağı çöz, dinlensinler]
     -> break_seal
 
-// Yanındaki herkesin mühür hakkında bir fikri var ve bir kez söylüyor.
+// Yanındaki herkesin bağ hakkında bir fikri var ve bir kez söylüyor.
 = voices_on_the_seal
-Onlara defterde yazanı anlatıyorsun. Kafatasını çıkarırsan iplik de onunla gelir; neyi tutuyorsa yukarı taşınıp taşa düğümlenebilir. Mührü bozarsan nöbet biter; onların ayakta durmasından mühre ne geçtiyse o da gider.
+{has_company(): Onlara defterde yazanı anlatıyorsun.|Defter bu konuda açık.} Kafatasını çıkarırsan iplik de onunla gelir; neyi tutuyorsa yukarı taşınıp taşa düğümlenebilir. Bağı çözersen nöbet biter; onların ayakta durmasından mühre ne geçtiyse o da gider.
 { fate_pip == "with":
     { heard_cold || told_cold:
         Pip yerinden kalkmadan merdivenden sesleniyor. "Bırak otursunlar. Yüzbaşıları öyle dedi."
@@ -583,10 +583,10 @@ Duvarlar boyunca saflar oturuyor; hep birden, minnetle, uzun bir yürüyüşün 
 
 // ----------------------------------------------------------------------------
 
-// Mühür çıkınca dip duvar çöker.
+// Bağ çözülünce dip duvar çöker.
 = the_fall
 Sonra girintinin arkasındaki duvar kıpırdıyor.
-Mühür gidince tuğlayı tutan bir şey kalmıyor. Önce ince bir harç akıntısı iniyor, sonra bir tuğla, sonra bir sürü. Divanın üstündeki tavan boydan boya inliyor. Mahzenin divan tarafı çöküyor.
+Bağ çözülünce tuğlayı tutan bir şey kalmıyor. Önce ince bir harç akıntısı iniyor, sonra bir tuğla, sonra bir sürü. Divanın üstündeki tavan boydan boya inliyor. Mahzenin divan tarafı çöküyor.
 { has_tag("stoneskin") && has_tag("force"):
     -> lintel
 }
@@ -595,7 +595,7 @@ Mühür gidince tuğlayı tutan bir şey kalmıyor. Önce ince bir harç akınt�
 }
 "Dışarı," diye bağırıyorsun, "kemerin altından!" Herkes çıkıyor.
 { roll("nerve", 11):
-    Kemerin altından en son sen geçiyorsun. Divanın üstündeki tavan topuklarının dibine iniyor; gürültüsünü dişlerinde hissediyorsun. Toz mahzen boyunca peşinden yuvarlanıp yatışıyor. Duvar boyundaki saflar tozun dışında kalıyor, arka safın ucu da.
+    Kemerin altından en son sen geçiyorsun. Divanın üstündeki tavan topuklarının dibine iniyor; gürültüsünü dişlerinde hissediyorsun. Toz mahzen boyunca peşinden yuvarlanıp yatışıyor. Duvar boyundaki saflar tozun dışında kalıyor{kept_watch:, Corran'ın olduğu arka safın ucu da}.
 - else:
     Kemerin altından en son sen geçiyorsun ve yeterince hızlı değilsin. Tavandan düşen bir tuğla omzuna iniyor ve seni dizlerinin üstüne düşürüyor; divan yıkılırken birilerinin elleri seni son adımda sürükleyip çıkarıyor. # portrait:player:wounded
     { has_tag("frail"): Sonra bir süre o kolu belinden yukarı kaldıramıyorsun. }
@@ -709,7 +709,11 @@ Ilse tahtası kucağında, turbanın üstünde dimdik oturuyor.
         Davulcunun adını, çavuşunkini, sonra yoklamadan aklında kalan bütün öteki adları ufak ufak, tahta dolana kadar yazıyor.
     }
 - take_skull:
-    Gri ışıkta duran nöbetçilere bakıyor. Uzun süre bir şey yazmıyor, sonra yalnızca: HÂLÂ GÖREVDELER.
+    { has_tag("ward_blind"):
+        Gri ışıkta duran nöbetçilere uzun uzun bakıyor. Sonra onlar işaretini yapıyor ve bir nöbetçi gibi, çenesi havada, dimdik oturuyor.
+    - else:
+        Gri ışıkta duran nöbetçilere bakıyor. Uzun süre bir şey yazmıyor, sonra yalnızca: HÂLÂ GÖREVDELER.
+    }
 - has_tag("ward_blind"):
     Elini alıp avucunu yukarı çeviriyor ve tek parmağıyla içine bekle işaretini çiziyor. Sonra parmaklarını üstüne kapatıyor.
 - else:
@@ -750,7 +754,7 @@ Ilse tahtası kucağında, turbanın üstünde dimdik oturuyor.
     ~ return "none"
 }
 
-// Hesk'in mührüne ne oldu: "taken" (nöbetçiler kafatasının ardından gider), "broken" ya da "none".
+// Hesk'in bağına ne oldu: "taken" (nöbetçiler kafatasının ardından gider), "broken" ya da "none".
 === function garrison_seal() ===
 {
 - vault.take_skull:

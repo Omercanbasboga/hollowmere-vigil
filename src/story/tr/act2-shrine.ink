@@ -26,7 +26,7 @@ Yarı yolda kokusunu alıyorsun, eski ateşlerin kuru kokusu. Kapı taş bir sa�
         Külün altındaki mühür hatlarını hissediyorsun; kirişlerin olması gereken yerde türbe boyunca uzanıyorlar. Üstlerinden yürüyorsun, hatlar nereden geçiyorsa zemin oradan seni taşıyor.
     - else:
         { roll("wits", 11):
-            Adım adım ilerliyor, lamba kancasını önündeki küle bastırıyorsun. İki kez boşluğa giriyor. İki deliğin de çevresinden dolaşıyor, yerlerini arkadakilere sesleniyorsun.
+            Adım adım ilerliyor, lamba kancasını önündeki küle bastırıyorsun. İki kez boşluğa giriyor. İki deliğin de çevresinden dolaşıyorsun{has_company():, yerlerini de arkadakilere sesleniyorsun}.
         - else:
             Dördüncü adımda külün altındaki tahta çöküyor, kalçana kadar içeri gömülüyorsun. Zeminin altındaki kül üstündekinden daha sıcak. # portrait:player:wounded
             { fate_corran == "with" || fate_pip == "with" || fate_ilse == "with":
@@ -140,9 +140,9 @@ Bütün sayfalarda aynı ilahi var. SON İLAHİ, taşın korunması için. En ü
 ->->
 
 = lectern
-Kürsü, kanatlarını açmış tunç bir kartal. Sırtındaki kitap kenarlarından yanıyor, çok yavaş, satır satır, ama hiç yanıp bitmiyor. Koronun kütüğü bu; bütün isimleri, sütun sütun ufak harflerle yazılmış. # portrait:none
+Kürsü, kanatlarını açmış tunç bir kartal. Sırtındaki kitap kenarlarından yanıyor, çok yavaş, satır satır, ama hiç yanıp bitmiyor. Koronun isim defteri bu; bütün isimleri, sütun sütun ufak harflerle yazılmış. # portrait:none
 Kartalın ayaklarının çevresinde, bir korkuluğa dizili küçük gümüş çıngıraklar asılı; koronun başlarken çaldığı türden. Bir alt basamakta, kenarında koronun işareti olan gümüş bir sadaka tası duruyor.
-* {has_tag("steal") && has_tag("fire_weak")} [Kütüğü ateşten çek al]
+* {has_tag("steal") && has_tag("fire_weak")} [İsim defterini ateşten çek al]
     -> the_roll ->
 * [Gümüşleri al]
     Çıngırakları korkuluktan çözüp tasla birlikte paltonun içine sokuyorsun. Dilleri sıcaktan kaynamış, hiç ses çıkarmıyorlar.
@@ -163,13 +163,13 @@ Kartalın ayaklarının çevresinde, bir korkuluğa dizili küçük gümüş ç�
     Çıngırakları korkuluklarında bırakıyorsun.
 - ->->
 
-// Küldoğan Gölge: kütük ateşten çıkıyor, bir bedeli var.
+// Küldoğan Gölge: isim defteri ateşten çıkıyor, bir bedeli var.
 = the_roll
 Her ateş gibi bunun da nefes almasını bekliyorsun, nefesle birlikte içeri dalıyorsun.
 { roll("nerve", 12):
-    Ateş nefesini vermeden kütüğü kartalın sırtından alıp alevden çıkarmışsın bile. Yalnızca parmak uçların su topluyor.
+    Ateş nefesini vermeden defteri kartalın sırtından alıp alevden çıkarmışsın bile. Yalnızca parmak uçların su topluyor.
 - else:
-    Ateş nefesini erken veriyor. Kütükle birlikte çıkıyorsun, iki elinin sırtı boydan boya yanık; bir dakika boyunca ellerini açamıyorsun. # portrait:player:wounded
+    Ateş nefesini erken veriyor. Defterle birlikte çıkıyorsun, iki elinin sırtı boydan boya yanık; bir dakika boyunca ellerini açamıyorsun. # portrait:player:wounded
 }
 Kenarlarını paltona vura vura söndürüyorsun. En eski sütunlar gitmiş. Aşağılarda iki isim seçiliyor: CASS FENNICK, ALTO. TOBIN HALE, BAS.
 ~ add_name(name_cass)
@@ -335,8 +335,8 @@ Tek satırda iki kez Ure. Bu ateşi senin ailen mühürledi, koroyu içine göt�
         Sen kemere bakarken Ilse gelip yanında duruyor, kolu koluna değecek kadar yakın.
         ~ shift(ilse_trust, 1)
     }
-* [Ilse'ye geçitte çok Ure olduğunu söyle]
-    "Geçidin yarısının adı Ure," diyorsun. "Bir anlamı yok."
+* [{fate_ilse == "with":Ilse'ye|Kendine} geçitte çok Ure olduğunu söyle]
+    "Geçidin yarısının adı Ure," diyorsun{fate_ilse != "with":, kendi kendine}. "Bir anlamı yok."
     { fate_ilse == "with":
         Ilse önce sana, sonra kemere bakıyor, sonra arkasını dönüyor.
         ~ shift(ilse_trust, -2)
@@ -419,7 +419,7 @@ Ilse iki eliyle ağzını kapatmış. Ellerini indirdiğinde ağlamıyor. Karde�
 
 // Yanındaki herkesin ateş hakkında bir fikri var, bir kez söylüyor.
 = voices_on_the_fire
-Defterde yazanı anlatıyorsun. Alevi beslersen mühür tutar, koro da içinde söylemeyi sürdürür. Söndürürsen koro susar, ilahileriyle mühre ne kattılarsa o da gider.
+{has_company(): Onlara defterde yazanı anlatıyorsun.|Defter bu konuda açık.} Alevi beslersen mühür tutar, koro da içinde söylemeyi sürdürür. Söndürürsen koro susar, ilahileriyle mühre ne kattılarsa o da gider.
 { fate_pip == "with":
     { pip_told_cold:
         Pip hiç yaklaşmadan arka duvardan sesleniyor. "Söndür. Susmak istiyorlar. Görmeyen yok."
@@ -468,8 +468,8 @@ Defterde yazanı anlatıyorsun. Alevi beslersen mühür tutar, koro da içinde s
 ->->
 
 = feed_it
-Lambandaki yağı tekneye döküyorsun, sonra herkesinkini.{ loft: Balkondan indirdiğin ilahi notalarını da sayfa sayfa atıyorsun.} Bir sıranın ucunu kırıp onu da ekliyorsun.
-Alev hepsini alıp yükseliyor. İlahi de onunla yükseliyor, daha gür, daha emin; ateşe en yakın duran Marit hepsinden parlak yanıyor. Kollarını ellerine çekip ipliği sıcağın içinde düğümlüyorsun. Gerilip tutuyor, hiç olmadığı kadar sağlam.
+Lambandaki yağı tekneye döküyorsun{has_company():, sonra herkesinkini}.{ loft: Balkondan indirdiğin ilahi notalarını da sayfa sayfa atıyorsun.} Bir sıranın ucunu kırıp onu da ekliyorsun.
+Alev hepsini alıp yükseliyor. İlahi de onunla yükseliyor, daha gür, daha emin; ateşe en yakın duran Marit hepsinden parlak yanıyor. Yenlerini ellerinin üstüne çekip ipliği sıcağın içinde düğümlüyorsun. Gerilip tutuyor, hiç olmadığı kadar sağlam.
 ~ shift_ward(2)
 { fate_ilse == "with":
     { ilse_says_feed:
@@ -506,7 +506,7 @@ Koro susuyor. Sıralarında ağızları kapalı duruyor, yaşayan birinin sesini
 Marit de susuyor. Otuz bir yıldır yüzünü döndüğü ateşten ağır ağır dönüp kız kardeşine bakıyor. Ilse gözünü ayırmadan kıtayı sonuna kadar söylüyor.
 Sonra Marit sönüyor. Çok sessizce gidiyor, grileşen bir kor gibi. Durduğu yerde hiçbir şey kalmıyor.
 Alev küçülüp sakin bir yanışa iniyor; ilk yandığında herhalde bu boydaydı. İpliği içinden geçirip düğümlüyorsun. Tutuyor. Mühür ne güçlenmiş ne zayıflamış.
-Ilse tahtasını yerden alıyor. Sesi yine gitmiş, aramaya da kalkmıyor.
+Ilse tahtasını yerden alıyor. Sesi yine gitmiş, neredeyse tamamen.
 ~ ilse_voice = false
 ~ learn_secret("ilse_spoke")
 ~ shift(ilse_trust, 1)

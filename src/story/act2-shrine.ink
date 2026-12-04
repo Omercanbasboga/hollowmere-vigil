@@ -26,7 +26,7 @@ At the far end a flame is burning, and now everyone can hear the singing.
         You can feel the ward-lines under the ash, running the length of the shrine where the joists must be. You walk on them, and wherever they run, the floor holds.
     - else:
         { roll("wits", 11):
-            You go a step at a time, pushing the lamp-hook down into the ash ahead of you. Twice it goes through into nothing. You go round both holes and call back where they are.
+            You go a step at a time, pushing the lamp-hook down into the ash ahead of you. Twice it goes through into nothing. You go round both holes{has_company(): and call back where they are}.
         - else:
             On the fourth step the board under the ash goes, and you drop through to the hip. Below the floor the ash is hotter than above it. # portrait:player:wounded
             { fate_corran == "with" || fate_pip == "with" || fate_ilse == "with":
@@ -335,8 +335,8 @@ Ure, twice in one line. Your family sealed this fire, and the woman who led the 
         Ilse comes and stands beside you while you look up at it, close enough that her sleeve touches yours.
         ~ shift(ilse_trust, 1)
     }
-* [Tell Ilse it's a common name on the causeway]
-    "Half the causeway's called Ure," you say. "It doesn't mean anything."
+* [{fate_ilse == "with":Tell Ilse|Tell yourself} it's a common name on the causeway]
+    "Half the causeway's called Ure," you say{fate_ilse != "with": to yourself}. "It doesn't mean anything."
     { fate_ilse == "with":
         Ilse looks at you, and then at the arch, and then she turns away.
         ~ shift(ilse_trust, -2)
@@ -419,7 +419,7 @@ The anchor is the flame. The ward-thread comes up out of the basin through the m
 
 // Everyone with you has a view on the fire, and says it once.
 = voices_on_the_fire
-You tell them what the ledger says. Feed the flame and the ward holds, and the choir sings on inside it. Put it out and the choir goes quiet, and the ward loses whatever their singing gave it.
+{has_company(): You tell them what the ledger says.|The ledger is plain about it.} Feed the flame and the ward holds, and the choir sings on inside it. Put it out and the choir goes quiet, and the ward loses whatever their singing gave it.
 { fate_pip == "with":
     { pip_told_cold:
         Pip speaks from the back wall without coming any nearer. "Put it out. They want to stop. Anyone can see that."
@@ -468,7 +468,7 @@ You tell them what the ledger says. Feed the flame and the ward holds, and the c
 ->->
 
 = feed_it
-You pour the oil from your lamp into the basin, and then the oil from everyone's.{ loft: You feed in the hymn-scores from the loft, a sheet at a time.} You break up the end of a bench and put that in too.
+You pour the oil from your lamp into the basin{has_company():, and then the oil from everyone's}.{ loft: You feed in the hymn-scores from the loft, a sheet at a time.} You break up the end of a bench and put that in too.
 The flame takes it all and climbs. The singing climbs with it, louder and surer, and Marit, nearest the fire, burns brightest of them all. You knot the thread in the heat with your sleeves over your hands. It pulls tight and holds, stronger than it has been in your lifetime.
 ~ shift_ward(2)
 { fate_ilse == "with":
@@ -506,7 +506,7 @@ The choir stop. They stand in their stalls with their mouths closed and listen t
 Marit stops too. She turns round, slowly, away from the fire she has faced for thirty-one years, and looks at her sister. Ilse sings the verse to the end without looking away.
 Then Marit goes out. She goes very quietly, a coal going grey. There is nothing left on the floor where she stood.
 The flame sinks to a small steady burning, the size it must have been at the start. You knot the thread through it. It holds. The ward is no stronger and no weaker than it was.
-Ilse picks up her slate. Her voice has gone again, and she does not try for it.
+Ilse picks up her slate. Her voice has gone again, nearly all of it.
 ~ ilse_voice = false
 ~ learn_secret("ilse_spoke")
 ~ shift(ilse_trust, 1)

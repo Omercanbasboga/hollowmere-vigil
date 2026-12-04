@@ -530,7 +530,7 @@ The anchor is the niche. The ward-thread comes up out of the floor, goes in thro
 
 // Everyone with you has a view on the seal, and says it once.
 = voices_on_the_seal
-You tell them what the ledger says. Take the skull out and the thread comes with it, and whatever it holds can be carried up and knotted into the stone. Break the seal, and the watch is over, and the ward loses whatever their standing gave it.
+{has_company(): You tell them what the ledger says.|The ledger is plain about it.} Take the skull out and the thread comes with it, and whatever it holds can be carried up and knotted into the stone. Break the seal, and the watch is over, and the ward loses whatever their standing gave it.
 { fate_pip == "with":
     { heard_cold || told_cold:
         Pip speaks from the stair, without getting up. "Let them sit down. Their captain said."
@@ -595,7 +595,7 @@ With the seal gone, the brick has nothing holding it up. Mortar comes down in a 
 }
 "Out," you shout, "under the arch," and everyone goes.
 { roll("nerve", 11):
-    You are last under the arch, and the roof over the court comes down behind your heels with a noise that you feel in your teeth. Dust rolls down the vault after you and settles. The ranks along the walls stand clear of it, and so does the end of the rear rank.
+    You are last under the arch, and the roof over the court comes down behind your heels with a noise that you feel in your teeth. Dust rolls down the vault after you and settles. The ranks along the walls stand clear of it{kept_watch:, and so does the end of the rear rank, where Corran is}.
 - else:
     You are last under the arch, and not quick enough. A brick out of the roof takes you across the shoulder and puts you on your knees, and hands drag you the last yard as the court comes down. # portrait:player:wounded
     { has_tag("frail"): For a while afterwards you cannot lift that arm above your waist. }
@@ -709,7 +709,11 @@ Ilse sits upright on the peat with her slate in her lap.
         She writes the drummer's name, and the sergeant's, and then all the others she can remember from the roll call, small, until the slate is full.
     }
 - take_skull:
-    She looks across at the watch, standing in the grey light. She writes nothing for a long time, and then only: STILL ON DUTY.
+    { has_tag("ward_blind"):
+        She looks across at the watch, standing in the grey light, for a long time. Then she makes the sign for them and sits up straight with her chin raised, like a sentry.
+    - else:
+        She looks across at the watch, standing in the grey light. She writes nothing for a long time, and then only: STILL ON DUTY.
+    }
 - has_tag("ward_blind"):
     She takes your hand and turns it palm up, and with one finger she draws the sign for wait. Then she folds your fingers over it.
 - else:

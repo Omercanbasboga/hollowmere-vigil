@@ -21,10 +21,10 @@ Yirmi adım sonra zemin ansızın ikinci bir merdivenle aşağı iniyor; basamak
     ~ shift(pip_trust, 1)
 * [Önden sen git]
     { has_tag("water_breath"):
-        Başını suya sokup gözlerin açık iniyorsun. Kara su sana vız gelir. Üçüncü basamak ekmek gibi yumuşak. Yukarı çıkıp ötekilere adımlarını uzun atmalarını söylüyorsun.
+        Başını suya sokup gözlerin açık iniyorsun. Kara su sana vız gelir. Üçüncü basamak ekmek gibi yumuşak. Yukarı çıkıyorsun{has_company():, ötekilere de adımlarını uzun atmalarını söylüyorsun}.
     - else:
         { roll("nerve", 11):
-            Üçüncü basamak topuğunun altında çöküyor. Duvarı tam zamanında yakalıyorsun, kalbin küt küt atarken bir süre öyle kalıyorsun, sonra ötekilere adımlarını uzun atmalarını söylüyorsun.
+            Üçüncü basamak topuğunun altında çöküyor. Duvarı tam zamanında yakalıyorsun, kalbin küt küt atarken bir süre öyle kalıyorsun{has_company():, sonra ötekilere adımlarını uzun atmalarını söylüyorsun}.
         - else:
             Üçüncü basamak topuğunun altında çöküyor ve suyun altına gidiyorsun. Soğuk göğsünü sıkıp nefesini kesiyor. Çıktığında başını bir yere çarpmışsın; görebildiğin tek şey lamba. # portrait:player:wounded
             { has_tag("frail"): Ellerin lambayı tutabilecek kadar sakinleşene dek uzun zaman geçiyor. }
@@ -35,7 +35,7 @@ Yirmi adım sonra zemin ansızın ikinci bir merdivenle aşağı iniyor; basamak
 // Buraya daha önce inmiş bir Bekçi çürük basamağı bilir.
 = known_way
 İkinci merdivenin başında elinde olmadan duruyorsun. "Üçüncü basamak çürük," diyorsun. # dejavu
-Buraya hiç inmedin. Yine de üstünden uzun bir adımla geçiyorsun. Basamak gerçekten çürük ve arkanda biri tuttuğu nefesi bırakıyor. # dejavu
+Buraya hiç inmedin. Yine de üstünden uzun bir adımla geçiyorsun. Basamak gerçekten çürük{has_company():, arkanda biri tuttuğu nefesi bırakıyor}. # dejavu
 Dipte biri duvara, bir çocuğun omzu hizasına bir isim kazımış: EBBA. Lamba onu bulmadan orada olduğunu biliyordun. # dejavu
 ~ add_name(name_ebba)
 -> way_in
@@ -166,10 +166,10 @@ Corran elini uzatıp şala bir kez, yalnızca bir kez dokunuyor.
 = the_gate_was_nell
 Bilmiyor. Kapıdaki şeyin Pip'i aldığını gördü ama ona hiçbir zaman bir ad koymadı.
 * [O şeyin kim olduğunu söyle]
-    Söylüyorsun. Eli hâlâ korkulukta, dinliyor. Bitirdiğinde şalı perçinden alıyor, küçücük katlıyor ve paltosunun içine, göğsünün üstüne koyuyor.
+    Söylüyorsun. Eli hâlâ korkulukta, dinliyor. Bitirdiğinde şalı elinden alıyor, küçücük katlıyor ve paltosunun içine, göğsünün üstüne koyuyor.
     "Peki," diyor. Uzun bir yol boyunca ağzından çıkan tek söz bu.
 * [Bilmeden kalsın]
-    Bir şey demiyorsun. Şalı perçine geri asıp düzeltiyor, yola devam ediyorsunuz.
+    Bir şey demiyorsun. Şalı sana geri veriyor, yola devam ediyorsunuz.
 - -> fork
 
 = shawl_choice
@@ -238,8 +238,8 @@ Kovuğun dip duvarı boyunca aileler yanlarında ne varsa bırakmış. Düzgünc
 Yan galeri eğri bir açıyla ayrılıyor ve tavan suya değene kadar alçalıyor.
 Tam galerinin sonunda, su çenesine kadar, balçıktan çıkan bir kayık kaburgasına tutunmuş. Dudakları mosmor. Lambayı görüp bir şey söylemeye çalışıyor, onun yerine su yutuyor.
 "Yolcuların peşinden geldim," diyebiliyor. "Coll amcam nereye gitti, görecektim. Su yükseldi."
-* {has_tag("water_breath") && has_tag("heal")} [Ona dal]
-    Suya dalıp onu alttan kavrıyorsun; sazlık çocuklarına batan ağı böyle tutmayı öğretirler. Gücü tükenene kadar seninle boğuşuyor. Sekide gri ve nefessiz yatıyor. Ellerini göğsüne düz koyup Şifacıların yaptığını yapıyorsun, bıçak çekmeden, kan dökmeden. Yuttuğu suyu öksürüp çıkarıyor.
+* {has_tag("water_breath") && has_tag("heal")} [Dalıp onu çıkar]
+    Suya dalıp onu alttan kavrıyorsun; sazlık çocuklarına batan ağı böyle tutmayı öğretirler. Gücü tükenene kadar seninle boğuşuyor. Sekide gri ve nefessiz yatıyor. Onu yan yatırıp ciğerindeki suyu bastıra bastıra çıkarıyorsun; her Şifacıya ilk haftada öğretilen iş bu. Sonunda yuttuğu suyu öksürüp çıkarıyor.
     -> tam_safe
 * {fate_corran == "with"} [Corran'ı halatla gönder]
     Corran halatı kendi beline bağlayıp ucunu sana veriyor. "Sakın bırakma bunu," diyor ve su başının üstünde kapanana kadar yürüyor.
@@ -269,7 +269,7 @@ Onu yedek lambayla tünelden yukarı gönderiyor, yol boyu elini korkuluktan ay�
 ->->
 
 = tam_lost
-Ayağa kalkabilecek hâle gelene kadar lambayla sekide oturuyorsun. Sonra ötekilerin yanına dönüp anlatıyorsun. Kimse ikinci kez anlatmanı istemiyor.
+Ayağa kalkabilecek hâle gelene kadar lambayla sekide oturuyorsun. {has_company(): Sonra ötekilerin yanına dönüp anlatıyorsun. Kimse ikinci kez anlatmanı istemiyor.|Sonra yola devam ediyorsun; dönüp anlatacağın kimse yok.}
 ->->
 
 // ----------------------------------------------------------------------------
@@ -439,7 +439,7 @@ Ure. Senin ailenin adı. Büyükannen bu adı, övündüğü bir sikkeyi göster
 
 // Yanındaki herkesin kapak hakkında bir fikri var ve bir kez söylüyor.
 = voices_on_the_gate
-Onlara defterin ne dediğini, sence seçeneklerin neler olduğunu anlatıyorsun. Kapak açılırsa ardındaki su göle boşalır, Yılan da onunla gider, aşağı tarlalar da su altında kalır. Mühürlersen mühür tutar, o şey de hep olduğu yerde kalır.
+{has_company(): Onlara defterin ne dediğini, sence seçeneklerin neler olduğunu anlatıyorsun.|Defterin ne dediğini, seçeneklerin neler olduğunu bir kez daha düşünüyorsun.} Kapak açılırsa ardındaki su göle boşalır, Yılan da onunla gider, aşağı tarlalar da su altında kalır. Mühürlersen mühür tutar, o şey de hep olduğu yerde kalır.
 { fate_pip == "with":
     "Bırak çıksın," diyor Pip hemen. "Vurup duruyor. Duydun işte. Bir şey kapı çalıyorsa öyle bırakılmaz."
 }
@@ -476,7 +476,7 @@ Mühür ipliğinden geriye ne kaldıysa açık kapağa düğümlüyorsun. Tutuyo
 
 = seal_it
 { bargain:
-    Kapağın dibinde, ona izin verdiğin yerde yatıyor; çünkü sen izin verdin.
+    Hâlâ kapağın dibinde, sana yol vermiş, öylece yatıyor; çünkü ondan geçit istedin.
 }
 Pimleri yerine çakıp ipliği demirin içinden, defterin dediği gibi sıkı sıkı yeniden düğümlüyorsun. Kapak sızdırmayı kesiyor. Mühür içinden güçlü akıyor; sen doğalı beri hiç bu kadar güçlü olmamıştı.
 Köy tarlalarını da kışını da kurtarıyor.
@@ -498,7 +498,7 @@ Köy tarlalarını da kışını da kurtarıyor.
 
 = kill_it
 { bargain:
-    Kapağın dibinde, ona izin verdiğin yerde yatıyor. Hiçbir şey beklemiyor.
+    Hâlâ kapağın dibinde, sana yol vermiş, öylece yatıyor. Hiçbir şey beklemiyor.
     ~ break_promise()
     { has_tag("oathbound"): Sözün gittiğini hissediyorsun. Artık kimseyi lafla yola getiremeyeceksin. }
 }

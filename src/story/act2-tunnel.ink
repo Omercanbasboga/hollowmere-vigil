@@ -21,10 +21,10 @@ Twenty yards in, the floor drops into a second flight of steps that you can only
     ~ shift(pip_trust, 1)
 * [Go first]
     { has_tag("water_breath"):
-        You duck under and go down with your eyes open. The black water is nothing to you. The third step is soft as bread, and you come up and tell the others to step long.
+        You duck under and go down with your eyes open. The black water is nothing to you. The third step is soft as bread, and you come up{has_company(): and tell the others to step long}.
     - else:
         { roll("nerve", 11):
-            The third step gives under your heel. You catch the wall in time and stand there with your heart going, and then you tell the others to step long.
+            The third step gives under your heel. You catch the wall in time and stand there with your heart going{has_company():, and then you tell the others to step long}.
         - else:
             The third step gives under your heel and you go under. The cold shuts round your chest and squeezes the air out of you. When you come up you have hit your head on something, and the lamp is the only thing you can see. # portrait:player:wounded
             { has_tag("frail"): It is a long while before your hands stop shaking enough to hold it. }
@@ -35,7 +35,7 @@ Twenty yards in, the floor drops into a second flight of steps that you can only
 // A Warden who has been down here before knows the rotten step.
 = known_way
 At the top of the second flight you stop without meaning to. "Third step's rotten," you say. # dejavu
-You have never been down here. You step long over it all the same, and it is rotten, and somebody behind you lets out a breath. # dejavu
+You have never been down here. You step long over it all the same, and it is rotten{has_company():, and somebody behind you lets out a breath}. # dejavu
 At the bottom someone has cut a name into the wall at the height of a child's shoulder: EBBA. You knew it would be there before the lamp found it. # dejavu
 ~ add_name(name_ebba)
 -> way_in
@@ -166,10 +166,10 @@ Corran puts a hand out and touches the shawl, just once.
 = the_gate_was_nell
 He doesn't know. He saw the thing at the gate take Pip, and he has never put a name to it.
 * [Tell him whose it was]
-    You tell him. He listens with his hand still on the rail. When you have finished he takes the shawl off the rivet, folds it small, and puts it inside his coat next to his chest.
+    You tell him. He listens with his hand still on the rail. When you have finished he takes the shawl from you, folds it small, and puts it inside his coat next to his chest.
     "Right," he says. That is all he says for a long way.
 * [Let him keep not knowing]
-    You say nothing. He hangs the shawl back on the rivet and straightens it, and you go on.
+    You say nothing. He gives the shawl back to you, and you go on.
 - -> fork
 
 = shawl_choice
@@ -239,7 +239,7 @@ The side gallery goes off at an angle and slopes down until the roof meets the w
 Tam is at the end of it, up to his chin, hanging on to a boat rib that sticks out of the silt. His lips are blue. He sees the lamp and tries to say something and swallows water instead.
 "Came after the pilgrims," he manages. "Wanted to see where Uncle Coll went. Tide came in."
 * {has_tag("water_breath") && has_tag("heal")} [Dive for him]
-    You go under and take him from below, as fen children are taught to take a sinking net. He fights you until he doesn't. On the shelf he is grey and not breathing, and you put your hands flat on his chest and do what Menders do, with no blade drawn and nothing spilled, and he coughs up the tide.
+    You go under and take him from below, as fen children are taught to take a sinking net. He fights you until he doesn't. On the shelf he is grey and not breathing, and you turn him on his side and press the water out of him, as every Mender is taught in the first week, until he coughs up the tide.
     -> tam_safe
 * {fate_corran == "with"} [Send Corran in with the rope]
     Corran ties the rope round his own middle and hands you the end. "Don't let go of that," he says, and walks into the water until it closes over his head.
@@ -269,7 +269,7 @@ You send him back up the tunnel with the spare lamp and tell him to keep a hand 
 ->->
 
 = tam_lost
-You sit on the shelf with the lamp until you can stand. Then you go back to the others and tell them, and nobody asks you to tell it twice.
+You sit on the shelf with the lamp until you can stand. {has_company(): Then you go back to the others and tell them, and nobody asks you to tell it twice.|Then you go on, because there is nobody to go back and tell.}
 ->->
 
 // ----------------------------------------------------------------------------
@@ -439,7 +439,7 @@ The anchor is the gate itself. The ward-thread runs through its iron, and where 
 
 // Everyone with you has an opinion about the gate, and says it once.
 = voices_on_the_gate
-You tell them what the ledger says, and what you think the choices are. If the gate opens, the water behind it goes out into the mere, and the Serpent with it, and the lower fields go under. If you seal it, the ward holds and the thing stays where it has always been.
+{has_company(): You tell them what the ledger says, and what you think the choices are.|You go over what the ledger says, and what you think the choices are.} If the gate opens, the water behind it goes out into the mere, and the Serpent with it, and the lower fields go under. If you seal it, the ward holds and the thing stays where it has always been.
 { fate_pip == "with":
     "Let it out," Pip says at once. "It's been knocking. You heard it. You don't leave something knocking."
 }
@@ -476,7 +476,7 @@ You knot what is left of the ward-thread round the open gate. It holds, just. It
 
 = seal_it
 { bargain:
-    It is lying across the foot of the gate where you told it it could, because you told it it could.
+    It is still lying across the foot of the gate, out of your way, because you asked it for the way past.
 }
 You drive the pins home and knot the thread fresh through the iron, tight, as the ledger says to. The gate stops leaking. The ward runs strong through it, stronger than it has been in your lifetime.
 The village keeps its fields and its winter.
@@ -498,7 +498,7 @@ On the other side, the Serpent starts knocking again, slow and patient. It has h
 
 = kill_it
 { bargain:
-    It is lying across the foot of the gate where you told it it could. It does not expect anything.
+    It is still lying across the foot of the gate, out of your way. It does not expect anything.
     ~ break_promise()
     { has_tag("oathbound"): You feel the promise go. You will not talk anyone round again. }
 }
