@@ -1,20 +1,20 @@
-// Act 2, shared: the choice of anchor at the end of Act 1, and 2.9, Dawn on the Causeway, where every dungeon comes back up.
+// İkinci perde, ortak kısım: birinci perdenin sonunda çapa seçimi ve 2.9, Geçitte Şafak; her zindan yukarı buradan çıkar.
 
 === act2_choice ===
-Which anchor do you go down to? # bg:tower
-+ [The Drowned Way]
+Hangi çapaya iniyorsun? # bg:tower
++ [Eski Boğulmuşlar Yolu]
     ~ dungeon = "tunnel"
     { fate_pip == "with":
         ~ shift(pip_trust, 1)
     }
     -> tunnel
-+ [The Ash Choir]
++ [Kül Korosu]
     ~ dungeon = "shrine"
     { fate_ilse == "with":
         ~ shift(ilse_trust, 1)
     }
     -> shrine
-+ [The Walled Garrison]
++ [Duvara Örülmüş Garnizon]
     ~ dungeon = "vault"
     { fate_corran == "with":
         ~ shift(corran_trust, 1)
@@ -22,43 +22,43 @@ Which anchor do you go down to? # bg:tower
     -> vault
 
 
-// Whoever has had enough of the Warden goes now. Wording follows where the dungeon comes out.
+// Bekçi'den bıkan kim varsa şimdi gider. Cümleler zindanın nereden çıktığına göre değişir.
 === dawn ===
 { fate_pip == "with" && pip_runs():
     { pip_runs_to_mere():
-        {dungeon == "tunnel":Pip hangs back on the landing steps.|{dungeon == "vault":{vault.side_door:Pip drops behind at the gatehouse door.|Pip drops behind in the undercroft, among the peat.}|Pip drops behind on the hill path.}} When you turn round to call her, she is gone. Later someone says they saw a girl{tunnel.pip_shawl: in a blue shawl} walking out into the shallows at the fen end, not hurrying, as if she knew where she was going.
+        {dungeon == "tunnel":Pip iskele basamaklarında geride kalıyor.|{dungeon == "vault":{vault.side_door:Pip kapı kulesinin kapısında geride kalıyor.|Pip alt katta, turba yığınlarının arasında geride kalıyor.}|Pip tepe yolunda geride kalıyor.}} Ona seslenmek için döndüğünde yok. Sonradan biri, sazlık ucunda{tunnel.pip_shawl: mavi şallı} bir kızın sığlığa doğru yürüyüp gittiğini gördüğünü söylüyor; acele etmeden, nereye gittiğini bilir gibi.
         ~ set_fate("pip", "mere")
     - else:
-        {dungeon == "tunnel":Pip goes off up the causeway toward the village|{dungeon == "vault":Pip goes out across the courtyard and through the gate toward the village|Pip goes off down the hill toward the village}} without a word. She does not look back.
+        Pip tek kelime etmeden {dungeon == "tunnel":geçitten köye doğru gidiyor|{dungeon == "vault":avluyu geçip kapıdan köye doğru çıkıyor|tepeden köye doğru iniyor}}. Arkasına bakmıyor.
         ~ set_fate("pip", "village")
     }
 }
 { fate_ilse == "with" && ilse_trust <= -2:
     { has_tag("ward_blind"):
-        Ilse makes the sign for no, once, close to her chest.
+        Ilse göğsünün hizasında, bir kez, hayır işaretini yapıyor.
     - else:
-        Ilse writes on her slate and shows it to you. NO FURTHER.
+        Ilse tahtasına bir şey yazıp sana gösteriyor. BURAYA KADAR.
     }
-    She walks {dungeon == "tunnel":down the causeway|{dungeon == "vault":across the courtyard, out of the gate and down the causeway|down the hill path}} to the village, slowly, and does not come back.
+    {dungeon == "tunnel":Geçitten aşağı|{dungeon == "vault":Avluyu geçip kapıdan çıkıyor, geçitten aşağı|Tepe yolundan aşağı}} köye yürüyor, yavaş yavaş. Geri dönmüyor.
     ~ set_fate("ilse", "left")
 }
-{dungeon == "tunnel":You climb the causeway to the keep|{dungeon == "vault":You come out into the courtyard|You go down the hill path to the keep}} in the early light. The bell under the mere has not rung again.
+Sabahın ilk ışığında {dungeon == "tunnel":geçitten kaleye tırmanıyorsun|{dungeon == "vault":avluya çıkıyorsun|tepe yolundan kaleye iniyorsun}}. Göl altındaki çan bir daha çalmadı.
 -> cart
 
-// Facts from whichever dungeon was taken, for the dawn and for Act 3.
+// Hangi zindana inildiyse oradan gelen bilgiler; şafak ve üçüncü perde bunları okur.
 
-// The Warden has enough to know Nell is among the risen.
+// Bekçi, Nell'in yükselenlerin arasında olduğunu bilecek kadar şey biliyor.
 === function warden_knows_nell() ===
 ~ return (Learned ? nell_named) || (Learned ? corran_escort) || ((Learned ? tithe_ledger) && (Learned ? creatures_were_people))
 
 === function lied_to_pip() ===
 ~ return tunnel.pips_question.lied_pip > 0 || shrine.pip_and_the_choir.pip_lied > 0 || vault.pips_question.vault_lie > 0
 
-// Pip has been told her mother went to the stone.
+// Pip'e annesinin taşa gittiği söylendi.
 === function pip_knows_nell() ===
 ~ return tunnel.told > 0 || tunnel.pips_question.corran_told_pip > 0 || shrine.pip_told > 0 || shrine.pip_and_the_choir.corran_tells_pip > 0 || vault.told > 0 || vault.pips_question.corran_says_it > 0 || vault.heard_trial > 0
 
-// Pip's trust has gone, or the truth came from someone she did not trust.
+// Pip'in güveni bitti ya da gerçeği güvenmediği birinden duydu.
 === function pip_runs() ===
 ~ return pip_trust <= -1 || tunnel.told_cold > 0 || shrine.pip_told_cold > 0 || vault.told_cold > 0 || vault.heard_cold > 0
 
