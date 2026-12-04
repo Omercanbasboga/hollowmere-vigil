@@ -39,6 +39,13 @@ test('settings persist and survive storage that throws', () => {
   assert.equal(seen.sound, false);
 });
 
+test('the old game\'s settings key is removed', () => {
+  const storage = blank();
+  storage.setItem('hollowmere-vigil-settings', '{"volume":10}');
+  createSettings(storage);
+  assert.equal(storage.data.has('hollowmere-vigil-settings'), false);
+});
+
 test('a save carries the banner and portrait state, and a finished run clears it', () => {
   let saved = null;
   const store = { write: (text) => { saved = text; }, clear: () => { saved = null; } };

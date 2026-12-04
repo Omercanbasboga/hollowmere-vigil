@@ -1,4 +1,6 @@
 const KEY = 'vigil-settings-v2';
+// The first version of the game kept its settings here.
+const LEGACY_KEY = 'hollowmere-vigil-settings';
 
 export const SPEEDS = ['instant', 'normal', 'slow'];
 export const MUSIC = ['off', 'theme', 'ambience'];
@@ -31,6 +33,7 @@ export function createSettings(injected, browserLanguage) {
   };
   const storage = injected ?? attempt(() => globalThis.localStorage);
   const listeners = new Set();
+  attempt(() => storage.removeItem(LEGACY_KEY));
   const raw = attempt(() => JSON.parse(storage.getItem(KEY)));
   const initialLang = languageFor(browserLanguage);
   let values = sanitize(raw, initialLang);
