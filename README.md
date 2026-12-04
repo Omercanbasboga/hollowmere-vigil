@@ -1,68 +1,39 @@
 # Hollowmere: The Vigil
 
-A branching text RPG set in the same world as [hollowmere](https://github.com/Omercanbasboga/hollowmere). Different game, different mechanic, same ruins.
+A branching story game set in the world of [hollowmere](https://github.com/Omercanbasboga/hollowmere).
 
-Play it here: [live link once deployed]
+Play it here: https://omercanbasboga.github.io/hollowmere-vigil/
 
-## What it is
+The bell under the mere has not rung in forty years, and tonight it does. You are the new Warden of the keep, with your predecessor's ledger, his letter and the iron Nail that pins the ward-stone. One run covers that night: the keep and the village in the first act, one of three ways down (the Drowned Way, the Ash Choir or the Walled Garrison) in the second, and the ward-stone in the third.
 
-Before the story starts you build a Warden: pick a difficulty (three separate locations under
-Hollowmere, from a shallow cave to the deepest part anyone's come back from), pick a class
-(Blade, Rite, or Shadow, each with its own starting stats and its own set of things only that
-class can attempt), put a couple of extra points into Might, Wits, or Nerve, and name them.
+You pick an ancestry (Keepborn, Fenfolk, Ashen, Barrowkin or Hollowtouched) and a calling (Blade, Rite, Shadow, Speaker or Mender). Both set your stats and decide which choices you are offered, and the opening scene is different for each ancestry. Checks are a d20 plus a stat against a target number. Pip, Corran and Ilse each keep a trust score for how you treat them, and some of them can leave or die before morning.
 
-From there it plays out as a long chain of scenes and choices, over a hundred of them across a
-full run. Some choices are free, just narrative branches. Others are checks: roll a d20, add the
-relevant stat, compare it to a difficulty-adjusted target number, and depending on whether you
-clear it, the story actually goes somewhere different, not just a different line of flavor text.
-A few are locked entirely behind a stat threshold, no roll involved, you either have it or you
-don't. A few more are locked to one class only, things a Blade Warden can force open that a Rite
-Warden can't, things a Rite Warden can read that nobody else can, places a Shadow Warden can slip
-past that the other two have to fight through. Full English/Turkish toggle, everywhere, all of it.
+There are 12 endings. Apart from the fallback ending, each one needs at least three things to be true at once, such as what you did at the stone, how many names you learned and how far a companion trusts you, so no single choice decides how the night ends. The game also remembers past runs. Endings and secrets you have seen carry over, and on a later run some scenes add a line of déjà vu or open a path that was closed the first time. You can switch between English and Turkish at any point in a run without losing your place.
 
-There are three separate dungeons under the hub room (a flooded tunnel, an ash-choked shrine, a
-bone vault), each one a real branching mini-adventure on its own with its own recurring hazards
-and its own side content, you only see one per run, and six different endings depending on your
-stats, your choices, and how the final fight at the ward-stone goes for you.
+## How it's built
 
-## Why it's built this way
+The story is written in [Ink](https://www.inklestudios.com/ink/) and played with inkjs 2.4.0. Everything else is plain JavaScript modules without a framework. Ink has the text and branching. The dice, the stats, the ending rules and the memory between runs are in JavaScript, and Ink calls them through external functions.
 
-Still no build step, everything's in `script.js`: a `SCENES` object (scene text, backdrop mood,
-a list of choices), an `ENDINGS` object, and a small dice-check system (`rollCheck`) that rolls
-against a stat and a difficulty-adjusted DC. A "check" choice carries an `onSuccess` and an
-`onFail`, each with its own `next` scene, its own `effect`, and its own line of text, so success
-and failure are genuinely different branches instead of the same branch with different flavor
-text tacked on. A `requires()` function on a choice can gate it behind a raw stat threshold or a
-specific class, no roll needed for those, you either qualify or the option isn't there.
+Each language is its own compiled story. Ink bakes choice text into its saved state, so switching language keeps a checkpoint from the last choice and replays that step in the other story with the same variables and the same dice rolls.
 
-Every piece of scene and UI text is stored as `{ en, tr }` and a `t()` helper picks the current
-language. A couple of choice labels are functions instead of plain strings, so a button can read
-differently once you actually have the relic or the flag it needs.
+All the pictures are drawn in code. Each sprite is a grid of characters where each character is a colour from one shared palette (`art/palette.js`). `npm run build` turns them into PNG sprite sheets with a small encoder I wrote on top of Node's zlib, so there is no image library and no art files to keep in sync. The page scales them by whole numbers with `image-rendering: pixelated`.
 
-Character portraits and the five creatures use real pixel-art sprites now instead of the hand-drawn
-SVG line icons from the first pass, sourced from Kenney.nl, an itch.io CC0 dungeon pack, and a
-handful of individually-checked CC0 pieces on OpenGameArt.org (full list and license text for
-every single file in `assets/CREDITS.md`). A couple of matches are better than others, the
-Shadow Warden portrait especially reads more like an elder than a rogue, there just wasn't a
-cleaner CC0 hooded-rogue sprite out there. The scene backdrops layer a tiled pixel texture under
-the existing color-mood gradient rather than a one-off illustration per scene, since the assets
-on hand are tileable dungeon textures, not bespoke scene art.
+The tests I care most about are the story ones. A random walk plays every ancestry and calling combination to the end, once with an empty memory and once with a veteran memory, and fails on dead ends, déjà vu lines with an empty memory, endings that do not resolve or text shown twice in one run. A few scripted routes cover the endings random play rarely finds, and the suite fails if any ending is never reached. Another test compares the compiled English and Turkish stories (knots, choices, variables, tags and conditions) so a translation cannot drift from the original. localStorage is always wrapped in try/catch, and there are tests for storage that throws, because the game has to run with site data blocked.
 
-Music is two CC0 ambient/theme tracks from OpenGameArt.org, plus a win jingle and a lose jingle
-from a CC-BY 8-bit sound library (attribution in the footer), all loaded lazily through
-`new Audio()` on first use instead of pre-declared `<audio>` tags, with an error listener so a
-failed load shows up in the button instead of just doing nothing. The ending screen swaps in a
-different icon and plays the matching jingle depending on whether the run ended in a win, a loss,
-or somewhere in between. There's a short loading screen on first load too, mostly there to let
-the pixel font and the sprite sheets actually finish loading before the character-creation screen
-shows up looking right.
+## Running it locally
 
-## Running locally
-
-Static page, no build step:
+Needs Node 20 or later.
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm test          # compiles the Ink, then a quick run of every test
+npm run test:all  # same, with the full number of random runs (what CI runs)
+npm run build     # writes the playable game to dist/
+python3 -m http.server 8000 --directory dist
 ```
 
-then open `localhost:8000`.
+Then open `localhost:8000`. The game loads its story with `fetch`, so it needs a server; opening `index.html` from disk will not work. Pushes to `main` are tested, built and deployed to GitHub Pages by `.github/workflows/pages.yml`.
+
+## Credits and license
+
+The sounds are CC0 and CC-BY 3.0 pieces from OpenGameArt.org, listed with links in [assets/CREDITS.md](assets/CREDITS.md). The code is MIT licensed, see [LICENSE](LICENSE).
