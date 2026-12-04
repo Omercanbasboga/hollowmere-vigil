@@ -2,31 +2,8 @@
 
 ## Art
 
-Every file below is CC0 (public domain). The licence was checked on each source page.
-
-| File | Source | Author | License |
-|---|---|---|---|
-| class-blade.png | kenney.nl/assets/tiny-dungeon | Kenney | CC0 |
-| class-rite.png | kenney.nl/assets/tiny-dungeon | Kenney | CC0 |
-| class-shadow.png | kenney.nl/assets/tiny-dungeon | Kenney | CC0 |
-| creature-moth.png | opengameart.org/content/ambient-pixel-art-insects | madameberry | CC0 |
-| creature-bonewretch.png | freegamesprites.itch.io/dungeon-pack | freegamesprites | CC0 |
-| creature-serpent.png | opengameart.org/content/snake-sprite-sheet | Blooming Pixels | CC0 |
-| creature-ashling.png | opengameart.org/content/flame-creature | takeshi | CC0 |
-| creature-drowspawn.png | opengameart.org/content/wraith-48x48 | One Man Army | CC0 |
-| bg-corridor.png | freegamesprites.itch.io/dungeon-pack | freegamesprites | CC0 |
-| bg-water-tile.png | freegamesprites.itch.io/dungeon-pack | freegamesprites | CC0 |
-| bg-shrine.png | freegamesprites.itch.io/dungeon-pack | freegamesprites | CC0 |
-| bg-bones.png | freegamesprites.itch.io/dungeon-pack | freegamesprites | CC0 |
-| bg-wardstone.png | freegamesprites.itch.io/dungeon-pack | freegamesprites | CC0 |
-
-CC0 doesn't require attribution. The list is here so the sources are on record, and so the packs
-are easy to find again.
-
-A few of these are loose fits. class-shadow.png was the closest hooded figure I could find under
-CC0 and looks more like an old druid than a rogue. creature-moth.png is one moth rather than a
-swarm, recoloured from teal toward purple with a CSS filter. creature-serpent.png is a plain green
-snake in the style of the old Snake game.
+All the pictures are drawn in code from one shared palette (see art/), so there are no art files
+to credit.
 
 ## Sound
 
