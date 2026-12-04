@@ -35,7 +35,7 @@ function foundCard(card) {
   const fit = () => sprite.setScale(Math.max(1, Math.floor(art.clientWidth / ART_SIZE.w)));
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fit).observe(art);
   sprite.ready.then(() => {
-    // No sheet yet: keep the frame, say so quietly.
+    // No sheet yet: keep the frame and put a short note in it.
     if (sprite.sheets.length) return;
     art.classList.add('missing');
     art.replaceChildren(h('span', {}, copy['gallery.artMissing']));

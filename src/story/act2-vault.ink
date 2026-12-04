@@ -395,7 +395,7 @@ The ranks along the walls stand easy.{ not advocate: At the table the officer li
 }
 -> seal
 
-// Knot 7. Pip asks, now that the Warden knows where Nell went.
+// Pip asks, now that the Warden knows where Nell went.
 = pips_question
 { pip_at_trial.sent_up:
     Pip comes back down the stair when it is quiet. She looks at Corran's face, and then at yours, and she is not a stupid child.
@@ -495,7 +495,7 @@ Under it, smaller: GIL SAYER CUT THIS. LAST OF THE WATCH.
 You read it twice, aloud, as your people read the dead, and say the captain's whole name to the niche. The skull does not move. The thread through it tightens, very slightly.
 -> sword
 
-// Knot 9, the captain's sword.
+// The captain's sword.
 = sword
 The captain's sword lies on the table beside his hand, in a scabbard gone green at the throat. The hilt is wound in silver wire, and the wire is still bright.
 * [Take the sword]
@@ -517,7 +517,7 @@ The captain's sword lies on the table beside his hand, in a scabbard gone green 
     You leave it beside his hand.
 - -> seal_knot
 
-// Knot 5, Captain Hesk's Seal.
+// Captain Hesk's Seal.
 = seal_knot
 The anchor is the niche. The ward-thread comes up out of the floor, goes in through the brick and through the skull and out again, and down into the floor on the far side toward the stone. Where it winds through the skull, it has worn thin as a hair.
 { has_tag("sense_wards"): The skull is what holds it. Their captain is still in the wall, so the watch is still on duty, and while the watch is on duty, the thread stays tight. }

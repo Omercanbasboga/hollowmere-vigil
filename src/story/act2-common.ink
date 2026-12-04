@@ -1,4 +1,4 @@
-// Act 2, shared: the choice of anchor at the end of Act 1, and 2.9, Dawn on the Causeway, where every dungeon comes back up.
+// Act 2, shared: the choice of anchor at the end of Act 1, and Dawn on the Causeway, where every dungeon comes back up.
 
 === act2_choice ===
 Which anchor do you go down to? # bg:tower

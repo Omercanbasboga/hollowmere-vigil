@@ -109,7 +109,7 @@ He looks at the rags before he answers.
 ~ shift(corran_trust, 1)
 ->->
 
-// Knot 7. Pip asks, if the Warden knows where Nell went.
+// Pip asks, if the Warden knows where Nell went.
 = pips_question
 { not warden_knows_nell():
     You tell her people leave all sorts on the rail, for luck. She thinks about that and decides to believe it, for now.
@@ -415,7 +415,7 @@ Ure. It is your family's name. Your grandmother said it like a coin she was prou
     You leave it where it is. It has been there two hundred years without your help.
 - -> sluice
 
-// Knot 3, the Sluice.
+// The Sluice.
 = sluice
 The anchor is the gate itself. The ward-thread runs through its iron, and where the gate leaks, the thread has worn thin. You will have to knot it again, one way or another.
 { has_tag("sense_wards"): You can feel it through the soles of your feet, the same pull as the stone. The gate wants feeding too. }
@@ -555,7 +555,7 @@ The fields will stay dry, and the ward is stronger for it. It is some time befor
 
 // ----------------------------------------------------------------------------
 
-// The climb out: the tunnel comes up at the fen landing, then 2.9 in act2-common.ink.
+// The climb out: the tunnel comes up at the fen landing, then dawn on the causeway in act2-common.ink.
 = climb
 Past the sluice the tunnel turns uphill toward the fen end. The water drops to your knees, then your ankles, and then you are on dry steps that go up and up into the dark. # portrait:none
 { not pip_taken && (fate_pip == "with" || fate_corran == "with" || fate_ilse == "with"):

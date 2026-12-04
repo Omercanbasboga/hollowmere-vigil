@@ -148,7 +148,7 @@ By noon, you hear later, the Reeve had gone to the well on his own and told the 
 ~ set_fate("reeve", "exposed")
 -> descent
 
-// Knot 6: the Reeve offers Corran his pardon in exchange for the Warden.
+// The Reeve offers Corran his pardon in exchange for the Warden.
 = betrayal
 { corran_on_cart():
     Corran ties off the reins and gets down off the box.
@@ -355,7 +355,7 @@ Ilse has stopped at Aldous's niche. She looks at him for a long time. # portrait
 ~ shift(ilse_trust, 1)
 -> pips_truth
 
-// Knot 7 in Act 3, for a Pip who has not asked yet.
+// Pip's question in Act 3, for a Pip who has not asked yet.
 = pips_truth
 { fate_pip != "with" || not warden_knows_nell() || pip_knows_nell() || lied_to_pip():
     -> collapse

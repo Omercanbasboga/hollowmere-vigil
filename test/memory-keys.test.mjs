@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { ENDING_IDS, STORY_SECRETS, OUTCOME_SECRETS, FATES } from './helpers/memory-keys.mjs';
 
-// The veteran memory in the helpers is copied from the bible by hand. These tests hold it to
+// The veteran memory in the helpers is written out by hand. These tests hold it to
 // what the Ink actually records and reads, so a renamed key cannot slip past the fuzz walks.
 
 const dir = new URL('../src/story/', import.meta.url);

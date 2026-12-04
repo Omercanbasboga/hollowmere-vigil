@@ -402,7 +402,7 @@ Ilse has both hands over her mouth. When she takes them away, she is not crying.
 
 // ----------------------------------------------------------------------------
 
-// Knot 4, Marit's Fire.
+// Marit's Fire.
 = fire_knot
 The anchor is the flame. The ward-thread comes up out of the basin through the middle of the fire, and where it rises it has worn as thin as a hair. Before the stone can be touched, it has to be knotted fresh, one way or another.
 { has_tag("sense_wards"): You can feel what holds it up. It is the singing. Every line they sing, the thread draws a little tighter. }
