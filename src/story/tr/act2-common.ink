@@ -1,4 +1,4 @@
-// İkinci perde, ortak kısım: birinci perdenin sonunda çapa seçimi ve 2.9, Geçitte Şafak; her zindan yukarı buradan çıkar.
+// İkinci perde, ortak kısım: birinci perdenin sonunda çapa seçimi ve Geçitte Şafak; her zindan yukarı buradan çıkar.
 
 === act2_choice ===
 Hangi çapaya iniyorsun? # bg:tower

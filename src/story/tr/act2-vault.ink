@@ -313,7 +313,7 @@ Höyük diliyle cevap veriyorsun; halkının bayram günleri tepelerin altına i
 { trial:
     Corran'ın masum olduğunu ileri sürmüyorsun. Bu divanın onu itaatinden ötürü yargılayamayacağını ileri sürüyorsun. Zira burada oturan her adama bir emir verilmiş, her biri o emri reddetmiştir. İçlerinden hiçbiri itaatin bedelini bilemez, yalnızca reddetmenin bedelini bilir. Hayır diyenlerin divanı hayır diyeni yargılar. Evet diyeni yargılayamaz. Ona ancak acıyabilir.
 - else:
-    Onları duvara ören Bekçi adına cevap vermiyorsun. Nöbetçilerin vekili olarak ayağa kalkıyor, davalarını kendi divanlarında savunuyorsun: Kendilerine bir emir verilmiştir. O emri reddetmişlerdir. Beslemeyi reddettikleri bir taşın başında iki yüz yıl beklemiş olmaları, çekilmiş bir cezadır.
+    Onları duvara ören Bekçi adına cevap vermek yerine nöbetçilerin vekili olarak ayağa kalkıyor, davalarını kendi divanlarında savunuyorsun: Kendilerine bir emir verilmiştir. O emri reddetmişlerdir. Beslemeyi reddettikleri bir taşın başında iki yüz yıl beklemiş olmaları, çekilmiş bir cezadır.
 }
 Yedisi uzun süre baş başa kalıyor.
 Sonra subayın eli kâğıttan kalkıyor. Sayfayı alıp girintiye doğru kaldırıyor, ses de onu baştan sona, tek düze ve ağır ağır okuyor. Ardından reddedenlerin yoklamasını alıyor. İşe, cevaplarını emrin üstüne yazıp Bekçiye geri götüren çavuştan başlıyor. Wat Ivory. Kırk ad, her biri cevap veriyor.
@@ -395,7 +395,7 @@ Duvarlar boyunca saflar rahata geçiyor.{ not advocate: Masada subay elini kâğ
 }
 -> seal
 
-// Düğüm 7. Bekçi Nell'in nereye gittiğini artık bildiğine göre Pip soruyor.
+// Bekçi Nell'in nereye gittiğini artık bildiğine göre Pip soruyor.
 = pips_question
 { pip_at_trial.sent_up:
     Ortalık sessizleşince Pip merdivenden iniyor. Corran'ın yüzüne bakıyor, sonra seninkine. Aptal bir çocuk değil.
@@ -495,7 +495,7 @@ Altında, daha küçük: BUNU GIL SAYER KAZIDI. NÖBETÇİLERİN SONUNCUSU.
 Halkın ölülerini nasıl okursa öyle, iki kez ve yüksek sesle okuyorsun, sonra yüzbaşının tam adını girintiye söylüyorsun. Kafatası kıpırdamıyor. İçinden geçen iplik çok az geriliyor.
 -> sword
 
-// Düğüm 9, yüzbaşının kılıcı.
+// Yüzbaşının kılıcı.
 = sword
 Yüzbaşının kılıcı masada, elinin yanında duruyor. Kınının ağzı yeşile çalmış. Kabzası gümüş telle sarılı, tel hâlâ parlak.
 * [Kılıcı al]
@@ -517,7 +517,7 @@ Yüzbaşının kılıcı masada, elinin yanında duruyor. Kınının ağzı yeş
     Elinin yanında bırakıyorsun.
 - -> seal_knot
 
-// Düğüm 5, Yüzbaşı Hesk'in Mührü.
+// Yüzbaşı Hesk'in Mührü.
 = seal_knot
 Çapa girintinin kendisi. Mühür ipliği zeminden çıkıyor, tuğladan içeri girip kafatasının içinden geçiyor, yeniden dışarı çıkıyor ve öbür yandan taşa doğru zemine iniyor. Kafatasının içinden geçtiği yerde kıl kadar incelmiş.
 { has_tag("sense_wards"): İpliği tutan kafatası. Yüzbaşıları hâlâ duvarda olduğu için nöbetçiler hâlâ görevde, nöbetçiler görevde oldukça da iplik gergin kalıyor. }
@@ -713,7 +713,7 @@ Ilse tahtası kucağında, turbanın üstünde dimdik oturuyor.
 - has_tag("ward_blind"):
     Elini alıp avucunu yukarı çeviriyor ve tek parmağıyla içine bekle işaretini çiziyor. Sonra parmaklarını üstüne kapatıyor.
 - else:
-    Yazıyor: ÖRÜLDÜKLERİ GÜN KORO SÖYLEDİ. O İŞ İÇİN BİR İLAHİMİZ VARDI. Uzun süre buna bakıyor, sonra tahtayı yeniyle silip temizliyor.
+    Yazıyor: ÖRÜLDÜKLERİ GÜN KORO SÖYLEDİ. O İŞ İÇİN BİR İLAHİMİZ VARDI. Yazdığını kendi kendine bir daha okuyor, sonra tahtayı yeniyle silip temizliyor.
 }
 -> daylight
 

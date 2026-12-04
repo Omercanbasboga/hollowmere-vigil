@@ -300,7 +300,7 @@ Ertesi sabah güneş uzak sazlıkların üstünden doğuyor, hep doğduğu gibi.
 Merdivenden çıktığında köy kapıda bekliyor. # bg:causeway # portrait:none
 Başını sallıyorsun, bir sevinç bağrışı kopuyor. Biri sırtına vuruyor. Demirci, dokuz yıldır geçidin gördüğü ilk iyi gün bu diyor.
 İkişer üçer evlerine dağılıyorlar, çan çaldığından beri ilk kez rahat rahat konuşarak. Taşı kimin hak ettiğinde anlaşmak sonunda hiç de zor olmadı onlar için.
-Onlar gittikten sonra kapıda uzun süre durup bunun ne kadar kolay olduğunu düşünüyorsun.
+Onlar gittikten sonra da uzun süre kapıda kalıyorsun.
 Kura çömleği o kış kâtibin dolabında kalıyor. Kalabalık bir dahaki sefere birine ihtiyaç duyduğunda kimi seçecek, aklından çıkmıyor. # ending:ending_01
 -> END
 

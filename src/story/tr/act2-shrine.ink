@@ -68,7 +68,7 @@ Kapının üstünde koro balkonu. Öbür uçta, apsis basamaklarının tepesinde
 
 // Pip ilahi söyleyenlerin ne olduğunu çıkarıyor, geçittekilerin ne olduğunu da.
 = pip_and_the_choir
-Pip en yakın sıranın dibine kadar gitmiş. Uzun uzun yüze bakıyor.
+Pip en yakın sıranın dibine kadar gitmiş. Gözlerini yüze dikmiş.
 "Bunlar insan," diyor. "Di mi? Ya da insandılar."
 { not warden_knows_nell():
     Evet diyorsun. Düşünüyor. "Biliyorlar mı peki?" diye soruyor. Bilmiyorsun, bunu da söylüyorsun.
@@ -304,7 +304,7 @@ Ateşin sana ne yaptığını biliyorsun. Yine de giriyorsun; kollarını sıvam
 Küp bir yanı kararmış halde çıkıyor. Kolların bilekten dirseğe kıpkırmızı çıkıyor, acı bir nefes sonra geliyor ve geçmiyor. Bütün gece seninle kalacak, izleri daha da uzun.
 Küpün içinde kül yok. Küçücük katlanmış bir koro yakası var, bir de tebeşir kalıntısı.
 { fate_ilse == "with":
-    Küpü Ilse'ye uzatıyorsun. İki eliyle alıyor. Tebeşire uzun uzun bakıyor, sonra onu kendi tebeşiriyle birlikte cebine koyuyor.
+    Küpü Ilse'ye uzatıyorsun. İki eliyle alıyor. Tebeşiri parmaklarının arasında çeviriyor, sonra kendi tebeşiriyle birlikte cebine koyuyor.
     ~ shift(ilse_trust, 2)
 - else:
     Sıcaktan uzakta, kapının yanında yere bırakıyorsun; biri bulsun diye.
@@ -402,7 +402,7 @@ Ilse iki eliyle ağzını kapatmış. Ellerini indirdiğinde ağlamıyor. Karde�
 
 // ----------------------------------------------------------------------------
 
-// Dördüncü düğüm, Marit'in Ateşi.
+// Marit'in Ateşi.
 = fire_knot
 Çapa alevin kendisi. Mühür ipliği teknenin içinden, ateşin ortasından yukarı çıkıyor ve yükseldiği yerde kıl kadar incelmiş. Taşa dokunulmadan önce şu ya da bu yolla yeniden düğümlenmesi gerek.
 { has_tag("sense_wards"): Onu neyin ayakta tuttuğunu hissediyorsun. İlahi. Söyledikleri her dizeyle iplik biraz daha geriliyor. }

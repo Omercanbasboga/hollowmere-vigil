@@ -26,7 +26,7 @@ Yirmi adım sonra zemin ansızın ikinci bir merdivenle aşağı iniyor; basamak
         { roll("nerve", 11):
             Üçüncü basamak topuğunun altında çöküyor. Duvarı tam zamanında yakalıyorsun, kalbin küt küt atarken bir süre öyle kalıyorsun, sonra ötekilere adımlarını uzun atmalarını söylüyorsun.
         - else:
-            Üçüncü basamak topuğunun altında çöküyor ve suyun altına gidiyorsun. Soğuk göğsünü yumruk gibi sıkıyor. Çıktığında başını bir yere çarpmışsın; görebildiğin tek şey lamba. # portrait:player:wounded
+            Üçüncü basamak topuğunun altında çöküyor ve suyun altına gidiyorsun. Soğuk göğsünü sıkıp nefesini kesiyor. Çıktığında başını bir yere çarpmışsın; görebildiğin tek şey lamba. # portrait:player:wounded
             { has_tag("frail"): Ellerin lambayı tutabilecek kadar sakinleşene dek uzun zaman geçiyor. }
         }
     }
@@ -46,7 +46,7 @@ Dipte biri duvara, bir çocuğun omzu hizasına bir isim kazımış: EBBA. Lamba
 Burayı kazan balıkçılar kalıcı olsun diye yapmış. Duvarlar yontma taş; birkaç adımda bir, omuz hizasında, ağ kurutmak için bir demir kanca çakılı. Biri duvara kireçle su çizgileri çekmiş, her birinin yanına da bir yıl yazmış. Yıllar iki yüz yıl önce bitiyor. Son çizginin üstündeki kireç yukarıdan aşağı, uzun bir sürtükle kazınmış.
 Kancaların yanında, duvardaki bir girintide, yumuşak taştan oyulmuş küçük bir yılan balığı duruyor. Sazlık halkı uğur getirsin diye hâlâ kapısının üstüne böylesini koyar. Önüne biri, çok da eskiden değil, bir midye kabuğu bırakmış. Kabuğun içi hâlâ sedef gibi parlıyor.
 { has_tag("serpent_kin"): Düşünmeden iki parmağınla yılan balığının başına dokunuyorsun. Annen girdiği her kapıda böyle yapardı. }
-{ has_tag("sense_wards"): Mühür tünelin tavanı boyunca bir cereyan gibi akıyor. İçeri girdikçe güçleniyor. }
+{ has_tag("sense_wards"): Tünelin tavanı boyunca uzanan mührü ensende hafif bir çekim olarak duyuyorsun. İçeri girdikçe güçleniyor. }
 { has_tag("stoneskin"): Soğuk herkesin kemiğine işliyor, seninkine daha yavaş. Sonunda lambayı sen taşıyorsun, çünkü hâlâ titremeyen eller yalnızca seninkiler. }
 { fate_corran == "with" && fate_pip == "with": Corran Pip'in arkasından yürüyor, bir elini kızın yakasının yakınında tutuyor. Dokunmuyor, hazır bekliyor. }
 { fate_corran != "with" && fate_pip != "with" && fate_ilse != "with": Burayı tek başına yürüyorsun; karanlıkta bunu daha önce hiç yapmadın. Lamba etrafında küçük bir oda açıyor, tünel o odanın dışında sürüp gidiyor. }
@@ -109,7 +109,7 @@ Cevap vermeden önce bezlere bakıyor.
 ~ shift(corran_trust, 1)
 ->->
 
-// Düğüm 7. Bekçi Nell'in nereye gittiğini biliyorsa Pip sorar.
+// Bekçi Nell'in nereye gittiğini biliyorsa Pip sorar.
 = pips_question
 { not warden_knows_nell():
     Ona insanların korkuluğa uğur için her türlü şeyi bıraktığını söylüyorsun. Biraz düşünüyor ve şimdilik buna inanmaya karar veriyor.
@@ -243,7 +243,7 @@ Tam galerinin sonunda, su çenesine kadar, balçıktan çıkan bir kayık kaburg
     -> tam_safe
 * {fate_corran == "with"} [Corran'ı halatla gönder]
     Corran halatı kendi beline bağlayıp ucunu sana veriyor. "Sakın bırakma bunu," diyor ve su başının üstünde kapanana kadar yürüyor.
-    Halat geriliyor ve istediğinden uzun süre öyle kalıyor. Sonra gevşiyor; Corran çocuğu bir un çuvalı gibi omzunda çıkarıyor ve ikisi de sekide yatıp soluk soluğa kalıyor.
+    Halat geriliyor ve istediğinden uzun süre öyle kalıyor. Sonra gevşiyor; Corran çocuğu omzunda çıkarıyor ve ikisi de sekide yatıp soluk soluğa kalıyor.
     ~ shift(corran_trust, 1)
     -> tam_safe
 * [Peşinden sen gir]
@@ -415,9 +415,9 @@ Ure. Senin ailenin adı. Büyükannen bu adı, övündüğü bir sikkeyi göster
     Olduğu yerde bırakıyorsun. İki yüz yıldır senin yardımın olmadan orada duruyor.
 - -> sluice
 
-// Düğüm 3, Savak.
+// Savak.
 = sluice
-Çapa kapağın ta kendisi. Mühür ipliği demirin içinden bir maden damarı gibi geçiyor; kapağın sızdırdığı yerlerde iplik incelmiş. Öyle ya da böyle, onu yeniden düğümlemen gerekecek.
+Çapa kapağın ta kendisi. Mühür ipliği demirin içinden geçiyor; kapağın sızdırdığı yerlerde iplik incelmiş. Öyle ya da böyle, onu yeniden düğümlemen gerekecek.
 { has_tag("sense_wards"): Ayak tabanlarından hissediyorsun; taşınkiyle aynı çekim. Kapak da beslenmek istiyor. }
 { has_tag("ward_blind") && fate_ilse == "with": Ilse onlar işaretini yapıp önce kapağı, sonra havuzu gösteriyor. }
 { serpent_fate() == "slain":
@@ -555,7 +555,7 @@ Tarlalar kuru kalacak, mühür de bundan güç buluyor. Nefesin yerine gelene ka
 
 // ----------------------------------------------------------------------------
 
-// Yukarı çıkış: tünel sazlık iskelesinden çıkar, ardından act2-common.ink içindeki 2.9 gelir.
+// Yukarı çıkış: tünel sazlık iskelesinden çıkar, ardından act2-common.ink içindeki geçitte şafak gelir.
 = climb
 Savağın ötesinde tünel sazlık ucuna doğru yokuş yukarı kıvrılıyor. Su dizlerine, sonra bileklerine iniyor ve derken karanlığın içine durmadan yükselen kuru basamaklardasın. # portrait:none
 { not pip_taken && (fate_pip == "with" || fate_corran == "with" || fate_ilse == "with"):

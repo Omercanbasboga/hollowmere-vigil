@@ -157,7 +157,7 @@ Soğuk ocağın yanında bir döşek, kuruyup katılaşmış bir tencere lapa ve
     -> hub
 * [Garnizondan neden ayrıldığını sor]
     "Yemeklerden bıktım," diyor ve ağzının bir kenarıyla gülümsüyor.
-    { has_tag("sense_lie"): Yemek konusunda yalan söylemiyor. Gerisinin hepsi yalan. }
+    { has_tag("sense_lie"): Anlattıklarında doğru olan tek şey yemek. }
     Sessizliği sen bozmak zorunda kalana kadar uzatıyor, sonra sana da uyarsa bu gece kapıya göz kulak olacağını söylüyor.
     ~ set_fate("corran", "with")
     -> hub
@@ -445,7 +445,7 @@ Kalabalığın kenarında koro rahibesi paltosu giymiş, boynunda iple asılı b
 Sokağın ucundaki reis adamı önüne geçip yolunu kesiyor. "Sazlıklılar haberi sazlıktan dinlesin," diyor.
 { has_tag("sneak"):
     Sen de öyle yapıyorsun. Su kıyısından dolanıp reisin evinin arkasındaki sazlıktan çıkıyorsun; mutfak penceresi açık. Reisin kâtibi bir listeden isimler okuyor, reis de diyor ki: "O olmaz, ikizleri var. O da olmaz, karımın kuzeni."
-    Kura çekmiyorlar. Seçiyorlar.
+    Kurayı o mutfakta, isim isim kendileri seçiyorlar.
     Arkadan dolanıp kuyuya vardığında o çoktan bileziğin üstüne çıkmış.
 - else:
     Sokağın ucunda durup adamın omzunun üstünden dinliyorsun.
@@ -478,8 +478,8 @@ Tahtaya bir şey yazıp yalnızca senin görebileceğin şekilde kaldırıyor. #
     "Kalenin beratında yolculardan tek söz yok," diyorsun. "Okudum. Ailem yazdı onu. Hiç kimse bir şeye bakmak için aşağı gönderilmedi. Nereye gittiklerini sorun ona."
 }
 { village_trust <= -1:
-    Bir an kimse kıpırdamıyor. Sonra onu bilezikten aşağı çekiyorlar. Paltoların arasında gözden kayboluyor; kalabalık yeniden açıldığında yalağın yanında yatıyor, insanlar da birbirlerinin yüzüne bakmadan yanından uzaklaşıyor.
-    Bu gece kimse kura çekmiyor. Kimse hiçbir şey çekmiyor.
+    Bir an meydanda çıt çıkmıyor. Sonra onu bilezikten aşağı çekiyorlar. Paltoların arasında gözden kayboluyor; kalabalık yeniden açıldığında yalağın yanında yatıyor, insanlar da birbirlerinin yüzüne bakmadan yanından uzaklaşıyor.
+    Bu gece kimse kura çekmiyor.
     ~ set_fate("reeve", "dead")
 - else:
     Onu bilezikten aşağı çekiyorlar. Biri vuruyor, sonra bir başkası; sonunda onları reisin üstünden çekip alan demirci oluyor. Reis yalağın yanında çamura oturmuş, kırık feneri yanında, kalkmaya çalışmıyor.
@@ -597,7 +597,7 @@ Kale kapısının dışında bir şey durmuş, mırıldanıyor. # bg:gate # port
     Corran omzunun dibinde, kancayı alçakta tutuyor.
 }
 Bir insan boyunda. Ağırlığını tek bacağına vermiş, hafifçe eğik duruyor. Üstünden su akıyor ve akması durmuyor. Ezgi ağır, her dizenin sonunda yükseliyor; çocuk uyutmak için söylenen türden.
-Geçidin aşağısında başkaları da var, sığlıkta iskele kazıkları gibi dikilmişler. Mırıldanmıyorlar. Bunu dinliyorlar.
+Geçidin aşağısında başkaları da var, sığlıkta iskele kazıkları gibi dikilmişler. Susmuşlar, bunu dinliyorlar.
 { fate_pip == "with" && not nightfall.pip_inside: Pip yanında kıpırtısız kalıyor. }
 { has_tag("serpent_kin"): Bu ezgiyi biliyorsun. Her sazlık çocuğu bilir. Annen beşiğinin başında sana söylerdi. }
 { has_tag("hear_creatures"): Mırıltının altındaki sözleri duyabiliyorsun. Ninni, yılan balığım, ninni. Sazlık damın, çamur döşeğin. Ninni, geliyorum. }
@@ -724,7 +724,7 @@ Mırıldanarak göle geri iniyor.
 = grabs_pip
 Sonra yanından uzanıp Pip'i yakalıyor. Kolundan tutmuş, geri geri su merdiveninden iniyor.
 { fate_corran == "with" && corran_trust >= 0:
-    Corran senden önce yetişiyor. İki kolunu Pip'e dolayıp çekiyor; şey onu çekilen bir dalga gibi bir anda bırakıyor ve Corran, Pip kucağında, basamaklara küt diye oturuyor.
+    Corran senden önce yetişiyor. İki kolunu Pip'e dolayıp çekiyor; şey onu bir anda bırakıyor ve Corran, Pip kucağında, basamaklara küt diye oturuyor.
     -> pip_safe
 }
 { has_tag("force"):

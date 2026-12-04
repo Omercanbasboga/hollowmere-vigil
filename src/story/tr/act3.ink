@@ -120,7 +120,7 @@ Sopalı adam sopasını kuşağından çekiyor.
 - else:
     Agathe bir eli kolunda, arabadan yavaş yavaş iniyor. "Eh," diyor. Ağ iğnesini önlüğüne kaldırıp evinin yolunu tutuyor.
 }
-Reis uzun uzun sana bakıyor. "O halde bu gece geçitten ne çıkarsa sizindir," diyor. Kısrağın başını kendisi tutup arabayı geri çeviriyor.
+Reis önce sana, sonra başını kaldırıp kapıya bakıyor. "O halde bu gece geçitten ne çıkarsa sizindir," diyor. Kısrağın başını kendisi tutup arabayı geri çeviriyor.
 ~ shift_village(1)
 -> descent
 
@@ -148,7 +148,7 @@ Sonradan duyduğuna göre reis öğlene doğru tek başına kuyuya inmiş, yolcu
 ~ set_fate("reeve", "exposed")
 -> descent
 
-// 6. düğüm: reis, Bekçiyi vermesi karşılığında Corran'a affını önerir.
+// Reis, Bekçiyi vermesi karşılığında Corran'a affını önerir.
 = betrayal
 { corran_on_cart():
     Corran dizginleri bağlayıp arabacı yerinden iniyor.
@@ -177,7 +177,7 @@ Halatı geçidin taşlarına bırakıp yürüyor. Arabanın, reisin önünden ge
 Kimse kıpırdamadan Pip binek taşından inmiş bile.
 "Seni bağlayacak," diyor, köy duysun diye yüksek sesle. "Eli halatta. Eline bakın."
 Herkes onun eline bakıyor. Corran da dönüp kendi eline bakıyor.
-Halatı yere bırakıyor. "Haklı," diyor, kimseye değil. Sonra geçitten aşağı yürüyor, arabanın ve reisin önünden geçip sazlık yoluna. Dönüp Pip'e bakmıyor.
+Halatı yere bırakıyor. "Haklı," diyor ortaya. Sonra arabanın ve reisin önünden geçip geçitten aşağı, sazlık yoluna yürüyor; Pip'e bir kez olsun dönüp bakmıyor.
 ~ set_fate("corran", "left")
 -> ruling_choice
 
@@ -247,7 +247,7 @@ Reis geceyi eski soğuk depoda, Aldous'un elmalarının arasında geçirdi. Kap�
 Bu sabah kura çekilmiyor. Çekecek kimse kalmadı.
 Agathe Ana geçitten tek başına çıkıyor, şalı başında, ağ iğnesi önlüğünün cebinde. # portrait:agathe:calm
 "Korkuyorlar," diyor. "Odo öldü, sıranın kimde olduğunu bilen yok. Akşama birbirlerinin kapısına dayanırlar." Seni geçip merdivene bakıyor. "Birinin inmesi lazım. Çocuk gideceğine yaşlı bir kadın gitsin."
-{ tam_fate() == "lost": Tam'ın adını anmıyor. Anmasına gerek yok. }
+{ tam_fate() == "lost": Tam'ın adını anmıyor. }
 * (agathe_kept) [Seninle aşağı insin]
     "Peki," diyorsun. Başını bir kez sallıyor ve kapıdan içeri giriyor.
 * [Onu evine gönder]
@@ -355,7 +355,7 @@ Ilse Aldous'un girintisinin önünde durmuş. Uzun uzun ona bakıyor. # portrait
 ~ shift(ilse_trust, 1)
 -> pips_truth
 
-// Üçüncü perdede 7. düğüm, henüz sormamış bir Pip için.
+// Pip'in sorusu, üçüncü perdede, henüz sormamış bir Pip için.
 = pips_truth
 { fate_pip != "with" || not warden_knows_nell() || pip_knows_nell() || lied_to_pip():
     -> collapse
