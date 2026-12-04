@@ -72,7 +72,7 @@ function play(character, saved, viewOf) {
     settings,
     onStep: (g, step, view) => persistRun(g, step, { write: writeSave, clear: clearSave }, view),
     onAgain: () => { clearSave(); home(); },
-    onGallery: () => { clearSave(); gallery(home); },
+    onGallery: () => { clearSave(); gallery(() => home()); },
   });
   screen = { redraw: null, switchStory: (json) => scene.switchLanguage(json) };
 }
@@ -84,7 +84,6 @@ function gallery(back) {
 }
 
 function home(initial) {
-  screen = { redraw: () => home(initial), switchStory: null };
   const saved = readSave();
   let onContinue;
   if (usableSave(saved)) {
@@ -92,13 +91,14 @@ function home(initial) {
       try { play(saved.character, JSON.stringify(saved), saved.view); } catch { clearSave(); home(); }
     };
   }
-  renderCreation(root, {
+  const form = renderCreation(root, {
     initial,
     audio,
     onStart: (character) => play(character),
     onContinue,
-    onGallery: () => gallery(() => home(initial)),
+    onGallery: () => { const picked = form.current(); gallery(() => home(picked)); },
   });
+  screen = { redraw: () => home(form.current()), switchStory: null };
 }
 
 function creditsContent() {

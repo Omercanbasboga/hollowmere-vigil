@@ -24,7 +24,8 @@ function traitCard(kind, id, selected, onPick) {
   );
 }
 
-// Calls onStart(character) when the player begins. `resume` is optional: {onContinue}.
+// Calls onStart(character) when the player begins. onContinue is optional.
+// `initial` ({race, cls, name}) fills the form again after a redraw.
 export function renderCreation(root, { onStart, onContinue, onGallery, initial, audio }) {
   const pick = { race: initial?.race ?? 'fenfolk', cls: initial?.cls ?? 'speaker' };
   let name = initial?.name ?? '';
@@ -109,4 +110,6 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
   );
   refresh();
   nameInput.focus({ preventScroll: true });
+  // What the player has picked so far, so a redraw can keep it.
+  return { current: () => ({ race: pick.race, cls: pick.cls, name }) };
 }
