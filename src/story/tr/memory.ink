@@ -1,64 +1,64 @@
-// The Vigil remembers: the déjà vu beats of Act 3, and the checks that open them.
-// Every line in a knot here is behind remembers() or echoes, and carries # dejavu.
+// Nöbet hatırlar: Üçüncü perdenin déjà vu anları ve onları açan koşullar.
+// Buradaki düğümlerin her satırı remembers() ya da echoes koşuluna bağlı ve # dejavu taşır.
 
-// Three vigils remembered, and this one has seen the Warden's own name cut.
+// Üç nöbet hatırlanıyor, bu nöbette de Bekçinin kendi adı kazınmış görüldü.
 === function wake_open() ===
 ~ return echoes >= 3 && remembers("vigil_repeats") && (Learned ? vigil_repeats)
 
-// How far Corran must trust the Warden before he offers himself. Less if he has gone in before.
+// Corran kendini önermeden önce Bekçiye ne kadar güvenmeli. Daha önce girdiyse daha az.
 === function corran_volunteer_trust() ===
 { remembers("corran_bound"):
     ~ return 1
 }
 ~ return 2
 
-// Echoes 2 or more: the moths know the Warden and let them by.
+// Yankı 2 ya da fazlaysa güveler Bekçiyi tanır ve yol verir.
 === moths_part ===
-The moths do not lift when you come in. They walk down off the niches onto the floor, hundreds of them, and arrange themselves in rows. # dejavu
-When you hold the lamp up they have spelled a word across the flags in grey wings. WARDEN. Then they part down the middle and leave you a path to the far door. # dejavu
+İçeri girdiğinde güveler havalanmıyor. Yüzlercesi girintilerden döşemeye yürüyerek iniyor ve sıra sıra diziliyor. # dejavu
+Lambayı kaldırdığında döşeme taşlarının üstüne gri kanatlarla bir kelime yazmışlar. BEKÇİ. Sonra ortadan ikiye ayrılıp uzak kapıya kadar sana bir yol bırakıyorlar. Bu yolu daha önce yürümüşsün. # dejavu
 ->->
 
-// The fifth layer, for a Warden who missed their name in the chapel.
+// Beşinci katman, adını şapelde göremeyen bir Bekçi için.
 === own_niche ===
-Past Aldous there is one more niche, swept clean and empty. The name over it is cut so fresh that the dust is still in the letters. It is yours. # dejavu
-The moths come down off the wall round it and settle on your hands and wrists, as many as will fit. They are not strangers. You have stood in this gallery before, and you have lain in it. # dejavu
+Aldous'un ötesinde bir girinti daha var, süpürülmüş, bomboş. Üstündeki isim öyle yeni kazınmış ki harflerin içinde toz hâlâ duruyor. Senin adın. # dejavu
+Güveler çevresindeki duvardan inip ellerine, bileklerine, sığabildikleri kadar konuyorlar. Yabancı değiller. Bu galeride daha önce durmuşsun, bu girintide yatmışsın da. # dejavu
 ~ learn(vigil_repeats)
 ->->
 
-// A Warden who has read Aldous's letter in another vigil does not need to be sure first.
+// Başka bir nöbette Aldous'un mektubunu okumuş bir Bekçinin önce emin olmasına gerek yok.
 === knows_the_stone ===
-"I know what this stone is," you say. Nobody asked. # dejavu
-You lift Aldous's hands off his chest, gently, and take out the letter you knew would be under them. # dejavu
+"Bu taşın ne olduğunu biliyorum," diyorsun. Soran olmadı. # dejavu
+Aldous'un ellerini göğsünden usulca kaldırıyor, altında olacağını bildiğin mektubu çıkarıyorsun. # dejavu
 ->->
 
 === corran_dreamed ===
-"I dreamed this part," Corran says, to nobody in particular. "I wasn't afraid in it." # dejavu
+"Bu kısmı rüyamda görmüştüm," diyor Corran, kimseye değil. "Rüyada korkmuyormuşum." # dejavu
 ->->
 
 === pip_offers_again ===
-Before you can answer her, the humming comes up the far stair from the pool, slow, going up at the end of every line. Pip stops to listen. # dejavu
-The others do not wait for you to speak. # dejavu
+Sen ona cevap veremeden mırıltı uzak merdivenden, havuzdan yukarı çıkıyor, ağır ağır, her dizenin sonunda yükselerek. Pip durup dinliyor. # dejavu
+Ötekiler bu sefer senin bir şey demeni beklemiyor. # dejavu
 ->->
 
 === stood_inside ===
-You know the crack the moment you see it. You have stood inside it, and it was quiet in there. # dejavu
+Çatlağı görür görmez tanıyorsun. Bir zamanlar içinde durmuşsun, orası sessizmiş. # dejavu
 ->->
 
-// Names from other vigils. Two at most, and only ones this vigil has not given yet.
+// Başka nöbetlerden isimler. En çok iki tane, yalnızca bu nöbetin henüz vermedikleri.
 === known_names ===
 ~ temp said = 0
 { remembers("drowned_names") && not (NamesHeard ? name_ebba):
-    A name comes into your mouth and you say it to the pool before you know you are going to. "Ebba." A small one near the edge turns its head. # dejavu
+    Ağzına bir isim geliyor ve ne yaptığını anlamadan havuza söylüyorsun. "Ebba." Kıyıya yakın küçük biri başını çeviriyor. # dejavu
     ~ add_name(name_ebba)
     ~ said = said + 1
 }
 { said < 2 && remembers("burned_choir") && not (NamesHeard ? name_wenna):
-    "Wenna," you say. You have never known anyone called Wenna, and your throat goes tight on it all the same. # dejavu
+    "Wenna," diyorsun. Hiç Wenna diye birini tanımadın, yine de isim boğazına düğümleniyor. # dejavu
     ~ add_name(name_wenna)
     ~ said = said + 1
 }
 { said < 2 && remembers("walled_garrison") && not (NamesHeard ? name_dunstan):
-    "Dunstan," you say, and somewhere far up the stair a drumstick taps once on stone. # dejavu
+    "Dunstan," diyorsun. Merdivenin ta yukarısında bir yerde bir davul tokmağı taşa bir kez vuruyor. # dejavu
     ~ add_name(name_dunstan)
 }
 ->->
