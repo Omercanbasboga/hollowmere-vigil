@@ -1,5 +1,5 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildSheet } from './sprite.js';
 
@@ -9,8 +9,13 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const NAME = /^[a-z0-9][a-z0-9_-]*$/;
 
 // Each module in spritesDir default-exports one sprite or an array of them.
-// The output folder is emptied first so renamed or deleted sprites do not linger.
+// Old sheets in the output folder are removed first so renamed or deleted sprites do not
+// linger. Only .png and .json files go, and never from the repo or the sprites folder.
 export async function buildArt({ spritesDir = resolve(root, 'art/sprites'), outDir = resolve(root, 'dist/art') } = {}) {
+  const inside = (dir, parent) => dir === parent || dir.startsWith(parent + sep);
+  if (inside(root, resolve(outDir)) || inside(resolve(spritesDir), resolve(outDir))) {
+    throw new Error(`buildArt: refusing to write sheets into ${outDir}`);
+  }
   const files = readdirSync(spritesDir).filter((f) => f.endsWith('.js')).sort();
   const sheets = [];
   const seen = new Set();
@@ -26,8 +31,10 @@ export async function buildArt({ spritesDir = resolve(root, 'art/sprites'), outD
     }
   }
 
-  rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
+  for (const entry of readdirSync(outDir, { withFileTypes: true })) {
+    if (entry.isFile() && /\.(png|json)$/.test(entry.name)) rmSync(resolve(outDir, entry.name));
+  }
   for (const { name, png, meta } of sheets) {
     writeFileSync(resolve(outDir, `${name}.png`), png);
     writeFileSync(resolve(outDir, `${name}.json`), JSON.stringify(meta) + '\n');

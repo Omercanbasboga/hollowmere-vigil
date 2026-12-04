@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildArt } from '../art/build.mjs';
 
 const dot = (name) => `export default { name: ${JSON.stringify(name)}, size: [2, 2], palette: 'hollow', frames: [['a.', '.a']] };\n`;
@@ -34,6 +35,30 @@ test('buildArt clears sheets left over from an earlier build', async () => {
     writeFileSync(join(ws.outDir, 'gone.png'), 'old');
     await buildArt(ws);
     assert.deepEqual(readdirSync(ws.outDir).sort(), ['one.json', 'one.png']);
+  } finally {
+    rmSync(ws.dir, { recursive: true, force: true });
+  }
+});
+
+test('buildArt leaves files that are not sheets alone', async () => {
+  const ws = workspace({ 'one.js': dot('one') });
+  try {
+    mkdirSync(join(ws.outDir, 'keep'), { recursive: true });
+    writeFileSync(join(ws.outDir, 'notes.txt'), 'mine');
+    await buildArt(ws);
+    assert.deepEqual(readdirSync(ws.outDir).sort(), ['keep', 'notes.txt', 'one.json', 'one.png']);
+  } finally {
+    rmSync(ws.dir, { recursive: true, force: true });
+  }
+});
+
+test('buildArt will not write into the repo root or over the sprites', async () => {
+  const ws = workspace({ 'one.js': dot('one') });
+  try {
+    await assert.rejects(buildArt({ spritesDir: ws.spritesDir, outDir: ws.spritesDir }), /refusing/);
+    await assert.rejects(buildArt({ spritesDir: ws.spritesDir, outDir: ws.dir }), /refusing/);
+    await assert.rejects(buildArt({ spritesDir: ws.spritesDir, outDir: fileURLToPath(new URL('..', import.meta.url)) }), /refusing/);
+    assert.deepEqual(readdirSync(ws.spritesDir), ['one.js']);
   } finally {
     rmSync(ws.dir, { recursive: true, force: true });
   }
