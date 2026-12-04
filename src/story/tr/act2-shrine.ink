@@ -1,233 +1,233 @@
-// Act 2, the Ash Choir: the shrine in the hill, the Ashlings and the choir-flame.
+// İkinci perde, Kül Korosu: tepedeki türbe, Külcükler ve koro alevi.
 
 === shrine ===
-The path to the shrine leaves the keep by the postern and climbs the hill in the dark, between gorse and old field walls. # bg:hill # portrait:none
-Halfway up you can smell it, a dry smell of old fires. The door is cut straight into the hillside under a stone hood, and the rock around it is black to the height of a man. It is warm to the touch, on a night cold enough to put frost on the gorse.
-{ fate_ilse == "with": Ilse goes up the path ahead of you without a lamp. She does not need one. }
-{ fate_corran == "with": Corran puts his palm against the black rock, takes it away, and wipes it on his coat. }
-{ fate_pip == "with": Pip holds her hands to the door to warm them. Then she thinks about why it is warm, and puts them in her armpits instead. }
-{ has_tag("fire_weak"): The heat comes through the wood at you. Every Ashen child is told to keep off this hill, and now you know why. Your eyes are running before the door is even open. }
-{ has_tag("sense_wards"): The ward is stronger here than at the stone. It draws at you from inside the hill, slow and steady, like air going up a chimney. }
-{ has_tag("hear_creatures"): Through the door you can hear singing, a great many voices on one tune, all of them very far away, though they cannot be more than a few yards off. }
+Türbenin yolu kaleden arka kapıdan çıkıyor ve karanlıkta, karaçalılarla eski tarla duvarlarının arasından tepeye tırmanıyor. # bg:hill # portrait:none
+Yarı yolda kokusunu alıyorsun, eski ateşlerin kuru kokusu. Kapı taş bir saçağın altında doğrudan yamaca oyulmuş, çevresindeki kaya bir adam boyu yüksekliğe kadar kapkara. Karaçalıları kırağı tutacak kadar soğuk bir gecede, elini sürünce ılık geliyor.
+{ fate_ilse == "with": Ilse yokuşu senden önde çıkıyor, elinde lamba yok. İhtiyacı da yok. }
+{ fate_corran == "with": Corran avucunu kara kayaya dayıyor, çekiyor, paltosuna siliyor. }
+{ fate_pip == "with": Pip ısınsın diye ellerini kapıya tutuyor. Sonra kapının neden ılık olduğunu düşünüyor ve ellerini koltuk altlarına sokuyor. }
+{ has_tag("fire_weak"): Sıcaklık tahtanın içinden sana doğru vuruyor. Bütün Küldoğan çocuklarına bu tepeden uzak durmaları söylenir, şimdi nedenini anlıyorsun. Daha kapı açılmadan gözlerin sulanıyor. }
+{ has_tag("sense_wards"): Mühür burada taştakinden güçlü. Tepenin içinden seni çekiyor, ağır ve düzenli, bacadan yükselen hava gibi. }
+{ has_tag("hear_creatures"): Kapının ardından ilahi duyuyorsun, tek ezgide birleşmiş bir sürü ses. Hepsi çok uzaktan geliyor gibi, oysa birkaç adım öteden ileri olamazlar. }
 { remembers("burned_choir"):
     -> known_way
 }
 -> nave_floor
 
 = nave_floor
-Inside, the floor is ash. It lies knee-deep from the door to the far end, grey and soft and warm, and it swallows the lamplight. Under it there must be boards, and under the boards the crypt where the choir kept its dead. Aldous wrote that the boards had burned through in places, long before his time.
-At the far end a flame is burning, and now everyone can hear the singing.
-* {fate_ilse == "with"} [Let Ilse lead]
-    Ilse looks at you, and then walks into the ash without testing it. She keeps to the left wall as far as the third pillar, cuts across to the right, and comes back left at the fifth. She never looks down. You put your feet where she puts hers, and so do the others.
-    She has walked this floor before, many times, in procession. You don't ask her when.
+İçeride zemin kül. Kapıdan ta öbür uca kadar diz boyu birikmiş, gri, yumuşak, ılık; lambanın ışığını yutuyor. Altında tahta olmalı, tahtanın altında da koronun ölülerini koyduğu mahzen. Aldous tahtaların yer yer yanıp çöktüğünü yazmıştı, kendi zamanından çok önce.
+Öbür uçta bir alev yanıyor ve ilahiyi artık herkes duyuyor.
+* {fate_ilse == "with"} [Ilse yolu göstersin]
+    Ilse sana bakıyor, sonra yoklamadan küle giriyor. Üçüncü sütuna kadar sol duvara yakın gidiyor, sağa kesiyor, beşincide yeniden sola dönüyor. Bir kez bile ayağının altına bakmıyor. Sen de ayağını onun bastığı yere basıyorsun, ötekiler de öyle.
+    Bu zeminde daha önce yürümüş, defalarca, tören alayıyla. Ne zaman olduğunu sormuyorsun.
     ~ shift(ilse_trust, 1)
-* [Feel your way forward]
+* [El yordamıyla ilerle]
     { has_tag("sense_wards"):
-        You can feel the ward-lines under the ash, running the length of the shrine where the joists must be. You walk on them, and wherever they run, the floor holds.
+        Külün altındaki mühür hatlarını hissediyorsun; kirişlerin olması gereken yerde türbe boyunca uzanıyorlar. Üstlerinden yürüyorsun, hatlar nereden geçiyorsa zemin oradan seni taşıyor.
     - else:
         { roll("wits", 11):
-            You go a step at a time, pushing the lamp-hook down into the ash ahead of you. Twice it goes through into nothing. You go round both holes and call back where they are.
+            Adım adım ilerliyor, lamba kancasını önündeki küle bastırıyorsun. İki kez boşluğa giriyor. İki deliğin de çevresinden dolaşıyor, yerlerini arkadakilere sesleniyorsun.
         - else:
-            On the fourth step the board under the ash goes, and you drop through to the hip. Below the floor the ash is hotter than above it. # portrait:player:wounded
+            Dördüncü adımda külün altındaki tahta çöküyor, kalçana kadar içeri gömülüyorsun. Zeminin altındaki kül üstündekinden daha sıcak. # portrait:player:wounded
             { fate_corran == "with" || fate_pip == "with" || fate_ilse == "with":
-                Hands get you by the coat and haul you out, and your leg burns from the hip to the knee.
+                Eller paltondan yakalayıp seni dışarı çekiyor; bacağın kalçandan dizine kadar yanıyor.
             - else:
-                You get your elbows on a board that holds and drag yourself out, and your leg burns from the hip to the knee.
+                Dirseklerini sağlam bir tahtaya dayayıp kendini dışarı sürüklüyorsun; bacağın kalçandan dizine kadar yanıyor.
             }
-            { has_tag("fire_weak"): An Ashen burn does not stop when the heat does. You will feel this one all night. }
-            { has_tag("frail"): You lean on a pillar for a while before you trust the leg. }
+            { has_tag("fire_weak"): Küldoğan yanığı ateş çekilince geçmez. Bunu bütün gece hissedeceksin. }
+            { has_tag("frail"): Bacağına güvenmeden önce bir süre bir sütuna yaslanıyorsun. }
         }
     }
 - -> nave
 
-// A Warden who has been in here before knows where the floor is gone.
+// Buraya daha önce girmiş bir Bekçi zeminin nerede çöktüğünü bilir.
 = known_way
-In the doorway you stop. "Keep left," you say. "The middle went through years ago." # dejavu
-You have never set foot in here. You keep left all the same, and to your right, down the middle of the nave, the ash has sunk into a long trough with nothing under it. # dejavu
-On the end of the first bench a child has cut a name with a knife, very small: IDONY. You were looking for it before the lamp got there. # dejavu
+Kapı ağzında duruyorsun. "Soldan gidin," diyorsun. "Ortası yıllar önce çöktü." # dejavu
+Buraya hiç ayak basmadın. Yine de soldan gidiyorsun ve sağında, salonun tam ortasında, kül uzun bir yalak gibi çökmüş, altı bomboş. # dejavu
+İlk sıranın ucuna bir çocuk bıçakla bir isim kazımış, minicik: IDONY. Lamba oraya varmadan sen onu arıyordun bile. # dejavu
 ~ add_name(name_idony)
 -> nave
 
 // ----------------------------------------------------------------------------
 
 = nave
-The shrine is long and narrow, cut back into the hill, with a row of pillars down each side and a loft over the door. # bg:shrine
-Between the pillars there are choir stalls along both walls, and there are people standing in them.
-They are made of ember. They are the dull red and grey of a fire banked for the night, and when they draw breath to sing they brighten all over. They have the shapes of choir coats, and they have faces. They are singing together, turned toward the flame at the end, and none of them looks round at you.
+Türbe uzun ve dar, tepenin içine doğru oyulmuş. İki yanında birer sıra sütun, kapının üstünde de bir balkon var. # bg:shrine
+Sütunların arasında, iki duvar boyunca koro sıraları uzanıyor ve sıralarda insanlar ayakta duruyor.
+Közden yapılmışlar. Gece için küllenmiş bir ateşin donuk kırmızısı ve grisi var üstlerinde, ilahi için nefes aldıklarında baştan aşağı parlıyorlar. Koro cüppelerinin biçimini taşıyorlar, yüzleri de var. Hep bir ağızdan söylüyorlar, yüzleri uçtaki aleve dönük. Hiçbiri dönüp sana bakmıyor.
 ~ learn(creatures_were_people)
-The tune is slow and drops at the end of every line. You know it. The village sings it at burials, with other words.
-{ has_tag("hear_creatures"): Close to, the words are names. Each of them is singing someone else's, over and over, so that none of the choir is forgotten while the song lasts. }
-{ has_tag("cannot_hide"): The ash takes the sound of your feet. For once, nothing hears you coming. }
-{ has_tag("speak_creatures"): You wish the nearest one good evening. It goes on singing, but it lifts one hand an inch off the stall rail: not now. }
-{ fate_corran == "with": Corran stays in the doorway longer than the rest of you. "Garrison used to say there were singers in the hill," he says. "I put it down to the wind." }
-Over the door, the choir loft. At the far end, at the top of the apse steps, a bronze lectern stands so near the flame that the book on it has caught.
+Ezgi ağır, her dizenin sonunda aşağı düşüyor. Bu ezgiyi tanıyorsun. Köyde cenazelerde başka sözlerle söylenir.
+{ has_tag("hear_creatures"): Yakından duyunca sözlerin isim olduğunu anlıyorsun. Her biri bir başkasının adını söylüyor, tekrar tekrar; ilahi sürdükçe koroda kimse unutulmasın diye. }
+{ has_tag("cannot_hide"): Kül ayak sesini yutuyor. Bu sefer kimse geldiğini duymuyor. }
+{ has_tag("speak_creatures"): En yakındakine iyi akşamlar diliyorsun. Söylemeyi sürdürüyor, ama bir elini sıranın korkuluğundan bir parmak kaldırıyor: şimdi olmaz. }
+{ fate_corran == "with": Corran kapı ağzında hepinizden uzun oyalanıyor. "Garnizonda tepede ilahi söyleyenler var derlerdi," diyor. "Ben rüzgârdır derdim." }
+Kapının üstünde koro balkonu. Öbür uçta, apsis basamaklarının tepesinde, tunç bir kürsü alevin öyle dibinde duruyor ki üstündeki kitap tutuşmuş.
 { fate_pip == "with":
     -> pip_and_the_choir
 }
 -> nave_choices
 
-// Pip works out what the singers are, and what that makes the things on the causeway.
+// Pip ilahi söyleyenlerin ne olduğunu çıkarıyor, geçittekilerin ne olduğunu da.
 = pip_and_the_choir
-Pip has gone right up to the nearest stall. She looks into the face for a long time.
-"They're people," she says. "Aren't they. Or they were."
+Pip en yakın sıranın dibine kadar gitmiş. Uzun uzun yüze bakıyor.
+"Bunlar insan," diyor. "Di mi? Ya da insandılar."
 { not warden_knows_nell():
-    You tell her yes. She thinks about it. "Do they know?" she asks. You don't know, and you tell her so.
+    Evet diyorsun. Düşünüyor. "Biliyorlar mı peki?" diye soruyor. Bilmiyorsun, bunu da söylüyorsun.
     -> nave_choices
 }
-Then she turns round, and you watch her work it out, and you can see the moment it comes right.
-"The ones on the causeway," she says. "On bell nights. Mum went on pilgrimage." She does not make it a question at first. Then she does. "Is she one of them?"
-* [Tell her the truth]
+Sonra dönüyor, kafasında evirip çevirişini izliyorsun, parçaların yerine oturduğu anı görüyorsun.
+"Geçittekiler," diyor. "Çan gecelerinde. Annem yolcu gitti." Önce soru gibi sormuyor. Sonra soruyor. "O da onlardan mı?"
+* [Gerçeği söyle]
     -> pip_told
-* (pip_lied) ["She's somewhere warm, Pip."]
-    "She's somewhere warm," you say. "She went on, that's all."
-    Pip looks past you at the singers, red and grey in their stalls, and then back at you. She decides you did not mean it like that. She nods.
+* (pip_lied) ["Sıcak bir yerde, Pip."]
+    "Sıcak bir yerde," diyorsun. "Yola devam etti, o kadar."
+    Pip senin arkandaki, sıralarında kızıl ve gri duranlara bakıyor, sonra yine sana. O anlamda demediğine karar veriyor. Başını sallıyor.
     -> nave_choices
-* (corran_tells_pip) {Learned ? corran_escort && fate_corran == "with"} [Look at Corran]
-    Corran sees you look, and comes in from the doorway. He sits down on the end of a bench so that he is no taller than she is.
-    He tells her. He walked her mum down to the stone last winter, by the tunnel, on the Reeve's word. She asked about Pip the whole way. He tells her that part twice, because the first time his voice goes.
-    Pip stands there with her fists shut. She doesn't hit him. She walks round him, wide, and comes to stand by you, and when he gets up she moves so that you are between them.
+* (corran_tells_pip) {Learned ? corran_escort && fate_corran == "with"} [Corran'a bak]
+    Corran baktığını görüp kapı ağzından içeri geliyor. Bir sıranın ucuna oturuyor, kızdan uzun kalmasın diye.
+    Anlatıyor. Geçen kış reisin sözüyle annesini tünelden taşa kadar kendisi indirmiş. Kadın yol boyu Pip'i sormuş. O kısmı iki kez anlatıyor, çünkü ilkinde sesi kesiliyor.
+    Pip yumrukları sıkılı duruyor. Ona vurmuyor. Geniş bir yay çizip etrafından dolaşıyor, gelip senin yanında duruyor; Corran kalkınca da araya seni alacak şekilde yer değiştiriyor.
     ~ shift(corran_trust, 1)
     ~ shift(pip_trust, 1)
     -> nave_choices
 
 = pip_told
-"Yes," you say. "She went to the stone last winter and never came back up. The ones who go to the stone come back like these, after. Not singing. Walking up the causeway on bell nights. I think she's one of them."
+"Evet," diyorsun. "Geçen kış taşa indi, bir daha çıkmadı. Taşa inenler sonra bunlar gibi geri dönüyor. Bunlar gibi ilahi söylemiyorlar. Çan gecelerinde geçitten yukarı yürüyorlar. Bence o da onlardan biri."
 { pip_trust < 1:
     -> pip_told_cold
 }
-Pip stands in the ash and says nothing at all. After a while she comes and stands against your side, and you put your hand on her shoulder, and the choir sings on over the two of you.
-"Did she sing like that?" she says at last. "After?"
-"I don't know," you say. "I heard her humming."
-She nods into your coat.
+Pip külün içinde durup tek kelime etmiyor. Bir süre sonra gelip böğrüne yaslanıyor, sen elini omzuna koyuyorsun ve koro ikinizin üstünden söylemeyi sürdürüyor.
+"Öyle mi söylüyordu?" diyor sonunda. "Sonra?"
+"Bilmiyorum," diyorsun. "Mırıldandığını duydum."
+Yüzü paltona gömülü, başını sallıyor.
 ~ shift(pip_trust, 2)
 -> nave_choices
 
-// The truth from someone she does not trust. She will run at dawn.
+// Gerçeği güvenmediği birinden duydu. Şafakta kaçacak.
 = pip_told_cold
-Pip stares at you. Then she walks off down the side of the nave to the back wall, as far from you as the shrine goes, and she stays there with her back against the stone and her arms folded, watching the door.
+Pip sana bakakalıyor. Sonra salonun kenarından arka duvara yürüyüp gidiyor, türbede senden gidebileceği en uzak yere. Orada sırtını taşa vermiş, kollarını kavuşturmuş, gözü kapıda bekliyor.
 -> nave_choices
 
 = nave_choices
 - (nave_opts)
-* [Climb to the loft]
+* [Balkona tırman]
     -> loft ->
     -> nave_opts
-* [Look at the lectern]
+* [Kürsüye bak]
     -> lectern ->
     -> nave_opts
-+ [Go up toward the flame]
++ [Aleve doğru çık]
     -> niches
 
 = loft
-The ladder to the loft has burned away. Its two top rungs still hang from the edge, out of reach.
-* {fate_pip == "with" && not pip_told_cold} [Give Pip a leg up]
-    You make a step of your hands. She goes up off them, catches the rungs, and is over the edge before you have straightened your back, with a shower of ash coming down on your head.
-    "It's paper," she calls. "Loads of it. Want it?"
-    She drops it down to you a sheet at a time.
+Balkonun merdiveni yanıp gitmiş. En üstteki iki basamağı hâlâ kenardan sarkıyor, eli yetişmeyecek yükseklikte.
+* {fate_pip == "with" && not pip_told_cold} [Pip'i yukarı kaldır]
+    Ellerini birleştirip basamak yapıyorsun. Pip üstünden sıçrıyor, basamakları yakalıyor ve sen daha belini doğrultmadan kenardan aşmış; başından aşağı kül yağıyor.
+    "Kâğıt bunlar," diye sesleniyor. "Bir sürü. İster misin?"
+    Sayfaları birer birer aşağı atıyor.
     ~ shift(pip_trust, 1)
-* [Climb up yourself]
-    You get a foot on a stall rail and a hand on the rungs. { roll("might", 10): You pull yourself up and over the edge. | The rung comes away in your hand and you come down on your back in the ash. The second time you go up slower, and it holds. }
-    The loft is full of paper, drifted in heaps against the rail. You bring down what you can carry.
-- They are hymn-scores, gone the colour of tea. On each sheet, in the margin beside every line of music, someone has written who was to sing it.
-{ has_tag("ward_blind"): The notes are choir-hand and slide away when you look at them. The names in the margin are plain. }
-The same hymn is on every sheet. THE LAST HYMN, for the keeping of the stone. Beside the top line, the highest part, in big careful letters a child made: IDONY PELL, TREBLE.
+* [Kendin tırman]
+    Bir ayağını sıranın korkuluğuna, bir elini basamaklara atıyorsun. { roll("might", 10): Kendini çekip kenardan aşıyorsun. | Basamak elinde kalıyor ve sırtüstü küle düşüyorsun. İkinci sefer daha yavaş çıkıyorsun, bu kez tutuyor. }
+    Balkon kâğıt dolu, korkuluğun dibine yığın yığın birikmiş. Taşıyabildiğin kadarını aşağı indiriyorsun.
+- İlahi notaları bunlar, çay rengine dönmüş. Her sayfada, her nota satırının hizasına, kenar boşluğuna biri o satırı kimin söyleyeceğini yazmış.
+{ has_tag("ward_blind"): Notalar koro yazısıyla, baktıkça gözünden kayıyor. Kenardaki isimler düz yazılmış. }
+Bütün sayfalarda aynı ilahi var. SON İLAHİ, taşın korunması için. En üst satırın, en ince sesin yanında, bir çocuğun büyük ve özenli harfleriyle: IDONY PELL, TİZ SES.
 ~ add_name(name_idony)
 { fate_pip == "with" && not pip_told_cold:
-    "What's that say?" Pip asks, with her finger on it. You tell her: a girl's name, the one who sang the high part.
-    "Mum couldn't sing high," Pip says. "She did anyway."
+    "Bu ne yazıyor?" diye soruyor Pip, parmağı üstünde. Söylüyorsun: bir kızın adı, ince sesi söyleyen kızın.
+    "Annem inceden söyleyemezdi," diyor Pip. "Gene de söylerdi."
 }
-{ fate_ilse == "with": Ilse takes the top sheet from you and looks at it, and gives it back. She does not need it. }
+{ fate_ilse == "with": Ilse en üstteki sayfayı elinden alıp bakıyor ve geri veriyor. Okumasına gerek yok. }
 ->->
 
 = lectern
-The lectern is a bronze eagle with its wings out. The book on its back is burning at the edges, very slowly, a line at a time, and never burns through. It is a roll of the choir, every name they had, written small in columns. # portrait:none
-Round the eagle's feet hangs a rail of little silver bells, the kind a choir rings to begin. On the step below sits a silver alms dish with the choir's mark on the rim.
-* {has_tag("steal") && has_tag("fire_weak")} [Lift the roll out of the fire]
+Kürsü, kanatlarını açmış tunç bir kartal. Sırtındaki kitap kenarlarından yanıyor, çok yavaş, satır satır, ama hiç yanıp bitmiyor. Koronun kütüğü bu; bütün isimleri, sütun sütun ufak harflerle yazılmış. # portrait:none
+Kartalın ayaklarının çevresinde, bir korkuluğa dizili küçük gümüş çıngıraklar asılı; koronun başlarken çaldığı türden. Bir alt basamakta, kenarında koronun işareti olan gümüş bir sadaka tası duruyor.
+* {has_tag("steal") && has_tag("fire_weak")} [Kütüğü ateşten çek al]
     -> the_roll ->
-* [Take the silver]
-    You unhook the bells from the rail and put the dish inside your coat. Their clappers have fused with the heat, and they make no sound.
+* [Gümüşleri al]
+    Çıngırakları korkuluktan çözüp tasla birlikte paltonun içine sokuyorsun. Dilleri sıcaktan kaynamış, hiç ses çıkarmıyorlar.
     ~ spoils = spoils + 1
     ~ shift_ward(-1)
     {
     - fate_ilse == "with":
-        Ilse sees. It was her choir's silver. She holds out her hand for it, and when you don't give it to her, she takes the hand back and does not look at you again until the apse.
+        Ilse görüyor. Bu gümüş onun korosunundu. Elini uzatıp istiyor; vermeyince elini geri çekiyor ve apsise varana kadar yüzüne bir daha bakmıyor.
         ~ shift(ilse_trust, -1)
     - fate_pip == "with":
-        Pip watches you do it. "That's church stuff," she says, as if you might not know, and for the rest of the night she keeps a step further off.
+        Pip seyrediyor. "Onlar kilise malı," diyor, bilmiyormuşsun gibi, ve gecenin geri kalanında senden bir adım fazla uzak duruyor.
         ~ shift(pip_trust, -1)
     - fate_corran == "with":
-        "Church silver," Corran says. "My mother would have had something to say about that."
+        "Kilise gümüşü," diyor Corran. "Annem görse sana iki çift lafı olurdu."
         ~ shift(corran_trust, -1)
     }
-* [Leave it]
-    You leave the bells on their rail.
+* [Dokunma]
+    Çıngırakları korkuluklarında bırakıyorsun.
 - ->->
 
-// Ashen Shadow: the roll comes out of the fire, at a price.
+// Küldoğan Gölge: kütük ateşten çıkıyor, bir bedeli var.
 = the_roll
-You wait for the heat to breathe in, as every fire does, and go in on the breath.
+Her ateş gibi bunun da nefes almasını bekliyorsun, nefesle birlikte içeri dalıyorsun.
 { roll("nerve", 12):
-    You have the roll off the eagle and out of the flame before it breathes out again. Only the tips of your fingers blister.
+    Ateş nefesini vermeden kütüğü kartalın sırtından alıp alevden çıkarmışsın bile. Yalnızca parmak uçların su topluyor.
 - else:
-    The fire breathes out early. You come away with the roll and with both hands burned across the backs, and for a minute you can't open them. # portrait:player:wounded
+    Ateş nefesini erken veriyor. Kütükle birlikte çıkıyorsun, iki elinin sırtı boydan boya yanık; bir dakika boyunca ellerini açamıyorsun. # portrait:player:wounded
 }
-You beat out the edges against your coat. The oldest columns are gone. Lower down, two names come clear: CASS FENNICK, ALTO. TOBIN HALE, BASS.
+Kenarlarını paltona vura vura söndürüyorsun. En eski sütunlar gitmiş. Aşağılarda iki isim seçiliyor: CASS FENNICK, ALTO. TOBIN HALE, BAS.
 ~ add_name(name_cass)
 ~ add_name(name_tobin)
 ->->
 
 // ----------------------------------------------------------------------------
 
-// Marit's niche. If Ilse is here, her secret comes out whether she wants it to or not.
+// Marit'in girintisi. Ilse buradaysa sırrı, istese de istemese de ortaya çıkıyor.
 = niches
-Before the apse steps the walls are cut with niches, square holes the size of a bread oven, each with a clay urn in it and a name painted over it. The oldest have faded until there is only the shape of paint. # portrait:none
-The newest niche is at the foot of the steps, on the left. The flame has grown out over the step toward it, and its urn stands in the edge of the fire. The paint over it is still white.
+Apsis basamaklarının önünde duvarlara girintiler oyulmuş; ekmek fırını büyüklüğünde kare oyuklar, her birinde bir toprak küp, üstünde boyayla yazılmış bir isim. En eskilerin boyası öyle solmuş ki yalnızca boyanın izi kalmış. # portrait:none
+En yeni girinti basamakların dibinde, solda. Alev basamağın üstünden ona doğru taşmış, küpü ateşin kıyısında duruyor. Üstündeki boya hâlâ beyaz.
 { fate_ilse == "with":
     -> ilse_at_niche
 }
 -> read_niche
 
 = ilse_at_niche
-Ilse has stopped in front of it, between you and the paint. # portrait:ilse:calm
+Ilse girintinin önünde durmuş, seninle boyanın arasında. # portrait:ilse:calm
 { remembers("ilse_spoke"):
-    She puts two fingers to her throat. # dejavu
+    İki parmağını boğazına götürüyor. # dejavu
     { has_tag("ward_blind"):
-        Then she looks at you, with her eyebrows up, and waits. # dejavu
+        Sonra kaşlarını kaldırıp sana bakıyor ve bekliyor. # dejavu
     - else:
-        She writes one word and turns the slate round. AGAIN? # dejavu
+        Tek bir kelime yazıp tahtayı sana çeviriyor. YİNE Mİ? # dejavu
     }
 }
-* [Wait for her]
+* [Onu bekle]
     { has_tag("ward_blind") && ilse_trust <= 0:
-        You wait. She looks at you for a while, and then she points at the paint, makes the sign for no, and steps aside.
+        Bekliyorsun. Bir süre sana bakıyor, sonra boyayı gösterip hayır işareti yapıyor ve kenara çekiliyor.
         -> read_niche
     }
     { has_tag("ward_blind"):
         -> ilse_signs
     }
-    You wait. She writes, rubs it out with her sleeve, and writes again. It takes a long time.
+    Bekliyorsun. Yazıyor, yeniyle siliyor, yeniden yazıyor. Uzun sürüyor.
     { ilse_trust <= 0:
-        In the end she shows you only two words. READ IT. She steps aside.
+        Sonunda sana yalnızca iki kelime gösteriyor. ŞUNU OKU. Kenara çekiliyor.
         -> read_niche
     }
     -> ilse_confesses
-* [Step round her and read it]
-    You step round her. She lets you. She watches your face the whole time you are reading.
+* [Yanından geçip oku]
+    Yanından geçiyorsun. Engel olmuyor. Okuduğun sürece gözünü yüzünden ayırmıyor.
     -> read_niche
 
 = ilse_confesses
-MY SISTER. THE LOT FELL ON ME. SHE TOOK IT.
-She rubs that out and writes the rest.
-I SANG HER INTO THE STONE. I WAS SIXTEEN. I HAVE NOT SUNG SINCE.
-She holds the slate out for as long as it takes you to read it twice. Then she wipes it clean and stands back so that you can see the niche.
+KIZ KARDEŞİM. KURA BANA ÇIKMIŞTI. YERİME O GİTTİ.
+Bunu silip devamını yazıyor.
+ONU İLAHİYLE TAŞA UĞURLADIM. ON ALTI YAŞINDAYDIM. O GÜNDEN BERİ SÖYLEMEDİM.
+Sen iki kez okuyana kadar tahtayı tutuyor. Sonra temizleyip geri çekiliyor, girintiyi görebilesin diye.
 ~ shift(ilse_trust, 1)
 -> read_niche
 
-// A Warden who cannot read the choir's hand gets it in signs.
+// Koro yazısını okuyamayan bir Bekçi meseleyi işaretlerden öğreniyor.
 = ilse_signs
-She takes your hand and lays it flat on the paint, on the one word that is in plain capitals: MARIT. Then she lays it on her own chest. Sister. She nods when you say it.
-Then she moves your hand up to her throat and holds it there, and with her other hand she makes the sign for them and points down, through the floor, toward the stone under the keep.
-It takes you a long time. She waits until you have it, and then she lets go.
+Senin elini alıp boyanın üstüne, düz büyük harflerle yazılmış tek kelimenin üstüne yatırıyor: MARIT. Sonra elini kendi göğsüne götürüyor. Kız kardeş. Sen söyleyince başını sallıyor.
+Sonra elini kendi boğazına götürüp orada tutuyor, öbür eliyle onlar işaretini yapıp aşağıyı gösteriyor; zeminin içinden, kalenin altındaki taşa doğru.
+Anlaman uzun sürüyor. Sen anlayana kadar bekliyor, sonra elini bırakıyor.
 ~ learn(last_renewal)
 ~ learn(ilse_sang)
 ~ add_name(name_marit)
@@ -236,20 +236,20 @@ It takes you a long time. She waits until you have it, and then she lets go.
 
 = read_niche
 { has_tag("ward_blind"):
-    The paint is in the choir's hand, all hooks and ward-marks, and your eyes slide off it. One word has been gone over in plain capitals, as though someone came back later to be sure: MARIT.
-    { anchors.quiet_ilse: Five letters. You have had them traced on your palm. }
+    Boya koro yazısıyla, hep çengel, hep mühür işareti; gözün üstünden kayıyor. Yalnızca bir kelimenin üstünden düz büyük harflerle geçilmiş, sanki biri sonradan gelip emin olmak istemiş: MARIT.
+    { anchors.quiet_ilse: Beş harf. Bunları avucuna çizmişlerdi. }
     ~ add_name(name_marit)
     -> after_niche
 }
-MARIT OF THE CHOIR. SHE WENT DOWN IN HER SISTER'S PLACE IN THE HUNDRED AND SIXTY-NINTH WINTER OF THE KEEP, AND SANG WITH US AFTER. HER SISTER ILSE SANG HER IN.
-You count it back. Thirty-one winters.
-{ Learned ? tithe_ledger: It is the first name on Pip's page, in Aldous's hand. Renewed this night. Marit of the Choir, in her sister's place. }
+KORODAN MARIT. KALENİN YÜZ ALTMIŞ DOKUZUNCU KIŞINDA KIZ KARDEŞİNİN YERİNE AŞAĞI İNDİ VE O GÜNDEN BERİ BİZİMLE SÖYLER. KIZ KARDEŞİ ILSE ONU İLAHİYLE UĞURLADI.
+Geriye doğru sayıyorsun. Otuz bir kış.
+{ Learned ? tithe_ledger: Pip'in sayfasındaki ilk isim bu, Aldous'un eliyle. Bu gece yenilendi. Korodan Marit, kız kardeşinin yerine. }
 ~ learn(last_renewal)
 ~ learn(ilse_sang)
 ~ add_name(name_marit)
 -> after_niche
 
-// Corran was on the door at that renewal. He has not put it together until now.
+// O yenilemede kapıda Corran vardı. Şimdiye kadar ikisini birleştirmemişti.
 = after_niche
 { fate_corran == "with":
     -> corran_remembers
@@ -258,29 +258,29 @@ You count it back. Thirty-one winters.
 
 = corran_remembers
 { has_tag("ward_blind") && not (Learned ? ilse_sang):
-    Corran reads the paint over your shoulder, slowly, moving his lips. Then he reads it out to you.
+    Corran senin omzunun üstünden boyayı okuyor, yavaş yavaş, dudaklarını oynatarak. Sonra sana sesli okuyor.
     ~ learn(last_renewal)
     ~ learn(ilse_sang)
 }
-"Hundred and sixty-ninth winter," Corran says. "That was my first winter in the garrison. I was sixteen. They put me on the door of the stone room, because I was new and it was cold."
-"Two choir girls came down the stair with old Aldous. Sisters, you could tell by how they walked. One of them went in. The other stood at the stone and sang until it was done."
+"Yüz altmış dokuzuncu kış," diyor Corran. "Garnizondaki ilk kışımdı. On altı yaşındaydım. Taşın durduğu odanın kapısına beni diktiler, yeniydim, hava da soğuktu."
+"İhtiyar Aldous'la merdivenden iki koro kızı indi. Kardeştiler, yürüyüşlerinden belliydi. Biri içeri girdi. Öbürü taşın başında durup iş bitene kadar ilahi söyledi."
 {
 - fate_ilse == "with" && (ilse_confesses || ilse_signs):
-    He looks at Ilse for a long moment. "I was on the door," he tells her. "I remember you. You never missed a note." She nods, once.
+    Uzun bir an Ilse'ye bakıyor. "Kapıdaydım," diyor ona. "Seni hatırlıyorum. Tek bir notayı kaçırmadın." Ilse bir kez başını sallıyor.
 - fate_ilse == "with":
-    He looks at Ilse. She looks back.
-    "That was you," he says. She nods, once.
+    Ilse'ye bakıyor. Ilse de ona.
+    "O sendin," diyor. Ilse bir kez başını sallıyor.
 }
 { corran_trust >= 1 && not (Learned ? corran_escort):
     -> corran_confesses
 }
-He doesn't say anything else. He goes and stands by a pillar with his arms folded, looking at the urn in the fire.
+Başka bir şey demiyor. Gidip kollarını kavuşturmuş halde bir sütunun dibinde duruyor, ateşteki küpe bakıyor.
 -> urn_or_steps
 
 = corran_confesses
-He goes on, more quietly, so that it stays between the two of you.
-"I thought that was the worst thing I'd ever see. Stood on that door and watched." He looks at the niche and not at you. "Last winter the Reeve sent for me. Said there'd be a pardon in it. I walked that winter's pilgrim down to the stone myself. A fen woman. She asked me the whole way if her girl would be fed." He stops. "I said I'd see to it. Then I walked out of the gate in the morning, and I haven't seen to anything."
-{ has_tag("sense_lie"): There is no lie in any of it. }
+Sesini alçaltıp sürdürüyor, ikinizin arasında kalsın diye.
+"Gördüğüm en kötü şey o sanmıştım. Kapıda dikilip seyretmek." Sana değil, girintiye bakıyor. "Geçen kış reis beni çağırttı. İşin ucunda af var dedi. O kışın yolcusunu taşa kendim indirdim. Sazlıktan bir kadın. Yol boyu kızının karnı doyacak mı diye sordu." Duruyor. "Ben hallederim dedim. Sonra sabah kapıdan çıkıp gittim. Hiçbir şeyi halletmedim."
+{ has_tag("sense_lie"): Hiçbirinde yalan yok. }
 ~ learn(corran_escort)
 ~ learn_secret("corran_confessed")
 ~ shift(corran_trust, 1)
@@ -292,89 +292,89 @@ He goes on, more quietly, so that it stays between the two of you.
 }
 -> apse
 
-// Ashen Blade: Marit's urn comes out of the fire in your bare arms.
+// Küldoğan Kılıçlı: Marit'in küpü çıplak kollarla ateşten çıkıyor.
 = urn_choice
-* [Reach into the fire for Marit's urn]
+* [Marit'in küpü için ateşe uzan]
     -> urn
-* [Leave it where it stands]
+* [Olduğu yerde bırak]
     -> apse
 
 = urn
-You know what fire does to you. You go in anyway, down on one knee on the step with your sleeves pushed up, and you get both arms round the urn and pull. # portrait:player:wounded
-It comes out black on one side. Your arms come out red from the wrist to the elbow, and the pain arrives a breath later and does not go away. It will be with you all night, and the marks for longer.
-Inside the urn there is no ash. There is a choir collar, folded small, and a stub of chalk.
+Ateşin sana ne yaptığını biliyorsun. Yine de giriyorsun; kollarını sıvamış, basamağa tek dizinin üstüne çökmüşsün. İki kolunu küpe dolayıp çekiyorsun. # portrait:player:wounded
+Küp bir yanı kararmış halde çıkıyor. Kolların bilekten dirseğe kıpkırmızı çıkıyor, acı bir nefes sonra geliyor ve geçmiyor. Bütün gece seninle kalacak, izleri daha da uzun.
+Küpün içinde kül yok. Küçücük katlanmış bir koro yakası var, bir de tebeşir kalıntısı.
 { fate_ilse == "with":
-    You hold it out to Ilse. She takes it in both hands. She looks at the chalk for a long time, and then she puts it in her pocket with her own.
+    Küpü Ilse'ye uzatıyorsun. İki eliyle alıyor. Tebeşire uzun uzun bakıyor, sonra onu kendi tebeşiriyle birlikte cebine koyuyor.
     ~ shift(ilse_trust, 2)
 - else:
-    You set it on the floor by the door, away from the heat, where somebody can find it.
+    Sıcaktan uzakta, kapının yanında yere bırakıyorsun; biri bulsun diye.
 }
 -> apse
 
 // ----------------------------------------------------------------------------
 
 = apse
-You go up the steps into the apse.
-Over the arch, in letters cut a hand high: HERE THE CHOIR OF THE LAST HYMN GAVE THEIR VOICES AND THEMSELVES TO THE KEEPING OF THE STONE. SABINE URE, CHOIRMISTRESS, LED THEM IN. SEALED BY WARDEN URE, IN THE FIRST YEAR OF THE KEEP.
+Basamaklardan apsise çıkıyorsun.
+Kemerin üstünde, karış boyu oyulmuş harflerle: SON İLAHİNİN KOROSU BURADA TAŞIN KORUNMASI İÇİN SESLERİNİ VE CANLARINI ADADI. KORO USTASI SABINE URE ONLARI İÇERİ GÖTÜRDÜ. KALENİN BİRİNCİ YILINDA BEKÇİ URE ELİYLE MÜHÜRLENMİŞTİR.
 ~ learn(founders_pact)
 ~ learn(burned_choir)
 ~ add_name(name_sabine)
-{ agathe.hymnbook: The little black hymnbook in your coat has the same name on its flyleaf. Sabine Ure, choirmistress, her book. }
+{ agathe.hymnbook: Paltondaki küçük siyah ilahi kitabının ilk boş sayfasında da aynı isim var. Sabine Ure, koro ustası, bu kitap onundur. }
 { has_tag("ancestral_guilt"):
     -> ure
 }
 -> flame
 
-// Keepborn: the Warden who sealed the choir in, and the choirmistress who led them, were both family.
+// Kale Soyu: koroyu içeri mühürleyen Bekçi de koroyu içeri götüren usta da aileden.
 = ure
-Ure, twice in one line. Your family sealed this fire, and the woman who led the choir into it was one of yours as well.
-{ fate_ilse == "with": Ilse is watching you read it. }
-* [Say both names aloud]
-    "Sabine Ure," you say, up at the arch. "Warden Ure. They were mine, both of them."
+Tek satırda iki kez Ure. Bu ateşi senin ailen mühürledi, koroyu içine götüren kadın da sizdendi.
+{ fate_ilse == "with": Ilse okuyuşunu izliyor. }
+* [İki ismi de yüksek sesle söyle]
+    "Sabine Ure," diyorsun kemere bakarak. "Bekçi Ure. İkisi de benim kanımdan."
     { fate_ilse == "with":
-        Ilse comes and stands beside you while you look up at it, close enough that her sleeve touches yours.
+        Sen kemere bakarken Ilse gelip yanında duruyor, kolu koluna değecek kadar yakın.
         ~ shift(ilse_trust, 1)
     }
-* [Tell Ilse it's a common name on the causeway]
-    "Half the causeway's called Ure," you say. "It doesn't mean anything."
+* [Ilse'ye geçitte çok Ure olduğunu söyle]
+    "Geçidin yarısının adı Ure," diyorsun. "Bir anlamı yok."
     { fate_ilse == "with":
-        Ilse looks at you, and then at the arch, and then she turns away.
+        Ilse önce sana, sonra kemere bakıyor, sonra arkasını dönüyor.
         ~ shift(ilse_trust, -2)
     }
-* [Say nothing]
-    You say nothing, and go on.
+* [Bir şey deme]
+    Bir şey demiyor, yürümeye devam ediyorsun.
 - -> flame
 
 = flame
-The flame stands in a stone basin in the middle of the apse, as tall as a man, and burns on nothing. There is no wood in the basin and no oil, only ash. For a fire it is very quiet. # portrait:ashling:calm
-The heat comes off it in a wall.{ has_tag("fire_weak"): You cannot go further than the top step. The skin of your face goes tight.}
-Nearest the flame, closer than anyone alive could stand, one of the choir stands on her own. She is smaller than the others, and brighter, and younger. Her coat is a novice's, with no collar. She sings with her eyes on the fire.
+Alev apsisin ortasındaki taş bir teknede duruyor, adam boyu, yakacaksız yanıyor. Teknede ne odun var ne yağ, yalnızca kül. Bir ateşe göre çok sessiz. # portrait:ashling:calm
+Sıcaklık bir duvar gibi vuruyor.{ has_tag("fire_weak"): En üst basamaktan ileri gidemiyorsun. Yüzünün derisi geriliyor.}
+Alevin en dibinde, hiçbir canlının duramayacağı kadar yakınında, korodan biri tek başına duruyor. Ötekilerden küçük, daha parlak, daha genç. Sırtındaki cüppe bir çömezin, yakasız. Gözü ateşte, ilahi söylüyor.
 { Learned ? ilse_sang:
     Marit.
 }
-{ fate_ilse == "with": Ilse has stopped on the top step. She is holding her slate against her chest with both hands. }
-When you come into the apse the singing changes. It does not stop. But the whole choir turns its head together and looks at you, and the heat comes up another notch.
+{ fate_ilse == "with": Ilse en üst basamakta durmuş. Tahtasını iki eliyle göğsüne bastırıyor. }
+Apsise girdiğinde ilahi değişiyor. Kesilmiyor. Ama bütün koro başını aynı anda çevirip sana bakıyor ve sıcaklık bir kat daha artıyor.
 { has_tag("creature_kin") && has_tag("fighter"):
     -> bowed_head
 }
 -> before_the_fire
 
-// Hollowtouched Blade: one of them knows what you are, and offers itself.
+// Oyuk Damgalı Kılıçlı: içlerinden biri ne olduğunu biliyor ve kendini sunuyor.
 = bowed_head
-In the back stall on the right, an old woman with a choirmistress's collar stops singing. She comes down out of the stall and across the ash toward you, and kneels, and bows her head. Her ember has gone low and steady. She is waiting, and she is not afraid.
-{ fate_corran == "with": Behind you Corran swears under his breath and turns his back. Whatever you do next, he does not want to have watched it. }
-* (struck) [Strike]
-    You strike once. She goes out like a coal under a boot, and there is a grey heap on the floor that is no different from the rest of the ash.
-    The choir does not stop singing. One voice is missing from it.
+Sağdaki en arka sırada, boynunda koro ustası yakası olan yaşlı bir kadın susuyor. Sırasından inip külün içinden sana doğru geliyor, diz çöküyor, başını eğiyor. Közü alçalmış, durulmuş. Bekliyor ve korkmuyor.
+{ fate_corran == "with": Arkanda Corran dişlerinin arasından bir küfür savuruyor ve arkasını dönüyor. Şimdi ne yaparsan yap, görmüş olmak istemiyor. }
+* (struck) [Vur]
+    Bir kez vuruyorsun. Çizme altındaki bir kor gibi sönüyor. Yerde gri bir yığın kalıyor, külün geri kalanından hiçbir farkı yok.
+    Koro ilahiyi kesmiyor. İçinden bir ses eksik.
     ~ creatures_slain = creatures_slain + 1
     ~ shift_ward(-1)
     { fate_ilse == "with":
-        Ilse makes no sign and writes nothing. She looks at the place where the old woman knelt.
+        Ilse ne işaret yapıyor ne yazıyor. Yaşlı kadının diz çöktüğü yere bakıyor.
         ~ shift(ilse_trust, -1)
     }
-* [Lower your blade]
-    You lower the blade. After a while she gets up, slowly, and goes back to her stall, and picks up the tune where the others have got to.
-    { fate_corran == "with": Corran turns round again when he hears her go back. He doesn't say anything, but he walks up the last step beside you. }
+* [Kılıcını indir]
+    Kılıcını indiriyorsun. Bir süre sonra kadın yavaşça kalkıp sırasına dönüyor ve ilahiyi ötekilerin geldiği yerden yakalıyor.
+    { fate_corran == "with": Kadının geri döndüğünü duyunca Corran yeniden yüzünü çeviriyor. Bir şey demiyor ama son basamağı senin yanında çıkıyor. }
 - -> before_the_fire
 
 = before_the_fire
@@ -383,264 +383,264 @@ In the back stall on the right, an old woman with a choirmistress's collar stops
 }
 -> fire_knot
 
-// Ashen Mender: for one sentence, Marit can speak.
+// Küldoğan Şifacı: bir cümlelik süre Marit konuşabiliyor.
 = mender_choice
-* [Lay your hands on Marit's ember]
+* [Ellerini Marit'in közüne koy]
     -> marit_speaks
-* [Leave her to her singing]
+* [Bırak ilahisini söylesin]
     -> fire_knot
 
 = marit_speaks
-You go down the steps toward her with your hands out. Every step is hotter than the last, and for an Ashen it hurts from the first. # portrait:player:wounded
-You put your palms flat on her shoulders. They are ember, and they burn. You hold on, and do what Menders do, and for as long as you can bear it you give her back a little of what a body was.
-For one breath she is a girl in a novice's coat, with soot on her face. She looks past you at Ilse.
-She says something. It is one sentence, quick and low, and it is not for you, and you let go before you can be sure of the words.
-Ilse has both hands over her mouth. When she takes them away, she is not crying. She does not tell you what her sister said.
+Ellerin önde, basamaklardan ona doğru iniyorsun. Her basamak bir öncekinden sıcak, bir Küldoğan için daha ilkinden acıtıyor. # portrait:player:wounded
+Avuçlarını omuzlarına bastırıyorsun. Omuzları köz, yakıyor. Bırakmıyorsun, Şifacıların yaptığını yapıyorsun ve dayanabildiğin sürece ona bir bedenin ne olduğundan biraz geri veriyorsun.
+Bir nefeslik süre çömez cüppeli, yüzü isli bir kız oluyor. Senin arkana, Ilse'ye bakıyor.
+Bir şey söylüyor. Tek bir cümle, hızlı ve alçak sesle; sana değil. Sözlerinden emin olamadan elini çekiyorsun.
+Ilse iki eliyle ağzını kapatmış. Ellerini indirdiğinde ağlamıyor. Kardeşinin ne dediğini sana söylemiyor.
 ~ learn(last_renewal)
 ~ shift(ilse_trust, 2)
 -> fire_knot
 
 // ----------------------------------------------------------------------------
 
-// Knot 4, Marit's Fire.
+// Dördüncü düğüm, Marit'in Ateşi.
 = fire_knot
-The anchor is the flame. The ward-thread comes up out of the basin through the middle of the fire, and where it rises it has worn as thin as a hair. Before the stone can be touched, it has to be knotted fresh, one way or another.
-{ has_tag("sense_wards"): You can feel what holds it up. It is the singing. Every line they sing, the thread draws a little tighter. }
-{ has_tag("ward_blind") && fate_ilse == "with": Ilse points at the choir, makes the sign for them, and then points at the flame. }
+Çapa alevin kendisi. Mühür ipliği teknenin içinden, ateşin ortasından yukarı çıkıyor ve yükseldiği yerde kıl kadar incelmiş. Taşa dokunulmadan önce şu ya da bu yolla yeniden düğümlenmesi gerek.
+{ has_tag("sense_wards"): Onu neyin ayakta tuttuğunu hissediyorsun. İlahi. Söyledikleri her dizeyle iplik biraz daha geriliyor. }
+{ has_tag("ward_blind") && fate_ilse == "with": Ilse koroyu gösterip onlar işaretini yapıyor, sonra alevi gösteriyor. }
 -> voices_on_the_fire ->
-* [Feed the flame]
+* [Aleve yakıt ver]
     -> feed_it
-* [Smother it with the ash]
+* [Külle boğ]
     -> smother_it
-* {ilse_can_sing()} [Let Ilse sing]
+* {ilse_can_sing()} [Ilse söylesin]
     -> ilse_sings
-* {has_tag("mend_wards") && has_tag("sense_wards") && has_tag("fire_weak")} [Reach into the fire and knot the thread by hand]
+* {has_tag("mend_wards") && has_tag("sense_wards") && has_tag("fire_weak")} [Ateşe uzan, ipliği elinle düğümle]
     -> rite_knot
 
-// Everyone with you has a view on the fire, and says it once.
+// Yanındaki herkesin ateş hakkında bir fikri var, bir kez söylüyor.
 = voices_on_the_fire
-You tell them what the ledger says. Feed the flame and the ward holds, and the choir sings on inside it. Put it out and the choir goes quiet, and the ward loses whatever their singing gave it.
+Defterde yazanı anlatıyorsun. Alevi beslersen mühür tutar, koro da içinde söylemeyi sürdürür. Söndürürsen koro susar, ilahileriyle mühre ne kattılarsa o da gider.
 { fate_pip == "with":
     { pip_told_cold:
-        Pip speaks from the back wall without coming any nearer. "Put it out. They want to stop. Anyone can see that."
+        Pip hiç yaklaşmadan arka duvardan sesleniyor. "Söndür. Susmak istiyorlar. Görmeyen yok."
     - else:
-        "Put it out," Pip says. "Look at them. They want to stop."
+        "Söndür," diyor Pip. "Baksana şunlara. Susmak istiyorlar."
     }
 }
 { fate_corran == "with":
-    Corran is looking at the doorway, where the night is. "A fire you've got going is worth two you'd have to light," he says. Then he shakes his head. "That's what my sergeant used to say. Don't take it from me."
+    Corran kapı ağzına, gecenin olduğu yere bakıyor. "Yanan bir ateş, yakılacak iki ateşe bedeldir," diyor. Sonra başını iki yana sallıyor. "Çavuşum öyle derdi. Benden duymuş olma."
 }
 { fate_ilse == "with":
     -> ilse_on_the_fire ->
 }
 { fate_pip != "with" && fate_corran != "with" && fate_ilse != "with":
-    You have no one to ask. The choir sings, and the heat comes and goes against your face, and you decide on your own.
+    Soracak kimsen yok. Koro söylüyor, sıcaklık gelip gelip yüzüne çarpıyor ve kararı tek başına veriyorsun.
 }
 ->->
 
-// What Ilse wants depends on how far she trusts the Warden with the rest of it.
+// Ilse'nin ne istediği, gerisi için Bekçi'ye ne kadar güvendiğine bağlı.
 = ilse_on_the_fire
 {
 - ilse_can_sing():
     { has_tag("ward_blind"):
-        Ilse takes your hand and lays it on her throat, and holds it there, and looks at you. She is asking.
+        Ilse senin elini alıp kendi boğazına koyuyor, orada tutup gözünün içine bakıyor. Senden izin istiyor.
     - else:
-        Ilse writes, and this time she does not rub any of it out. LET ME SING HER OUT. ONLY HER. I KNOW THE VERSE. She holds it up to you, not to the others. She is asking you.
+        Ilse yazıyor ve bu kez hiçbir şeyi silmiyor. BIRAK ONU BEN UĞURLAYAYIM. YALNIZ ONU. KITAYI BİLİYORUM. Tahtayı ötekilere değil, sana kaldırıyor. Senden izin istiyor.
     }
 - ilse_trust <= 0:
     -> ilse_says_feed
 - else:
     { has_tag("ward_blind"):
-        Ilse makes the sign for no at the basin. Then she points at the choir and opens her hand slowly, letting something go.
+        Ilse tekneye doğru hayır işareti yapıyor. Sonra koroyu gösterip elini yavaşça açıyor, bir şeyi salıverir gibi.
     - else:
-        Ilse writes: LET THEM STOP.
+        Ilse yazıyor: BIRAK SUSSUNLAR.
     }
 }
 ->->
 
-// At low trust she does not believe the Warden can do better than the old way.
+// Güveni düşükken Bekçi'nin eski yoldan iyisini yapabileceğine inanmıyor.
 = ilse_says_feed
 { has_tag("ward_blind"):
-    Ilse points at the flame and presses her flat hand down, twice. Wait. Leave it. Then she turns her back on the basin.
+    Ilse alevi gösterip açık elini iki kez aşağı bastırıyor. Bekle. Dokunma. Sonra tekneye sırtını dönüyor.
 - else:
-    Ilse writes, hard enough to squeal. THEY GAVE THEMSELVES FOR IT. DO NOT MAKE IT FOR NOTHING.
+    Ilse tebeşir gıcırdayacak kadar bastırarak yazıyor. KENDİLERİNİ BUNA ADADILAR. BOŞA GİTMESİN.
 }
 ->->
 
 = feed_it
-You pour the oil from your lamp into the basin, and then the oil from everyone's.{ loft: You feed in the hymn-scores from the loft, a sheet at a time.} You break up the end of a bench and put that in too.
-The flame takes it all and climbs. The singing climbs with it, louder and surer, and Marit, nearest the fire, burns brightest of them all. You knot the thread in the heat with your sleeves over your hands. It pulls tight and holds, stronger than it has been in your lifetime.
+Lambandaki yağı tekneye döküyorsun, sonra herkesinkini.{ loft: Balkondan indirdiğin ilahi notalarını da sayfa sayfa atıyorsun.} Bir sıranın ucunu kırıp onu da ekliyorsun.
+Alev hepsini alıp yükseliyor. İlahi de onunla yükseliyor, daha gür, daha emin; ateşe en yakın duran Marit hepsinden parlak yanıyor. Kollarını ellerine çekip ipliği sıcağın içinde düğümlüyorsun. Gerilip tutuyor, ömründe hiç olmadığı kadar sağlam.
 ~ shift_ward(2)
 { fate_ilse == "with":
     { ilse_says_feed:
-        Ilse watches it climb. Her face doesn't change.
+        Ilse alevin yükselişini izliyor. Yüzü değişmiyor.
     - else:
-        Ilse goes down the apse steps and out through the nave without looking back. When you come out, she is sitting on the hill with her slate face down in the grass.
+        Ilse dönüp bakmadan apsis basamaklarından inip salondan dışarı çıkıyor. Sen çıktığında tepede oturuyor, tahtası çimenlerin üstünde, yüzü aşağı dönük.
         ~ shift(ilse_trust, -2)
     }
 }
-{ fate_pip == "with" && not pip_told_cold: Pip doesn't say anything. She stands a long way back from the heat. }
+{ fate_pip == "with" && not pip_told_cold: Pip bir şey demiyor. Sıcaktan çok uzakta duruyor. }
 -> way_out
 
 = smother_it
-You push the floor into the basin with your hands and boots, armful after armful of grey ash.{ fate_corran == "with": Corran takes off his coat and uses it as a shovel.}{ fate_pip == "with" && not pip_told_cold: Pip works next to you without being asked.}
-The flame sinks. As it sinks, the singing thins.
-One by one, the choir stop. Each of them goes dark from the edges inward, and settles where they stand, and is a heap of cold ash on the floor of a stall. As each one goes, a name goes quiet in your head, and you find you know it. Wenna. Aldith. Others too fast to keep.
+Yerdeki külü tekneye itiyorsun, ellerinle, çizmelerinle, kucak kucak.{ fate_corran == "with": Corran paltosunu çıkarıp kürek gibi kullanıyor.}{ fate_pip == "with" && not pip_told_cold: Pip kimse söylemeden yanında çalışıyor.}
+Alev alçalıyor. Alçaldıkça ilahi inceliyor.
+Koro birer birer susuyor. Her biri kenarlarından içe doğru kararıyor, olduğu yere çöküyor ve bir sıranın dibinde bir avuç soğuk kül oluyor. Her biri giderken kafanın içinde bir isim susuyor ve o ismi bildiğini fark ediyorsun. Wenna. Aldith. Aklında tutamayacağın kadar hızlı gelen başkaları.
 ~ add_name(name_wenna)
 ~ add_name(name_aldith)
-Marit is the last. When the fire is down to a red glow in the basin she turns from it, for the first time, and looks up the apse steps.{ fate_ilse == "with": She looks at her sister.} Then she settles too.
-You knot the thread over the cold basin. It holds, but there is less in it.
+Marit en son kalıyor. Ateş teknede kızıl bir parıltıya inince ilk kez ondan yüzünü çeviriyor ve apsis basamaklarına bakıyor.{ fate_ilse == "with": Kız kardeşine bakıyor.} Sonra o da çöküyor.
+İpliği soğumuş teknenin üstünde düğümlüyorsun. Tutuyor, ama içinde daha az şey var.
 ~ shift_ward(-2)
 { fate_ilse == "with":
-    Ilse goes down on her knees in the ash at the foot of the basin. After a while she takes a handful of it and puts it in her pocket.
+    Ilse teknenin dibinde, külün içine diz çöküyor. Bir süre sonra bir avuç alıp cebine koyuyor.
     ~ shift(ilse_trust, 2)
 }
 -> way_out
 
-// Ilse breaks her vow. She will not be able to sing at the stone.
+// Ilse yeminini bozuyor. Taşın başında söyleyemeyecek.
 = ilse_sings
-You nod.
-Ilse goes down the apse steps to the edge of the basin, as close as Marit stands, and puts her slate down on the floor.
-She opens her mouth, and nothing comes. She tries again. What comes the second time is rough and cracked and thirty-one years out of use, and then it steadies. It is the last verse of the Last Hymn, the one for the end, and she sings it straight at the flame.
-The choir stop. They stand in their stalls with their mouths closed and listen to the living sing over them.
-Marit stops too. She turns round, slowly, away from the fire she has faced for thirty-one years, and looks at her sister. Ilse sings the verse to the end without looking away.
-Then Marit goes out. She goes very quietly, a coal going grey. There is nothing left on the floor where she stood.
-The flame sinks to a small steady burning, the size it must have been at the start. You knot the thread through it. It holds. The ward is no stronger and no weaker than it was.
-Ilse picks up her slate. Her voice has gone again, and she does not try for it.
+Başını sallıyorsun.
+Ilse apsis basamaklarından inip teknenin kıyısına, Marit kadar yakına gidiyor ve tahtasını yere bırakıyor.
+Ağzını açıyor, ses gelmiyor. Bir daha deniyor. İkincide gelen ses pürüzlü, çatlak, otuz bir yıldır kullanılmamış; sonra oturuyor. Son İlahinin son kıtası bu, sona ayrılan kıta. Doğrudan aleve söylüyor.
+Koro susuyor. Sıralarında ağızları kapalı duruyor, yaşayan birinin sesini dinliyorlar.
+Marit de susuyor. Otuz bir yıldır yüzünü döndüğü ateşten ağır ağır dönüp kız kardeşine bakıyor. Ilse gözünü ayırmadan kıtayı sonuna kadar söylüyor.
+Sonra Marit sönüyor. Çok sessizce gidiyor, grileşen bir kor gibi. Durduğu yerde hiçbir şey kalmıyor.
+Alev küçülüp sakin bir yanışa iniyor; ilk yandığında herhalde bu boydaydı. İpliği içinden geçirip düğümlüyorsun. Tutuyor. Mühür ne güçlenmiş ne zayıflamış.
+Ilse tahtasını yerden alıyor. Sesi yine gitmiş, aramaya da kalkmıyor.
 ~ ilse_voice = false
 ~ learn_secret("ilse_spoke")
 ~ shift(ilse_trust, 1)
-{ fate_corran == "with": Corran has taken his hat off. }
-{ fate_pip == "with" && not pip_told_cold: Pip is crying, angrily, and wipes it on her sleeve before anyone can see. }
+{ fate_corran == "with": Corran şapkasını çıkarmış. }
+{ fate_pip == "with" && not pip_told_cold: Pip ağlıyor, öfkeyle, kimse görmeden yüzünü koluna siliyor. }
 -> way_out
 
-// Ashen Rite: a knot that holds without feeding them, and it costs your hands.
+// Küldoğan Mühürcü: onları beslemeden tutan bir düğüm, bedelini ellerin ödüyor.
 = rite_knot
-You can feel the knot the founders tied. It runs through the fire in a long loop, and every line the choir sings is a pull on it. Tied the other way, it would hold on its own, with nobody singing.
-There is no way to reach it except with your hands, through the fire.
-You put them in. # portrait:player:wounded
-You keep them there long enough to tie it. Afterwards you cannot remember how long that was, only that the singing never stopped, and that you counted the turns of the knot out loud so as not to lose them.
-When you take your hands out the thread is tight and the flame is the same size as before. The choir is still singing, but the thread no longer pulls when they do.
+Kurucuların attığı düğümü hissedebiliyorsun. Ateşin içinden uzun bir ilmek halinde geçiyor ve koronun söylediği her dize onu bir kez çekiyor. Öbür türlü atılsa kimse söylemeden kendi kendine tutar.
+Ona ateşin içinden, elinle uzanmaktan başka yol yok.
+Ellerini sokuyorsun. # portrait:player:wounded
+Düğümü atacak kadar orada tutuyorsun. Sonra ne kadar sürdüğünü hatırlayamıyorsun; yalnızca ilahinin hiç kesilmediğini hatırlıyorsun, bir de düğümün dönüşlerini şaşırmamak için yüksek sesle saydığını.
+Ellerini çıkardığında iplik gergin, alev de eski boyunda. Koro hâlâ söylüyor, ama söyledikçe iplik artık çekmiyor.
 ~ shift_ward(1)
 { fate_ilse == "with":
-    Ilse tears the hem off her coat and wraps your hands, round and round, very tight. She keeps hold of your wrists until you stop shaking.
+    Ilse paltosunun eteğini yırtıp ellerini sarıyor, kat kat, sımsıkı. Titremen geçene kadar bileklerini bırakmıyor.
 - else:
-    You wrap your own hands in strips of your shirt, badly. They will be no use to you for anything fine tonight.
+    Gömleğinden yırttığın şeritlerle ellerini kendin sarıyorsun, beceriksizce. Bu gece ince bir iş için hiçbirine güvenemezsin.
 }
 -> way_out
 
 // ----------------------------------------------------------------------------
 
-// Out of the shrine onto the hill, and the one quiet moment of the night.
+// Türbeden tepeye çıkış ve gecenin tek sessiz anı.
 = way_out
-You go back down the nave through the ash. # portrait:none
+Külün içinden salonu geri yürüyorsun. # portrait:none
 {
 - smother_it:
-    The stalls are full of grey heaps. You walk between them, and the only sound is your feet.
+    Sıralar gri yığınlarla dolu. Aralarından geçiyorsun, tek ses kendi ayak seslerin.
 - ilse_sings:
-    The choir stand silent in their stalls. They do not turn to watch you go.
+    Koro sıralarında sessiz duruyor. Gidişine dönüp bakmıyorlar.
 - else:
-    Behind you the choir sings on.
+    Arkanda koro söylemeyi sürdürüyor.
 }
-Outside it is not night any longer. The sky over the mere has gone the colour of pewter, and the hill is wet with dew. # bg:hill
+Dışarıda artık gece değil. Gölün üstünde gök kalay rengine dönmüş, tepe çiyden ıslak. # bg:hill
 { fate_pip == "with" || fate_corran == "with" || fate_ilse == "with":
     -> shrine_step
 }
 -> daylight
 
 = shrine_step
-There is a stone step outside the door, worn hollow in the middle. You sit down on it, because your legs want you to.
-* {fate_pip == "with"} [Sit with Pip]
+Kapının dışında ortası aşınıp çukurlaşmış bir taş basamak var. Üstüne oturuyorsun, çünkü bacakların öyle istiyor.
+* {fate_pip == "with"} [Pip'in yanına otur]
     -> quiet_pip_step
-* {fate_corran == "with"} [Sit with Corran]
+* {fate_corran == "with"} [Corran'ın yanına otur]
     -> quiet_corran_step
-* {fate_ilse == "with"} [Sit with Ilse]
+* {fate_ilse == "with"} [Ilse'nin yanına otur]
     -> quiet_ilse_step
-* [Watch the causeway on your own]
-    You sit and watch the causeway come out of the dark below you, one roof at a time. After a while the others come and stand behind you, and you get up.
+* [Geçidi tek başına seyret]
+    Oturup aşağıda geçidin karanlıktan çıkışını seyrediyorsun, çatı çatı. Bir süre sonra ötekiler gelip arkanda duruyor, sen de kalkıyorsun.
     -> daylight
 
 = quiet_pip_step
 {
 - pip_told_cold:
-    Pip sits at the far end of the step with her knees up and her face on them. When you say her name she doesn't move.
+    Pip basamağın öbür ucunda oturuyor, dizlerini çekmiş, yüzünü dizlerine gömmüş. Adını söylediğinde kıpırdamıyor.
 - pip_told:
-    Pip sits close, so that her shoulder is against your arm.
-    "If they put the fire out under her," she says. "Down at the stone. Would she stop too?"
-    You tell her you don't know yet. She says that's all right, and goes on watching the causeway.
+    Pip yakınına oturuyor, omzu koluna değiyor.
+    "Aşağıda, taşın orada," diyor. "Onun altındaki ateşi söndürseler. O da susar mı?"
+    Henüz bilmediğini söylüyorsun. Olsun diyor ve geçidi seyretmeye devam ediyor.
 - pip_and_the_choir.pip_lied:
-    "Somewhere warm," Pip says. She looks back at the shrine door. "You didn't mean like that."
-    "No," you say.
-    She nods, and leans on you, and you sit there with the lie between you, and she is asleep before the sun is up.
+    "Sıcak bir yerde," diyor Pip. Dönüp türbenin kapısına bakıyor. "O anlamda demedin."
+    "Hayır," diyorsun.
+    Başını sallıyor, sana yaslanıyor; aranızdaki yalanla öylece oturuyorsunuz, güneş doğmadan uyuyakalıyor.
 - pip_and_the_choir.corran_tells_pip:
-    Pip sits on your other side from Corran. After a while she says, to her knees, "He said she asked about me. The whole way." She is quiet. "That's something, isn't it."
+    Pip senin Corran'a uzak tarafına oturuyor. Bir süre sonra dizlerine doğru konuşuyor: "Beni sormuş dedi. Yol boyu." Susuyor. "Bu da bir şey, di mi?"
 - else:
-    Pip asks if you can sing. You say not much. She says she can't either, but she knows the eel song, and she hums a bit of it, and stops when she gets to the part she doesn't remember.
+    Pip şarkı söyleyebiliyor musun diye soruyor. Pek değil diyorsun. Kendisinin de söyleyemediğini ama yılan balığı ninnisini bildiğini söylüyor, biraz mırıldanıyor, hatırlamadığı yere gelince susuyor.
 }
 -> daylight
 
 = quiet_corran_step
-Corran sits down heavily and puts his elbows on his knees.
+Corran ağır ağır oturup dirseklerini dizlerine dayıyor.
 {
 - Learned ? corran_escort:
-    "Twice now," he says. "Once on the door at sixteen. Once with my own feet, last winter." He looks at his boots. "The first time I told myself I was only a boy on a door."
+    "İki oldu," diyor. "Bir, on altımda kapıda. Bir de geçen kış, kendi ayaklarımla." Çizmelerine bakıyor. "İlkinde kendime, kapıdaki bir çocuktum sadece, demiştim."
 - bowed_head.struck:
-    He doesn't talk about the old woman in the collar. He talks about the garrison's winter quarters instead, the bread and the damp, until the sun is up.
+    Yakalı yaşlı kadından hiç söz etmiyor. Onun yerine garnizonun kışlığını anlatıyor, ekmeği, rutubeti; güneş doğana kadar.
 - else:
-    "Used to lay bets in the guardroom," he says. "Whether the hill was singing or it was the wind. I lost a month's pay on the wind." He shakes his head. "Should have come up and looked."
+    "Nöbet odasında bahse girerdik," diyor. "Tepe mi söylüyor, rüzgâr mı. Ben rüzgâr dedim, bir aylığımı kaptırdım." Başını iki yana sallıyor. "Çıkıp bakmalıydım."
 }
-He gets up first and gives you a hand up.
+Önce o kalkıyor ve kalkman için elini uzatıyor.
 -> daylight
 
 = quiet_ilse_step
-Ilse sits upright on the step with her slate in her lap.
+Ilse basamakta dimdik oturuyor, tahtası kucağında.
 {
 - ilse_sings:
-    She clears her throat, and tries, and a word comes out, rough as a gate. It is your name.
+    Boğazını temizliyor, deniyor ve eski bir kapı gibi gıcırtılı bir kelime çıkıyor ağzından. Senin adın.
     { has_tag("ward_blind"):
-        Then she touches her throat and shakes her head. That was the one verse she had.
+        Sonra boğazına dokunup başını iki yana sallıyor. Elinde kalan tek kıta oydu.
     - else:
-        Then she writes on her slate, out of habit: ONE VERSE. THAT WAS ALL I HAD.
+        Sonra alışkanlıkla tahtasına yazıyor: TEK KITA. BENDE O KADARI VARDI.
     }
 - smother_it:
-    She takes the ash out of her pocket and looks at it in her palm, and then she closes her hand and puts it back.
+    Cebinden külü çıkarıp avucunda bakıyor, sonra elini kapatıp geri koyuyor.
     { has_tag("ward_blind"):
-        She makes the sign for them, gently, and then lays her hand flat on her chest.
+        Yavaşça onlar işaretini yapıyor, sonra elini göğsüne yatırıyor.
     - else:
-        She writes: THEY CAN REST. THANK YOU. Then she rubs out THANK YOU, as if it were too small, and leaves the rest.
+        Yazıyor: ARTIK DİNLENEBİLİRLER. SAĞ OL. Sonra SAĞ OL'u siliyor, çok küçük kalmış gibi, gerisini bırakıyor.
     }
 - feed_it:
-    She sits with her slate face down in her lap and writes nothing at all.
+    Tahtası yüzü aşağı kucağında, hiçbir şey yazmadan oturuyor.
 - has_tag("ward_blind"):
-    She takes your hand and turns it palm up, and traces five letters on it again, slowly. Then she folds your fingers shut over them.
+    Senin elini alıp avucunu yukarı çeviriyor ve beş harfi yine, yavaşça çiziyor. Sonra parmaklarını harflerin üstüne kapatıyor.
 - else:
-    She writes: THEY ARE STILL SINGING. Then, under it, smaller: SO IS SHE.
+    Yazıyor: HÂLÂ SÖYLÜYORLAR. Sonra altına, daha küçük: O DA.
 }
 -> daylight
 
 = daylight
-The sun comes up over the far side of the mere. From the hill you can see the whole causeway, the keep at the top of it and the village at the foot. # bg:causeway-dawn
+Güneş gölün öbür yakasından doğuyor. Tepeden bütün geçit görünüyor, en üstünde kale, eteğinde köy. # bg:causeway-dawn
 {
 - smother_it:
-    For the first time in two hundred years there is no smoke going up from the hill behind you. Down on the causeway people have come out of their doors to stare up at it.
+    İki yüz yıldır ilk kez arkandaki tepeden duman yükselmiyor. Aşağıda, geçitte insanlar kapılarından çıkmış, gözlerini dikip oraya bakıyor.
 - feed_it:
-    Behind you a column of smoke goes up from the hill, thick and grey and straight, and you can see it leaning out over the mere for miles. Down on the causeway, people are looking up at it.
+    Arkanda tepeden bir duman sütunu yükseliyor, kalın, gri, dimdik; göl üstüne kilometrelerce eğildiğini görebiliyorsun. Aşağıda, geçitte insanlar başlarını kaldırmış ona bakıyor.
 - ilse_sings:
-    Behind you a thin thread of smoke goes up from the hill, much thinner than it was, and breaks up in the wind.
+    Arkanda tepeden ince bir duman ipliği yükseliyor, eskisinden çok daha ince, rüzgârda dağılıp gidiyor.
 - else:
-    Behind you the same grey thread of smoke goes up from the hill that has always gone up from it.
+    Arkanda tepeden, hep yükseldiği gibi, aynı gri duman ipliği yükseliyor.
 }
 -> dawn
 
 // ----------------------------------------------------------------------------
 
-// Facts from the shrine that the next act reads.
+// Türbede olup bitenlerden sonraki perdenin okuduğu bilgiler.
 
-// Ilse can ask to sing Marit out: she is here, she trusts the Warden enough, and her voice is unspent.
+// Ilse Marit'i ilahiyle uğurlamak isteyebilir: burada, Bekçi'ye yeterince güveniyor ve sesini henüz harcamadı.
 === function ilse_can_sing() ===
 ~ return fate_ilse == "with" && ilse_trust >= 2 && ilse_voice
 
-// What became of the choir-flame: "fed", "smothered", "sung", "knotted", or "none" if the shrine was not taken.
+// Koro alevine ne oldu: "fed", "smothered", "sung", "knotted", türbeye gidilmediyse "none".
 === function choir_fire() ===
 {
 - shrine.feed_it:
@@ -655,10 +655,10 @@ The sun comes up over the far side of the mere. From the hill you can see the wh
     ~ return "none"
 }
 
-// The Ashen Blade carried Marit's urn out of the fire, and the burns last all run.
+// Küldoğan Kılıçlı Marit'in küpünü ateşten çıkardı, yanıklar oyun boyunca kalıyor.
 === function arms_burned() ===
 ~ return shrine.urn > 0
 
-// The Ashen Mender let Marit speak to her sister.
+// Küldoğan Şifacı Marit'in kız kardeşiyle konuşmasına izin verdi.
 === function marit_spoke() ===
 ~ return shrine.marit_speaks > 0

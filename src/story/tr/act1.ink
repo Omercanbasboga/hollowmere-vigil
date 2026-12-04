@@ -264,7 +264,7 @@ Senin hakkında bir karara varıyor. Çizmesinden katlanmış, kalın bir kâğ�
 "Reisin evinde buldum," diyor, yani çalmış. "Damgalı, para eder bu. Sen okuma bilirsin, değil mi? Ne yazıyor?"
 Yırtık kenarı Aldous'un defterinde kalan dibe birebir uyuyor. Onu nerede görsen tanırdın.
 * (read_page) [Oku]
-    En üstte, Aldous'un küçük, köşeli yazısıyla: Bu gece yenilendi. Koroden Marit, kız kardeşinin yerine, kendi rızasıyla. Tanrı beni affetsin. A.
+    En üstte, Aldous'un küçük, köşeli yazısıyla: Bu gece yenilendi. Korodan Marit, kız kardeşinin yerine, kendi rızasıyla. Tanrı beni affetsin. A.
     Altında yazı değişiyor, reisin kâtibinin eli bu; ondan sonrası yalnızca bir liste. O günden beri neredeyse her kış için bir isim, her ismin ardında aynı kelime: yolcu. Sondan yedinci satırda Edric Harl. Son iki satır geçen kışa ve bu kışa ait. Coll Marrow. Nell, sazlık doğumlu.
     ~ learn(tithe_ledger)
     ~ learn(last_renewal)
@@ -372,7 +372,7 @@ Kalkıp gitmek üzereyken tuz kutusunun arkasına uzanıyor ve eline bir kitap t
 Mutfak ocağının arkasında, büyükbabanın bir zamanlar gösterip unutmanı söylediği bir döşeme taşının altından, geçidin altından reisin kilerine uzanan bir dehliz var. # bg:cellar
 Alçak bir dehliz, yılan balığı kokuyor, reisin şarap raflarının arkasından çıkıyor. Yukarıda reis çalışma odasında yalnız, tek bir mumun ışığında yazı yazıyor. Masada, yanı başında, Aldous'unkiyle aynı deriden ciltlenmiş bir defter duruyor.
 * [Masadaki defteri oku]
-    Ateşe bakmaya kalkmasını bekleyip sandalyesinin arkasından okuyorsun. Aldous'un defterinden eksik olan sayfanın temize çekilmiş bir kopyası. En üstte Koroden Marit. Sonraki kışların çoğu için birer isim. Sona yakın kendi oğlu. Coll Marrow, bir de Nell adında sazlıklı bir kadın.
+    Ateşe bakmaya kalkmasını bekleyip sandalyesinin arkasından okuyorsun. Aldous'un defterinden eksik olan sayfanın temize çekilmiş bir kopyası. En üstte Korodan Marit. Sonraki kışların çoğu için birer isim. Sona yakın kendi oğlu. Coll Marrow, bir de Nell adında sazlıklı bir kadın.
     ~ learn(tithe_ledger)
     ~ learn(last_renewal)
     ~ add_name(name_coll)
