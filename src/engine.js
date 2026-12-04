@@ -53,7 +53,11 @@ export function startGame({
   let checkpoint = null;
   let replayDraws = null;
   const draw = () => {
-    if (replayDraws) return replayDraws.shift();
+    // A replay that asks for more dice than were drawn has taken another path.
+    if (replayDraws) {
+      if (!replayDraws.length) throw new Error('replay ran out of dice');
+      return replayDraws.shift();
+    }
     const value = rng();
     checkpoint?.draws.push(value);
     return value;
@@ -228,11 +232,19 @@ export function startGame({
         return 'kept';
       } catch {
         const knot = previous.story.currentChoices[0]?.sourcePath?.split('.')[0];
+        if (!knot) {
+          // Nothing to restart from (the run is over), so stay in the old story.
+          story = previous.story;
+          vars = previous.vars;
+          return 'kept';
+        }
         next.ResetState();
+        // ResetState makes a new variables object.
+        vars = next.variablesState;
         for (const name of Object.keys(previous.vars)) {
           if (next.variablesState.GlobalVariableExistsWithName(name)) next.variablesState[name] = previous.vars[name];
         }
-        if (knot) next.ChoosePathString(knot);
+        next.ChoosePathString(knot);
         checkpoint = { state: next.state.ToJson(), draws: [] };
         return 'restarted';
       }

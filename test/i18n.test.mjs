@@ -223,6 +223,55 @@ test('a state that will not load restarts the current knot', (ctx) => {
   assert.equal(game.story.variablesState.name, 'Isen');
 });
 
+test('after a restart the game reads the restored variables', (ctx) => {
+  const enJson = compileSource(fixture('switch-en'));
+  const trJson = compileSource(fixture('switch-tr'));
+  const character = { name: 'Isen', race: 'fenfolk', cls: 'speaker' };
+  let seen = null;
+  const resolveEnding = (vars) => { seen = vars; return 'ending_01'; };
+  const game = startGame({ storyJson: enJson, character, memory: emptyMemory(), rng: () => 0.5, resolveEnding });
+  game.step();
+  game.choose(0);
+  game.step();
+  const stateClass = Object.getPrototypeOf(game.story.state);
+  ctx.mock.method(stateClass, 'LoadJson', () => { throw new Error('bad state'); }, { times: 1 });
+  assert.equal(game.switchStory(trJson), 'restarted');
+  game.step();
+  game.choose(0);
+  game.step();
+  assert.equal(seen.door, 'knocked');
+  assert.equal(seen.name, 'Isen');
+});
+
+test('a switch that cannot load at the end of a run keeps the finished story', (ctx) => {
+  const enJson = compileSource(fixture('switch-en'));
+  const trJson = compileSource(fixture('switch-tr'));
+  const character = { name: 'Isen', race: 'fenfolk', cls: 'speaker' };
+  const game = startGame({ storyJson: enJson, character, memory: emptyMemory(), rng: () => 0.5 });
+  game.step();
+  game.choose(0);
+  game.step();
+  game.choose(0);
+  assert.ok(game.step().ending);
+  const stateClass = Object.getPrototypeOf(game.story.state);
+  ctx.mock.method(stateClass, 'LoadJson', () => { throw new Error('bad state'); }, { times: 1 });
+  assert.equal(game.switchStory(trJson), 'kept');
+  assert.equal(game.story.canContinue, false);
+  assert.deepEqual(game.currentChoices(), []);
+});
+
+test('a replay that needs more dice than were drawn falls back to the saved state', () => {
+  const head = 'VAR might = 0\nVAR wits = 0\nVAR nerve = 0\nVAR race = ""\nVAR cls = ""\nVAR name = ""\nVAR blood_spilled = false\n'
+    + 'EXTERNAL has_tag(tag)\nEXTERNAL roll(stat, dc)\nEXTERNAL remembers(key)\nEXTERNAL learn_secret(key)\nEXTERNAL resolve_ending()\n';
+  const enJson = compileSource(head + '~ temp a = roll("might", 8)\n* {a} [Yes] -> END\n* {not a} [Other] -> END\n* [No] -> END\n');
+  const trJson = compileSource(head + '~ temp a = roll("might", 8)\n~ temp b = roll("might", 8)\n* {b} [Evet] -> END\n* {not b} [Başka] -> END\n* [Hayır] -> END\n');
+  const character = { name: 'Isen', race: 'fenfolk', cls: 'speaker' };
+  const game = startGame({ storyJson: enJson, character, memory: emptyMemory(), rng: () => 0.5 });
+  assert.deepEqual(game.step().choices.map((c) => c.text), ['Yes', 'No']);
+  game.switchStory(trJson);
+  assert.deepEqual(game.currentChoices().map((c) => c.text), ['Yes', 'No']);
+});
+
 // The real story, English into Turkish and back, at random points.
 test('the real story switches language at random points without losing anything', () => {
   const pick = seeded(77);
