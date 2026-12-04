@@ -83,7 +83,7 @@ Sonra dönüyor, kafasında evirip çevirişini izliyorsun, parçaların yerine 
     Pip senin arkandaki, sıralarında kızıl ve gri duranlara bakıyor, sonra yine sana. O anlamda demediğine karar veriyor. Başını sallıyor.
     -> nave_choices
 * (corran_tells_pip) {Learned ? corran_escort && fate_corran == "with"} [Corran'a bak]
-    Corran baktığını görüp kapı ağzından içeri geliyor. Bir sıranın ucuna oturuyor, kızdan uzun kalmasın diye.
+    Corran baktığını görüp kapı ağzından içeri geliyor. Bir sıranın ucuna oturuyor, boyu kızınkini geçmesin diye.
     Anlatıyor. Geçen kış reisin sözüyle annesini tünelden taşa kadar kendisi indirmiş. Kadın yol boyu Pip'i sormuş. O kısmı iki kez anlatıyor, çünkü ilkinde sesi kesiliyor.
     Pip yumrukları sıkılı duruyor. Ona vurmuyor. Geniş bir yay çizip etrafından dolaşıyor, gelip senin yanında duruyor; Corran kalkınca da araya seni alacak şekilde yer değiştiriyor.
     ~ shift(corran_trust, 1)
@@ -153,7 +153,7 @@ Kartalın ayaklarının çevresinde, bir korkuluğa dizili küçük gümüş ç�
         Ilse görüyor. Bu gümüş onun korosunundu. Elini uzatıp istiyor; vermeyince elini geri çekiyor ve apsise varana kadar yüzüne bir daha bakmıyor.
         ~ shift(ilse_trust, -1)
     - fate_pip == "with":
-        Pip seyrediyor. "Onlar kilise malı," diyor, bilmiyormuşsun gibi, ve gecenin geri kalanında senden bir adım fazla uzak duruyor.
+        Pip seyrediyor. "Onlar kilise malı," diyor, bilmiyormuşsun gibi. Gecenin geri kalanında senden bir adım daha uzakta duruyor.
         ~ shift(pip_trust, -1)
     - fate_corran == "with":
         "Kilise gümüşü," diyor Corran. "Annem görse sana iki çift lafı olurdu."
@@ -342,7 +342,7 @@ Tek satırda iki kez Ure. Bu ateşi senin ailen mühürledi, koroyu içine göt�
         ~ shift(ilse_trust, -2)
     }
 * [Bir şey deme]
-    Bir şey demiyor, yürümeye devam ediyorsun.
+    Bir şey demeden yürümeye devam ediyorsun.
 - -> flame
 
 = flame
@@ -469,7 +469,7 @@ Defterde yazanı anlatıyorsun. Alevi beslersen mühür tutar, koro da içinde s
 
 = feed_it
 Lambandaki yağı tekneye döküyorsun, sonra herkesinkini.{ loft: Balkondan indirdiğin ilahi notalarını da sayfa sayfa atıyorsun.} Bir sıranın ucunu kırıp onu da ekliyorsun.
-Alev hepsini alıp yükseliyor. İlahi de onunla yükseliyor, daha gür, daha emin; ateşe en yakın duran Marit hepsinden parlak yanıyor. Kollarını ellerine çekip ipliği sıcağın içinde düğümlüyorsun. Gerilip tutuyor, ömründe hiç olmadığı kadar sağlam.
+Alev hepsini alıp yükseliyor. İlahi de onunla yükseliyor, daha gür, daha emin; ateşe en yakın duran Marit hepsinden parlak yanıyor. Kollarını ellerine çekip ipliği sıcağın içinde düğümlüyorsun. Gerilip tutuyor, hiç olmadığı kadar sağlam.
 ~ shift_ward(2)
 { fate_ilse == "with":
     { ilse_says_feed:
@@ -501,7 +501,7 @@ Marit en son kalıyor. Ateş teknede kızıl bir parıltıya inince ilk kez onda
 = ilse_sings
 Başını sallıyorsun.
 Ilse apsis basamaklarından inip teknenin kıyısına, Marit kadar yakına gidiyor ve tahtasını yere bırakıyor.
-Ağzını açıyor, ses gelmiyor. Bir daha deniyor. İkincide gelen ses pürüzlü, çatlak, otuz bir yıldır kullanılmamış; sonra oturuyor. Son İlahinin son kıtası bu, sona ayrılan kıta. Doğrudan aleve söylüyor.
+Ağzını açıyor, ses gelmiyor. Bir daha deniyor. İkincide gelen ses pürüzlü, çatlak, otuz bir yıldır paslanmış; sonra yavaş yavaş yerine oturuyor. Son İlahinin son kıtası bu, sona ayrılan kıta. Doğrudan aleve söylüyor.
 Koro susuyor. Sıralarında ağızları kapalı duruyor, yaşayan birinin sesini dinliyorlar.
 Marit de susuyor. Otuz bir yıldır yüzünü döndüğü ateşten ağır ağır dönüp kız kardeşine bakıyor. Ilse gözünü ayırmadan kıtayı sonuna kadar söylüyor.
 Sonra Marit sönüyor. Çok sessizce gidiyor, grileşen bir kor gibi. Durduğu yerde hiçbir şey kalmıyor.
@@ -516,8 +516,8 @@ Ilse tahtasını yerden alıyor. Sesi yine gitmiş, aramaya da kalkmıyor.
 
 // Küldoğan Mühürcü: onları beslemeden tutan bir düğüm, bedelini ellerin ödüyor.
 = rite_knot
-Kurucuların attığı düğümü hissedebiliyorsun. Ateşin içinden uzun bir ilmek halinde geçiyor ve koronun söylediği her dize onu bir kez çekiyor. Öbür türlü atılsa kimse söylemeden kendi kendine tutar.
-Ona ateşin içinden, elinle uzanmaktan başka yol yok.
+Kurucuların attığı düğümü hissedebiliyorsun. Ateşin içinden uzun bir ilmek halinde geçiyor ve koronun söylediği her dize onu bir kez çekiyor. Öbür türlü atılsa kimse ilahi söylemeden de kendi kendine tutar.
+Ona ulaşmanın tek yolu elini ateşe sokmak.
 Ellerini sokuyorsun. # portrait:player:wounded
 Düğümü atacak kadar orada tutuyorsun. Sonra ne kadar sürdüğünü hatırlayamıyorsun; yalnızca ilahinin hiç kesilmediğini hatırlıyorsun, bir de düğümün dönüşlerini şaşırmamak için yüksek sesle saydığını.
 Ellerini çıkardığında iplik gergin, alev de eski boyunda. Koro hâlâ söylüyor, ama söyledikçe iplik artık çekmiyor.
@@ -573,7 +573,7 @@ Kapının dışında ortası aşınıp çukurlaşmış bir taş basamak var. Üs
     "Hayır," diyorsun.
     Başını sallıyor, sana yaslanıyor; aranızdaki yalanla öylece oturuyorsunuz, güneş doğmadan uyuyakalıyor.
 - pip_and_the_choir.corran_tells_pip:
-    Pip senin Corran'a uzak tarafına oturuyor. Bir süre sonra dizlerine doğru konuşuyor: "Beni sormuş dedi. Yol boyu." Susuyor. "Bu da bir şey, di mi?"
+    Pip yanına, Corran'dan uzak tarafa oturuyor. Bir süre sonra dizlerine doğru konuşuyor: "Beni sormuş dedi. Yol boyu." Susuyor. "Bu da bir şey, di mi?"
 - else:
     Pip şarkı söyleyebiliyor musun diye soruyor. Pek değil diyorsun. Kendisinin de söyleyemediğini ama yılan balığı ninnisini bildiğini söylüyor, biraz mırıldanıyor, hatırlamadığı yere gelince susuyor.
 }
@@ -624,7 +624,7 @@ Güneş gölün öbür yakasından doğuyor. Tepeden bütün geçit görünüyor
 - smother_it:
     İki yüz yıldır ilk kez arkandaki tepeden duman yükselmiyor. Aşağıda, geçitte insanlar kapılarından çıkmış, gözlerini dikip oraya bakıyor.
 - feed_it:
-    Arkanda tepeden bir duman sütunu yükseliyor, kalın, gri, dimdik; göl üstüne kilometrelerce eğildiğini görebiliyorsun. Aşağıda, geçitte insanlar başlarını kaldırmış ona bakıyor.
+    Arkanda tepeden bir duman sütunu yükseliyor, kalın, gri, dimdik; göl üstünde ta uzaklara kadar eğildiğini görebiliyorsun. Aşağıda, geçitte insanlar başlarını kaldırmış ona bakıyor.
 - ilse_sings:
     Arkanda tepeden ince bir duman ipliği yükseliyor, eskisinden çok daha ince, rüzgârda dağılıp gidiyor.
 - else:

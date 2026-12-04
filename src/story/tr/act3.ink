@@ -323,7 +323,7 @@ Elleri göğsünde kavuşturulmuş; altında yassı, dört köşe bir şey var.
 Mum damgayı kırıp mektubu lambanın ışığında okuyorsun.
 Bunu okuyorsan defterin dediği gibi önce buraya inmişsin demektir, yaşlı bir adamın ellerinin altına bakacak kadar da şey öğrenmişsin. İyi.
 Mührü otuz bir kış önce, kız kardeşinin yerine giden Korodan Marit'le yeniledim. Bunun Oyuk'u gölün altında tuttuğuna inandırdım kendimi. Oyuk diye bir şey yok. Kurucuların bıraktığı her sayfayı okudum, bir tanesi bile gölün altında ne olduğunu söylemiyor. Yalnızca taşın neye ihtiyacı olduğunu yazıyorlar.
-Taş, taş kalabilmek için can yer. Yediği can dinlenmez. Çan gecelerinde geçitten geri çıkar; köye taşın uzak tuttuğunu söylediğimiz şeyin ta kendisi olarak.
+Taş, taş kalabilmek için can yer. Yediği can dinlenmez. Çan gecelerinde geçitten geri çıkar. Köye taşın uzak tuttuğunu söylediğimiz şey, işte odur.
 Çivi'yi çekmem gerekirdi, çekmedim. Çekersem geçitten ne çıkacağını bilmiyordum. Emin olduğumda da Odo'nun oğlu listedeydi. Bunun bir mazeret olmadığını biliyorum.
 Emin olan kimseye güvenme. Ben otuz yıl emindim. A.
 ~ learn(stone_hunger)
@@ -443,7 +443,7 @@ Yığının tepesinde bir aralık var. Uzak kapı hâlâ ayakta.
 
 = pip_revived
 Onu ellerinle kazıp çıkarıyorsun. Nefes almıyor.
-Ellerini üstüne koyup Şifacılara asla hafife alınmaması öğütlenen şeyi yapıyorsun. Gerekenden uzun sürüyor. Sonra öksürüyor, bir daha öksürüyor, öksürmeyi bırakmıyor, ardından da küfretmeye başlıyor. # revive
+Ellerini üstüne koyup Şifacılara asla gelişigüzel yapılmasın diye öğretilen şeyi yapıyorsun. Gerekenden uzun sürüyor. Sonra öksürüyor, bir daha öksürüyor, öksürmeyi bırakmıyor, ardından da küfretmeye başlıyor. # revive
 { fate_corran == "with" && (Learned ? corran_escort): Corran molozun üstüne çöküveriyor, yüzünü ellerine gömüyor. # revive }
 -> pip_held
 
@@ -544,7 +544,7 @@ Elini Çivi'ye koyuyorsun. Soğuk. Düpedüz demir, dün olduğu gibi.
 
 // Oyuk Damgalı: havuzdaki seslerden biri birini soruyor.
 = heard_edric
-Mırıltının altında ötekileri de duyuyorsun. Hepsi aynı anda konuşuyor, hiçbiri seninle değil. Genç bir adamın sesi babasının gelip gelmeyeceğini sorup duruyor. Sorusunun altında kendi adını söylüyor. Edric.
+Mırıltının altında ötekileri de duyuyorsun. Hepsi aynı anda konuşuyor, hiçbiri sana seslenmiyor. Genç bir adamın sesi babasının gelip gelmeyeceğini sorup duruyor. Sorusunun altında kendi adını söylüyor. Edric.
 ~ add_name(name_edric)
 ->->
 
@@ -591,8 +591,8 @@ Taşın dibinde, su çizgisinin altında, kurucular taş onu kimin bağladığı
 
 // Küldoğan Arabulucu: taş avuçtan konuşur, yalan söylerken sıcaklığı kayar.
 = stone_lies
-Avucunu taşa düz koyuyorsun. Ilık, olmaması gerektiği halde. Ve çekiyor.
-Bildiği tek yolla sana tutacak bir cana ihtiyacı olduğunu söylüyor. Bir tanesi yeter. Sonra susacak.
+Avucunu taşa düz koyuyorsun. Olmaması gerektiği halde ılık. Bir de çekiyor.
+Elinden gelen tek yoldan, tutunmak için bir cana ihtiyacı olduğunu söylüyor sana. Bir tanesi yeter. Sonra susacak.
 Son kısımda elinin altındaki sıcaklık kayıyor; korkmadığını söyleyen bir adamın sesinde duyduğun o küçük kayma. Susmayacak. Hiçbir zaman, bir kez bile susmadı.
 ~ learn(stone_hunger)
 ->->

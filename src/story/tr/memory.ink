@@ -32,7 +32,7 @@ Aldous'un ellerini göğsünden usulca kaldırıyor, altında olacağını bildi
 ->->
 
 === corran_dreamed ===
-"Bu kısmı rüyamda görmüştüm," diyor Corran, kimseye değil. "Rüyada korkmuyormuşum." # dejavu
+"Bu kısmı rüyamda görmüştüm," diyor Corran, kendi kendine. "Rüyada korkmuyormuşum." # dejavu
 ->->
 
 === pip_offers_again ===

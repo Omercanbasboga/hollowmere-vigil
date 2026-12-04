@@ -411,13 +411,13 @@ Duvarlar boyunca saflar rahata geçiyor.{ not advocate: Masada subay elini kâğ
     Pip sana bakıyor, sonra karanlıkta hazırolda duran kemik askerlerin dizisine. Sonra başını sallıyor.
     -> seal
 * (corran_says_it) {Learned ? corran_escort && fate_corran == "with"} [Corran'a bak]
-    Corran baktığını görüyor. Gelip Pip'in önüne çömeliyor, boyu ondan uzun kalsın diye.
+    Corran baktığını görüyor. Gelip Pip'in önüne çömeliyor; şimdi boyu uzun olan Pip.
     { pip_at_trial.sent_up:
         Divana anlattığını ona da anlatıyor. İkincisinde daha kötü, daha yavaş anlatıyor, adı da atlamıyor.
     - else:
         Anlatıyor. Geçen kış reisin sözüyle annesini taşa kadar indirmiş, yol boyu da ona kızının karnının doyacağını söylemiş.
     }
-    Pip sonuna kadar dinliyor. Sonra "Evet demişsin. Her seferinde," diyor. Corran demiştim, diyor. Pip ondan uzaklaşıp gelip senin yanında duruyor ve orada kalıyor.
+    Pip sonuna kadar dinliyor. Sonra "Evet demişsin. Her seferinde," diyor. Corran, "Dedim," diyor. Pip ondan uzaklaşıp gelip senin yanında duruyor ve orada kalıyor.
     ~ shift(corran_trust, 1)
     ~ shift(pip_trust, 1)
     -> seal
@@ -489,7 +489,7 @@ Ure. Büyükannenin taşıdığı ad, onun büyükannesinin de. Akşam yemeğind
 // Höyük Soyu Mühürcü: girintinin çevresinde höyük yazısıyla gömü mühürleri.
 = burial_wards
 Girintinin çevresinde, başka kimsenin fark edemeyeceği kadar küçük, tuğlaya höyük yazısıyla gömü mühürleri kazınmış. Senin halkın tepelerin altındaki her mezarın üstüne aynı işaretleri kazır. Bunlar aceleyle, bıçakla, kötü ışıkta kazınmış.
-BURADA YÜZBAŞI IVO HESK'İN NÖBETÇİLERİ MAHZENİ BEKLER. BİZE VERDİĞİ SON EMİR: OTURUN ÇOCUKLAR. HAYIRIMIZI SÖYLEDİK. VERECEĞİM SON EMİR BUDUR.
+BURADA YÜZBAŞI IVO HESK'İN NÖBETÇİLERİ MAHZENİ BEKLER. BİZE VERDİĞİ SON EMİR: OTURUN ÇOCUKLAR. HAYIR DEDİK. VERECEĞİM SON EMİR BUDUR.
 Altında, daha küçük: BUNU GIL SAYER KAZIDI. NÖBETÇİLERİN SONUNCUSU.
 ~ add_name(name_gil)
 Halkın ölülerini nasıl okursa öyle, iki kez ve yüksek sesle okuyorsun, sonra yüzbaşının tam adını girintiye söylüyorsun. Kafatası kıpırdamıyor. İçinden geçen iplik çok az geriliyor.
@@ -657,15 +657,15 @@ Dediğin yere çıkıyor: eski kapı kulesinin zemininin altına, Corran'ın eş
 = quiet_pip_stair
 {
 - heard_cold || told_cold:
-    Pip sırtı sana dönük, epey uzakta oturmuş; Aldous'un elmalarından birini kocanına kadar yiyor, kocanını da. Adını söylediğinde çiğnemeyi sürdürüyor.
+    Pip sırtı sana dönük, epey uzakta oturmuş; Aldous'un elmalarından birini koçanına kadar yiyor, koçanını da. Adını söylediğinde çiğnemeyi sürdürüyor.
 - heard_trial || told:
     Pip gelip yanına sokuluyor.
     "Adını söyledi," diyor. "Nell. Gittiğinden beri kimse söylemedi. Ben bile." Biraz düşünüyor. "Artık daha çok söyleyeceğim."
 - pips_question.vault_lie:
     "Sıcak bir yerde," diyor Pip. Dönüp merdivene bakıyor. "Davulcu gibi mi?"
-    Cevap vermiyorsun. Yine de sana yaslanıyor ve bir dakikada uyuyup kalıyor, elinde bir elma.
+    Cevap vermiyorsun. Yine de sana yaslanıyor ve bir dakikada uyuyakalıyor, elinde bir elma.
 - pips_question.corran_says_it:
-    Pip yanına, Corran'a uzak tarafına oturuyor. "Bana söylemek zorunda değildi," diyor dizlerine. Bir süre sonra ekliyor: "Yine de yalancı. Yol boyu evet deyip durdu." Sonra, daha kısık: "Annem birinin evet demesini isterdi."
+    Pip yanına, Corran'dan uzak tarafa oturuyor. "Bana söylemek zorunda değildi," diyor dizlerine. Bir süre sonra ekliyor: "Yine de yalancı. Yol boyu evet deyip durdu." Sonra, daha kısık: "Annem birinin evet demesini isterdi."
 - else:
     Pip davulcunun iyi çalıp çalmadığını soruyor. On dört yaşında davulcu yaptıklarına göre iyiydi herhalde, diyorsun. İki parmağıyla dizlerine çok hızlı bir tempo tutturuyor, şaşırınca bırakıyor.
 }

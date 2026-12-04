@@ -43,7 +43,7 @@ Dipte biri duvara, bir çocuğun omzu hizasına bir isim kazımış: EBBA. Lamba
 // İçeri yürüyüş, henüz bir şey olmadan.
 = way_in
 İkinci merdivenden sonra tünel düzleşiyor, yürüyebiliyorsun. Su o kadar soğuk ki bir yerden sonra su gibi gelmiyor, bacaklarına asılmış bir ağırlık gibi geliyor.
-Burayı kazan balıkçılar kalıcı olsun diye yapmış. Duvarlar yontma taş; birkaç adımda bir, omuz hizasında, ağ kurutmak için bir demir kanca çakılı. Biri duvara kireçle su çizgileri çekmiş, her birinin yanına da bir yıl yazmış. Yıllar iki yüz yıl önce bitiyor. Son çizginin üstündeki kireç yukarıdan aşağı, uzun bir sürtükle kazınmış.
+Burayı kazan balıkçılar kalıcı olsun diye yapmış. Duvarlar yontma taş; birkaç adımda bir, omuz hizasında, ağ kurutmak için bir demir kanca çakılı. Biri duvara kireçle su çizgileri çekmiş, her birinin yanına da bir yıl yazmış. Yıllar iki yüz yıl önce bitiyor. Son çizginin üstündeki kireç yukarıdan aşağı, tek ve uzun bir sürtmeyle kazınmış.
 Kancaların yanında, duvardaki bir girintide, yumuşak taştan oyulmuş küçük bir yılan balığı duruyor. Sazlık halkı uğur getirsin diye hâlâ kapısının üstüne böylesini koyar. Önüne biri, çok da eskiden değil, bir midye kabuğu bırakmış. Kabuğun içi hâlâ sedef gibi parlıyor.
 { has_tag("serpent_kin"): Düşünmeden iki parmağınla yılan balığının başına dokunuyorsun. Annen girdiği her kapıda böyle yapardı. }
 { has_tag("sense_wards"): Tünelin tavanı boyunca uzanan mührü ensende hafif bir çekim olarak duyuyorsun. İçeri girdikçe güçleniyor. }
@@ -124,7 +124,7 @@ Lambayla yanına dönüyor ve kayık eksik tayfayla döndüğünde iskelede bekl
     Pip bir süre sana bakıyor. Sonra başını sallıyor, ıslak şalı boynuna daha sıkı dolayıp yürümeye devam ediyor.
     -> fork
 * (corran_told_pip) {Learned ? corran_escort && fate_corran == "with"} [Corran'a bak]
-    Ona baktığını görüyor ve ne istediğini anlıyor. Yüzü kızınkiyle aynı hizaya gelsin diye suyun içinde çömeliyor. Söze girmek için üç kez deniyor.
+    Ona baktığını görüyor ve ne istediğini anlıyor. Yüzü kızınkiyle aynı hizaya gelsin diye suyun içinde çömeliyor. Söze ancak üçüncü denemede başlayabiliyor.
     Anlatıyor. Annesini bu tünelden aşağı kendisinin indirdiğini, kadının yol boyu ona ne sorduğunu anlatıyor. Kendini hiç kayırmıyor.
     Pip kıpırdamadan sonuna kadar dinliyor. Corran sözünü bitirince göğsüne bir kez, sert bir yumruk atıyor. Corran engel olmuyor. Sonra Pip gelip senin yanında, öbür tarafında, ondan uzakta duruyor.
     ~ shift(corran_trust, 1)
@@ -239,7 +239,7 @@ Yan galeri eğri bir açıyla ayrılıyor ve tavan suya değene kadar alçalıyo
 Tam galerinin sonunda, su çenesine kadar, balçıktan çıkan bir kayık kaburgasına tutunmuş. Dudakları mosmor. Lambayı görüp bir şey söylemeye çalışıyor, onun yerine su yutuyor.
 "Yolcuların peşinden geldim," diyebiliyor. "Coll amcam nereye gitti, görecektim. Su yükseldi."
 * {has_tag("water_breath") && has_tag("heal")} [Ona dal]
-    Suya dalıp onu alttan kavrıyorsun; sazlık çocuklarına batan ağı böyle tutmayı öğretirler. Gücü tükenene kadar seninle boğuşuyor. Sekide gri ve nefessiz yatıyor. Ellerini göğsüne düz koyup Şifacıların yaptığını yapıyorsun, bıçak çekmeden, kan dökmeden, ve yuttuğu suyu öksürüp çıkarıyor.
+    Suya dalıp onu alttan kavrıyorsun; sazlık çocuklarına batan ağı böyle tutmayı öğretirler. Gücü tükenene kadar seninle boğuşuyor. Sekide gri ve nefessiz yatıyor. Ellerini göğsüne düz koyup Şifacıların yaptığını yapıyorsun, bıçak çekmeden, kan dökmeden. Yuttuğu suyu öksürüp çıkarıyor.
     -> tam_safe
 * {fate_corran == "with"} [Corran'ı halatla gönder]
     Corran halatı kendi beline bağlayıp ucunu sana veriyor. "Sakın bırakma bunu," diyor ve su başının üstünde kapanana kadar yürüyor.
@@ -531,7 +531,7 @@ Pip'e geri çekilmesi için bağırıyorsun, ama geç. Kuyruk inerken onu çık�
 -> knot_empty
 
 = knot_empty
-Ardında bir şey kalmayınca kapak yalnızca bir kapak. Pimleri yerine çakıp ipliği demirin içinden düğümlüyorsun ve tutuyor. Odaya derin bir sessizlik çöküyor. Havuzun suyu duruluyor ve öyle kalıyor.
+Ardında bir şey kalmayınca kapak yalnızca bir kapak. Pimleri yerine çakıp ipliği demirin içinden düğümlüyorsun ve tutuyor. Odada çıt çıkmıyor. Havuzun suyu duruluyor ve öyle kalıyor.
 -> climb
 
 // Sazlık Halkından Mühürcü: kurucuların hiç akıl etmediği bir düğüm.
@@ -597,14 +597,14 @@ Pip şalı çıkarmış, basamakların üstünde sıkıyor. Yamayı çekmemek i�
 -> daylight
 
 = quiet_corran_landing
-Corran çizmelerini çıkarmış, çoraplarını sıkıyor. Şimdiye kadar onu gördüğün en az askerce hâl bu.
+Corran çizmelerini çıkarmış, çoraplarını sıkıyor. Onu hiç bu kadar az asker gibi görmemiştin.
 {
 - Learned ? corran_escort:
     "O gece basamakları saydım," diyor. "Dönerken. İki yüz on iki. Niye saydım, bilmiyorum." Bir çorabını geri giyiyor. "İki yüz on iki, ama yine de çabuk bitti."
 - serpent_fate() == "slain":
     "Zamanında çok şey öldürdüm," diyor. "Çoğu insandı. İnsanla ne yaptığını bilirsin." Dönüp karanlığın aşağısına bakıyor. "Çıkardığı ses hoşuma gitmedi. Hepsi birden."
 - else:
-    Garnizondaki ilk kışını anlatıyor. On altı yaşındaymış; çavuş uyanık kalmayı öğrensin diye onu kapı kulesinde, kapı açık yatırırmış. "Ben de ayakta uyumayı öğrendim," diyor. "Otuz yıl beni o hayatta tuttu."
+    Garnizondaki ilk kışını anlatıyor. On altı yaşındaymış; çavuş uyanık kalmayı öğrensin diye onu kapı kulesinde, kapı açık yatırırmış. "Ben de ayakta uyumayı öğrendim," diyor. "Otuz yıl o sayede hayatta kaldım."
 }
 Çizmelerini giyip ilk ayağa kalkan o oluyor.
 -> daylight

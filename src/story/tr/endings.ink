@@ -70,7 +70,7 @@ Kalenin defterini artık reis tutuyor. Haftada bir yazıyor: gölün derinliği,
 { NamesHeard ? name_oswy: Uzun buz yılında suya inen balıkçı Oswy Tarn. }{ NamesHeard ? name_jory: Agathe'nin kardeşi Jory. }{ NamesHeard ? name_annis: Annis Crane ve hanesi. }{ NamesHeard ? name_marit: Korodan Marit. }{ NamesHeard ? name_hesk: Göl Kapısı nöbetçilerinin yüzbaşısı Hesk. }
 { NamesHeard ? name_nell: Nell dediğinde teneke yüzüklü olanın mırıltısı kesiliyor. }
 Her isim çatlağa girip orada kalıyor. Havuzdaki geri dönenlerin her biri kendi adını duyunca dönüyor, suya uzanıyor ve bir daha kalkmıyor.
-Bildiğin isimler bitince taş sana yenilerini veriyor, onları da söylüyorsun. Bütün sabah sürüyor. Öğleye doğru havuz durulmuş, çatlak kendi sözlerinin üstüne kapanmış oluyor. Taşı artık canlar değil, isimler ayakta tutuyor.
+Bildiğin isimler bitince taş sana yenilerini veriyor, onları da söylüyorsun. Bütün sabah sürüyor. Öğleye doğru havuz durulmuş, çatlak kendi sözlerinin üstüne kapanmış oluyor. Taşı artık canlar yerine isimler ayakta tutuyor.
 Seninkini en son alıyor. Gittiğini hissediyorsun, sonra ne olduğunu söyleyemiyorsun.
 Geri kalan herkesi hatırlıyorsun. Reisin sayfasındaki her yolcuyu, galerideki her Bekçiyi, levhadaki her balıkçıyı. Kuyu başında durup geçitteki her aileye kimi kaybettiğini, ne zaman kaybettiğini, o kişinin akşam yemeğinde neyi sevdiğini anlatabilirsin.
 {
@@ -134,7 +134,7 @@ Pip o günden sonra yüzüğü bir ipe geçirip boynunda taşıyor ve hiç çık
 === end_among_the_lost ===
 Çatlak artık tepeye kadar açık; havuzdaki geri dönenler hep birlikte dönüp sana bakıyor. # bg:wardstone # portrait:none
 Yanından geçmiyorlar. Bekliyorlar.
-Buz kırılıp suya düştüğün kıştan beri onları duyuyorsun. Dün gece hepsi bir ağızdan konuşuyordu, kimseyle değil. Şimdi susmuş, dinliyorlar; dinledikleri de sensin.
+Buz kırılıp suya düştüğün kıştan beri onları duyuyorsun. Dün gece hepsi bir ağızdan konuşuyordu, kimseye seslenmeden. Şimdi susmuş, dinliyorlar; dinledikleri de sensin.
 { fate_corran == "with": Corran şapkasını çıkarıyor. "Hadi bakalım," diyor. "Biri yapacak bunu." }
 { fate_ilse == "with":
     { has_tag("ward_blind"):
@@ -154,7 +154,7 @@ Bazı geceler sazlık iskelesinden, gölün dibinde ilerleyen bir ışık görü
 
 === end_hymn ===
 Ilse ağzını açıyor ve şarkı söylüyor. # bg:wardstone # portrait:ilse:calm
-Son İlahi bu, bu sefer eksiksiz. Otuz bir yıldır kullanılmamış sesi ilk dizede çatlıyor, ikincide toparlanıyor. Koronun kurucuların ölülerini saydığı yerde o bildiği her adı söylüyor. Önce Aveline, koro hep öyle yapardı. Sonra Marit. Sonra duvarlardaki, levhalardaki, reisin sayfasındaki adlar, bir de aşağı inerken senin ona verdiklerin.
+Son İlahi bu, bu sefer eksiksiz. Otuz bir yıldır paslanmış sesi ilk dizede çatlıyor, ikincide toparlanıyor. Koronun kurucuların ölülerini saydığı yerde o bildiği her adı söylüyor. Önce Aveline, koro hep öyle yapardı. Sonra Marit. Sonra duvarlardaki, levhalardaki, reisin sayfasındaki adlar, bir de aşağı inerken senin ona verdiklerin.
 Havuzdaki geri dönenler dinlemek için dönüyor. Bir ikisi mırıldanarak eşlik ediyor.
 Hâlâ söyleyerek çatlağa giriyor, sen de arkasından Çivi'yi sonuna kadar çakıyorsun. Şarkı bir süre taşın içinde sürüyor. Sonra taşın altından geliyor, daha derinden, sonunda ancak duyabiliyorsun.
 Mühür tutuyor. Geri dönenler çan gecelerinde geçitten çıkmayı bırakıyor ve bir daha başlamıyorlar.
@@ -308,7 +308,7 @@ Kura çömleği o kış kâtibin dolabında kalıyor. Kalabalık bir dahaki sefe
 Köy reisin nereye gittiğini hiç öğrenmiyor. # bg:causeway # portrait:none
 Bir hafta boyunca sazlıklarda, sazlık yolu boyunca onu arıyorlar; karısı her gün hava kararana kadar kuyu başında oturuyor. Sonunda utancından kaçıp gittiğine karar veriyorlar, kâtip de kura çömleğini bir dolaba kaldırıyor.
 Soğuk deponun anahtarını kuşağında, galeri anahtarının yanında taşıyorsun; neyi açtığını kimse sormuyor.
-O kış kötü uyuyorsun ve hep gün ağarmadan uyanık oluyorsun. # ending:ending_01
+O kış kötü uyuyorsun, hep gün ağarmadan uyanıyorsun. # ending:ending_01
 -> END
 
 = smallest_offering
@@ -327,7 +327,7 @@ Baharda kasketini odun yığınının arkasında buluyorsun, üç beden büyük.
     Corran taşa giriyor. # bg:wardstone # portrait:none
     Mühür bir süre eski usulle tutuyor. Ceketini katlayıp en alt basamağa koyuyorsun. Başka kimsenin aklına gelmiyor.
 }
-Kapı başında kimse olmadan açık duruyor, sen de kapatmaya elin varmıyor. # ending:ending_01
+Kapı başında kimse olmadan açık duruyor; kapatmaya elin varmıyor. # ending:ending_01
 -> END
 
 = silent_verse
