@@ -157,7 +157,7 @@ There is a bedroll by the cold hearth, a pot of porridge gone hard, and a soldie
     -> hub
 * [Ask him why he left the garrison]
     "Got tired of the food," he says, and smiles with half his mouth.
-    { has_tag("sense_lie"): He is not lying about the food. He is lying about everything around it. }
+    { has_tag("sense_lie"): The food is the only true part of it. }
     He lets the silence go on until you have to fill it, and then he says he'll keep an eye on the gate tonight, if it's all the same to you.
     ~ set_fate("corran", "with")
     -> hub
@@ -445,7 +445,7 @@ At the edge of the crowd stands a grey woman in a choir-sister's coat, with a sl
 The Reeve's man at the end of the lane steps across to stop you. "Fen folk can hear the news from the reeds," he says.
 { has_tag("sneak"):
     So you do. You go round by the water and come up through the reeds behind the Reeve's house, where the kitchen window is open. The Reeve's clerk is reading names off a list, and the Reeve is saying, "Not her, she's got the twins. Not him, he's my wife's cousin."
-    They are not drawing a lot. They are choosing.
+    The lot is being chosen in that kitchen, name by name.
     By the time you come round to the well from the back, he is already up on the curb.
 - else:
     You stand at the end of the lane and listen over the man's shoulder.
@@ -478,8 +478,8 @@ She writes something on the slate and holds it up so that only you can see. # de
     "The keep's charter says nothing about pilgrims," you say. "I've read it. My family wrote it. Nobody was ever sent down to tend anything. Ask him where they go."
 }
 { village_trust <= -1:
-    For a moment nobody moves. Then they pull him off the curb. You lose sight of him among the coats, and when the crowd opens again he is lying by the trough, and people are walking away from him without looking at each other.
-    Nobody draws a lot tonight. Nobody draws anything.
+    For a moment the square is still. Then they pull him off the curb. You lose sight of him among the coats, and when the crowd opens again he is lying by the trough, and people are walking away from him without looking at each other.
+    Nobody draws a lot tonight.
     ~ set_fate("reeve", "dead")
 - else:
     They pull him off the curb. Someone hits him, and then someone else, and it is the smith who finally drags them off him. The Reeve sits in the mud by the trough with his lantern broken beside him and does not try to get up.
@@ -597,7 +597,7 @@ Something is standing outside the keep gate, humming. # bg:gate # portrait:drows
     Corran is at your shoulder with the boat hook held low.
 }
 It is the size of a person. It stands a little bent, with its weight on one leg. Water runs off it and does not stop running. The tune is slow and goes up at the end of every line, the kind you sing to get a child to sleep.
-Further down the causeway there are others, standing in the shallows like mooring posts. They are not humming. They are listening to this one.
+Further down the causeway there are others, standing in the shallows like mooring posts. They are silent, listening to this one.
 { fate_pip == "with" && not nightfall.pip_inside: Pip goes very still beside you. }
 { has_tag("serpent_kin"): You know the tune. Every fen child knows it. Your mother sang it to you over the cradle. }
 { has_tag("hear_creatures"): You can hear the words under the hum. Hush now, eel. The reed's your roof, the mud's your bed. Hush now, I'm coming. }
@@ -724,7 +724,7 @@ It goes back down into the mere, humming.
 = grabs_pip
 Then it reaches past you for Pip. It has her by the arm and is going backwards down the water stair.
 { fate_corran == "with" && corran_trust >= 0:
-    Corran is there before you are. He gets both arms round Pip and pulls, and it lets go of her the way a tide lets go, all at once, and Corran sits down hard on the steps with her on top of him.
+    Corran is there before you are. He gets both arms round Pip and pulls, and it lets go of her all at once, and Corran sits down hard on the steps with her on top of him.
     -> pip_safe
 }
 { has_tag("force"):

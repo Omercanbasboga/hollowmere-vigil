@@ -26,7 +26,7 @@ Twenty yards in, the floor drops into a second flight of steps that you can only
         { roll("nerve", 11):
             The third step gives under your heel. You catch the wall in time and stand there with your heart going, and then you tell the others to step long.
         - else:
-            The third step gives under your heel and you go under. The cold shuts round your chest like a fist. When you come up you have hit your head on something, and the lamp is the only thing you can see. # portrait:player:wounded
+            The third step gives under your heel and you go under. The cold shuts round your chest and squeezes the air out of you. When you come up you have hit your head on something, and the lamp is the only thing you can see. # portrait:player:wounded
             { has_tag("frail"): It is a long while before your hands stop shaking enough to hold it. }
         }
     }
@@ -46,7 +46,7 @@ After the second flight the tunnel levels out and you can walk. The water is so 
 The fishers who dug this made it to last. The walls are dressed stone, and every few yards there is an iron hook at shoulder height where a net could be hung to dry. Someone painted tide marks on the wall in white lime, with a year beside each one. The years stop two hundred years ago. Above the last mark the lime has been scraped off in a long smear, top to bottom.
 In a niche by the hooks there is a small eel cut in soft stone, the kind fen people still put over a door for luck. Somebody has left a mussel shell in front of it, not long ago. The shell is still pearly inside.
 { has_tag("serpent_kin"): You touch the eel's head with two fingers without thinking. Your mother did it at every door she went through. }
-{ has_tag("sense_wards"): The ward runs along the roof of the tunnel like a draught. It gets stronger the further in you go. }
+{ has_tag("sense_wards"): You can feel the ward along the roof of the tunnel, a faint pull at the back of your neck. It gets stronger the further in you go. }
 { has_tag("stoneskin"): The cold gets into everyone else's bones. It gets into yours more slowly. You end up carrying the lamp, because your hands are the only ones still steady. }
 { fate_corran == "with" && fate_pip == "with": Corran walks behind Pip with one hand held out near her collar, not touching it, ready. }
 { fate_corran != "with" && fate_pip != "with" && fate_ilse != "with": You walk it alone, which you have never done in the dark before. The lamp makes a small room around you and the tunnel goes on outside it. }
@@ -243,7 +243,7 @@ Tam is at the end of it, up to his chin, hanging on to a boat rib that sticks ou
     -> tam_safe
 * {fate_corran == "with"} [Send Corran in with the rope]
     Corran ties the rope round his own middle and hands you the end. "Don't let go of that," he says, and walks into the water until it closes over his head.
-    The rope goes taut and stays taut for longer than you like. Then it slackens, and he comes up with the boy over his shoulder like a sack of meal, and they both lie on the shelf breathing.
+    The rope goes taut and stays taut for longer than you like. Then it slackens, and he comes up with the boy over his shoulder, and they both lie on the shelf breathing.
     ~ shift(corran_trust, 1)
     -> tam_safe
 * [Go in after him]
@@ -417,7 +417,7 @@ Ure. It is your family's name. Your grandmother said it like a coin she was prou
 
 // Knot 3, the Sluice.
 = sluice
-The anchor is the gate itself. The ward-thread runs through its iron like a seam of ore, and where the gate leaks, the thread has worn thin. You will have to knot it again, one way or another.
+The anchor is the gate itself. The ward-thread runs through its iron, and where the gate leaks, the thread has worn thin. You will have to knot it again, one way or another.
 { has_tag("sense_wards"): You can feel it through the soles of your feet, the same pull as the stone. The gate wants feeding too. }
 { has_tag("ward_blind") && fate_ilse == "with": Ilse makes the sign for them and points at the gate, and then at the pool. }
 { serpent_fate() == "slain":

@@ -120,7 +120,7 @@ The man with the cudgel takes it out of his belt.
 - else:
     Agathe gets down off the cart slowly, one hand on your arm. "Well," she says. She puts the net needle away in her apron and walks home.
 }
-The Reeve looks at you for a long time. "Then whatever comes up the causeway tonight is yours," he says, and takes the mare's head himself and turns the cart round.
+The Reeve looks at you, and then up at the gate. "Then whatever comes up the causeway tonight is yours," he says, and takes the mare's head himself and turns the cart round.
 ~ shift_village(1)
 -> descent
 
@@ -177,7 +177,7 @@ He drops the rope on the causeway and walks away down it, past the cart and the 
 Pip is off the mounting block before anyone else has moved.
 "He's going to tie you," she says, loud enough for the village to hear. "He's got his hand on the rope. Look at his hand."
 Everybody looks at his hand. Corran looks down at it too.
-He lets the rope fall. "She's right," he says to nobody, and walks away down the causeway, past the cart and the Reeve, toward the fen road. He does not look back at her.
+He lets the rope fall. "She's right," he says, to no one in particular, and walks away down the causeway, past the cart and the Reeve, toward the fen road, without once looking at her.
 ~ set_fate("corran", "left")
 -> ruling_choice
 
@@ -247,7 +247,7 @@ The Reeve has spent the night in the old cold store among Aldous's apples. When 
 No lot is drawn this morning. There is no one left to draw it.
 Mother Agathe comes up the causeway alone, with her shawl over her head and her net needle in her apron. # portrait:agathe:calm
 "They're frightened," she says. "Odo's dead, and nobody knows whose turn it is, and they'll be at each other's doors by tonight." She looks past you at the stair. "Somebody has to go down. Better an old woman than a child."
-{ tam_fate() == "lost": She does not say Tam's name. She does not need to. }
+{ tam_fate() == "lost": She does not say Tam's name. }
 * (agathe_kept) [Let her come down with you]
     "All right," you say. She nods once and comes in through the gate.
 * [Send her home]

@@ -300,7 +300,7 @@ The sun comes up over the far reeds the next morning, the same as it always has.
 When you come up the stair the village is waiting at the gate. # bg:causeway # portrait:none
 You nod, and they cheer. Somebody claps you on the back. The smith says it is the first good day the causeway has had in nine years.
 They go home in twos and threes, talking easily for the first time since the bell. It was not hard for them, in the end, to agree on who deserved the stone.
-You stand at the gate a long time after they have gone, thinking about how easy it was.
+You stay at the gate long after they have gone.
 The lot-crock stays in the clerk's cupboard that winter. You keep thinking about who the crowd will choose the next time it needs someone. # ending:ending_01
 -> END
 
@@ -315,7 +315,7 @@ You sleep badly that winter, and you are always awake before the light. # ending
 The ward holds. # bg:wardstone # portrait:none
 { fate_corran == "with": Corran leaves that afternoon. He does not say anything. You see him from the tower, going along the fen road with his bedroll, and he does not look back at the keep. }
 { fate_ilse == "with": Ilse kneels at the stone with a stub of chalk and writes Pip's name on it, small, at the height of a child's shoulder. Then she goes back up the stair and out of the gate. }
-Nobody in the village asks after the thief girl for a month. When they do, and work out where she went, nobody on the causeway will sell you so much as an eel again.
+Nobody in the village asks after the thief girl for a month. When they do, and work out where she went, no one on the causeway will sell you so much as an eel again.
 In the spring you find her cap behind the woodstack, three sizes too big. You put it on the peg by the tower door and leave it there. # ending:ending_01
 -> END
 

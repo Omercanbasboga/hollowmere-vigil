@@ -313,7 +313,7 @@ You answer in barrow-tongue, the old law-speech your people use when they go dow
 { trial:
     You do not argue that Corran is innocent. You argue that this court cannot judge him for obeying, because every man in it was given an order and refused it, and none of them can say what it cost to obey, only what it cost not to. A court of men who said no can judge a man who said no. It cannot judge one who said yes. It can only pity him.
 - else:
-    You do not answer for the Warden who walled them in. You stand up as advocate for the watch itself, and plead their case to their own court: that they were given an order, that they refused it, and that two hundred years of standing guard over a stone they would not feed is a sentence already served.
+    Instead of answering for the Warden who walled them in, you stand up as advocate for the watch itself, and plead their case to their own court: that they were given an order, that they refused it, and that two hundred years of standing guard over a stone they would not feed is a sentence already served.
 }
 The seven lean together for a long time.
 Then the officer's hand comes up off the paper. He lifts the sheet and holds it up toward the niche, and the voice reads it aloud, every word, flat and slow. Then it calls the roll of the men who refused, beginning with the sergeant who carried the order back to the Warden with their answer written on it. Wat Ivory. Forty names, and every one answers.
@@ -713,7 +713,7 @@ Ilse sits upright on the peat with her slate in her lap.
 - has_tag("ward_blind"):
     She takes your hand and turns it palm up, and with one finger she draws the sign for wait. Then she folds your fingers over it.
 - else:
-    She writes: THE CHOIR SANG AT THE WALLING. WE HAD A HYMN FOR IT. She looks at that for a long time, and wipes the slate clean with her sleeve.
+    She writes: THE CHOIR SANG AT THE WALLING. WE HAD A HYMN FOR IT. She reads it back to herself, and wipes the slate clean with her sleeve.
 }
 -> daylight
 

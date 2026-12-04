@@ -68,7 +68,7 @@ Over the door, the choir loft. At the far end, at the top of the apse steps, a b
 
 // Pip works out what the singers are, and what that makes the things on the causeway.
 = pip_and_the_choir
-Pip has gone right up to the nearest stall. She looks into the face for a long time.
+Pip has gone right up to the nearest stall. She stares into the face.
 "They're people," she says. "Aren't they. Or they were."
 { not warden_knows_nell():
     You tell her yes. She thinks about it. "Do they know?" she asks. You don't know, and you tell her so.
@@ -304,7 +304,7 @@ You know what fire does to you. You go in anyway, down on one knee on the step w
 It comes out black on one side. Your arms come out red from the wrist to the elbow, and the pain arrives a breath later and does not go away. It will be with you all night, and the marks for longer.
 Inside the urn there is no ash. There is a choir collar, folded small, and a stub of chalk.
 { fate_ilse == "with":
-    You hold it out to Ilse. She takes it in both hands. She looks at the chalk for a long time, and then she puts it in her pocket with her own.
+    You hold it out to Ilse. She takes it in both hands. She turns the chalk over in her fingers, and then puts it in her pocket with her own.
     ~ shift(ilse_trust, 2)
 - else:
     You set it on the floor by the door, away from the heat, where somebody can find it.
