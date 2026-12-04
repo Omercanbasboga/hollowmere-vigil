@@ -161,8 +161,12 @@ export function renderScene(root, { game, character, resumed = false, view: save
     if (step.rolls?.some((r) => !r.success)) audio?.play('hit');
     const block = step.lines.length || step.rolls?.length || echo ? addBlock(step, echo) : null;
     onStep?.(game, step, view);
+    let done = false;
     const finish = () => {
+      if (done) return;
+      done = true;
       revealing = null;
+      finishShown = null;
       if (!sceneIsShown()) return;
       if (step.ending) {
         choiceList.replaceChildren();
@@ -179,11 +183,15 @@ export function renderScene(root, { game, character, resumed = false, view: save
     // Choices wait until the text is out; any click or key skips ahead.
     choiceList.replaceChildren();
     revealing = reveal(lines, settings.values.speed, { reduceMotion, isAlive: sceneIsShown });
+    finishShown = finish;
     revealing.done.then(finish);
   }
 
   // `root` stays in the page for every screen, so ask the scene's own content.
   function sceneIsShown() { return choiceList.isConnected; }
+
+  // The choices or ending of the step still being revealed, if any.
+  let finishShown = null;
 
   function skipReveal() {
     if (!revealing) return false;
@@ -245,7 +253,9 @@ export function renderScene(root, { game, character, resumed = false, view: save
     // Moves the run into the other language's story and redraws the words on screen.
     // The text already in the log stays as it was written.
     switchLanguage(storyJson) {
+      // Finish the step on screen now, so its old-language choices are not drawn later.
       skipReveal();
+      finishShown?.();
       const how = game.switchStory(storyJson);
       drawRail();
       if (endingStep) {
