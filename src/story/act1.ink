@@ -6,7 +6,7 @@
 -> opening
 
 === opening ===
-At dusk the bell under the mere rings once. # bg:causeway # sfx:bell
+Early in the afternoon the bell under the mere rings once. # bg:causeway # sfx:bell
 { race:
 - "keepborn":
     Your family has kept this causeway longer than anyone has bothered to count, and your grandmother told you the bell was a story for children who leaned too far over the wall. You are up on the wall walk with a pot of pitch when it rings. The pot goes over. You watch the pitch run black between the stones and think, stupidly, that she lied to you.
@@ -17,7 +17,7 @@ At dusk the bell under the mere rings once. # bg:causeway # sfx:bell
 - "barrowkin":
     Your people bury their dead under hills and talk to them on feast days, so a bell under a lake never struck you as strange. Aldous liked that about you. You are carrying firewood across the courtyard when it rings. You stop, and the wood shifts in your arms. Somewhere under the water, something old has been asked a question.
 - "hollowtouched":
-    You have heard things in the mere since the winter you went through the ice as a child and came out colder than you went in. Mostly it is weather, and fish. Tonight, an hour before the bell, it was voices a long way down, all starting to talk at once. Then the bell rings, and they stop to listen. So do you.
+    You have heard things in the mere since the winter you went through the ice as a child and came out colder than you went in. Mostly it is weather, and fish. Today, an hour before the bell, it was voices a long way down, all starting to talk at once. Then the bell rings, and they stop to listen. So do you.
 }
 { echoes >= 1:
     You have heard this bell before. You are sure of it, and you could not say when. # dejavu
@@ -109,7 +109,11 @@ Every wall is cut with names, row on row, the oldest worn soft as soap. Grave mo
     - has_tag("barrow_tongue"):
         The oldest row is in barrow script, the square letters your people still use for grave-gifts, and you read it as easily as your own name.
     - else:
-        Ilse reads them for you. She chalks each name on her slate, wipes it off with her sleeve, and chalks the next.
+        { has_tag("ward_blind"):
+            Ilse knows where every name is under the moths. She lifts the moths off one at a time with a fingertip and holds each one while you read what is underneath.
+        - else:
+            Ilse reads them for you. She chalks each name on her slate, wipes it off with her sleeve, and chalks the next.
+        }
     }
     The biggest moth sits on a name near the floor: OSWY TARN, FISHER. HE WENT DOWN IN THE YEAR OF THE LONG ICE. Nobody went down anywhere in the year of the long ice. The mere froze to the bottom that winter. Aldous wrote about it.
     Higher up, the newest names have no years at all, only one word after each of them: PILGRIM. The cuts are still pale.
@@ -155,7 +159,7 @@ There is a bedroll by the cold hearth, a pot of porridge gone hard, and a soldie
     ~ shift(corran_trust, 1)
     ~ set_fate("corran", "with")
     -> hub
-* [Ask him why he left the garrison]
+* (asked_why) [Ask him why he left the garrison]
     "Got tired of the food," he says, and smiles with half his mouth.
     { has_tag("sense_lie"): The food is the only true part of it. }
     He lets the silence go on until you have to fill it, and then he says he'll keep an eye on the gate tonight, if it's all the same to you.
@@ -265,7 +269,7 @@ She decides something about you. Out of her boot comes a folded sheet of heavy p
 The torn edge matches the stub in Aldous's ledger. You would know it anywhere.
 * (read_page) [Read it]
     At the top, in Aldous's small square hand: Renewed this night. Marit of the Choir, in her sister's place, by her own consent. God forgive me. A.
-    Below that the hand changes to the Reeve's clerk's, and it is only a list. A name for most winters since, and after every name the same word: pilgrim. Seven lines from the bottom, Edric Harl. The last two lines are the winter before this one and this one. Coll Marrow. Nell, fen-born.
+    Below that the hand changes to the Reeve's clerk's, and it is only a list. A name for most winters since, and after every name the same word: pilgrim. Seven lines from the bottom, Edric Harl. The last two lines are the two winters just gone. Coll Marrow. Nell, fen-born.
     ~ learn(tithe_ledger)
     ~ learn(last_renewal)
     ~ add_name(name_coll)
@@ -319,7 +323,7 @@ It is one black stone the height of a man, wet with the mere's breath, and Aldou
     The stone pulls at your palm the way a dog pulls at a lead. Hungry is the only word you have for it, and you do not like having it.
 * {has_tag("hear_creatures")} [Listen to it]
     You put your ear to the wet stone. The voices you heard before the bell are inside it, far down, a great many of them, all talking at once, and none of them talking to you.
-* [Put your hand on the Nail]
+* (touched_nail) [Put your hand on the Nail]
     The Nail is cold, and it is only iron. Whatever Aldous could do with it, he did not leave you the knack of. You stand there with your hand on it until the cold goes up to your elbow, and then you go back up.
 - -> hub
 
@@ -514,7 +518,11 @@ She makes you do each one back to her until you get it right. It takes four goes
 
 = choose
 * [Wait until she has finished]
-    You stop on the causeway and wait. She writes for a long time, and then rubs it all out, and writes only: THANK YOU FOR WAITING. MOST PEOPLE DON'T.
+    { has_tag("ward_blind"):
+        You stop on the causeway and wait. It takes her a while to work out how to say it without the slate. In the end she taps your chest, makes the sign for wait, and bows her head to you. You get the feeling not many people wait for her.
+    - else:
+        You stop on the causeway and wait. She writes for a long time, and then rubs it all out, and writes only: THANK YOU FOR WAITING. MOST PEOPLE DON'T.
+    }
     ~ shift(ilse_trust, 1)
     ~ set_fate("ilse", "with")
 * {agathe.hymnbook} [Show her Agathe's hymnbook]
@@ -536,7 +544,11 @@ She makes you do each one back to her until you get it right. It takes four goes
 The last bell before dark. The sun goes down behind the far reeds, and the mere turns from grey to black all at once. # bg:courtyard # sfx:bell
 You eat what there is in the kitchen, standing up.
 { fate_pip == "unmet":
-    Something in the woodstack sneezes. It is Pip, with straw in her hair and her cap over one eye. She followed you up the causeway and has been in the woodstack for an hour. "I'm not going home," she says, before you can say it. "It's worse at home."
+    { market.meet:
+        Something in the woodstack sneezes. It is Pip, with straw in her hair and her cap over one eye. She followed you up the causeway and has been in the woodstack for an hour. "I'm not going home," she says, before you can say it. "It's worse at home."
+    - else:
+        Something in the woodstack sneezes. {market: It is the girl from the market, with straw in her hair and her cap over one eye.|It is a girl of about eleven, with straw in her hair and a cap three sizes too big over one eye.} She followed you up the causeway and has been in the woodstack for an hour. "Pip," she says, when you ask. "I'm not going home. It's worse at home."
+    }
     { market.page.took_page: She will not look at you, and she keeps one hand on her boot where the page used to be. }
     ~ set_fate("pip", "with")
 }
@@ -549,7 +561,7 @@ You eat what there is in the kitchen, standing up.
     Pip has found the bread and eats it with both hands, watching the gate between bites.
 }
 { fate_ilse == "with":
-    Ilse goes round the courtyard lighting the lamps you trimmed this morning. She does it in a particular order, left side first, then the well, then the right.{ not has_tag("ward_blind"): When you ask, she writes: THE CHOIR'S ORDER. HABIT.}
+    Ilse goes round the courtyard lighting the lamps. She does it in a particular order, left side first, then the well, then the right.{ not has_tag("ward_blind"): When you ask, she writes: THE CHOIR'S ORDER. HABIT.}
 }
 { fate_corran != "with" && fate_pip != "with" && fate_ilse != "with":
     Nobody eats with you. Aldous ate like this in his last winter, standing at the kitchen table, and you understand him a little better than you would like.
@@ -701,7 +713,7 @@ They always come back. Aldous's ledger says so in a dozen places.
 -> after
 
 = listen
-You tell everyone to keep still, and you let it come.
+{ fate_corran == "with" || fate_ilse == "with" || (fate_pip == "with" && not nightfall.pip_inside): You tell everyone to keep still, and you let it come.|You keep still, and you let it come.}
 It climbs the last step slowly. Up close, under the weed, it has hands. There is a ring on one of them, a cheap tin one, the kind you buy a child at a fair.
 ~ learn(creatures_were_people)
 { fate_pip == "with" && not nightfall.pip_inside:
@@ -810,10 +822,18 @@ The bell under the mere has not rung again. You have until dawn.
 
 = quiet_corran
 You find him on the gate step with the boat hook across his knees, watching the causeway. # bg:gate # portrait:corran:calm
-"Food was terrible," he says after a while. "That part was true."
+{ gatehouse.asked_why:
+    "Food was terrible," he says after a while. "That part was true."
+- else:
+    For a long while he says nothing, and neither do you.
+}
 { fate_pip == "with":
     He tips his head back at the tower, where Pip is. "That girl. Has she got anyone?"
-    You tell him what she told you, about the pilgrimage and how long they take. He looks down the causeway and asks nothing else.
+    { market.meet:
+        You tell him what she told you, about the pilgrimage and how long they take. He looks down the causeway and asks nothing else.
+    - else:
+        You tell him you don't know. She hasn't said, and you haven't asked. He looks down the causeway and asks nothing else.
+    }
 - else:
     He tells you about a sergeant he served under who kept bees in the gatehouse roof, and how the whole garrison got stung the summer the swarm went. He laughs once, then stops.
 }

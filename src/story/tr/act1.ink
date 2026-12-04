@@ -1,4 +1,4 @@
-// Birinci perde: çan, kale ve köy; akşam karanlığına ve üç çapaya kadar.
+// Birinci perde: çan, kale ve köy; geceye ve üç çapaya kadar.
 
 === act1 ===
 ~ kin = has_tag("creature_kin")
@@ -6,7 +6,7 @@
 -> opening
 
 === opening ===
-Akşam karanlığında gölün altındaki çan bir kez çalıyor. # bg:causeway # sfx:bell
+Öğle yeni geçmişken gölün altındaki çan bir kez çalıyor. # bg:causeway # sfx:bell
 { race:
 - "keepborn":
     Ailen bu geçidi kim bilir kaç kuşaktır bekler. Büyükannen sana çanın, surdan fazla sarkan çocuklar için anlatılan bir masal olduğunu söylemişti. Çan çaldığında elinde bir kova ziftle sur yolundasın. Kova devriliyor. Ziftin taşların arasından kapkara akışını izlerken aklından aptalca bir düşünce geçiyor: Büyükannen sana yalan söylemiş.
@@ -17,7 +17,7 @@ Akşam karanlığında gölün altındaki çan bir kez çalıyor. # bg:causeway 
 - "barrowkin":
     Senin halkın ölülerini tepelerin altına gömer ve bayram günlerinde onlarla konuşur; o yüzden göl altındaki bir çan sana hiç tuhaf gelmedi. Aldous bunu severdi sende. Çan çaldığında kucağında odunlarla avluyu geçiyorsun. Duruyorsun, odunlar kollarının arasında kayıyor. Suyun altında bir yerde, eski bir şeye bir soru sorulmuş.
 - "hollowtouched":
-    Çocukken buzun altına düşüp girdiğinden daha soğuk çıktığın o kıştan beri gölde bir şeyler duyarsın. Çoğu zaman rüzgârdır, balıktır. Bu gece, çandan bir saat önce, çok aşağılardan sesler geldi, hepsi birden konuşmaya başladı. Sonra çan çalıyor ve susup dinliyorlar. Sen de dinliyorsun.
+    Çocukken buzun altına düşüp girdiğinden daha soğuk çıktığın o kıştan beri gölde bir şeyler duyarsın. Çoğu zaman rüzgârdır, balıktır. Bugün, çandan bir saat önce, çok aşağılardan sesler geldi, hepsi birden konuşmaya başladı. Sonra çan çalıyor ve susup dinliyorlar. Sen de dinliyorsun.
 }
 { echoes >= 1:
     Bu çanı daha önce duydun. Bundan eminsin, ama ne zaman olduğunu söyleyemezsin. # dejavu
@@ -109,7 +109,11 @@ Bütün duvarlara sıra sıra isimler oyulmuş, en eskileri sabun gibi aşınıp
     - has_tag("barrow_tongue"):
         En eski sıra höyük yazısıyla, halkının mezar armağanlarına hâlâ kazıdığı o köşeli harflerle yazılmış. Kendi adını okur gibi rahat okuyorsun.
     - else:
-        Ilse senin için okuyor. Her ismi tahtasına tebeşirle yazıyor, yeniyle siliyor, sonrakini yazıyor.
+        { has_tag("ward_blind"):
+            Ilse güvelerin altındaki her ismin yerini biliyor. Güveleri parmak ucuyla tek tek kaldırıyor, sen altındakini okuyana kadar her birini tutuyor.
+        - else:
+            Ilse senin için okuyor. Her ismi tahtasına tebeşirle yazıyor, yeniyle siliyor, sonrakini yazıyor.
+        }
     }
     En büyük güve yere yakın bir ismin üstünde: OSWY TARN, BALIKÇI. UZUN BUZ YILINDA SUYA İNDİ. Uzun buz yılında kimse hiçbir yere inmedi. O kış göl dibine kadar donmuştu. Aldous bunu yazmış.
     Daha yukarıda, en yeni isimlerin yanında yıl yok, her birinin ardında tek bir kelime var: YOLCU. Oymalar daha kararmamış.
@@ -155,7 +159,7 @@ Soğuk ocağın yanında bir döşek, kuruyup katılaşmış bir tencere lapa ve
     ~ shift(corran_trust, 1)
     ~ set_fate("corran", "with")
     -> hub
-* [Garnizondan neden ayrıldığını sor]
+* (asked_why) [Garnizondan neden ayrıldığını sor]
     "Yemeklerden bıktım," diyor ve ağzının bir kenarıyla gülümsüyor.
     { has_tag("sense_lie"): Anlattıklarında doğru olan tek şey yemek. }
     Sessizliği sen bozmak zorunda kalana kadar uzatıyor, sonra sana da uyarsa bu gece kapıya göz kulak olacağını söylüyor.
@@ -265,7 +269,7 @@ Seni şöyle bir tartıp kararını veriyor. Çizmesinden katlanmış, kalın bi
 Yırtık kenarı Aldous'un defterinde kalan dibe birebir uyuyor. Onu nerede görsen tanırdın.
 * (read_page) [Oku]
     En üstte, Aldous'un küçük, köşeli yazısıyla: Bu gece yenilendi. Korodan Marit, kız kardeşinin yerine, kendi rızasıyla. Tanrı beni affetsin. A.
-    Altında yazı değişiyor, reisin kâtibinin eli bu; ondan sonrası yalnızca bir liste. O günden beri neredeyse her kış için bir isim, her ismin ardında aynı kelime: yolcu. Sondan yedinci satırda Edric Harl. Son iki satır geçen kışa ve bu kışa ait. Coll Marrow. Nell, sazlık doğumlu.
+    Altında yazı değişiyor, reisin kâtibinin eli bu; ondan sonrası yalnızca bir liste. O günden beri neredeyse her kış için bir isim, her ismin ardında aynı kelime: yolcu. Sondan yedinci satırda Edric Harl. Son iki satır, geride kalan son iki kışa ait. Coll Marrow. Nell, sazlık doğumlu.
     ~ learn(tithe_ledger)
     ~ learn(last_renewal)
     ~ add_name(name_coll)
@@ -319,7 +323,7 @@ Adam boyunda tek bir kara taş bu, gölün nefesiyle ıslak. Aldous'un Çivisi t
     Taş, tasmasını çeken bir köpek gibi avucunu çekiyor. Buna açlıktan başka ad bulamıyorsun. Bu adı bilmek de hiç hoşuna gitmiyor.
 * {has_tag("hear_creatures")} [Dinle]
     Kulağını ıslak taşa dayıyorsun. Çandan önce duyduğun sesler orada, çok derinde. Bir sürü ses, hepsi aynı anda konuşuyor ama hiçbiri sana seslenmiyor.
-* [Elini Çivi'ye koy]
+* (touched_nail) [Elini Çivi'ye koy]
     Çivi soğuk ve yalnızca demir. Aldous onunla ne yapabiliyorduysa, o hüneri sana bırakmamış. Soğuk dirseğine kadar çıkana dek elin üstünde öylece duruyorsun, sonra yukarı çıkıyorsun.
 - -> hub
 
@@ -514,7 +518,11 @@ Her birini doğru yapana kadar sana tekrarlatıyor. Sonuncusu için dört kez de
 
 = choose
 * [Bitirmesini bekle]
-    Geçitte durup bekliyorsun. Uzun süre yazıyor, sonra hepsini silip yalnızca şunu yazıyor: BEKLEDİĞİN İÇİN SAĞ OL. ÇOĞU KİŞİ BEKLEMEZ.
+    { has_tag("ward_blind"):
+        Geçitte durup bekliyorsun. Bunu tahta olmadan nasıl söyleyeceğini bulması biraz sürüyor. Sonunda parmağıyla senin göğsüne dokunuyor, bekle işaretini yapıyor ve sana başını eğiyor. Onu bekleyenin pek çıkmadığını seziyorsun.
+    - else:
+        Geçitte durup bekliyorsun. Uzun süre yazıyor, sonra hepsini silip yalnızca şunu yazıyor: BEKLEDİĞİN İÇİN SAĞ OL. ÇOĞU KİŞİ BEKLEMEZ.
+    }
     ~ shift(ilse_trust, 1)
     ~ set_fate("ilse", "with")
 * {agathe.hymnbook} [Agathe'nin ilahi kitabını göster]
@@ -536,7 +544,11 @@ Her birini doğru yapana kadar sana tekrarlatıyor. Sonuncusu için dört kez de
 Karanlıktan önceki son çan. Güneş uzaktaki sazlıkların ardına iniyor ve göl bir anda griden karaya dönüyor. # bg:courtyard # sfx:bell
 Mutfakta ne varsa ayakta yiyorsun.
 { fate_pip == "unmet":
-    Odun yığınında bir şey hapşırıyor. Pip bu; saçında saman, kasketi bir gözünün üstüne kaymış. Geçitten seni takip etmiş, bir saattir odunların arasında saklanıyor. "Eve gitmiyorum," diyor, sen söylemeden. "Evde daha kötü."
+    { market.meet:
+        Odun yığınında bir şey hapşırıyor. Pip bu; saçında saman, kasketi bir gözünün üstüne kaymış. Geçitten seni takip etmiş, bir saattir odunların arasında saklanıyor. "Eve gitmiyorum," diyor, sen söylemeden. "Evde daha kötü."
+    - else:
+        Odun yığınında bir şey hapşırıyor. {market: Pazardaki kız bu; saçında saman, kasketi bir gözünün üstüne kaymış.|On bir yaşlarında bir kız bu; saçında saman, üç beden büyük kasketi bir gözünün üstüne kaymış.} Geçitten seni takip etmiş, bir saattir odunların arasında saklanıyor. Adını sorunca "Pip," diyor. "Eve gitmiyorum. Evde daha kötü."
+    }
     { market.page.took_page: Yüzüne bakmıyor, bir elini de sayfanın eskiden durduğu çizmesinin üstünden ayırmıyor. }
     ~ set_fate("pip", "with")
 }
@@ -549,7 +561,7 @@ Mutfakta ne varsa ayakta yiyorsun.
     Pip ekmeği bulmuş, iki eliyle yiyor; lokmaların arasında gözü kapıda.
 }
 { fate_ilse == "with":
-    Ilse avluyu dolaşıp bu sabah fitillerini kırptığın lambaları yakıyor. Belli bir sırayla yakıyor: önce sol taraf, sonra kuyu, sonra sağ.{ not has_tag("ward_blind"): Sorduğunda yazıyor: KORONUN SIRASI. ALIŞKANLIK.}
+    Ilse avluyu dolaşıp lambaları yakıyor. Belli bir sırayla yakıyor: önce sol taraf, sonra kuyu, sonra sağ.{ not has_tag("ward_blind"): Sorduğunda yazıyor: KORONUN SIRASI. ALIŞKANLIK.}
 }
 { fate_corran != "with" && fate_pip != "with" && fate_ilse != "with":
     Seninle yemek yiyen kimse yok. Aldous da son kışında böyle yerdi, mutfak masasının başında ayakta; onu istediğinden biraz daha iyi anlıyorsun.
@@ -591,7 +603,7 @@ Suya bakıyor. "Peki," diyor. "Kim olursa." # dejavu
 Kale kapısının dışında bir şey durmuş, mırıldanıyor. # bg:gate # portrait:drowspawn:calm
 {
 - fate_corran == "unmet":
-    Corran çoktan orada, elinde kayık kancası, onunla kapının arasında. Bir gözünün üstünde kesik var. "Gitmiyor," diyor, dönüp bakmadan. "İki kere vurdum. Gitmiyor." Gelmesini hiç istemedin. Yine de geldi.
+    Corran çoktan orada, elinde kayık kancası, onunla kapının arasında. Bir gözünün üstünde kesik var. "Gitmiyor," diyor, dönüp bakmadan. "İki kere vurdum. Gitmiyor." Ondan gelmesini hiç istemedin. Yine de geldi.
     ~ set_fate("corran", "with")
 - fate_corran == "with":
     Corran omzunun dibinde, kancayı alçakta tutuyor.
@@ -701,7 +713,7 @@ Hep geri gelirler. Aldous'un defteri bunu bir düzine yerde söylüyor.
 -> after
 
 = listen
-Herkese kıpırdamamasını söylüyorsun ve gelmesine izin veriyorsun.
+{ fate_corran == "with" || fate_ilse == "with" || (fate_pip == "with" && not nightfall.pip_inside): Herkese kıpırdamamasını söylüyorsun ve gelmesine izin veriyorsun.|Kıpırdamadan duruyorsun ve gelmesine izin veriyorsun.}
 Son basamağı yavaşça çıkıyor. Yakından bakınca, yosunun altında elleri var. Birinde ucuz, teneke bir yüzük; panayırda çocuğa alınan türden.
 ~ learn(creatures_were_people)
 { fate_pip == "with" && not nightfall.pip_inside:
@@ -761,7 +773,7 @@ Sırılsıklam ve öfkeden deliye dönmüş. "Şarkı söylüyordu," diyor dişl
 -> after
 
 = after
-Kapı arkanızda sürgülü. Geçit bomboş. # bg:courtyard # portrait:none
+Kapı arkanda sürgülü. Geçit bomboş. # bg:courtyard # portrait:none
 { fate_ilse == "with" && (Learned ? creatures_were_people):
     Ilse tahtasına bir şey yazmış. Okuyor, kimseye göstermiyor, yeniyle siliyor.
 }
@@ -810,10 +822,18 @@ Göl altındaki çan bir daha çalmadı. Şafağa kadar vaktin var.
 
 = quiet_corran
 Onu kapı basamağında buluyorsun, kanca dizlerinin üstünde, gözü geçitte. # bg:gate # portrait:corran:calm
-"Yemekler berbattı," diyor bir süre sonra. "O kısmı doğruydu."
+{ gatehouse.asked_why:
+    "Yemekler berbattı," diyor bir süre sonra. "O kısmı doğruydu."
+- else:
+    Uzun bir süre hiçbir şey söylemiyor, sen de söylemiyorsun.
+}
 { fate_pip == "with":
     Başıyla arkadaki kuleyi, Pip'in olduğu yeri gösteriyor. "O kız. Kimi kimsesi var mı?"
-    Pip'in sana anlattıklarını anlatıyorsun; yolculuğu, ne kadar uzun sürdüğünü. Geçide bakıyor ve başka bir şey sormuyor.
+    { market.meet:
+        Pip'in sana anlattıklarını anlatıyorsun; yolculuğu, ne kadar uzun sürdüğünü. Geçide bakıyor ve başka bir şey sormuyor.
+    - else:
+        Bilmiyorum diyorsun. Pip bir şey anlatmadı, sen de sormadın. Geçide bakıyor ve başka bir şey sormuyor.
+    }
 - else:
     Bir zamanlar emrinde çalıştığı, kapı kulesinin çatısında arı besleyen bir çavuşu anlatıyor; oğul arıların kaçtığı yaz bütün garnizonun nasıl sokulduğunu. Bir kez gülüyor, sonra susuyor.
 }
