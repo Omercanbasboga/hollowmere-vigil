@@ -79,13 +79,17 @@ export function renderScene(root, { game, character, resumed = false, view: save
     view.player = state;
   }
 
+  // One step can name several portraits, and sheets load slowly, so only the last one counts.
+  let otherWanted = 0;
   async function setOther(who, state) {
+    const wanted = ++otherWanted;
     view.other = who === 'none' ? null : { who, state };
     if (who === 'none') {
       otherSlot.hidden = true;
       return;
     }
     const sheet = await loadSheet(`${who}-${state}`) ?? await loadSheet(who);
+    if (wanted !== otherWanted) return;
     if (!sheet) {
       otherSlot.hidden = true;
       return;
