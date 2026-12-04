@@ -1,7 +1,20 @@
-// d20 plus a stat against a difficulty. A natural 1 or 20 settles it.
-export function roll(stat, dc, rng = Math.random) {
-  const d20 = Math.floor(rng() * 20) + 1;
-  const total = d20 + stat;
-  const success = d20 === 20 || (d20 !== 1 && total >= dc);
-  return { d20, total, success };
+export const DC = { easy: 9, normal: 13, hard: 17 };
+
+// The word the player sees for a DC.
+export function difficultyOf(dc) {
+  if (dc <= 10) return 'easy';
+  if (dc <= 14) return 'normal';
+  return 'hard';
 }
+
+// d20 plus twice the stat, plus any class bonus, against a difficulty.
+// A natural 1 or 20 settles it.
+export function rollCheck(stat, dc, rng = Math.random, tagBonus = 0) {
+  const d20 = Math.floor(rng() * 20) + 1;
+  const bonus = 2 * stat + tagBonus;
+  const total = d20 + bonus;
+  const success = d20 === 20 || (d20 !== 1 && total >= dc);
+  return { d20, bonus, total, success };
+}
+
+export const roll = (stat, dc, rng = Math.random, tagBonus = 0) => rollCheck(stat, dc, rng, tagBonus);

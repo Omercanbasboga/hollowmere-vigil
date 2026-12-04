@@ -16,6 +16,8 @@ const en = {
   'stat.might': 'Might',
   'stat.wits': 'Wits',
   'stat.nerve': 'Nerve',
+  'stat.presence': 'Presence',
+  'stat.luck': 'Luck',
   'scene.resumed': 'You come back to the place where you stopped.',
   'scene.rollSuccess': 'success',
   'scene.rollFail': 'failure',

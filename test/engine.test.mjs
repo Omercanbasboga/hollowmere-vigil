@@ -28,10 +28,10 @@ function begin(character, memory = createMemory(blankStorage()), rng = () => 0.5
 const texts = (step) => step.choices.map((c) => c.text);
 
 test('stats come from race and class', () => {
-  assert.deepEqual(statsOf(fenSpeaker), { might: 0, wits: 2, nerve: 1 });
-  assert.deepEqual(statsOf({ race: 'barrowkin', cls: 'blade' }), { might: 3, wits: 0, nerve: 0 });
+  assert.deepEqual(statsOf(fenSpeaker), { might: 0, wits: 0, nerve: 1, presence: 2, luck: 0 });
+  assert.deepEqual(statsOf({ race: 'barrowkin', cls: 'blade' }), { might: 3, wits: 0, nerve: 0, presence: 0, luck: 0 });
   const { game } = begin(fenSpeaker);
-  assert.equal(game.story.variablesState.wits, 2);
+  assert.equal(game.story.variablesState.presence, 2);
   assert.equal(game.story.variablesState.race, 'fenfolk');
 });
 

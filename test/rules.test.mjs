@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TRAITS, hasTag, tagsOf } from '../src/rules/traits.js';
-import { roll } from '../src/rules/dice.js';
+import {
+  TRAITS, hasTag, tagsOf, STAT_NAMES, ALLOCATION, validPoints, statsOf, baseStatsOf, TAG_STAT,
+} from '../src/rules/traits.js';
+import { roll, rollCheck, DC, difficultyOf } from '../src/rules/dice.js';
 import { createMemory } from '../src/rules/memory.js';
 import { ENDING_RULES, matches, resolveEnding } from '../src/rules/endings.js';
 import en from '../src/text/en.js';
@@ -65,18 +67,96 @@ function seq(...values) {
   return () => values[i++ % values.length];
 }
 
-test('roll adds the stat to the d20', () => {
+test('rollCheck doubles the stat and adds the tag bonus', () => {
   // 0.5 -> d20 of 11
-  const r = roll(3, 14, seq(0.5));
-  assert.deepEqual(r, { d20: 11, total: 14, success: true });
-  assert.equal(roll(2, 14, seq(0.5)).success, false);
+  assert.deepEqual(rollCheck(2, 15, seq(0.5)), { d20: 11, bonus: 4, total: 15, success: true });
+  assert.deepEqual(rollCheck(2, 17, seq(0.5), 2), { d20: 11, bonus: 6, total: 17, success: true });
+  assert.equal(rollCheck(2, 16, seq(0.5)).success, false);
+  assert.deepEqual(roll(2, 15, seq(0.5)), rollCheck(2, 15, seq(0.5)));
 });
 
 test('natural 1 always fails and natural 20 always succeeds', () => {
-  assert.equal(roll(30, 5, seq(0)).success, false);
-  assert.equal(roll(30, 5, seq(0)).d20, 1);
-  assert.equal(roll(-30, 50, seq(0.99)).success, true);
-  assert.equal(roll(-30, 50, seq(0.99)).d20, 20);
+  assert.equal(rollCheck(5, 5, seq(0)).success, false);
+  assert.equal(rollCheck(5, 5, seq(0)).d20, 1);
+  assert.equal(rollCheck(0, 30, seq(0.99)).success, true);
+  assert.equal(rollCheck(0, 30, seq(0.99)).d20, 20);
+});
+
+test('stats move the odds on a normal check', () => {
+  const odds = (stat, dc) => {
+    let wins = 0;
+    for (let face = 0; face < 20; face += 1) {
+      if (rollCheck(stat, dc, () => (face + 0.5) / 20).success) wins += 1;
+    }
+    return wins / 20;
+  };
+  assert.ok(Math.abs(odds(0, DC.normal) - 0.40) < 0.001);
+  assert.ok(Math.abs(odds(2, DC.normal) - 0.60) < 0.001);
+  assert.ok(Math.abs(odds(4, DC.normal) - 0.80) < 0.001);
+});
+
+test('difficulty words come from the DC', () => {
+  assert.deepEqual(DC, { easy: 9, normal: 13, hard: 17 });
+  assert.equal(difficultyOf(9), 'easy');
+  assert.equal(difficultyOf(10), 'easy');
+  assert.equal(difficultyOf(11), 'normal');
+  assert.equal(difficultyOf(13), 'normal');
+  assert.equal(difficultyOf(14), 'normal');
+  assert.equal(difficultyOf(15), 'hard');
+  assert.equal(difficultyOf(17), 'hard');
+});
+
+test('five stats and a three point budget', () => {
+  assert.deepEqual(STAT_NAMES, ['might', 'wits', 'nerve', 'presence', 'luck']);
+  assert.deepEqual(ALLOCATION, { total: 3, perStatMax: 2 });
+});
+
+test('validPoints only takes three points, at most two in one stat', () => {
+  assert.ok(validPoints({ wits: 2, luck: 1 }));
+  assert.ok(validPoints({ might: 1, nerve: 1, presence: 1 }));
+  assert.ok(!validPoints({ wits: 2 }));
+  assert.ok(!validPoints({ wits: 2, luck: 1, might: 1 }));
+  assert.ok(!validPoints({ luck: 3 }));
+  assert.ok(!validPoints({ wits: 2, charm: 1 }));
+  assert.ok(!validPoints({ wits: 2, luck: 2, might: -1 }));
+  assert.ok(!validPoints({ wits: 1.5, luck: 1.5 }));
+  assert.ok(!validPoints({ wits: '2', luck: 1 }));
+  assert.ok(!validPoints(undefined));
+  assert.ok(!validPoints(null));
+  assert.ok(!validPoints([1, 2]));
+});
+
+test('statsOf adds spent points to race and class', () => {
+  assert.deepEqual(
+    statsOf({ race: 'keepborn', cls: 'speaker', points: { luck: 2, might: 1 } }),
+    { might: 1, wits: 0, nerve: 0, presence: 3, luck: 2 },
+  );
+  assert.deepEqual(
+    baseStatsOf({ race: 'keepborn', cls: 'speaker', points: { luck: 2, might: 1 } }),
+    { might: 0, wits: 0, nerve: 0, presence: 3, luck: 0 },
+  );
+  // No points yet is fine, for fixtures and the creation panel.
+  assert.deepEqual(statsOf({ race: 'barrowkin', cls: 'blade' }), { might: 3, wits: 0, nerve: 0, presence: 0, luck: 0 });
+});
+
+test('no race or class gives luck', () => {
+  for (const race of RACES) {
+    for (const cls of CLASSES) assert.equal(baseStatsOf({ race, cls }).luck, 0, `${race} ${cls}`);
+  }
+});
+
+test('every tag bonus points at a real stat and a real tag', () => {
+  const allTags = new Set(Object.values(TRAITS).flatMap((t) => [...t.tags, ...t.weakTags]));
+  assert.deepEqual(TAG_STAT, {
+    force: 'might', fighter: 'might', read_wards: 'wits', mend_wards: 'wits', sense_wards: 'wits',
+    persuade: 'presence', sense_lie: 'presence', speak_creatures: 'presence', villagers_trust: 'presence',
+    sneak: 'nerve', water_breath: 'nerve', stoneskin: 'might',
+  });
+  for (const [tag, stat] of Object.entries(TAG_STAT)) {
+    assert.ok(allTags.has(tag), tag);
+    assert.ok(STAT_NAMES.includes(stat), stat);
+    assert.notEqual(stat, 'luck');
+  }
 });
 
 test('fresh memory is empty', () => {

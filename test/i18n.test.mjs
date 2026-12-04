@@ -261,7 +261,7 @@ test('a switch that cannot load at the end of a run keeps the finished story', (
 });
 
 test('a replay that needs more dice than were drawn falls back to the saved state', () => {
-  const head = 'VAR might = 0\nVAR wits = 0\nVAR nerve = 0\nVAR race = ""\nVAR cls = ""\nVAR name = ""\nVAR blood_spilled = false\n'
+  const head = 'VAR might = 0\nVAR wits = 0\nVAR nerve = 0\nVAR presence = 0\nVAR luck = 0\nVAR race = ""\nVAR cls = ""\nVAR name = ""\nVAR blood_spilled = false\n'
     + 'EXTERNAL has_tag(tag)\nEXTERNAL roll(stat, dc)\nEXTERNAL remembers(key)\nEXTERNAL learn_secret(key)\nEXTERNAL resolve_ending()\n';
   const enJson = compileSource(head + '~ temp a = roll("might", 8)\n* {a} [Yes] -> END\n* {not a} [Other] -> END\n* [No] -> END\n');
   const trJson = compileSource(head + '~ temp a = roll("might", 8)\n~ temp b = roll("might", 8)\n* {b} [Evet] -> END\n* {not b} [Başka] -> END\n* [Hayır] -> END\n');

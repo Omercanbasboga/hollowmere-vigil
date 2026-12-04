@@ -16,6 +16,8 @@ const tr = {
   'stat.might': 'Güç',
   'stat.wits': 'Akıl',
   'stat.nerve': 'Yürek',
+  'stat.presence': 'Söz',
+  'stat.luck': 'Şans',
   'scene.resumed': 'Kaldığın yere dönüyorsun.',
   'scene.rollSuccess': 'başarı',
   'scene.rollFail': 'başarısızlık',

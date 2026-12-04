@@ -5,6 +5,8 @@ VAR cls = ""
 VAR might = 0
 VAR wits = 0
 VAR nerve = 0
+VAR presence = 0
+VAR luck = 0
 VAR echoes = 0
 
 // Hikâyenin durumu. Son kuralları bunları okur, adları değişmesin.
