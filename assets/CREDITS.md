@@ -2,7 +2,7 @@
 
 ## Art
 
-Every file below is CC0 (public domain), confirmed on the source page it was downloaded from.
+Every file below is CC0 (public domain). The licence was checked on each source page.
 
 | File | Source | Author | License |
 |---|---|---|---|
@@ -20,21 +20,17 @@ Every file below is CC0 (public domain), confirmed on the source page it was dow
 | bg-bones.png | freegamesprites.itch.io/dungeon-pack | freegamesprites | CC0 |
 | bg-wardstone.png | freegamesprites.itch.io/dungeon-pack | freegamesprites | CC0 |
 
-None of this is required to carry attribution under CC0, this list is here for the record and in
-case anyone wants to go find more from the same packs.
+CC0 doesn't require attribution. The list is here so the sources are on record, and so the packs
+are easy to find again.
 
-One honest note on quality: the Shadow Warden portrait is the weakest match of the three classes,
-no CC0 pack scanned had a clean hooded-rogue sprite as good as the knight or the mage, so it's
-using the closest thing available (reads more like an elder or druid than a rogue). The Grave
-Moth sprite is a single moth, not a swarm, no CC0 "swarm of small moths" sprite exists as far as
-this search turned up, recolored from its original teal toward purple with a CSS filter since
-the source color didn't match. The Fen Serpent sprite is a simple Snake-game-style green snake,
-not a naturalistic illustration, it's the plainest of the five creature picks but it's what's out
-there under a usable license.
+A few of these are loose fits. class-shadow.png was the closest hooded figure I could find under
+CC0 and looks more like an old druid than a rogue. creature-moth.png is one moth rather than a
+swarm, recoloured from teal toward purple with a CSS filter. creature-serpent.png is a plain green
+snake in the style of the old Snake game.
 
 ## Sound
 
-Each file was matched byte for byte (checksum) against the download on its source page.
+Each file's checksum matches the download on its source page.
 
 | File | Source | Author | License |
 |---|---|---|---|
@@ -50,6 +46,3 @@ with links, is also shown in the game's footer. Nothing in audio/ is used under 
 
 The bell is not a file. It is made in the browser from a few sine tones (src/audio.js), so there is
 nothing to credit.
-
-The win and lose jingles from the same library were in audio/ but nothing played them in this
-version of the game, so they were removed.
