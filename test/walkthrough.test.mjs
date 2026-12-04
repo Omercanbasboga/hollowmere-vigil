@@ -17,10 +17,12 @@ const EXPECT_ALL_ENDINGS = true;
 const REPEATABLE_LINES = new Map([
 ]);
 
-const RUNS = Number.parseInt(process.env.FUZZ_RUNS ?? '', 10) || 40;
+// Quick by default; `npm run test:slow` and `npm run test:all` set FUZZ_FULL=1 for the full counts.
+const FULL = process.env.FUZZ_FULL === '1';
+const RUNS = Number.parseInt(process.env.FUZZ_RUNS ?? '', 10) || (FULL ? 40 : 4);
 
 // The Turkish story is walked too, with fewer runs, so a broken translation cannot ship.
-const TR_RUNS = Number.parseInt(process.env.FUZZ_RUNS_TR ?? '', 10) || 5;
+const TR_RUNS = Number.parseInt(process.env.FUZZ_RUNS_TR ?? '', 10) || (FULL ? 5 : 1);
 
 const { json: storyJson, problems: compileProblems } = compileInk();
 const { json: trStoryJson, problems: trCompileProblems } = compileInk('tr');
