@@ -117,17 +117,23 @@ function creditsContent() {
 }
 
 // Called by the settings panel's language buttons; the other screens redraw in place.
+// `wanted` is the last language picked, which may still be loading.
+let wanted = lang;
 async function changeLanguage(next) {
   const previous = lang;
   try {
     const json = await loadStory(next);
-    lang = next;
-    applyLanguageToPage(next);
-    credits.replaceChildren(...creditsContent());
+    // Another language was picked while this one loaded.
+    if (next !== wanted || next === lang) return;
     if (screen.switchStory) screen.switchStory(json);
-    else screen.redraw?.();
+    lang = next;
+    credits.replaceChildren(...creditsContent());
+    if (!screen.switchStory) screen.redraw?.();
   } catch (e) {
+    if (next !== wanted) return;
     // The old story is still running, so keep its language.
+    wanted = previous;
+    lang = previous;
     applyLanguageToPage(previous);
     settings.update({ lang: previous });
     root.prepend(h('p', { class: 'load-error', role: 'alert' }, t('error.story', { detail: e.message })));
@@ -139,7 +145,8 @@ if (storyJson) {
   credits.replaceChildren(...creditsContent());
   document.body.append(credits);
   settings.onChange((v) => {
-    if (v.lang === lang) return;
+    if (v.lang === wanted) return;
+    wanted = v.lang;
     // Words on the settings panel change at once, the story follows when it has loaded.
     applyLanguageToPage(v.lang);
     changeLanguage(v.lang);
