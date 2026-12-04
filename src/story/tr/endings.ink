@@ -1,5 +1,5 @@
-// The twelve endings. The resolver picks one from the state; each text then reads the same state.
-// The last line of every ending carries its id, which is how the game knows the run is over.
+// On iki son. Çözücü durumdan birini seçer, her metin de aynı durumu okur.
+// Her sonun son satırı kendi kimliğini taşır; oyun koşunun bittiğini buradan anlar.
 
 === ending ===
 ~ temp e = resolve_ending()
@@ -33,224 +33,224 @@
 // ----------------------------------------------------------------------------
 
 === end_waking ===
-It comes back all at once, and in no order. # bg:wardstone # portrait:player:calm
-The bell, rung more times than you can count. Tam's boots, laced to the top. A rope on your wrists and Corran saying he was sorry. Pip in the water at the gate, and Pip at the edge of this pool, and Pip grown, at the well, with a child on her hip. Ilse's voice. The Nail in your hands, and the Nail driven home behind you. Every vigil you have kept on this causeway, and every time the stone kept what it wanted of you and sent the rest back up the stair, to wake in the tower with a letter and a ledger and nothing else.
-You start to say the names. The ones in the pool first, all of them, because you know them all now. Then the fisher families, and the choir, and the forty of the watch. Then the Wardens, from the far end of the gallery to the near one, Ure first and Aldous last. Then your own, once for every time it was cut on the chapel wall.
-The stone hears all of it. When you stop, there is nothing left inside it that it has not given back.
-It is a stone. The crack runs up it, and nothing comes out of the crack, and nothing goes in.
-In the pool the risen lie down in the water one at a time. The moths come off the stair in a grey cloud and go up past you, up through the keep and out into the morning, and they do not come back.
+Hepsi birden geri geliyor, hiçbir sıra gözetmeden. # bg:wardstone # portrait:player:calm
+Kaç kez çalındığını sayamadığın çan. Tam'ın tepesine kadar bağlanmış çizmeleri. Bileklerinde bir ip ve özür dileyen Corran. Kapıda suyun içinde Pip; bu havuzun kıyısında Pip; büyümüş, kuyu başında, kucağında bir çocukla Pip. Ilse'nin sesi. Ellerinde Çivi, arkanda sonuna kadar çakılan Çivi. Bu geçitte tuttuğun bütün nöbetler; taşın senden istediğini alıkoyup gerisini merdivenden geri yolladığı, senin de kulede bir mektupla, bir defterle, başka hiçbir şey olmadan uyandığın her sefer.
+İsimleri söylemeye başlıyorsun. Önce havuzdakileri, hepsini, çünkü artık hepsini biliyorsun. Sonra balıkçı ailelerini, koroyu, kırk nöbetçiyi. Sonra Bekçileri, galerinin en uzak ucundan en yakınına: ilk Ure, en son Aldous. Sonra kendi adını, şapelin duvarına her oyuluşu için bir kez.
+Taş hepsini duyuyor. Sustuğunda içinde geri vermediği hiçbir şey kalmamış oluyor.
+Artık yalnızca bir taş. Çatlak boydan boya uzanıyor; içinden hiçbir şey çıkmıyor, içine hiçbir şey girmiyor.
+Havuzdaki geri dönenler birer birer suya uzanıyor. Güveler merdivenden gri bir bulut hâlinde kalkıp yanından geçiyor, kalenin içinden yukarı, sabaha çıkıyor ve bir daha dönmüyor.
 { fate_corran == "with" || fate_ilse == "with" || fate_pip == "with":
-    You go up the stair. {fate_corran == "with":Corran is waiting at the top with the boat hook.} {fate_ilse == "with":Ilse has her slate out, and for once she has not written anything on it.} {fate_pip == "with":Pip asks what happened, and you tell her you will explain when you understand it.}
+    Merdivenden çıkıyorsun. {fate_corran == "with":Corran yukarıda, kayık kancasıyla seni bekliyor.} {fate_ilse == "with":Ilse tahtasını çıkarmış, bu sefer üstüne hiçbir şey yazmamış.} {fate_pip == "with":Pip ne olduğunu soruyor; sen de anladığında anlatacağını söylüyorsun.}
 }
-In the morning you walk down the causeway with your hands in your pockets. The mere is flat and grey. It is not waiting for anything.
-At the well somebody calls you by your name, and you turn round. # ending:ending_12
+Sabah ellerin cebinde geçitten aşağı yürüyorsun. Göl dümdüz ve gri. Hiçbir şeyi beklemiyor.
+Kuyu başında biri sana adınla sesleniyor, sen de dönüp bakıyorsun. # ending:ending_12
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_tithed ===
-They take you down the stair at a walk, Corran on one side and the Reeve's man on the other, and none of them hurries. # bg:wardstone # portrait:none
-At the stone the Reeve reads the old words out of the ledger with his finger under each line. Before the end Corran unties your hands. It seems to matter to him. He does not look at you while he does it.
-The ward holds. A Warden is worth a lifetime to the stone, as Aldous wrote, and no lot is drawn on the causeway that winter, or the next, or for a long while after that.
-Corran gets his pardon in writing, under the Reeve's seal. He carries it inside his coat. In the spring somebody sees him on the fen road walking north, and nobody on the causeway sees him again.
+Seni merdivenden ağır adımlarla indiriyorlar; bir yanında Corran, öbür yanında reisin adamı. Kimse acele etmiyor. # bg:wardstone # portrait:none
+Taşın başında reis eski sözleri defterden okuyor, parmağını her satırın altında gezdirerek. Sona varmadan Corran ellerini çözüyor. Bu ona önemli geliyor gibi. Çözerken yüzüne bakmıyor.
+Mühür tutuyor. Aldous'un yazdığı gibi, bir Bekçi taş için bir ömre bedel. O kış geçitte kura çekilmiyor. Ertesi kış da çekilmiyor, ondan sonra da uzun zaman.
+Corran affını yazılı olarak, reisin damgasıyla alıyor. Kâğıdı ceketinin iç cebinde taşıyor. Baharda biri onu sazlık yolunda kuzeye yürürken görüyor; geçitte onu bir daha gören olmuyor.
 { fate_pip == "with" || fate_pip == "village" || fate_pip == "ran":
-    Pip does not go home. She goes up to the keep, where nobody stops her, and into the chapel of names. Under Aldous on the Wardens' row there is a name freshly cut, with the stone dust still in the letters. She cannot read it. She makes Agathe climb the causeway and read it to her twice, and after that she says it every night before she sleeps, so that somebody does.
+    Pip eve dönmüyor. Kaleye çıkıyor, kimse onu durdurmuyor; isimler şapeline giriyor. Bekçiler sırasında, Aldous'un altında yeni oyulmuş bir isim var, harflerinde hâlâ taş tozu. Okuyamıyor. Agathe'yi geçitten yukarı çıkarıp ona iki kez okutuyor; o günden sonra her gece uyumadan önce o ismi söylüyor, biri söylemiş olsun diye.
 }
 { fate_ilse == "with":
-    Ilse goes back to the choir-house in the village. On the first bell night of the winter she climbs to the chapel with a stub of chalk and goes over the letters of your name until they are white.
+    Ilse köydeki koro evine dönüyor. Kışın ilk çan gecesinde elinde bir tebeşir parçasıyla şapele çıkıyor ve adının harflerinin üstünden bembeyaz olana dek geçiyor.
 }
-The Reeve keeps the keep's ledger now. He writes in it once a week, the depth of the mere and the state of the seals.
-On the chapel wall a new moth sits on your name with its wings folded. Some winter, when the ward thins again, the bell under the mere will ring, and somebody will wake in the tower with a letter and a ledger and no memory of having stood there before. # ending:ending_10
+Kalenin defterini artık reis tutuyor. Haftada bir yazıyor: gölün derinliği, mühürlerin durumu.
+Şapelin duvarında yeni bir güve kanatlarını kapamış, adının üstünde duruyor. Mühür yine inceldiğinde, bir kış, gölün altındaki çan çalacak ve biri kulede bir mektupla, bir defterle uyanacak; orada daha önce durduğunu da hatırlamayacak. # ending:ending_10
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_naming ===
-You say the names in a plain voice, one after another, starting with the first one you learned on this vigil. # bg:wardstone # portrait:player:calm
-{ NamesHeard ? name_oswy: Oswy Tarn, fisher, who went down in the year of the long ice. }{ NamesHeard ? name_jory: Jory, Agathe's brother. }{ NamesHeard ? name_annis: Annis Crane and her house. }{ NamesHeard ? name_marit: Marit of the Choir. }{ NamesHeard ? name_hesk: Hesk, captain of the watch. }
-{ NamesHeard ? name_nell: When you say Nell, the one with the tin ring stops humming. }
-Each name goes into the crack and stays there. In the pool, each of the risen turns round when it hears its own, and lies down in the water, and does not get up again.
-When you run out of the names you know, the stone gives you more, and you say those too. It takes the whole morning. By noon the pool is still, and the crack has closed over its own words, and the stone is made of names instead of lives.
-It takes yours last. You feel it go, and then you cannot say what it was.
-You remember everyone else. Every pilgrim on the Reeve's page, every Warden in the gallery, every fisher on the plaque. You can stand at the well and tell any family on the causeway who they lost, and when, and what that person liked for supper.
+İsimleri sade bir sesle, birbiri ardına, bu nöbette öğrendiğin sırayla söylüyorsun. # bg:wardstone # portrait:player:calm
+{ NamesHeard ? name_oswy: Uzun buz yılında suya inen balıkçı Oswy Tarn. }{ NamesHeard ? name_jory: Agathe'nin kardeşi Jory. }{ NamesHeard ? name_annis: Annis Crane ve hanesi. }{ NamesHeard ? name_marit: Korodan Marit. }{ NamesHeard ? name_hesk: Göl Kapısı nöbetçilerinin yüzbaşısı Hesk. }
+{ NamesHeard ? name_nell: Nell dediğinde teneke yüzüklü olanın mırıltısı kesiliyor. }
+Her isim çatlağa girip orada kalıyor. Havuzdaki geri dönenlerin her biri kendi adını duyunca dönüyor, suya uzanıyor ve bir daha kalkmıyor.
+Bildiğin isimler bitince taş sana yenilerini veriyor, onları da söylüyorsun. Bütün sabah sürüyor. Öğleye doğru havuz durulmuş, çatlak kendi sözlerinin üstüne kapanmış oluyor. Taşı artık canlar değil, isimler ayakta tutuyor.
+Seninkini en son alıyor. Gittiğini hissediyorsun, sonra ne olduğunu söyleyemiyorsun.
+Geri kalan herkesi hatırlıyorsun. Reisin sayfasındaki her yolcuyu, galerideki her Bekçiyi, levhadaki her balıkçıyı. Kuyu başında durup geçitteki her aileye kimi kaybettiğini, ne zaman kaybettiğini, o kişinin akşam yemeğinde neyi sevdiğini anlatabilirsin.
 {
 - fate_pip == "with":
-    Pip tells you your name every morning, and tests you on it at supper, and laughs when you get it wrong, which is every time.
+    Pip her sabah adını sana söylüyor, akşam yemeğinde seni sınıyor, yanlış bilince de gülüyor. Her seferinde yanlış biliyorsun.
 - fate_ilse == "with":
-    Ilse writes your name on her slate every morning and props it against the bread. You read it, and it is a word.
+    Ilse her sabah adını tahtasına yazıp ekmeğe dayıyor. Okuyorsun. Bir kelime işte.
 - fate_corran == "with":
-    Corran calls you Warden. You answer to it. It does well enough.
+    Corran sana Bekçi diyor, sen de o seslenince dönüyorsun. İdare ediyor.
 - else:
-    The village calls you Warden, and you answer to it.
+    Köy sana Bekçi diyor, sen de o seslenince dönüyorsun.
 }
-When strangers on the causeway ask your name, you have to think about it, and then you give them somebody else's. # ending:ending_08
+Geçitte yabancılar adını sorduğunda biraz düşünmen gerekiyor, sonra onlara başka birinin adını veriyorsun. # ending:ending_08
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_homecoming ===
-The crack opens to the top, and the risen come up out of the pool and past you up the stair. You stand aside for them. # bg:causeway # portrait:none
-They do not hurry, and they do not look at you. Out on the mere they are coming up too, all along the causeway in the early light, wading out of the shallows onto the stones. Down in the village somebody sees them and shouts, and doors bang shut one after another all the way down the street.
-They do not try the doors. They know where they are going, and they know their names. Each of them walks to a door, and sits down on the step outside it, and waits.
+Çatlak artık tepeye kadar açık; geri dönenler havuzdan çıkıp yanından geçerek merdivenden yukarı tırmanıyor. Onlara yol veriyorsun. # bg:causeway # portrait:none
+Acele etmiyorlar, sana da bakmıyorlar. Dışarıda, gölde de yükseliyorlar; şafağın ilk ışığında geçit boyunca sığlıklardan çıkıp taşlara basıyorlar. Aşağıda, köyde biri onları görüp bağırıyor ve sokak boyunca kapılar birbiri ardına çarpılarak kapanıyor.
+Kapıları zorlamıyorlar. Nereye gittiklerini biliyorlar, adlarını da biliyorlar. Her biri bir kapıya yürüyüp önündeki basamağa oturuyor ve bekliyor.
 { NamesHeard ? name_jory:
-    A boy of about twelve sits down on the step of the last hut before the reeds. After a while Agathe opens her door to look. She lowers herself onto the step beside him with her knees cracking, and says, "Jory."
+    On iki yaşlarında bir oğlan, sazlıktan önceki son kulübenin basamağına oturuyor. Bir süre sonra Agathe bakmak için kapısını aralıyor. Dizleri çıtırdayarak yanına, basamağa oturuyor ve "Jory," diyor.
 }
 { NamesHeard ? name_coll:
-    Coll Marrow sits on the Marrows' step with his boots off. His sister brings him out a cup he cannot drink, and sits with him anyway.
+    Coll Marrow, Marrow'ların basamağında çizmelerini çıkarmış oturuyor. Kız kardeşi ona içemeyeceği bir maşrapa getiriyor, gene de yanına oturuyor.
 }
 { NamesHeard ? name_annis:
-    At the fen landing Annis Crane sits on the wall with the fisher families round her, two hundred years late, looking out at the water where the boats used to come in.
+    Sazlık iskelesinde Annis Crane, çevresinde balıkçı aileleri, iki yüz yıl gecikmeyle duvara oturmuş; kayıkların eskiden yanaştığı suya bakıyor.
 }
 { NamesHeard ? name_edric && fate_reeve != "dead":
-    A young man sits on the Reeve's step. Odo Harl opens the door in his good coat and stands there. Then he sits down on the step next to his son with his hands between his knees.
+    Reisin basamağına genç bir adam oturuyor. Odo Harl iyi paltosuyla kapıyı açıp öylece duruyor. Sonra oğlunun yanına, basamağa oturuyor, ellerini dizlerinin arasına almış.
 }
 { NamesHeard ? name_nell:
-    At the fen end a thin woman sits on the step of an empty house with a tin ring on her hand. { fate_pip == "with" || fate_pip == "village" || fate_pip == "ran": Pip comes running the length of the causeway and sits down beside her, close, not touching. | Nobody comes to that door. }
+    Sazlık ucunda, boş bir evin basamağında, parmağında teneke bir yüzük olan ince bir kadın oturuyor. { fate_pip == "with" || fate_pip == "village" || fate_pip == "ran": Pip geçidi bir uçtan öbür uca koşarak geliyor ve yanına oturuyor; yakınına, ama dokunmadan. | O kapıya kimse gelmiyor. }
 }
-By noon most of the doors are open. People sit on their own steps beside the ones who came home, and nobody touches them. They talk about the weather and the price of eels and who has married whom.
-By dark the risen have gone back down into the mere, one at a time, without being asked. They do not come up again.
-The village does not get over it, and does not try to. In the keep's ledger, under Aldous's last entry, somebody writes a list of names in a careful hand, and after every name the same word: home. # ending:ending_07
+Öğleye kadar kapıların çoğu açılıyor. İnsanlar kendi basamaklarında, eve dönenlerin yanında oturuyor, kimse onlara dokunmuyor. Havadan, yılan balığının fiyatından, kimin kiminle evlendiğinden konuşuyorlar.
+Hava kararınca geri dönenler, kimse bir şey demeden, birer birer göle iniyor. Bir daha çıkmıyorlar.
+Köy bunu atlatamıyor, atlatmaya da çalışmıyor. Kalenin defterine, Aldous'un son kaydının altına biri özenli bir el yazısıyla bir isim listesi yazıyor; her ismin ardında aynı söz: eve döndü. # ending:ending_07
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_lullaby ===
-The crack opens to the top, and the risen come up out of the pool past you and up the stair. You do not know their names. # bg:wardstone # portrait:none
-Neither do they. They go up through the keep and out onto the causeway, cold and lost, and the village sees them coming and bars its doors. It is a long, frightened day at the foot of the causeway. When it is over there will be a few doors that do not open again, and some names for the ledger.
-In the stone room Pip goes to the edge of the pool. She does not know any of their names either. She knows one song. # portrait:pip:calm
-She sings it. Hush now, eel. The reed's your roof, the mud's your bed. Hush now, I'm coming. She gets the middle wrong and goes back and gets it right.
-On the stair, one of them stops.
-It comes back down with the water running off it, one step at a time, and by the time it reaches the bottom it is a thin fen woman in a wet dress, with a tin ring on her hand, looking round for somebody. Then she sees who it is, and stops looking.
-Nell sits down on the bottom stair. Pip climbs into her lap, eleven years old and much too big for it, and neither of them minds.
-{ fate_corran == "with": Corran goes up the stair and sits at the top of it with his back to them, keeping the door. }
-{ fate_ilse == "with": Ilse sits on the far side of the pool with her slate in her lap and does not write on it. }
-You go up and leave them to it.
-They sit there all that day and all that night. Pip tells her everything that has happened since midwinter, and when she runs out of things to say, Nell hums. When the sun comes up the next morning, there is water and weed on the bottom stair, and the ring is in Pip's hand.
-Pip wears it on a string round her neck after that, and never takes it off. # ending:ending_11
+Çatlak artık tepeye kadar açık; geri dönenler havuzdan çıkıp yanından geçerek merdivene yöneliyor. Adlarını bilmiyorsun. # bg:wardstone # portrait:none
+Onlar da bilmiyor. Kalenin içinden geçip geçide çıkıyorlar, üşümüş, yollarını yitirmiş; köy geldiklerini görünce kapılarını sürgülüyor. Geçidin dibinde uzun, korku dolu bir gün geçiyor. Bittiğinde bir daha açılmayacak birkaç kapı, deftere yazılacak birkaç isim kalacak.
+Taş odada Pip havuzun kıyısına gidiyor. O da hiçbirinin adını bilmiyor. Bir tek şarkı biliyor. # portrait:pip:calm
+Söylüyor. Ninni, yılan balığım, ninni. Sazlık damın, çamur döşeğin. Ninni, geliyorum. Ortada şaşırıyor, geri dönüp bu sefer doğru söylüyor.
+Merdivendekilerden biri duruyor.
+Basamak basamak, üstünden su akarak geri iniyor; en alta vardığında ıslak elbiseli, parmağında teneke bir yüzük olan ince bir sazlık kadını oluyor, çevresine bakınıp birini arıyor. Sonra kim olduğunu görüyor ve aramayı bırakıyor.
+Nell en alt basamağa oturuyor. Pip kucağına tırmanıyor; on bir yaşında, kucağa sığmayacak kadar büyük, ama ikisinin de umurunda değil.
+{ fate_corran == "with": Corran merdivenden çıkıp sırtı onlara dönük, en üst basamağa oturuyor ve kapıyı bekliyor. }
+{ fate_ilse == "with": Ilse havuzun öbür yanında oturuyor, tahtası kucağında; üstüne bir şey yazmıyor. }
+Yukarı çıkıp onları baş başa bırakıyorsun.
+Bütün gün, bütün gece orada oturuyorlar. Pip ona kış ortasından beri olan her şeyi anlatıyor; anlatacak şey kalmayınca Nell mırıldanıyor. Ertesi sabah güneş doğduğunda en alt basamakta su ve yosun var, yüzük de Pip'in elinde.
+Pip o günden sonra yüzüğü bir ipe geçirip boynunda taşıyor ve hiç çıkarmıyor. # ending:ending_11
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_among_the_lost ===
-The crack opens to the top, and in the pool the risen turn round, all of them together, and look at you. # bg:wardstone # portrait:none
-They do not come past you. They wait.
-You have heard them since the winter you went through the ice. Last night they were all talking at once, to nobody. Now they are quiet and listening, and it is you they are listening to.
-{ fate_corran == "with": Corran takes his hat off. "Go on, then," he says. "Somebody had better." }
+Çatlak artık tepeye kadar açık; havuzdaki geri dönenler hep birlikte dönüp sana bakıyor. # bg:wardstone # portrait:none
+Yanından geçmiyorlar. Bekliyorlar.
+Buz kırılıp suya düştüğün kıştan beri onları duyuyorsun. Dün gece hepsi bir ağızdan konuşuyordu, kimseyle değil. Şimdi susmuş, dinliyorlar; dinledikleri de sensin.
+{ fate_corran == "with": Corran şapkasını çıkarıyor. "Hadi bakalım," diyor. "Biri yapacak bunu." }
 { fate_ilse == "with":
     { has_tag("ward_blind"):
-        Ilse makes the sign for them, and then points at you, and nods.
+        Ilse onların işaretini yapıyor, sonra seni gösterip başını sallıyor.
     - else:
-        Ilse writes on her slate and hangs it round your neck. You read it on the way down. THEY WILL KNOW YOU.
+        Ilse tahtasına bir şey yazıp boynuna asıyor. Aşağı inerken okuyorsun. SENİ TANIYACAKLAR.
     }
 }
-{ fate_pip == "with": Pip asks if she can come. You say no. She says she will come and visit, then, and you can tell she means it. }
-You go down into the pool. The water has not been cold to you since you were small. They close round you without touching, and when you walk out through the old cut under the stone into the mere, they come after you.
-The ward is gone. Nothing comes up the causeway on bell nights after that. The risen stay down on the bottom of the mere, because you are there, and they will not leave you.
-{ fate_pip == "with": Every evening that summer Pip sits on the fen landing and drops a mussel shell in the water, so that you know she came. }
-From the fen landing, some nights, a light can be seen moving along the bottom of the mere with a great many smaller lights behind it. The fen children call it the Warden's walk, and they are not afraid of it. # ending:ending_06
+{ fate_pip == "with": Pip gelip gelemeyeceğini soruyor. Hayır diyorsun. O zaman ziyarete geleceğini söylüyor; ciddi olduğunu anlıyorsun. }
+Havuza iniyorsun. Su, küçüklüğünden beri sana soğuk gelmedi. Dokunmadan çevreni sarıyorlar; taşın altındaki eski yarıktan göle yürüdüğünde de arkandan geliyorlar.
+Mühür kalkıyor. O günden sonra çan gecelerinde geçitten yukarı hiçbir şey çıkmıyor. Geri dönenler gölün dibinde kalıyor, çünkü sen oradasın ve seni bırakmıyorlar.
+{ fate_pip == "with": O yaz her akşam Pip sazlık iskelesine oturup suya bir midye kabuğu bırakıyor, geldiğini bilesin diye. }
+Bazı geceler sazlık iskelesinden, gölün dibinde ilerleyen bir ışık görülür, ardında da bir sürü küçük ışık. Sazlık çocukları buna Bekçinin yürüyüşü der, ondan korkmazlar. # ending:ending_06
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_hymn ===
-Ilse opens her mouth, and sings. # bg:wardstone # portrait:ilse:calm
-It is the Last Hymn, and this time it is all of it. Her voice cracks on the first line, thirty-one years out of use, and steadies on the second. Where the choir sang the names of the founders' dead, she sings every name she knows. Aveline first, as the choir always did. Then Marit. Then the names off the walls and the plaques and the Reeve's page, and the ones you gave her on the way down.
-The risen in the pool turn round to listen. One or two of them hum along.
-She walks into the crack still singing, and you drive the Nail home behind her. The singing goes on inside the stone for a while. Then it is under the stone, and further down, and then you can only just hear it.
-The ward holds. The risen stop coming up the causeway on bell nights, and they do not start again.
+Ilse ağzını açıyor ve şarkı söylüyor. # bg:wardstone # portrait:ilse:calm
+Son İlahi bu, bu sefer eksiksiz. Otuz bir yıldır kullanılmamış sesi ilk dizede çatlıyor, ikincide toparlanıyor. Koronun kurucuların ölülerini saydığı yerde o bildiği her adı söylüyor. Önce Aveline, koro hep öyle yapardı. Sonra Marit. Sonra duvarlardaki, levhalardaki, reisin sayfasındaki adlar, bir de aşağı inerken senin ona verdiklerin.
+Havuzdaki geri dönenler dinlemek için dönüyor. Bir ikisi mırıldanarak eşlik ediyor.
+Hâlâ söyleyerek çatlağa giriyor, sen de arkasından Çivi'yi sonuna kadar çakıyorsun. Şarkı bir süre taşın içinde sürüyor. Sonra taşın altından geliyor, daha derinden, sonunda ancak duyabiliyorsun.
+Mühür tutuyor. Geri dönenler çan gecelerinde geçitten çıkmayı bırakıyor ve bir daha başlamıyorlar.
 { has_tag("ward_blind"):
-    You keep her slate. You cannot read what is on it. You keep it anyway, and you do not rub it off.
+    Tahtasını saklıyorsun. Üstünde ne yazdığını okuyamıyorsun. Yine de saklıyorsun ve silmiyorsun.
 - else:
-    You keep her slate. The last thing on it, in her chalk, is your name. You do not rub it off.
+    Tahtasını saklıyorsun. Üstündeki son şey, onun tebeşiriyle, senin adın. Silmiyorsun.
 }
-{ fate_corran == "with": Corran goes to the village and asks for the choir-house key, and keeps it swept. }
-{ fate_pip == "with": Pip wants to know what the hymn was called. When you tell her, she says it was a stupid name for something that good. }
-On still nights the fishers out on the mere hear a woman singing under the water, and they stop rowing until she has finished. # ending:ending_03
+{ fate_corran == "with": Corran köye inip koro evinin anahtarını istiyor ve orayı süpürüp temiz tutuyor. }
+{ fate_pip == "with": Pip ilahinin adını öğrenmek istiyor. Söyleyince, o kadar güzel bir şeye aptalca bir ad koymuşlar diyor. }
+Durgun gecelerde gölde kürek çeken balıkçılar suyun altından şarkı söyleyen bir kadın duyar ve o bitirene kadar kürekleri bırakırlar. # ending:ending_03
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_last_watch ===
-The ward holds, and it holds for a long time. # bg:causeway # portrait:none
-The bell under the mere does not ring that winter, or the next. No lot is drawn. After a few years the Reeve's clerk uses the lot-crock for clothes pegs.
+Mühür tutuyor, hem de uzun süre. # bg:causeway # portrait:none
+Gölün altındaki çan o kış çalmıyor, ertesi kış da. Kura çekilmiyor. Birkaç yıl sonra reisin kâtibi kura çömleğinde çamaşır mandalı saklamaya başlıyor.
 {
 - fate_pip == "with":
-    Pip carries the boat hook up the stair that afternoon and leans it in the gatehouse where he kept it, and goes back for his coat, and changes her mind and leaves the coat where he folded it.
+    Pip o öğleden sonra kayık kancasını merdivenden yukarı taşıyıp kapı kulesinde Corran'ın hep koyduğu yere dayıyor. Ceketini almak için geri dönüyor, sonra vazgeçip ceketi onun katladığı yerde bırakıyor.
 - else:
-    Pip hears it from Agathe at the well that afternoon. She runs the whole length of the causeway, and down the stair to the stone room, and finds his coat folded on the bottom step. She sits down next to it and does not cry, because he would have told her not to.
+    Pip haberi o öğleden sonra kuyu başında Agathe'den alıyor. Geçidi boydan boya koşuyor, merdivenden taş odaya iniyor ve Corran'ın ceketini en alt basamakta katlanmış buluyor. Yanına oturuyor ve ağlamıyor, çünkü Corran olsa ağlama derdi.
 }
-Pip grows up. She grows taller than you, which she enjoys, and learns to read off Aldous's ledger, which she enjoys less.
-Every year, on the morning after the first frost, she goes down the stair to the stone and leaves something on the bottom step. A turnip, the first year, because she could not think what else he would want. The heel of a loaf. A pair of good socks. When she has children of her own she brings them too, and tells them there is a soldier in the stone, on watch, and that he went in so that she would not have to.
-The coat on the bottom step has long since gone to rags. She folds it every year anyway. # ending:ending_04
+Pip büyüyor. Senden uzun oluyor, buna bayılıyor; Aldous'un defterinden okumayı öğreniyor, buna o kadar bayılmıyor.
+Her yıl ilk ayazın ertesi sabahı merdivenden taşa iniyor ve en alt basamağa bir şey bırakıyor. İlk yıl bir şalgam, çünkü Corran'ın başka ne isteyeceğini kestirememişti. Bir somun ucu. Bir çift sağlam çorap. Kendi çocukları olunca onları da getiriyor ve taşın içinde nöbet tutan bir asker olduğunu, kendisi gitmesin diye onun girdiğini anlatıyor.
+En alt basamaktaki ceket çoktan paçavraya döndü. Pip yine de her yıl onu katlıyor. # ending:ending_04
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_second_reeve ===
-The ward holds. # bg:causeway # portrait:reeve:calm
+Mühür tutuyor. # bg:causeway # portrait:reeve:calm
 {
 - offering == "pip":
-    You go back up the stair on your own. When people ask after the thief girl, you say she ran off, and they believe it, because she always did.
+    Merdivenden tek başına çıkıyorsun. Hırsız kızı soranlara kaçıp gitti diyorsun, inanıyorlar, çünkü hep kaçardı.
 - offering == "lost":
-    The one you walked back into the crack will come up the causeway again some winter. They always do. By then the lot will be drawn again, and the stone will not go hungry.
+    Çatlağa yürüttüğün o kişi bir kış yine geçitten çıkıp gelecek. Hep gelirler. O zamana kadar kura yine çekilmiş olur, taş da aç kalmaz.
 - (cart.agathe_kept || not pilgrim_is_tam()) && tam_alive():
-    You give Tam his grandmother's net needle at the foot of the causeway. He does not thank you. He does not come up to the keep again.
+    Büyükannesinin ağ iğnesini geçidin dibinde Tam'a veriyorsun. Teşekkür etmiyor. Bir daha kaleye çıkmıyor.
 - cart.agathe_kept || not pilgrim_is_tam():
-    You keep Agathe's net needle in the drawer of Aldous's desk. There is nobody left in her house to give it to.
+    Agathe'nin ağ iğnesini Aldous'un masasının çekmecesinde saklıyorsun. Evinde onu verebileceğin kimse kalmadı.
 - else:
-    Agathe does not come to the well again. She sits in her doorway with the net in her lap and does not mend it.
+    Agathe bir daha kuyuya gelmiyor. Kapısının eşiğinde ağı kucağında oturuyor, tek ilmek atmıyor.
 }
-Odo Harl comes up to the keep that evening. He looks at the stone room door, and then at you, and holds out the keep's ledger with the torn page tipped back in.
-"Someone has to keep it," he says. "I'm getting old."
-At midwinter he names you his heir, at the well, in front of the village, and nobody argues. Some of them are grateful the ward held. Some of them have noticed your new boots.
-{ fate_ilse == "with": Ilse goes back to the choir-house in the village. She does not come up the causeway again, and when you pass her in the street she turns her slate to her chest. }
-{ fate_corran == "with": Corran stays until the first snow. Then one morning the gatehouse is empty, and his bedroll is gone, and the boat hook is leaning by the gate where you will see it. }
-{ corran_on_cart() && fate_corran == "left": Corran drives the tithe cart. He drives it every winter, and he never once looks up at the gate. }
-Odo dies in his bed two winters later, with the lot-crock on the shelf above it. It comes to you, with his good coat and his seat on the council.
-Every winter after that it is your hand that goes into the crock of mussel shells at the well, and your voice that reads out the name, and the village nods. # ending:ending_02
+Odo Harl o akşam kaleye çıkıyor. Taş odanın kapısına, sonra sana bakıyor ve yırtık sayfası yerine iliştirilmiş kale defterini uzatıyor.
+"Birinin tutması gerek," diyor. "Ben yaşlanıyorum."
+Kış ortasında, kuyu başında, bütün köyün önünde seni varisi ilan ediyor; kimse itiraz etmiyor. Bazıları mühür tuttu diye minnettar. Bazıları da yeni çizmelerini fark etmiş.
+{ fate_ilse == "with": Ilse köydeki koro evine dönüyor. Bir daha geçitten yukarı çıkmıyor; sokakta yanından geçtiğinde tahtasının yüzünü göğsüne çeviriyor. }
+{ fate_corran == "with": Corran ilk kara kadar kalıyor. Sonra bir sabah kapı kulesi boş, döşeği yok, kayık kancası da kapının yanına, göreceğin yere dayanmış. }
+{ corran_on_cart() && fate_corran == "left": Haraç arabasını Corran sürüyor. Her kış sürüyor ve bir kez olsun başını kaldırıp kapıya bakmıyor. }
+Odo iki kış sonra yatağında ölüyor, başucundaki rafta kura çömleği. Çömlek de, iyi paltosu da, meclisteki koltuğu da sana kalıyor.
+O günden sonra her kış kuyu başında midye kabuğu dolu çömleğe giren el senin elin, ismi okuyan ses senin sesin oluyor; köy de başını sallıyor. # ending:ending_02
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_vigil ===
-The Nail goes home behind you. You hear it go in, and then you do not hear anything for a long time. # bg:chapel # portrait:grave-moth:calm
-The ward holds. It holds that winter and the next. The risen stop coming up the causeway on bell nights, and after a while people stop barring their doors.
+Çivi arkanda yerine oturuyor. Girdiğini duyuyorsun, sonra uzun süre hiçbir şey duymuyorsun. # bg:chapel # portrait:grave-moth:calm
+Mühür tutuyor. O kış da tutuyor, ertesi kış da. Geri dönenler çan gecelerinde geçitten çıkmayı bırakıyor, bir süre sonra insanlar da kapılarını sürgülemeyi bırakıyor.
 {
 - fate_corran == "with":
-    Corran keeps the gate. In the first frost he moves his bedroll from the gatehouse into the tower, and sits up nights in Aldous's chair with the ledger open, writing a line a week, the depth of the mere and the state of the seals, because somebody has to.
+    Kapıyı Corran bekliyor. İlk ayazda döşeğini kapı kulesinden kuleye taşıyor; geceleri Aldous'un sandalyesinde, defter önünde açık oturuyor ve haftada bir satır yazıyor: gölün derinliği, mühürlerin durumu. Birinin yazması gerek.
 }
 { fate_ilse == "with":
-    Ilse trims the courtyard lamps every evening in the choir's order: the left side, then the well, then the right.
+    Ilse her akşam avlu lambalarının fitilini koronun sırasıyla düzeltiyor: önce sol yan, sonra kuyu, sonra sağ yan.
 }
 { fate_pip == "with":
-    Pip learns to read off Aldous's ledger, slowly, with her finger under the words, and complains about his handwriting.
+    Pip Aldous'un defterinden okumayı öğreniyor; yavaş yavaş, parmağı kelimelerin altında, bir yandan da onun el yazısından yakınarak.
 }
 { fate_corran != "with" && fate_ilse != "with" && fate_pip != "with":
-    The keep stands empty. Once a month the village sends a boy up the causeway to see that the roof is still on.
+    Kale boş duruyor. Köy ayda bir, çatı hâlâ yerinde mi diye geçitten yukarı bir oğlan yolluyor.
 }
-In the spring somebody goes into the chapel of names to sweep, and finds a name cut on the Wardens' row under Aldous's, so fresh that the stone dust is still in the letters. Nobody owns to cutting it.
-{ fate_pip == "with": Pip is the one who reads it out. She reads it twice to be sure. }
-It is yours. The moths settle on it that same day, and they do not leave it. # ending:ending_05
+Baharda biri süpürmek için isimler şapeline giriyor ve Bekçiler sırasında, Aldous'unkinin altında öyle taze oyulmuş bir isim buluyor ki harflerinde hâlâ taş tozu var. Oyduğunu kimse üstlenmiyor.
+{ fate_pip == "with": Onu sesli okuyan Pip oluyor. Emin olmak için iki kez okuyor. }
+Senin adın. Güveler o gün üstüne konuyor ve bir daha ayrılmıyor. # ending:ending_05
 -> END
 
 // ----------------------------------------------------------------------------
 
 === end_exodus ===
-You ring the bell. # bg:tower # portrait:none # sfx:bell
-You ring it until your arms give out, and then {fate_corran == "with":Corran takes the rope off you and rings it|{fate_pip == "with":Pip hangs on the rope with her whole weight and rings it|you lean against the wall until you can lift them, and ring it again}}. Down at the foot of the causeway, doors open, and people come out into the street to look up at the keep.
-When they come up to the gate you tell them all of it: the stone, the pilgrims, what comes up the causeway on bell nights, and why. They believe you. You have given them reason to, these two days, and they are frightened enough to listen.
-{ serpent_fate() == "home": There is no barley left to stay for. The mere has it already. }
-By noon they are going, with what they can carry. Nets and bedding and the smoked eels off the eel stall, and the smallest children on their fathers' shoulders. Agathe walks at the front with her stick. { tam_fate() == "home" || tam_fate() == "saved": Tam carries her chair. } The lot-crock stays on the well-curb, and nobody picks it up.
-A few stay. The chandler says he was born on this causeway and will not be hurried off it. He rows his boat up to the keep steps, which stand higher than anything, and says he will see how it goes from there.
-{ fate_ilse == "with": Ilse walks with you. She has spent the morning in the chapel copying the names off the wall into Agathe's hymnbook, small, to the last page. }
-At dusk you stand on the ridge road with all of them and feel the ward go. Nothing comes up the causeway that night. The mere only begins to rise, and it takes its time. By spring the water is in the street, and by midsummer it is over the roofs. The chandler rows across to the ridge road one morning in June with his cat in the bow, ties up at a fence post, and does not go back. The keep stands longest. Then it goes under too.
-Hollowmere is under the mere. Its people go on without it, to the market towns and the fen villages and wherever will have them, and they take their names with them.
-From under the water, a long way down, the bell rings once more, and then not again. # ending:ending_09
+Çanı çalıyorsun. # bg:tower # portrait:none # sfx:bell
+Kolların tutmaz olana dek çalıyorsun, sonra {fate_corran == "with":Corran ipi elinden alıp o çalıyor|{fate_pip == "with":Pip bütün ağırlığıyla ipe asılıp çalıyor|güç toplayana dek duvara yaslanıp bir daha çalıyorsun}}. Geçidin dibinde kapılar açılıyor, insanlar sokağa çıkıp başlarını kaleye kaldırıyor.
+Kapıya çıktıklarında onlara her şeyi anlatıyorsun: taşı, yolcuları, çan gecelerinde geçitten neyin çıktığını ve neden çıktığını. Sana inanıyorlar. Bu iki günde onlara inanmak için sebep verdin, dinleyecek kadar da korkuyorlar.
+{ serpent_fate() == "home": Uğruna kalınacak arpa kalmadı. Göl çoktan aldı onu. }
+Öğleye doğru taşıyabildiklerini alıp yola düşüyorlar. Ağlar, yatak yorgan, yılan balığı tezgâhındaki tütsülenmiş balıklar; en küçük çocuklar babalarının omzunda. Agathe bastonuyla en önde yürüyor. { tam_fate() == "home" || tam_fate() == "saved": Sandalyesini Tam taşıyor. } Kura çömleği kuyu bileziğinin üstünde kalıyor, kimse onu almıyor.
+Birkaç kişi kalıyor. Mumcu bu geçitte doğduğunu, kimsenin onu buradan aceleye getiremeyeceğini söylüyor. Kayığını kalenin, her şeyden yüksekte duran basamaklarına kadar kürekliyor; gerisine oradan bakacakmış.
+{ fate_ilse == "with": Ilse seninle yürüyor. Sabahı şapelde geçirdi, duvardaki isimleri küçük küçük, son sayfaya kadar Agathe'nin ilahi kitabına yazarak. }
+Alacakaranlıkta hepsiyle birlikte sırt yolunda duruyorsun ve mührün gittiğini hissediyorsun. O gece geçitten yukarı hiçbir şey çıkmıyor. Yalnızca göl yükselmeye başlıyor, hiç acele etmeden. Bahar geldiğinde su sokaklarda, yaz ortasında damların üstünde. Bir haziran sabahı mumcu, kedisi pruvada, kayığıyla sırt yoluna geçiyor, bir çit direğine bağlıyor ve geri dönmüyor. En uzun kale dayanıyor. Sonra o da suya gömülüyor.
+Hollowmere gölün altında. Halkı ise onsuz yoluna devam ediyor: pazar kasabalarına, sazlık köylerine, onları kim kabul ederse oraya gidiyorlar ve adlarını da yanlarında götürüyorlar.
+Suyun altından, çok derinden, çan bir kez daha çalıyor, sonra bir daha hiç çalmıyor. # ending:ending_09
 -> END
 
 // ----------------------------------------------------------------------------
 
-// The fallback. Never a failure screen: the sun comes up on whatever was done.
+// Yedek son. Yenilgi ekranı yok; ne yapılmış olursa olsun güneş doğar.
 === end_dawn ===
 { act3_choice:
 - "renew":
@@ -287,103 +287,103 @@ From under the water, a long way down, the bell rings once more, and then not ag
 }
 
 = old_way
-The Nail goes home, and the crack closes over it, and the ward holds, the old way. # bg:tower # portrait:none
-The bell under the mere is quiet that winter. The risen stay down. In a few winters the stone will be hungry again, and the ledger will say so.
+Çivi yerine oturuyor, çatlak üstüne kapanıyor ve mühür eski usulle tutuyor. # bg:tower # portrait:none
+Gölün altındaki çan o kış susuyor. Geri dönenler aşağıda kalıyor. Birkaç kış sonra taş yine acıkacak, defter de bunu yazacak.
 { offering == "lost":
-    The one you walked back into the crack will come up the causeway again some bell night. They always do.
+    Çatlağa yürüttüğün o kişi bir çan gecesi yine geçitten çıkıp gelecek. Hep gelirler.
 }
-That evening you write the line in the ledger yourself, under the last of the Reeve's clerk's: {offering == "pilgrim":{pilgrim_is_tam():Tam|Agathe}, pilgrim.|one of the lost, returned.}
-The sun comes up over the far reeds the next morning, the same as it always has. # ending:ending_01
+O akşam deftere satırı kendin yazıyorsun, reisin kâtibinin son satırının altına: {offering == "pilgrim":{pilgrim_is_tam():Tam|Agathe}, yolcu.|kaybolanlardan biri, geri verildi.}
+Ertesi sabah güneş uzak sazlıkların üstünden doğuyor, hep doğduğu gibi. # ending:ending_01
 -> END
 
 = crowds_choice
-When you come up the stair the village is waiting at the gate. # bg:causeway # portrait:none
-You nod, and they cheer. Somebody claps you on the back. The smith says it is the first good day the causeway has had in nine years.
-They go home in twos and threes, talking easily for the first time since the bell. It was not hard for them, in the end, to agree on who deserved the stone.
-You stand at the gate a long time after they have gone, thinking about how easy it was.
-The lot-crock stays in the clerk's cupboard that winter. You keep thinking about who the crowd will choose the next time it needs someone. # ending:ending_01
+Merdivenden çıktığında köy kapıda bekliyor. # bg:causeway # portrait:none
+Başını sallıyorsun, bir sevinç bağrışı kopuyor. Biri sırtına vuruyor. Demirci, dokuz yıldır geçidin gördüğü ilk iyi gün bu diyor.
+İkişer üçer evlerine dağılıyorlar, çan çaldığından beri ilk kez rahat rahat konuşarak. Taşı kimin hak ettiğinde anlaşmak sonunda hiç de zor olmadı onlar için.
+Onlar gittikten sonra kapıda uzun süre durup bunun ne kadar kolay olduğunu düşünüyorsun.
+Kura çömleği o kış kâtibin dolabında kalıyor. Kalabalık bir dahaki sefere birine ihtiyaç duyduğunda kimi seçecek, aklından çıkmıyor. # ending:ending_01
 -> END
 
 = kept_secret
-The village never learns where the Reeve went. # bg:causeway # portrait:none
-They look for him for a week, in the reeds and along the fen road, and his wife sits by the well every day until dark. In the end they decide he ran off, ashamed, and the clerk puts the lot-crock away in a cupboard.
-You carry the key to the cold store on your belt next to the gallery key, and nobody ever asks what it opens.
-You sleep badly that winter, and you are always awake before the light. # ending:ending_01
+Köy reisin nereye gittiğini hiç öğrenmiyor. # bg:causeway # portrait:none
+Bir hafta boyunca sazlıklarda, sazlık yolu boyunca onu arıyorlar; karısı her gün hava kararana kadar kuyu başında oturuyor. Sonunda utancından kaçıp gittiğine karar veriyorlar, kâtip de kura çömleğini bir dolaba kaldırıyor.
+Soğuk deponun anahtarını kuşağında, galeri anahtarının yanında taşıyorsun; neyi açtığını kimse sormuyor.
+O kış kötü uyuyorsun ve hep gün ağarmadan uyanık oluyorsun. # ending:ending_01
 -> END
 
 = smallest_offering
-The ward holds. # bg:wardstone # portrait:none
-{ fate_corran == "with": Corran leaves that afternoon. He does not say anything. You see him from the tower, going along the fen road with his bedroll, and he does not look back at the keep. }
-{ fate_ilse == "with": Ilse kneels at the stone with a stub of chalk and writes Pip's name on it, small, at the height of a child's shoulder. Then she goes back up the stair and out of the gate. }
-Nobody in the village asks after the thief girl for a month. When they do, and work out where she went, nobody on the causeway will sell you so much as an eel again.
-In the spring you find her cap behind the woodstack, three sizes too big. You put it on the peg by the tower door and leave it there. # ending:ending_01
+Mühür tutuyor. # bg:wardstone # portrait:none
+{ fate_corran == "with": Corran o öğleden sonra gidiyor. Hiçbir şey söylemiyor. Kuleden onu döşeği sırtında sazlık yolunda giderken görüyorsun; kaleye bir kez olsun dönüp bakmıyor. }
+{ fate_ilse == "with": Ilse taşın önünde diz çöküp bir tebeşir parçasıyla Pip'in adını yazıyor, küçük harflerle, bir çocuğun omzu hizasına. Sonra merdivenden çıkıp kapıdan gidiyor. }
+Köyde bir ay boyunca hırsız kızı soran olmuyor. Sonunda soran çıkıp nereye gittiğini anladıklarında, geçitte kimse sana bir yılan balığı bile satmıyor.
+Baharda kasketini odun yığınının arkasında buluyorsun, üç beden büyük. Kule kapısının yanındaki askıya asıp orada bırakıyorsun. # ending:ending_01
 -> END
 
 = soldier_alone
 { fate_pip == "dead" || fate_pip == "mere":
-    Corran goes into the stone for a girl who is not there to see it. # bg:wardstone # portrait:none
-    The ward holds. There is nothing left on the causeway for him, that spring or after. You fold his coat and put it on the bottom stair, and in the spring it is still there.
+    Corran, bunu görmek için orada olmayan bir kız uğruna taşa giriyor. # bg:wardstone # portrait:none
+    Mühür tutuyor. Geçitte onu bekleyen bir şey kalmamıştı zaten, ne o bahar ne sonra. Ceketini katlayıp en alt basamağa koyuyorsun; baharda hâlâ orada.
 - else:
-    Corran goes into the stone. # bg:wardstone # portrait:none
-    The ward holds for a while, the old way. You fold his coat and put it on the bottom stair. Nobody else thinks to.
+    Corran taşa giriyor. # bg:wardstone # portrait:none
+    Mühür bir süre eski usulle tutuyor. Ceketini katlayıp en alt basamağa koyuyorsun. Başka kimsenin aklına gelmiyor.
 }
-The gate stands open with no one at it, and you cannot bring yourself to shut it. # ending:ending_01
+Kapı başında kimse olmadan açık duruyor, sen de kapatmaya elin varmıyor. # ending:ending_01
 -> END
 
 = silent_verse
 {
 - ilse_voice && ilse_trust >= 3:
-    Ilse sings as she goes, but she has too few names for it, and the hymn runs out before she reaches the crack. She goes the rest of the way in silence. # bg:wardstone # portrait:none
+    Ilse giderken söylüyor, ama elinde yeterince ad yok; ilahi o çatlağa varmadan bitiyor. Yolun kalanını sessizce yürüyor. # bg:wardstone # portrait:none
 - ilse_voice:
-    Ilse goes into the stone without a sound, with her back to you. She does not sing. She was never going to sing for you. # bg:wardstone # portrait:none
+    Ilse sırtı sana dönük, tek ses çıkarmadan taşa giriyor. Şarkı söylemiyor. Senin için hiçbir zaman söylemeyecekti zaten. # bg:wardstone # portrait:none
 - else:
-    Ilse goes into the stone without a sound. She spent her one verse in the hill, on Marit, and she does not try for another. # bg:wardstone # portrait:none
+    Ilse tek ses çıkarmadan taşa giriyor. Tek kıtasını tepede, Marit için harcadı; bir yenisini denemiyor. # bg:wardstone # portrait:none
 }
-The ward holds, the old way. The risen keep away from the causeway that winter.
-You hang her slate on the nail by the tower door. It stays blank.
-Some mornings you catch yourself reaching for chalk to answer her. # ending:ending_01
+Mühür eski usulle tutuyor. Geri dönenler o kış geçitten uzak duruyor.
+Tahtasını kule kapısının yanındaki çiviye asıyorsun. Boş kalıyor.
+Bazı sabahlar ona cevap yazmak için tebeşire uzandığını fark ediyorsun. # ending:ending_01
 -> END
 
 = not_enough
-The Nail goes home behind you. # bg:chapel # portrait:none
-The stone takes you, and it is not enough. {truth < 2:You went in not knowing what it was, and it knew.|The ward was too worn to hold on one life, and the stone felt it.} The ward holds a winter, two at most.
-In the spring there is a new name on the chapel wall, under Aldous's. The moths settle on it for a while, and then go back to the older ones.
-In a year or two the bell under the mere will ring again, and somebody will wake in the tower to answer it. # ending:ending_01
+Çivi arkanda yerine oturuyor. # bg:chapel # portrait:none
+Taş seni alıyor ve bu yetmiyor. {truth < 2:Ne olduğunu bilmeden girdin, taş da bunu bildi.|Mühür tek bir canla tutamayacak kadar yıpranmıştı, taş da bunu hissetti.} Mühür bir kış tutuyor, en fazla iki.
+Baharda şapelin duvarında, Aldous'unkinin altında yeni bir isim var. Güveler bir süre üstüne konuyor, sonra eskilere dönüyor.
+Bir iki yıla kalmaz gölün altındaki çan yine çalacak, biri de ona cevap vermek için kulede uyanacak. # ending:ending_01
 -> END
 
 = night_of_returning
-The crack opens to the top, and the risen come up out of the pool and past you and up the stair, and none of them knows its name. # bg:causeway # portrait:none
+Çatlak artık tepeye kadar açık; geri dönenler havuzdan çıkıp yanından geçerek merdivenden yukarı tırmanıyor ve hiçbiri adını bilmiyor. # bg:causeway # portrait:none
 { kin:
-    You hear them all night, the whole length of the causeway, frightened and cold and asking where they are. You walk up and down among them in the dark and talk to them until your voice goes. By morning most of them have gone back under, and you are hoarse.
+    Bütün gece, geçit boyunca onları duyuyorsun: korkmuşlar, üşümüşler, nerede olduklarını soruyorlar. Karanlıkta aralarında bir aşağı bir yukarı yürüyüp dilin damağın kuruyana dek onlarla konuşuyorsun. Sabaha çoğu suyun altına dönmüş, senin de sesin kısılmış oluyor.
 - else:
-    They go up through the keep and down the causeway in the dusk, cold and lost, trying the doors. The village bars every one, and sits up behind them all night with the lamps lit.
+    Alacakaranlıkta kalenin içinden geçip geçitten aşağı iniyorlar, üşümüş, kaybolmuş, kapıları yokluyorlar. Köy her kapıyı sürgülüyor ve bütün gece, lambalar yanık, o kapıların ardında oturuyor.
 }
-By morning they have gone back under the mere, or sat down on the steps and come apart into water and weed. There are a few doors at the foot of the causeway that do not open in the morning. Their names go into the ledger, in your hand.
-You write them in before you sleep, and you make sure to spell every one of them right. # ending:ending_01
+Sabaha kadar ya gölün altına dönmüş ya da basamaklara oturup su ve yosuna dağılmış oluyorlar. Geçidin dibinde, sabah açılmayan birkaç kapı var. Onların adları deftere giriyor, senin elinle.
+Uyumadan önce hepsini yazıyorsun ve her birini doğru yazdığından emin oluyorsun. # ending:ending_01
 -> END
 
 = names_ran_out
-You say every name you have, and the risen in the pool turn when they hear theirs. # bg:wardstone # portrait:none
-Then you run out.
-The stone does not stop. It wants the rest, and there is only one name left in the room that it has not had. It takes that one. You feel it go, and the rest of you with it, slowly, from the hands in.
-{ fate_corran == "with" || fate_ilse == "with" || fate_pip == "with": Somebody pulls you off the stone by the coat. You do not know who. They tell you later, and you do not keep that either. }
-The ward holds, a little, on half a list. In the morning you sit in Aldous's chair at the tower window, and nothing out there is familiar. # ending:ending_01
+Bildiğin her ismi söylüyorsun; havuzdaki geri dönenler kendi adlarını duyunca dönüyor. # bg:wardstone # portrait:none
+Sonra isimlerin bitiyor.
+Taş durmuyor. Gerisini istiyor ve odada henüz almadığı tek bir isim kaldı. Onu alıyor. Gittiğini hissediyorsun, peşinden de senden geri kalanın; yavaş yavaş, ellerinden içeri doğru.
+{ fate_corran == "with" || fate_ilse == "with" || fate_pip == "with": Biri seni ceketinden tutup taştan çekiyor. Kim olduğunu bilmiyorsun. Sonra sana söylüyorlar, onu da aklında tutamıyorsun. }
+Mühür yarım bir listeyle biraz tutuyor. Sabah kule penceresinin önünde, Aldous'un sandalyesinde oturuyorsun; dışarıdaki hiçbir şey sana tanıdık gelmiyor. # ending:ending_01
 -> END
 
 = rang_alone
-You ring the bell until your arms give out. # bg:tower # portrait:none # sfx:bell
-A few people come up the causeway to see what the noise is. You tell them, and they look at each other, and go back down. { village_trust < 2: They have no reason to believe you, and you have given them none. | They believe you, but the ward is too far gone to wait for packing. It gives way that night, and the risen come up the causeway in the dark and try the doors. The village bars them and sits it out behind them, frightened, with the lamps lit. In the morning they are still there, deciding. }
-At dawn you walk down the causeway on your own, with a bag on your shoulder, past the doors that stay shut.
-At the bottom you hear the bell behind you. The tower is empty. It rings once, by itself, and you keep walking. # ending:ending_01
+Kolların tutmaz olana dek çanı çalıyorsun. # bg:tower # portrait:none # sfx:bell
+Bu gürültü ne diye birkaç kişi geçitten yukarı çıkıyor. Onlara anlatıyorsun; birbirlerine bakıp geri iniyorlar. { village_trust < 2: Sana inanmaları için bir sebepleri yok, sen de onlara hiç vermedin. | Sana inanıyorlar, ama mühür eşyaların toplanmasını bekleyemeyecek kadar zayıflamış. O gece çöküyor; geri dönenler karanlıkta geçitten çıkıp kapıları yokluyor. Köy kapıları sürgüleyip korku içinde, lambalar yanık, sabahı bekliyor. Sabah olduğunda köylüler hâlâ yerinde, ne yapacaklarına karar veremiyorlar. }
+Şafakta, omzunda bir torbayla, açılmayan kapıların önünden geçerek geçitten tek başına iniyorsun.
+Aşağıya varınca arkandan çanı duyuyorsun. Kule boş. Çan kendi kendine bir kez çalıyor, sen yürümeye devam ediyorsun. # ending:ending_01
 -> END
 
 = woke_too_soon
-You try to remember, and you nearly do. # bg:tower # portrait:none
-There are names you should have, and you do not have enough of them. The memory goes past you and out of reach, a boat going out on a mist.
-You wake in your bed in the tower. It is dusk. The ledger is on Aldous's desk where you left it, and there is a letter beside it that you do not remember opening.
-Under the mere, the bell rings once. # ending:ending_01
+Hatırlamaya çalışıyorsun, az kalsın hatırlıyorsun da. # bg:tower # portrait:none
+Bilmen gereken isimler var, ama yeterince bilmiyorsun. Anı yanından geçip uzaklaşıyor, sise açılan bir kayık gibi.
+Kuledeki yatağında uyanıyorsun. Akşam oluyor. Defter Aldous'un masasında, bıraktığın yerde; yanında açtığını hatırlamadığın bir mektup var.
+Gölün altında çan bir kez çalıyor. # ending:ending_01
 -> END
 
 = plain_dawn
-The sun comes up over the far reeds, the same as it always has. # bg:causeway-dawn # portrait:none # ending:ending_01
+Güneş uzak sazlıkların üstünden doğuyor, hep doğduğu gibi. # bg:causeway-dawn # portrait:none # ending:ending_01
 -> END
