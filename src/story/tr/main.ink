@@ -1,5 +1,6 @@
 # title: Hollowmere: The Vigil
 
+// Türkçe hikâye buradan başlar. Dosyalar İngilizcedekiyle aynı sırada eklenir.
 INCLUDE vars.ink
 INCLUDE companions.ink
 INCLUDE act1.ink

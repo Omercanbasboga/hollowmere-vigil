@@ -1,4 +1,4 @@
-// Act 1: the bell, the keep and the village, up to nightfall and the three anchors.
+// Birinci perde: çan, kale ve köy; akşam karanlığına ve üç çapaya kadar.
 
 === act1 ===
 ~ kin = has_tag("creature_kin")
@@ -6,26 +6,26 @@
 -> opening
 
 === opening ===
-At dusk the bell under the mere rings once. # bg:causeway # sfx:bell
+Akşam karanlığında gölün altındaki çan bir kez çalıyor. # bg:causeway # sfx:bell
 { race:
 - "keepborn":
-    Your family has kept this causeway longer than anyone has bothered to count, and your grandmother told you the bell was a story for children who leaned too far over the wall. You are up on the wall walk with a pot of pitch when it rings. The pot goes over. You watch the pitch run black between the stones and think, stupidly, that she lied to you.
+    Ailen bu geçidi kimsenin hesabını tutmadığı kadar uzun zamandır bekler. Büyükannen sana çanın, surdan fazla sarkan çocuklar için anlatılan bir masal olduğunu söylemişti. Çan çaldığında elinde bir kova ziftle sur yolundasın. Kova devriliyor. Ziftin taşların arasından kapkara akışını izlerken aklından aptalca bir düşünce geçiyor: Büyükannen sana yalan söylemiş.
 - "fenfolk":
-    You were born in the reeds on the far side of the mere, where people still hum to the water when they set their nets. Aldous took you on because you could swim the sluice in spring and nobody else would. When the bell rings you are on the water stair rinsing his old cups, and the sound comes up through your bare feet before it reaches your ears.
+    Gölün öbür yakasında, sazlıklarda doğdun; orada insanlar ağ atarken hâlâ suya mırıldanır. Aldous seni yanına aldı, çünkü baharda savağı yüzerek geçebiliyordun ve bunu yapacak başka kimse yoktu. Çan çaldığında su merdiveninde onun eski kupalarını çalkalıyorsun. Ses kulağına varmadan çıplak ayaklarından yukarı tırmanıyor.
 - "ashen":
-    Wards have always felt to you like weather, a pressure behind the eyes before a change. Today it started at noon and would not lift. You are trimming the courtyard lamps when the bell rings, and the headache goes out like a pinched wick. In the quiet after it, your ears ring.
+    Mühürleri hep havayı sezer gibi sezmişsindir: hava dönmeden önce gözlerinin ardında biriken bir basınç. Bugün öğlen başladı ve bir türlü geçmedi. Çan çaldığında avludaki lambaların fitillerini kırpıyorsun ve baş ağrın, parmakla sıkılan bir fitil gibi sönüveriyor. Ardından gelen sessizlikte kulakların çınlıyor.
 - "barrowkin":
-    Your people bury their dead under hills and talk to them on feast days, so a bell under a lake never struck you as strange. Aldous liked that about you. You are carrying firewood across the courtyard when it rings. You stop, and the wood shifts in your arms. Somewhere under the water, something old has been asked a question.
+    Senin halkın ölülerini tepelerin altına gömer ve bayram günlerinde onlarla konuşur; o yüzden göl altındaki bir çan sana hiç tuhaf gelmedi. Aldous bunu severdi sende. Çan çaldığında kucağında odunlarla avluyu geçiyorsun. Duruyorsun, odunlar kollarının arasında kayıyor. Suyun altında bir yerde, eski bir şeye bir soru sorulmuş.
 - "hollowtouched":
-    You have heard things in the mere since the winter you went through the ice as a child and came out colder than you went in. Mostly it is weather, and fish. Tonight, an hour before the bell, it was voices a long way down, all starting to talk at once. Then the bell rings, and they stop to listen. So do you.
+    Çocukken buzun altına düşüp girdiğinden daha soğuk çıktığın o kıştan beri gölde bir şeyler duyarsın. Çoğu zaman rüzgârdır, balıktır. Bu gece, çandan bir saat önce, çok aşağılardan sesler geldi, hepsi birden konuşmaya başladı. Sonra çan çalıyor ve susup dinliyorlar. Sen de dinliyorsun.
 }
 { echoes >= 1:
-    You have heard this bell before. You are sure of it, and you could not say when. # dejavu
+    Bu çanı daha önce duydun. Bundan eminsin, ama ne zaman olduğunu söyleyemezsin. # dejavu
 }
-The sound does not come again. Down in the village a dog starts barking and keeps on.
-Warden Aldous died in the spring, in the chair by the tower window, with his boots still on. He left you the ledger, the iron Nail that pins the ward-stone, and a letter to be opened if it rings. You opened it in the summer, because the keep was very quiet. # portrait:player:calm
-It says: If it rings, it has started. Read the ledger. Do not trust anyone who is sure.
-The ledger is on his desk where you left it. Forty years of small square entries: the depth of the mere, the state of the seals, which households owed the keep peat. In the last winter the entries thin out to a line a week. The last page has been torn out. Along the stub there is a smear of red wax where a seal was pressed and pulled away.
+Ses bir daha gelmiyor. Aşağıda, köyde bir köpek havlamaya başlıyor ve susmuyor.
+Bekçi Aldous baharda, kule penceresinin yanındaki sandalyesinde, çizmeleri ayağında öldü. Sana defteri, mühür taşını yerinde tutan demir Çivi'yi ve çan çalarsa açılmak üzere bir mektup bıraktı. Mektubu yazın açtın, çünkü kale çok sessizdi. # portrait:player:calm
+Şöyle yazıyor: Çalarsa başlamış demektir. Defteri oku. Emin olan kimseye güvenme.
+Defter, bıraktığın yerde, onun masasında duruyor. Kırk yılın küçük, köşeli kayıtları: gölün derinliği, mühürlerin durumu, hangi hanenin kaleye turba borcu olduğu. Son kışta kayıtlar seyreliyor, haftada bir satıra iniyor. Son sayfa koparılmış. Kalan dipte kırmızı bir mum izi var; oraya bir damga basılmış, sonra çekilip alınmış.
 -> hub
 
 === hub ===
@@ -38,24 +38,24 @@ The ledger is on his desk where you left it. Forty years of small square entries
 }
 { seen:
 - 0:
-    The keep bell strikes the hour. Four more before dark. Aldous used to say that was time to do three things badly or one thing well, and then he would go and do three things. # bg:courtyard
-    There was smoke from the old gatehouse this morning, and nobody has lived there for a year. The market will be closing early. Mother Agathe will know what the village is saying. And under your feet, the stone.
+    Kale çanı saati vuruyor. Karanlığa dört çan daha var. Aldous bunun üç işi baştan savma ya da bir işi adam gibi yapmaya yeteceğini söylerdi, sonra gidip üç iş yapardı. # bg:courtyard
+    Bu sabah eski kapı kulesinden duman tütüyordu, oysa bir yıldır orada kimse yaşamıyor. Pazar bugün erken kapanacak. Köyde neler konuşulduğunu Agathe Ana bilir. Bir de ayaklarının altında taş var.
 - 1:
-    The meeting has cost you a bell. Two left before dark. # bg:courtyard
+    Toplantı bir çan vaktini yedi. Karanlığa iki çan kaldı. # bg:courtyard
 - else:
-    The keep bell strikes again. One left before dark, and the light has gone the colour of weak tea. # bg:courtyard
+    Kale çanı yine vuruyor. Karanlığa bir çan kaldı ve ışık açık çay rengine dönmüş. # bg:courtyard
 }
-+ {not chapel} [Go to the chapel of names]
++ {not chapel} [İsimler şapeline git]
     -> chapel
-+ {not gatehouse} [Look in on the old gatehouse]
++ {not gatehouse} [Eski kapı kulesine bir bak]
     -> gatehouse
-+ {not market} [Walk down to the market]
++ {not market} [Pazara in]
     -> market
-+ {not stone_room} [Go down to the ward-stone]
++ {not stone_room} [Mühür taşının yanına in]
     -> stone_room
-+ {not agathe} [Visit Mother Agathe]
++ {not agathe} [Agathe Ana'ya uğra]
     -> agathe
-+ {not cellar && well_meeting && fate_reeve == "ruling" && has_tag("hidden_paths") && has_tag("keep_lore")} [Take the cellar passage to the Reeve's house]
++ {not cellar && well_meeting && fate_reeve == "ruling" && has_tag("hidden_paths") && has_tag("keep_lore")} [Dehlizden reisin evine geç]
     -> cellar
 
 === function spokes_seen() ===
@@ -80,7 +80,7 @@ The ledger is on his desk where you left it. Forty years of small square entries
 }
 ~ return n
 
-// Chapel moths and Agathe's story together are enough to see what the risen are.
+// Şapeldeki güvelerle Agathe'nin hikâyesi birlikte, kalkanların ne olduğunu anlatmaya yeter.
 === function moths_and_story() ===
 { chapel && agathe:
     ~ learn(creatures_were_people)
@@ -92,117 +92,117 @@ The ledger is on his desk where you left it. Forty years of small square entries
 // ----------------------------------------------------------------------------
 
 === chapel ===
-The chapel is the oldest room in the keep and the coldest. # bg:chapel # portrait:grave-moth:calm
-Every wall is cut with names, row on row, the oldest worn soft as soap. Grave moths sit on them with their wings folded, grey as wet ash. They do not stir when you come in. Aldous used to brush them off with his sleeve, and they always went back to the same names.
+Şapel kalenin en eski ve en soğuk odası. # bg:chapel # portrait:grave-moth:calm
+Bütün duvarlara sıra sıra isimler oyulmuş, en eskileri sabun gibi aşınıp yumuşamış. Mezar güveleri kanatlarını katlamış, isimlerin üstünde oturuyor; ıslak kül gibi griler. İçeri girdiğinde kıpırdamıyorlar. Aldous onları yeniyle silkelerdi, onlar da hep aynı isimlere geri dönerdi.
 { has_tag("keep_lore"):
-    You know the bottom row by heart: the founders. Your family's name is there four times. As a child you were proud of that.{ has_tag("ancestral_guilt"): Tonight you would rather not look at it, and you could not say why.}
+    En alt sırayı ezbere bilirsin: kurucular. Ailenin adı orada dört kez geçiyor. Çocukken bununla övünürdün.{ has_tag("ancestral_guilt"): Bu gece o isme bakmak istemiyorsun, nedenini de bilmiyorsun.}
 }
 { echoes >= 1:
     -> own_name ->
 }
-* {can_read_names()} [Read the names under the moths]
+* {can_read_names()} [Güvelerin altındaki isimleri oku]
     {
     - has_tag("read_wards"):
-        The letters are ward-marks as well as letters. Whoever cut them meant the stone to read them too.
+        Harfler aynı zamanda mühür işaretleri. Onları kim oyduysa taşın da okumasını istemiş.
     - has_tag("keep_lore"):
-        You know which rows are whose, and where to start.
+        Hangi sıranın kimin olduğunu, nereden başlayacağını bilirsin.
     - has_tag("barrow_tongue"):
-        The oldest row is in barrow script, the square letters your people still use for grave-gifts, and you read it as easily as your own name.
+        En eski sıra höyük yazısıyla, halkının mezar armağanlarına hâlâ kazıdığı o köşeli harflerle yazılmış. Kendi adını okur gibi rahat okuyorsun.
     - else:
-        Ilse reads them for you. She chalks each name on her slate, wipes it off with her sleeve, and chalks the next.
+        Ilse senin için okuyor. Her ismi tahtasına tebeşirle yazıyor, yeniyle siliyor, sonrakini yazıyor.
     }
-    The biggest moth sits on a name near the floor: OSWY TARN, FISHER. HE WENT DOWN IN THE YEAR OF THE LONG ICE. Nobody went down anywhere in the year of the long ice. The mere froze to the bottom that winter. Aldous wrote about it.
-    Higher up, the newest names have no years at all, only one word after each of them: PILGRIM. The cuts are still pale.
+    En büyük güve yere yakın bir ismin üstünde: OSWY TARN, BALIKÇI. UZUN BUZ YILINDA SUYA İNDİ. Uzun buz yılında kimse hiçbir yere inmedi. O kış göl dibine kadar donmuştu. Aldous bunu yazmış.
+    Daha yukarıda, en yeni isimlerin yanında yıl yok, her birinin ardında tek bir kelime var: YOLCU. Oymalar daha kararmamış.
     ~ add_name(name_oswy)
-* [Hold out your hand to the moths]
-    Two of them walk onto your fingers. They weigh nothing and they are very cold. When you lower your hand they stay on it, and when you shake it they hold on.
-* [Leave them in peace]
-    You leave them where they are and read what you can of the walls from the door.
-- When you go out, a few moths come with you. They settle on your collar and ride there like burrs.
+* [Elini güvelere uzat]
+    İkisi parmaklarına yürüyor. Hiç ağırlıkları yok ve buz gibiler. Elini indirdiğinde üstünde kalıyorlar, salladığında tutunuyorlar.
+* [Onları rahat bırak]
+    Onları olduğu yerde bırakıyorsun, duvarlarda okuyabildiğin kadarını kapıdan okuyorsun.
+- Çıkarken birkaç güve de seninle geliyor. Yakana konuyorlar ve pıtrak gibi yapışıp öyle geliyorlar.
 { agathe && not (Learned ? creatures_were_people):
-    On the chapel step you think of Agathe's mother sitting up all night by the open door, and of the moths going back to the same names however often they are brushed off. Whatever comes up the causeway on bell nights knows where it used to live.
+    Şapelin basamağında Agathe'nin annesini düşünüyorsun, bütün gece açık kapının yanında oturuşunu. Bir de güveleri, kaç kez silkelenirlerse silkelensinler aynı isimlere dönüşlerini. Çan gecelerinde geçitten yukarı ne çıkıyorsa, eskiden nerede yaşadığını biliyor.
 }
 ~ moths_and_story()
 -> hub
 
 = own_name
-On the Wardens' row, under Aldous, there is a name cut so fresh that the stone dust is still in the letters. It is yours. # dejavu
-Nobody has been in here with a chisel. You would have heard it from the tower. The moths come down off the wall one at a time and settle on the backs of your hands. # dejavu
+Bekçiler sırasında, Aldous'un altında, öyle taze oyulmuş bir isim var ki harflerin içinde hâlâ taş tozu duruyor. Senin adın. # dejavu
+Buraya keskiyle giren olmadı. Olsa kuleden duyardın. Güveler duvardan teker teker inip ellerinin üstüne konuyor. # dejavu
 ~ learn(vigil_repeats)
 ->->
 
 // ----------------------------------------------------------------------------
 
 === gatehouse ===
-The gatehouse has stood empty since the garrison was pulled back to town last winter. Someone is using it now. # bg:gatehouse
-There is a bedroll by the cold hearth, a pot of porridge gone hard, and a soldier's coat with the badges cut off. The man in the coat is sitting on the stair with a knife across his knees, peeling a turnip. He is big and grey at the temples, with the red eyes of a man who has not slept properly in a year. # portrait:corran:calm
-"Warden." He does not get up. "Corran Vey. I'd say I was passing through, but you'd have seen me pass."
-{ has_tag("distrusted"): He keeps half an eye on your hands. }
-{ has_tag("feared"): He does not come any closer than the table, and he does not put the knife down. }
+Kapı kulesi, garnizon geçen kış kasabaya çekildiğinden beri boş. Şimdi biri kullanıyor. # bg:gatehouse
+Soğuk ocağın yanında bir döşek, kuruyup katılaşmış bir tencere lapa ve nişanları sökülmüş bir asker ceketi var. Ceketin sahibi merdivende oturmuş, bıçağını dizlerinin üstünde tutup şalgam soyuyor. İri bir adam, şakakları kırlaşmış; gözleri bir yıldır doğru dürüst uyumamış birininki gibi kıpkırmızı. # portrait:corran:calm
+"Bekçi." Ayağa kalkmıyor. "Corran Vey. Yoldan geçiyordum derdim ama geçseydim görürdün."
+{ has_tag("distrusted"): Bir gözü hep ellerinde. }
+{ has_tag("feared"): Masadan öteye yaklaşmıyor, bıçağı da elinden bırakmıyor. }
 { remembers("corran_betrayer"):
-    He looks at you for a long moment, then away. "Have we..." He shakes his head. "No. Forget it." # dejavu
+    Uzun bir süre sana bakıyor, sonra başını çeviriyor. "Biz seninle..." Başını sallıyor. "Yok. Boş ver." # dejavu
 }
 { has_tag("force") && has_tag("keep_lore"):
     -> sigil
 }
-* {remembers("corran_betrayer")} ["I know what the Reeve will offer you."]
+* {remembers("corran_betrayer")} ["Reisin sana ne teklif edeceğini biliyorum."]
     -> confession(true) ->
     ~ set_fate("corran", "with")
     -> hub
-* [Tell him he can stay]
-    "Stay as long as you like," you say. "Nobody comes up here but me."
-    He nods once and goes back to his turnip. When you are at the door he says, "If anything comes up that causeway tonight, I'll be at the gate." It is the nearest thing to thanks you are going to get.
+* [Kalabileceğini söyle]
+    "İstediğin kadar kal," diyorsun. "Buraya benden başka kimse gelmez."
+    Bir kez başını sallayıp şalgamına dönüyor. Sen kapıdayken, "Bu gece o geçitten bir şey çıkarsa kapıda olurum," diyor. Ondan duyacağın teşekkür bu kadar.
     ~ shift(corran_trust, 1)
     ~ set_fate("corran", "with")
     -> hub
-* [Ask him why he left the garrison]
-    "Got tired of the food," he says, and smiles with half his mouth.
-    { has_tag("sense_lie"): He is not lying about the food. He is lying about everything around it. }
-    He lets the silence go on until you have to fill it, and then he says he'll keep an eye on the gate tonight, if it's all the same to you.
+* [Garnizondan neden ayrıldığını sor]
+    "Yemeklerden bıktım," diyor ve ağzının bir kenarıyla gülümsüyor.
+    { has_tag("sense_lie"): Yemek konusunda yalan söylemiyor. Gerisinin hepsi yalan. }
+    Sessizliği sen bozmak zorunda kalana kadar uzatıyor, sonra sana da uyarsa bu gece kapıya göz kulak olacağını söylüyor.
     ~ set_fate("corran", "with")
     -> hub
-* [Send for the Reeve's men]
+* [Reisin adamlarını çağırt]
     -> turned_in
 
 = sigil
-He sees the ring on your hand before he sees your face, and he is on his feet with his heels together before he knows he has done it. The knife clatters down the stair. "Sir." Your family's sigil still means something to the men who served under it.
-* [Order him back to his post]
-    "Then stand your post, Sergeant."
-    He goes to the gate arch and stands there with his back to you, and he will do whatever you tell him now.
+Yüzünü görmeden parmağındaki yüzüğü görüyor ve ne yaptığını anlamadan ayağa fırlayıp topuklarını birleştiriyor. Bıçak merdivenden takırdayarak düşüyor. "Efendim." Ailenin arması, onun altında hizmet etmiş adamlar için hâlâ bir şey ifade ediyor.
+* [Görev yerine dönmesini emret]
+    "O halde nöbetinin başına, Çavuş."
+    Kapı kemerine gidip sırtı sana dönük dikiliyor. Artık ona ne dersen yapacak.
     ~ shift(corran_trust, -1)
-* [Give him your family's oath-ring]
-    You work the ring off and hold it out. He does not take it at first.
-    "I'm not owed that."
-    "Keep it anyway."
-    It only fits his little finger. He keeps turning it with his thumb and does not say anything else.
+* [Ailenin yemin yüzüğünü ona ver]
+    Yüzüğü parmağından çıkarıp uzatıyorsun. Önce almıyor.
+    "Bunu hak etmedim."
+    "Yine de sende kalsın."
+    Ancak serçe parmağına oluyor. Başparmağıyla durmadan çeviriyor ve başka bir şey söylemiyor.
     ~ shift(corran_trust, 2)
-* {remembers("corran_betrayer")} ["I know what the Reeve will offer you."]
+* {remembers("corran_betrayer")} ["Reisin sana ne teklif edeceğini biliyorum."]
     -> confession(true) ->
 - ~ set_fate("corran", "with")
 -> hub
 
 = turned_in
-You send the stable boy running down the causeway. Corran watches him go and does not move.
-The Reeve's men come within the hour, two of them, with a rope they do not need. Corran holds out his wrists. At the door he looks back at you and says, "Fair enough."
-The older of the two men stays behind and counts five silver onto the table. The bounty on a deserter.
+Seyis çırağını geçitten aşağı koşturuyorsun. Corran onun gidişini izliyor ve kıpırdamıyor.
+Bir saat geçmeden reisin adamları geliyor, iki kişi, yanlarında hiç gerekmeyecek bir iple. Corran bileklerini uzatıyor. Kapıda dönüp sana bakıyor ve "Haklısın," diyor.
+İki adamdan yaşlı olanı geride kalıp masaya beş gümüş sayıyor. Bir kaçağın başına konan ödül.
 ~ corran_trust = -3
 ~ set_fate("corran", "left")
-* [Take the silver]
-    You sweep it into your purse. Five silver for a sergeant. You had thought it would feel like more.
+* [Gümüşü al]
+    Gümüşleri kesene süpürüyorsun. Bir çavuşa beş gümüş. Daha ağır gelir sanmıştın.
     ~ spoils = spoils + 1
-* [Leave it on the table]
-    The man shrugs and puts it back in his own purse.
+* [Masada bırak]
+    Adam omuz silkip gümüşleri kendi kesesine geri koyuyor.
 - -> hub
 
-// The early confession, for a Warden who has seen how Corran's story can end.
+// Corran'ın hikâyesinin nasıl bitebileceğini görmüş bir Bekçi için erken itiraf.
 = confession(at_gatehouse)
-"I know what the Reeve will offer you," you say. # dejavu
+"Reisin sana ne teklif edeceğini biliyorum," diyorsun. # dejavu
 { at_gatehouse:
-    He puts the turnip down and looks at it for a while. # dejavu
+    Şalgamı bırakıp bir süre ona bakıyor. # dejavu
 - else:
-    He comes in and sits on the end of Aldous's bed and looks at his hands for a while. # dejavu
+    İçeri girip Aldous'un yatağının ucuna oturuyor ve bir süre ellerine bakıyor. # dejavu
 }
-"A pardon," he says. "He offered me one last winter as well, if I'd walk the pilgrim down. A fen woman. All the way down she kept asking if her girl would be fed. I said yes, I'd see to it. I walked her to the stone and I came back up on my own, and the next morning I walked out of the gate and kept walking." He rubs his face with both hands. "I haven't seen to anything." # dejavu
+"Af," diyor. "Geçen kış da teklif etmişti, yolcuyu aşağı ben götürürsem. Sazlıktan bir kadındı. Yol boyu kızının karnı doyacak mı diye sordu durdu. Evet dedim, ben bakarım. Onu taşa kadar götürdüm, yukarı tek başıma çıktım, ertesi sabah da kapıdan çıkıp yürüdüm, durmadan." Yüzünü iki eliyle ovuşturuyor. "Kimseye baktığım yok." # dejavu
 ~ learn(corran_escort)
 ~ learn_secret("corran_confessed")
 ~ shift(corran_trust, 1)
@@ -211,94 +211,94 @@ The older of the two men stays behind and counts five silver onto the table. The
 // ----------------------------------------------------------------------------
 
 === market ===
-The market at the foot of the causeway is packing up early. Nobody says it is because of the bell. # bg:village
-{ has_tag("villagers_trust"): The fishwife at the eel stall calls you by your family name and pushes a smoked eel into your hand without asking for the coin. }
-{ has_tag("outcast"): The chandler sees you coming and pulls his shutter down. You hear the bolt go across inside. }
-{ has_tag("feared"): A woman at the bread stall takes her small boy by the wrist and keeps him behind her skirts until you have gone by. }
+Geçidin dibindeki pazar erkenden toplanıyor. Kimse bunun çan yüzünden olduğunu söylemiyor. # bg:village
+{ has_tag("villagers_trust"): Yılan balığı tezgâhındaki balıkçı kadın sana aile adınla sesleniyor ve parasını sormadan eline tütsülenmiş bir yılan balığı tutuşturuyor. }
+{ has_tag("outcast"): Mumcu seni görünce kepengini indiriyor. İçeriden sürgünün çekildiğini duyuyorsun. }
+{ has_tag("feared"): Ekmek tezgâhındaki bir kadın küçük oğlunu bileğinden tutuyor ve sen geçip gidene kadar eteklerinin arkasında saklıyor. }
 { remembers("pip_bound"):
     -> wary_pip
 }
-Somewhere between the eel stall and the well, your purse goes. You feel the cord give and turn in time to see a girl of about eleven, in a cap three sizes too big, walking away from you. She is not hurrying. The good ones never do.
-* {has_tag("steal")} [Lift it back off her]
-    You fall in beside her and take your purse back out of her coat, and a bit of her own string with it, for manners. She feels the second one go. She stops dead and looks up at you with open admiration.
-    "Give us the string back," she says. "That's mine."
+Yılan balığı tezgâhıyla kuyu arasında bir yerde kesen gidiyor. İpin koptuğunu hissedip tam zamanında dönüyorsun: on bir yaşlarında, kafasına üç beden büyük bir kasket geçirmiş bir kız senden uzaklaşıyor. Acele etmiyor. İyiler hiç acele etmez.
+* {has_tag("steal")} [Keseni geri arakla]
+    Yanına sokulup keseni paltosundan geri alıyorsun, terbiye olsun diye de onun kendi ipinden bir parça. İkincisinin gittiğini hissediyor. Olduğu yerde kalıp sana açık bir hayranlıkla bakıyor.
+    "Ver bakayım ipimi," diyor. "O benim."
     ~ shift(pip_trust, 1)
     -> meet
-* [Go after her]
-    { has_tag("cannot_hide"): She hears you coming from the far end of the market. Everyone does. "You sound like a cart going downstairs!" she shouts over her shoulder, and runs. }
+* [Peşine düş]
+    { has_tag("cannot_hide"): Seni pazarın öbür ucundan duyuyor. Herkes duyuyor. "Merdivenden yuvarlanan araba gibisin!" diye bağırıyor omzunun üstünden ve koşmaya başlıyor. }
     { roll("nerve", 11):
-        You corner her between the net sheds, both of you out of breath. She holds the purse out at arm's length and will not look at it.
+        Onu ağ barakalarının arasında köşeye sıkıştırıyorsun, ikiniz de soluk soluğa. Keseyi kolunu sonuna kadar uzatıp sana tutuyor, gözünü de kaçırıyor.
         -> meet
     - else:
-        She is gone between the net sheds before you have gone ten steps. Later you find your purse on the well-curb, empty except for one coin.
+        Sen on adım atmadan ağ barakalarının arasında kayboluyor. Sonra keseni kuyu bileziğinin üstünde buluyorsun; içinde tek bir sikke bırakmış.
         -> hub
     }
-* [Let her go]
-    You let her go. Halfway to the well she stops, looks back, and walks back to you with the purse held out.
-    "You didn't shout," she says. She sounds suspicious about it. "Why didn't you shout?"
+* [Bırak gitsin]
+    Gitmesine izin veriyorsun. Kuyuya giden yolun yarısında duruyor, dönüp bakıyor, sonra keseyi uzatarak sana geri geliyor.
+    "Bağırmadın," diyor. Bundan kuşkulanmış gibi. "Niye bağırmadın?"
     ~ shift(pip_trust, 1)
     -> meet
 
 = wary_pip
-A girl of about eleven, in a cap three sizes too big, is watching you from behind the eel stall. When you look at her she steps back. # dejavu
-"You've got a face like someone who gave me away," she says, and she does not seem to know what she means by it either. # dejavu
+On bir yaşlarında, kafasına üç beden büyük bir kasket geçirmiş bir kız yılan balığı tezgâhının arkasından seni izliyor. Ona baktığında geri çekiliyor. # dejavu
+"Beni elden çıkaran birinin suratı var sende," diyor. Ne demek istediğini kendisi de bilmiyor gibi. # dejavu
 ~ shift(pip_trust, -1)
-* (not_this_time) ["I won't. Not this time."]
-    "I won't," you say. "Not this time." # dejavu
-    { has_tag("oathbound"): A Speaker's promise binds. Break this one and you will not talk anyone round again. # dejavu }
-    She thinks about it for a long time, for her, and comes out from behind the stall. # dejavu
+* (not_this_time) ["Yapmayacağım. Bu sefer olmaz."]
+    "Yapmayacağım," diyorsun. "Bu sefer olmaz." # dejavu
+    { has_tag("oathbound"): Arabulucu sözü bağlar. Bunu bozarsan bir daha kimseyi ikna edemezsin. # dejavu }
+    Kendine göre uzun sayılacak bir süre düşünüyor, sonra tezgâhın arkasından çıkıyor. # dejavu
     -> meet
-* [Leave her be]
+* [Onu rahat bırak]
     -> hub
 
 = meet
-"Pip," she says, when you ask. "Just Pip." # portrait:pip:calm
-She has a fen accent under the village one, and she is thinner than anyone should be at the start of winter. Her mum went on pilgrimage at midwinter, she tells you, to tend the wards. "They take ages, pilgrimages. She'll be back when they're done."
+"Pip," diyor, sorduğunda. "Sadece Pip." # portrait:pip:calm
+Köy ağzının altında bir sazlık şivesi var ve kış başında hiç kimsenin olmaması gerektiği kadar zayıf. Annesi kış ortasında yolcu olarak gitmiş, diye anlatıyor, mühürlere bakmaya. "Uzun sürer o yolculuklar. İşi bitince döner."
 { pip_trust >= 1:
     -> page
 }
 -> ask_to_come
 
 = page
-She decides something about you. Out of her boot comes a folded sheet of heavy paper with half a red wax seal still stuck to one corner.
-"Found it at the Reeve's," she says, which means she stole it. "It's got a seal, so it's worth something. You can read, can't you? What's it say?"
-The torn edge matches the stub in Aldous's ledger. You would know it anywhere.
-* (read_page) [Read it]
-    At the top, in Aldous's small square hand: Renewed this night. Marit of the Choir, in her sister's place, by her own consent. God forgive me. A.
-    Below that the hand changes to the Reeve's clerk's, and it is only a list. A name for most winters since, and after every name the same word: pilgrim. Seven lines from the bottom, Edric Harl. The last two lines are the winter before this one and this one. Coll Marrow. Nell, fen-born.
+Senin hakkında bir karara varıyor. Çizmesinden katlanmış, kalın bir kâğıt çıkıyor; bir köşesinde yarım bir kırmızı mum damga hâlâ yapışık.
+"Reisin evinde buldum," diyor, yani çalmış. "Damgalı, para eder bu. Sen okuma bilirsin, değil mi? Ne yazıyor?"
+Yırtık kenarı Aldous'un defterinde kalan dibe birebir uyuyor. Onu nerede görsen tanırdın.
+* (read_page) [Oku]
+    En üstte, Aldous'un küçük, köşeli yazısıyla: Bu gece yenilendi. Koroden Marit, kız kardeşinin yerine, kendi rızasıyla. Tanrı beni affetsin. A.
+    Altında yazı değişiyor, reisin kâtibinin eli bu; ondan sonrası yalnızca bir liste. O günden beri neredeyse her kış için bir isim, her ismin ardında aynı kelime: yolcu. Sondan yedinci satırda Edric Harl. Son iki satır geçen kışa ve bu kışa ait. Coll Marrow. Nell, sazlık doğumlu.
     ~ learn(tithe_ledger)
     ~ learn(last_renewal)
     ~ add_name(name_coll)
     ~ add_name(name_nell)
-    Pip is watching your face. "Well?"
-    ** ["It's a list of names. Keep it safe."]
-        "Names," you say. "Keep it safe. Don't sell it, and don't let the Reeve see it."
-        She folds it back into her boot with great care.
+    Pip yüzünü izliyor. "Eee?"
+    ** ["Bir isim listesi. İyi sakla."]
+        "İsimler," diyorsun. "İyi sakla. Satma, reise de gösterme."
+        Büyük bir özenle katlayıp çizmesine geri koyuyor.
         ~ shift(pip_trust, 1)
-    ** (took_page) ["It's worth more to me than to you. Hand it over."]
-        You hold out your hand. She looks at it, and then at you, and gives you the page because you are bigger than she is. She walks off without another word.
+    ** (took_page) ["Bu bana senden daha lazım. Ver onu."]
+        Elini uzatıyorsun. Eline bakıyor, sonra sana, ve sen ondan büyük olduğun için sayfayı veriyor. Tek kelime etmeden çekip gidiyor.
         ~ shift(pip_trust, -3)
         -> hub
-* [Tell her to keep it hidden]
-    "Put it back in your boot," you say, "and don't show anyone else."
-    She does, quickly, pleased to have been right about it.
+* [Saklamasını söyle]
+    "Çizmene geri koy," diyorsun, "başka kimseye de gösterme."
+    Hemen koyuyor; haklı çıktığına sevinmiş.
     ~ shift(pip_trust, 1)
 - -> ask_to_come
 
 = ask_to_come
-"Can I come up the keep?" she asks. "I can carry things. I'm good at carrying."
-* [Let her come]
-    She is halfway up the causeway before you have finished saying yes.
+"Kaleye ben de gelebilir miyim?" diye soruyor. "Eşya taşırım. Taşımada iyiyimdir."
+* [Gelsin]
+    Sen evet demeyi bitirmeden geçidi yarılamış bile.
     ~ shift(pip_trust, 1)
     ~ set_fate("pip", "with")
-* (promised) ["Come on, then. And I'll find out where your mum went."]
-    She stops being eleven for a second and looks at you like someone much older, deciding whether you are the lying kind. Then she nods and takes your bag off you without asking.
-    { has_tag("oathbound"): It is a Speaker's promise now, and it will hold you. }
+* (promised) ["Gel o zaman. Annenin nereye gittiğini de bulacağım."]
+    Bir anlığına on bir yaşında olmaktan çıkıyor; çok daha yaşlı biri gibi sana bakıp yalancı takımından olup olmadığını tartıyor. Sonra başını sallıyor ve sormadan çantanı elinden alıyor.
+    { has_tag("oathbound"): Bu artık bir Arabulucu sözü ve seni bağlayacak. }
     ~ shift(pip_trust, 2)
     ~ set_fate("pip", "with")
-* [Send her home]
-    "Go home, Pip."
-    She goes, kicking a stone ahead of her the whole way so you will be sure to notice.
+* [Onu eve gönder]
+    "Eve git, Pip."
+    Gidiyor. Fark ettiğinden emin olmak için yol boyu önündeki taşı tekmeleyerek.
     ~ shift(pip_trust, -1)
     ~ set_fate("pip", "village")
 - -> hub
@@ -306,40 +306,40 @@ The torn edge matches the stub in Aldous's ledger. You would know it anywhere.
 // ----------------------------------------------------------------------------
 
 === stone_room ===
-Under the keep a stair goes down into the rock, and at the bottom of it is the ward-stone. # bg:wardstone
-It is one black stone the height of a man, wet with the mere's breath, and Aldous's Nail is driven through the middle of it to the head. Tonight a crack runs from the Nail to the floor, thin as a hair.
-{ has_tag("ward_blind"): Aldous always had to show you where the ward was. You can see a crack in a stone, and that is all you can see. }
-{ fate_pip == "with": Pip stays on the bottom step. "Smells like the mere," she says, "only older." }
-* {has_tag("mend_wards")} [Mend the crack]
-    It takes most of an hour, with a thread of your own breath and Aldous's old words under it. By the end your hands are shaking{ has_tag("frail"): and you have to sit on the stair until the room stops tipping}. The crack is still there. It is narrower.
+Kalenin altında kayaya oyulmuş bir merdiven iniyor, dibinde de mühür taşı var. # bg:wardstone
+Adam boyunda tek bir kara taş bu, gölün nefesiyle ıslak. Aldous'un Çivisi tam ortasından başına kadar çakılı. Bu gece Çivi'den yere kadar kıl inceliğinde bir çatlak uzanıyor.
+{ has_tag("ward_blind"): Mührün nerede olduğunu Aldous sana hep göstermek zorunda kalırdı. Taşta bir çatlak görebiliyorsun, o kadar. }
+{ fate_pip == "with": Pip en alt basamakta kalıyor. "Göl gibi kokuyor," diyor, "ama daha eski." }
+* {has_tag("mend_wards")} [Çatlağı onar]
+    Neredeyse bir saat sürüyor; kendi nefesinden bir iplik, altında da Aldous'un eski sözleri. Sonunda ellerin titriyor{ has_tag("frail"):, oda dönmeyi bırakana kadar merdivene oturmak zorunda kalıyorsun}. Çatlak hâlâ orada. Ama daha dar.
     ~ shift_ward(1)
-* {has_tag("read_wards")} [Read the ward]
-    A ward is a net of knots, and you read it the way a fisher reads a net, knot by knot, looking for new ones. Aldous tied the last knot thirty years ago, but there are newer ones. The newest is about a winter old, and it was not tied with thread.
-* {has_tag("sense_wards")} [Lay your hand on it]
-    The stone pulls at your palm the way a dog pulls at a lead. Hungry is the only word you have for it, and you do not like having it.
-* {has_tag("hear_creatures")} [Listen to it]
-    You put your ear to the wet stone. The voices you heard before the bell are inside it, far down, a great many of them, all talking at once, and none of them talking to you.
-* [Put your hand on the Nail]
-    The Nail is cold, and it is only iron. Whatever Aldous could do with it, he did not leave you the knack of. You stand there with your hand on it until the cold goes up to your elbow, and then you go back up.
+* {has_tag("read_wards")} [Mührü oku]
+    Mühür bir düğüm ağıdır ve sen onu balıkçının ağ okuduğu gibi okursun, düğüm düğüm, yenilerini arayarak. Aldous son düğümü otuz yıl önce atmış, ama daha yenileri var. En yenisi aşağı yukarı bir kışlık ve iplikle atılmamış.
+* {has_tag("sense_wards")} [Elini üstüne koy]
+    Taş, tasmasını çeken bir köpek gibi avucunu çekiyor. Buna verebildiğin tek ad açlık, ve bu adı bilmek hiç hoşuna gitmiyor.
+* {has_tag("hear_creatures")} [Dinle]
+    Kulağını ıslak taşa dayıyorsun. Çandan önce duyduğun sesler içinde, çok derinde; bir sürüler, hepsi aynı anda konuşuyor ve hiçbiri seninle konuşmuyor.
+* [Elini Çivi'ye koy]
+    Çivi soğuk ve yalnızca demir. Aldous onunla ne yapabiliyorduysa, o hüneri sana bırakmamış. Soğuk dirseğine kadar çıkana dek elin üstünde öylece duruyorsun, sonra yukarı çıkıyorsun.
 - -> hub
 
 // ----------------------------------------------------------------------------
 
 === agathe ===
-Mother Agathe lives in the last hut before the reeds, and her door is open, as it always is. # bg:hut # portrait:agathe:calm
-She is the oldest woman in Hollowmere and has buried a good part of it. She is mending a net by the fire with her feet on a hot brick.
-{ has_tag("fire_weak"): The hearth is banked high. You take the stool furthest from it and still feel it on the side of your face like a hand. }
-{ has_tag("heal") && has_tag("villagers_trust"): She is your grandmother's sister, though she has never let that get you out of carrying her peat. }
+Agathe Ana sazlıktan önceki son kulübede oturur ve kapısı her zamanki gibi açıktır. # bg:hut # portrait:agathe:calm
+Hollowmere'in en yaşlı kadını; köyün epey bir kısmını toprağa vermiş. Ayaklarını sıcak bir tuğlaya dayamış, ateşin başında ağ yamıyor.
+{ has_tag("fire_weak"): Ocak harıl harıl yanıyor. Ateşe en uzak tabureye oturuyorsun, yine de sıcağını yüzünün bir yanında bir el gibi hissediyorsun. }
+{ has_tag("heal") && has_tag("villagers_trust"): Büyükannenin kız kardeşidir; gerçi bu yüzden seni turbasını taşımaktan bir kez bile muaf tutmamıştır. }
 { remembers("tam_saved"):
-    Her grandson Tam is sitting just inside the door with his boots off, which is not like him. "Had a dream I drowned," he says, and he doesn't laugh about it. # dejavu
+    Torunu Tam kapının hemen içinde, çizmelerini çıkarmış oturuyor; hiç âdeti değildir. "Rüyamda boğuldum," diyor ve buna gülmüyor. # dejavu
 - else:
-    Her grandson Tam is in the doorway, fifteen and all elbows, lacing his boots with the kind of care that means he is going somewhere he has been told not to.
+    Torunu Tam kapı aralığında; on beş yaşında, sırık gibi bir oğlan. Çizmelerini, gitmemesi söylenen bir yere gidecek birinin özeniyle bağlıyor.
 }
-"You heard it, then, {name}," Agathe says. She does not look up from the net.
-"My brother Jory went on pilgrimage when I was nine. To tend the wards. That's what they called it then, too." She pulls a knot tight with her teeth. "The first winter after, there was a night the bell rang, and my mother left the door open. Something came up the causeway humming the song she used to sing him to sleep. She sat up with it till morning, and I never asked her what it was."
+"Duydun demek, {name}," diyor Agathe. Gözünü ağdan kaldırmıyor.
+"Kardeşim Jory, ben dokuz yaşındayken yolcu olarak gitti. Mühürlere bakmaya. O zaman da öyle derlerdi." Bir düğümü dişleriyle sıkıyor. "Gittiği ilk kış, çanın çaldığı bir gece annem kapıyı açık bıraktı. Geçitten yukarı bir şey çıktı, annemin onu uyuturken söylediği türküyü mırıldanarak. Annem sabaha kadar onunla oturdu. Ne olduğunu ona hiç sormadım."
 ~ add_name(name_jory)
 { remembers("ending_07"):
-    She looks at you sideways. "I dreamed he came home, Jory, with the Crane girl that went down the year after him. Hesta. They sat on our step together." She frowns. "He said a Warden walked them up the causeway. Was that you?" # dejavu
+    Sana yan gözle bakıyor. "Rüyamda Jory eve geldi, ondan bir yıl sonra aşağı inen Crane kızıyla. Hesta. İkisi yan yana bizim basamakta oturdular." Kaşlarını çatıyor. "Onları geçitten bir Bekçi çıkarmış, öyle dedi. Sen miydin?" # dejavu
     ~ add_name(name_hesta)
 }
 { has_tag("heal") && has_tag("villagers_trust"):
@@ -348,116 +348,116 @@ She is the oldest woman in Hollowmere and has buried a good part of it. She is m
 { remembers("tam_saved"):
     -> done
 }
-* (warned) [Tell Tam to stay home tonight]
-    "Boots off, Tam. You're not going anywhere tonight."
-    He looks at his grandmother. His grandmother looks at the fire. After a while he sits down and starts unlacing.
-* [Leave the boy be]
-    You say nothing to him. When you leave, he is already gone up the lane toward the water stair, where the pilgrims go down.
+* (warned) [Tam'a bu gece evde kalmasını söyle]
+    "Çıkar çizmelerini, Tam. Bu gece hiçbir yere gitmiyorsun."
+    Ninesine bakıyor. Ninesi ateşe bakıyor. Bir süre sonra oturup bağcıklarını çözmeye başlıyor.
+* [Oğlanı kendi haline bırak]
+    Ona bir şey demiyorsun. Sen çıkarken o çoktan sokaktan su merdivenine doğru gitmiş, yolcuların aşağı indiği yere.
 - (done)
 { chapel && not (Learned ? creatures_were_people):
-    On the walk back you think of the moths on the chapel wall, going back to the same names however often Aldous brushed them off. Whatever came up the causeway to Agathe's mother knew its way home.
+    Dönüş yolunda şapel duvarındaki güveleri düşünüyorsun; Aldous kaç kez silkelerse silkelesin aynı isimlere dönüşlerini. Agathe'nin annesine geçitten ne çıktıysa, evinin yolunu biliyormuş.
 }
 ~ moths_and_story()
 -> hub
 
 = hymnbook
-When you get up to go she reaches behind the salt box and puts a book in your hands: small, black, the spine mended with fishing line. The founders' hymnbook. "Your grandmother's, and her mother's. It wants to go back up the keep." On the flyleaf, in faded brown ink: Sabine Ure, choirmistress, her book.
+Kalkıp gitmek üzereyken tuz kutusunun arkasına uzanıyor ve eline bir kitap tutuşturuyor: küçük, siyah, sırtı olta ipiyle dikilmiş. Kurucuların ilahi kitabı. "Büyükannenindi, ondan önce de onun annesinin. Kaleye dönmek istiyor." İlk boş sayfada, solmuş kahverengi mürekkeple: Sabine Ure, koro ustası, bu kitap onundur.
 ~ add_name(name_sabine)
 ->->
 
 // ----------------------------------------------------------------------------
 
-// Keepborn Shadows know the way under the causeway. Only open after the meeting.
+// Kale Soyu Gölgeler geçidin altındaki yolu bilir. Toplantıdan önce açılmaz.
 === cellar ===
-Behind the kitchen hearth, under a flagstone your grandfather once showed you and told you to forget, a passage runs under the causeway to the Reeve's cellar. # bg:cellar
-It is low and smells of eels, and it comes up behind his wine racks. Upstairs the Reeve is alone in his study, writing by one candle. On the desk beside him is a ledger bound in the same leather as Aldous's.
-* [Read the ledger on his desk]
-    You wait until he goes to see to the fire, and you read it over his chair. It is a fair copy of the page that is missing from Aldous's book. Marit of the Choir at the top. A name for most winters after. His son near the bottom. Coll Marrow, and a fen woman called Nell.
+Mutfak ocağının arkasında, büyükbabanın bir zamanlar gösterip unutmanı söylediği bir döşeme taşının altından, geçidin altından reisin kilerine uzanan bir dehliz var. # bg:cellar
+Alçak bir dehliz, yılan balığı kokuyor, reisin şarap raflarının arkasından çıkıyor. Yukarıda reis çalışma odasında yalnız, tek bir mumun ışığında yazı yazıyor. Masada, yanı başında, Aldous'unkiyle aynı deriden ciltlenmiş bir defter duruyor.
+* [Masadaki defteri oku]
+    Ateşe bakmaya kalkmasını bekleyip sandalyesinin arkasından okuyorsun. Aldous'un defterinden eksik olan sayfanın temize çekilmiş bir kopyası. En üstte Koroden Marit. Sonraki kışların çoğu için birer isim. Sona yakın kendi oğlu. Coll Marrow, bir de Nell adında sazlıklı bir kadın.
     ~ learn(tithe_ledger)
     ~ learn(last_renewal)
     ~ add_name(name_coll)
     ~ add_name(name_nell)
-    ** [Take the page and pin it to the well-post]
-        You cut it out with your knife and leave it on the nail at the well, where the whole village will see it at first light. Before you are back at the keep the shouting has started.
+    ** [Sayfayı al, kuyu direğine as]
+        Bıçağınla kesip çıkarıyorsun ve kuyudaki çiviye takıyorsun; ilk ışıkla bütün köy görecek. Sen kaleye varmadan bağırışlar başlıyor.
         ~ set_fate("reeve", "exposed")
         ~ shift_village(-1)
-    ** [Leave it where it is]
-        You leave it on the desk. If the page went missing he would know someone had been in the house.
-* [Take him quietly]
-    You come up behind him with the candle between you. He sees you in the window glass and puts his pen down.
-    He does not call out. He walks down the cellar stair ahead of you with his hands where you can see them, and halfway along the passage he says, "I sent my own boy, you know." You lock him in the keep's old cold store. No one saw you take him.
+    ** [Olduğu yerde bırak]
+        Masada bırakıyorsun. Sayfa kaybolsa evine birinin girdiğini anlardı.
+* [Onu sessizce yakala]
+    Aranızda mum kalacak şekilde arkasından yaklaşıyorsun. Seni pencere camında görüyor ve kalemini bırakıyor.
+    Bağırmıyor. Ellerini görebileceğin yerde tutarak önünden kiler merdivenini iniyor, dehlizin yarısında da "Kendi oğlumu gönderdim, biliyor musunuz," diyor. Onu kalenin eski soğuk deposuna kilitliyorsun. Götürdüğünü kimse görmedi.
     ~ set_fate("reeve", "seized")
-* [Go back the way you came]
-    You leave him to his candle.
+* [Geldiğin yoldan dön]
+    Onu mumuyla baş başa bırakıyorsun.
 - -> hub
 
 // ----------------------------------------------------------------------------
 
 === well_meeting ===
-The bell has brought the whole village to the well. # bg:well # portrait:reeve:calm
+Çan bütün köyü kuyunun başına toplamış. # bg:well # portrait:reeve:calm
 { has_tag("outcast"):
     -> barred ->
 }
-{ has_tag("villagers_trust"): "Warden," somebody says, using your family name, and they make room for you at the front. }
-{ has_tag("feared"): People leave a space around you without seeming to. A woman picks up her little girl and carries her indoors, though the girl was not cold. }
-Reeve Odo Harl stands on the well-curb with a lantern. He is a neat, tired man in a good coat. He has said all this before, and been believed.
+{ has_tag("villagers_trust"): Biri aile adını da ekleyerek sana "Bekçi" diye sesleniyor; önde yer açıyorlar. }
+{ has_tag("feared"): İnsanlar fark ettirmeden etrafında bir boşluk bırakıyor. Bir kadın küçük kızını kucaklayıp içeri götürüyor, oysa kız hiç üşümüyordu. }
+Reis Odo Harl elinde fenerle kuyu bileziğinin üstünde duruyor. Derli toplu, yorgun bir adam, sırtında iyi bir palto. Bunları daha önce de söylemiş, her seferinde de ona inanmışlar.
 { remembers("reeve_tithed"):
-    When he sees you his face goes grey. "I dreamed of its mouth," he says, to nobody, and then he collects himself and starts again. # dejavu
+    Seni görünce yüzü kül gibi oluyor. "Rüyamda ağzını gördüm," diyor, kimseye değil. Sonra kendini toparlayıp yeniden başlıyor. # dejavu
 }
-"Three of them were seen on the causeway last night. You know what that means. The wards want tending. At dawn one of us goes down, by lot, as before."
-People nod. Nobody argues. A woman near the front is holding her son against her so hard that he complains.
-Mother Agathe is there, leaning on the trough. The Reeve's clerk stands beside the curb holding the lot-crock against his chest, a clay pot of mussel shells with a name scratched inside each one.
-At the edge of the crowd stands a grey woman in a choir-sister's coat, with a slate on a string round her neck. Sister Ilse. She has not spoken a word in thirty years, and she is looking at you.
+"Dün gece geçitte üç tanesi görülmüş. Bunun ne demek olduğunu hepiniz biliyorsunuz. Mühürlerin bakıma ihtiyacı var. Şafakta içimizden biri aşağı inecek, kurayla, her zamanki gibi."
+İnsanlar başlarını sallıyor. Kimse itiraz etmiyor. Öndeki bir kadın oğlunu kendine öyle sıkı bastırıyor ki çocuk sızlanıyor.
+Agathe Ana da orada, yalağa yaslanmış. Reisin kâtibi bileziğin yanında, kura çömleğini göğsüne bastırmış duruyor: içinde her birinin iç yüzüne bir isim kazınmış midye kabukları olan kil bir çömlek.
+Kalabalığın kenarında koro rahibesi paltosu giymiş, boynunda iple asılı bir yazı tahtası olan kır saçlı bir kadın duruyor. Rahibe Ilse. Otuz yıldır ağzından tek kelime çıkmadı ve sana bakıyor.
 { remembers("ilse_bound"):
     -> ilse_dream ->
 }
-* (backed) [Back him]
-    "The Reeve's right," you say. "Do as he says."
-    The relief goes through the crowd like a draught. At the edge, Ilse lowers her slate.
-    { has_tag("oathbound"): You have given the village your word now, in front of all of them, and a Speaker's word does not come back. }
+* (backed) [Reisi destekle]
+    "Reis haklı," diyorsun. "Ne diyorsa onu yapın."
+    Kalabalığın içinden bir cereyan gibi rahatlama geçiyor. Kenarda Ilse tahtasını indiriyor.
+    { has_tag("oathbound"): Artık herkesin önünde köye söz verdin. Arabulucu sözü geri alınmaz. }
     ~ shift_village(1)
     ~ shift(ilse_trust, -1)
-* (priced) [Back him, and let him see it has a price]
-    "The Reeve's right," you say, and you hold his eye while you say it so that he knows what it costs.
-    He understands. After the crowd thins out he finds you by the trough and presses a purse into your hand. "For the keep's upkeep." Ilse is near enough to see it change hands.
-    { has_tag("oathbound"): You have given the village your word, and taken his silver on top of it. }
+* (priced) [Destekle, ama bunun bir bedeli olduğunu görsün]
+    "Reis haklı," diyorsun, söylerken de gözünü onun gözünden ayırmıyorsun ki bunun kaça mal olduğunu bilsin.
+    Anlıyor. Kalabalık seyrelince seni yalağın başında buluyor ve eline bir kese sıkıştırıyor. "Kalenin bakımı için." Ilse kesenin el değiştirdiğini görecek kadar yakında.
+    { has_tag("oathbound"): Köye sözünü verdin, üstüne bir de onun gümüşünü aldın. }
     ~ shift_village(1)
     ~ shift(ilse_trust, -2)
     ~ spoils = spoils + 1
-* (exposed) {reeve_proof()} [Tell them what the pilgrimage is]
+* (exposed) {reeve_proof()} [Yolculuğun ne olduğunu anlat]
     -> expose
-* (voted) {has_tag("villagers_trust") && can_persuade()} [Put it to the village]
-    "Then let the village decide," you say. "Not the Reeve, and not me. Hands up for the lot."
-    For a while nobody moves. Then the hands go up, slowly, nearly all of them. They are frightened, and the lot is the thing they know. The Reeve looks at you with something like gratitude, which is not what you wanted.
-    You told them you would abide by it.
-    { has_tag("oathbound"): A Speaker's word, given in front of the whole village. It will hold you whether you like it or not. }
+* (voted) {has_tag("villagers_trust") && can_persuade()} [Kararı köye bırak]
+    "O zaman köy karar versin," diyorsun. "Ne reis ne de ben. Kuradan yana olanlar el kaldırsın."
+    Bir süre kimse kıpırdamıyor. Sonra eller kalkıyor, yavaş yavaş, neredeyse hepsi. Korkuyorlar ve bildikleri şey kura. Reis sana minnete benzer bir şeyle bakıyor; senin istediğin bu değildi.
+    Sonuca uyacağını söyledin onlara.
+    { has_tag("oathbound"): Bütün köyün önünde verilmiş bir Arabulucu sözü. İstesen de istemesen de seni bağlayacak. }
     ~ shift_village(2)
-* (sold) {market.page.took_page && fate_reeve == "ruling"} [Show the Reeve the page, privately, and name a price]
-    You catch him by the trough after and let him see the corner of the page with the wax on it. He goes still, then reaches for his purse without a word. He burns the page at the trough with his own lantern while you watch.
+* (sold) {market.page.took_page && fate_reeve == "ruling"} [Sayfayı reise gizlice göster, fiyatını söyle]
+    Toplantıdan sonra onu yalağın başında yakalıyorsun ve sayfanın mum damgalı köşesini görmesine izin veriyorsun. Donup kalıyor, sonra tek kelime etmeden kesesine uzanıyor. Sen seyrederken sayfayı yalağın başında kendi feneriyle yakıyor.
     ~ spoils = spoils + 1
-* (went_alone) [Find the Reeve afterwards, alone]
+* (went_alone) [Sonra reisi tek başına bul]
     -> cornered
-* [Say nothing]
-    You say nothing. The Reeve steps down. The lot will be drawn at first light, and you will be up at the keep when it is.
+* [Hiçbir şey söyleme]
+    Bir şey demiyorsun. Reis bilezikten iniyor. Kura ilk ışıkla çekilecek, o sırada sen kalede olacaksın.
 - -> ilse_joins
 
 = barred
-The Reeve's man at the end of the lane steps across to stop you. "Fen folk can hear the news from the reeds," he says.
+Sokağın ucundaki reis adamı önüne geçip yolunu kesiyor. "Sazlıklılar haberi sazlıktan dinlesin," diyor.
 { has_tag("sneak"):
-    So you do. You go round by the water and come up through the reeds behind the Reeve's house, where the kitchen window is open. The Reeve's clerk is reading names off a list, and the Reeve is saying, "Not her, she's got the twins. Not him, he's my wife's cousin."
-    They are not drawing a lot. They are choosing.
-    By the time you come round to the well from the back, he is already up on the curb.
+    Sen de öyle yapıyorsun. Su kıyısından dolanıp reisin evinin arkasındaki sazlıktan çıkıyorsun; mutfak penceresi açık. Reisin kâtibi bir listeden isimler okuyor, reis de diyor ki: "O olmaz, ikizleri var. O da olmaz, karımın kuzeni."
+    Kura çekmiyorlar. Seçiyorlar.
+    Arkadan dolanıp kuyuya vardığında o çoktan bileziğin üstüne çıkmış.
 - else:
-    You stand at the end of the lane and listen over the man's shoulder.
+    Sokağın ucunda durup adamın omzunun üstünden dinliyorsun.
 }
 ->->
 
 = ilse_dream
-She writes something on the slate and holds it up so that only you can see. # dejavu
+Tahtaya bir şey yazıp yalnızca senin görebileceğin şekilde kaldırıyor. # dejavu
 { has_tag("ward_blind"):
-    You cannot read the choir's hand. But she is smiling at you, which is the last thing you expected, and she touches her throat. # dejavu
+    Koronun yazısını okuyamıyorsun. Ama sana gülümsüyor, hiç beklemediğin bir şey bu, ve boğazına dokunuyor. # dejavu
 - else:
-    I DREAMED I SANG INSIDE THE STONE. IT WAS NOT SO BAD. # dejavu
+    RÜYAMDA TAŞIN İÇİNDE ŞARKI SÖYLEDİM. O KADAR KÖTÜ DEĞİLDİ. # dejavu
 }
 ~ shift(ilse_trust, 1)
 ->->
@@ -465,164 +465,164 @@ She writes something on the slate and holds it up so that only you can see. # de
 = expose
 {
 - remembers("reeve_tithed"):
-    "Ask him what the stone's mouth looks like," you say. "He's seen it. He sends them there." # dejavu
-    The Reeve opens his mouth and nothing comes out, and that is all the proof anybody needs. # dejavu
+    "Sorun ona, taşın ağzı neye benziyor," diyorsun. "Gördü onu. Onları oraya o gönderiyor." # dejavu
+    Reis ağzını açıyor ama sesi çıkmıyor, kimsenin de başka kanıta ihtiyacı kalmıyor. # dejavu
 - market.page.read_page:
-    "There's no pilgrimage," you say. "There's a list. Aldous kept it and the Reeve's clerk finished it. One of you a winter, sent down to the ward-stone and not brought back. His own boy is on it."
+    "Yolculuk falan yok," diyorsun. "Bir liste var. Aldous tuttu, reisin kâtibi tamamladı. Her kış içinizden biri mühür taşına gönderildi ve geri getirilmedi. Kendi oğlu da listede."
 - well_meeting.barred && has_tag("sneak"):
-    "There's no lot," you say. "I heard him choosing at his kitchen window not an hour ago. Not her, she's got the twins. Not him, he's my wife's cousin."
+    "Kura falan yok," diyorsun. "Bir saat önce mutfak penceresinin önünde seçerken duydum onu. O olmaz, ikizleri var. O da olmaz, karımın kuzeni."
 - has_tag("sense_lie"):
-    "He's lying," you say. "Not about the wards wanting tending. About the rest. Ask him where the pilgrims go."
-    He tells them. He tells them badly, and the lie shows through every word of it, and they can all hear it now that you have shown them where to listen.
+    "Yalan söylüyor," diyorsun. "Mühürlerin bakıma ihtiyacı olduğu konusunda değil. Gerisi konusunda. Yolcuların nereye gittiğini sorun ona."
+    Anlatıyor. Kötü anlatıyor; yalan her kelimesinden sızıyor ve nereye kulak vereceklerini sen gösterdiğin için artık hepsi duyabiliyor.
 - else:
-    "The keep's charter says nothing about pilgrims," you say. "I've read it. My family wrote it. Nobody was ever sent down to tend anything. Ask him where they go."
+    "Kalenin beratında yolculardan tek söz yok," diyorsun. "Okudum. Ailem yazdı onu. Hiç kimse bir şeye bakmak için aşağı gönderilmedi. Nereye gittiklerini sorun ona."
 }
 { village_trust <= -1:
-    For a moment nobody moves. Then they pull him off the curb. You lose sight of him among the coats, and when the crowd opens again he is lying by the trough, and people are walking away from him without looking at each other.
-    Nobody draws a lot tonight. Nobody draws anything.
+    Bir an kimse kıpırdamıyor. Sonra onu bilezikten aşağı çekiyorlar. Paltoların arasında gözden kayboluyor; kalabalık yeniden açıldığında yalağın yanında yatıyor, insanlar da birbirlerinin yüzüne bakmadan yanından uzaklaşıyor.
+    Bu gece kimse kura çekmiyor. Kimse hiçbir şey çekmiyor.
     ~ set_fate("reeve", "dead")
 - else:
-    They pull him off the curb. Someone hits him, and then someone else, and it is the smith who finally drags them off him. The Reeve sits in the mud by the trough with his lantern broken beside him and does not try to get up.
-    There will be no lot tonight. People go home angry and frightened, and some of the anger is for you.
+    Onu bilezikten aşağı çekiyorlar. Biri vuruyor, sonra bir başkası; sonunda onları reisin üstünden çekip alan demirci oluyor. Reis yalağın yanında çamura oturmuş, kırık feneri yanında, kalkmaya çalışmıyor.
+    Bu gece kura çekilmeyecek. İnsanlar öfkeli ve korkmuş, evlerine dağılıyor; öfkenin bir kısmı da sana.
     ~ set_fate("reeve", "exposed")
 }
 ~ shift_village(-1)
 -> ilse_joins
 
 = cornered
-When the crowd has gone you find him alone at the trough, washing the lantern soot off his hands.
-"You think I don't know what it costs," he says before you have said anything. "Nine years ago the lot was mine to draw and I drew my own boy's name. Edric. I could have put it back. Nobody would have known." He dries his hands on his good coat. "I didn't put it back. So don't you tell me about cost, Warden."
-{ has_tag("sense_lie"): Every word of it is true, and he has told it often enough to know how it lands. }
-He goes home. The lot will be drawn at dawn.
+Kalabalık dağıldığında onu yalağın başında yalnız buluyorsun, ellerindeki fener isini yıkıyor.
+"Bunun neye mal olduğunu bilmediğimi sanıyorsunuz," diyor, sen daha bir şey demeden. "Dokuz yıl önce kurayı çekmek bana düştü ve kendi oğlumun adını çektim. Edric. Geri koyabilirdim. Kimse bilmezdi." Ellerini iyi paltosuna siliyor. "Geri koymadım. O yüzden bana bedelden söz etmeyin, Bekçi."
+{ has_tag("sense_lie"): Her kelimesi doğru. Bu hikâyeyi, dinleyende ne bıraktığını bilecek kadar çok anlatmış. }
+Evine gidiyor. Kura şafakta çekilecek.
 -> ilse_joins
 
 // ----------------------------------------------------------------------------
 
 === ilse_joins ===
-On the way back up the causeway Sister Ilse falls in beside you. # bg:causeway # portrait:ilse:calm
+Geçitten yukarı dönerken Rahibe Ilse yanına geliyor. # bg:causeway # portrait:ilse:calm
 { has_tag("ward_blind"):
     -> signs
 }
-She writes on her slate as she walks, holds it up, rubs half of it out with her sleeve and writes it again. YOU WILL NEED SOMEONE WHO KNOWS THE OLD HYMNS. I KNOW THEM.
+Yürürken tahtasına yazıyor, kaldırıyor, yarısını yeniyle silip yeniden yazıyor. ESKİ İLAHİLERİ BİLEN BİRİNE İHTİYACIN OLACAK. BEN BİLİRİM.
 -> choose
 
 = signs
-She writes something and holds it up. You shake your head; the choir's hand is half ward-marks, and you have never been able to see those. She looks at you for a while. Then she puts the slate away.
-She holds up her right hand, flat, and presses it down twice: wait. A closed fist, turned sharply: no. Then all five fingers spread and pointed down at the black water: them.
-She makes you do each one back to her until you get it right. It takes four goes for them. She does not seem to mind.
+Bir şey yazıp kaldırıyor. Başını iki yana sallıyorsun; koronun yazısı yarı yarıya mühür işareti ve sen onları hiçbir zaman göremedin. Bir süre sana bakıyor. Sonra tahtayı indiriyor.
+Sağ elini düz tutup iki kez aşağı bastırıyor: bekle. Sıkılı bir yumruk, sertçe çevriliyor: hayır. Sonra beş parmağını açıp kara suya doğru aşağı uzatıyor: onlar.
+Her birini doğru yapana kadar sana tekrarlatıyor. Onlar için dört deneme gerekiyor. Pek aldırmıyor gibi.
 -> choose
 
 = choose
-* [Wait until she has finished]
-    You stop on the causeway and wait. She writes for a long time, and then rubs it all out, and writes only: THANK YOU FOR WAITING. MOST PEOPLE DON'T.
+* [Bitirmesini bekle]
+    Geçitte durup bekliyorsun. Uzun süre yazıyor, sonra hepsini silip yalnızca şunu yazıyor: BEKLEDİĞİN İÇİN SAĞ OL. ÇOĞU KİŞİ BEKLEMEZ.
     ~ shift(ilse_trust, 1)
     ~ set_fate("ilse", "with")
-* {agathe.hymnbook} [Show her Agathe's hymnbook]
-    You hand her the little black book. She opens it at the flyleaf and stands there in the wind reading Sabine Ure's name, and then she hands it back to you very carefully.
+* {agathe.hymnbook} [Agathe'nin ilahi kitabını göster]
+    Küçük siyah kitabı ona uzatıyorsun. İlk sayfadan açıyor ve rüzgârın ortasında durup Sabine Ure'nin adını okuyor, sonra kitabı büyük bir dikkatle sana geri veriyor.
     ~ shift(ilse_trust, 1)
     ~ set_fate("ilse", "with")
-* [Tell her she's welcome, and keep walking]
-    "Come if you like," you say, and walk on. After a moment you hear her steps behind you.
+* [Gelebileceğini söyle, yürümeye devam et]
+    "İstersen gel," deyip yürüyorsun. Biraz sonra arkandan ayak seslerini duyuyorsun.
     ~ set_fate("ilse", "with")
-* [Tell her to go home]
-    "Go home, Sister. This isn't choir work."
-    She stands still on the causeway while you walk on. When you look back she is going down toward the village, slowly, with her slate held against her chest.
+* [Evine dönmesini söyle]
+    "Evine dön, Rahibe. Bu koro işi değil."
+    Sen yürürken o geçitte kıpırdamadan kalıyor. Dönüp baktığında köye doğru iniyor, yavaş yavaş, tahtasını göğsüne bastırmış.
     ~ set_fate("ilse", "left")
 - -> hub
 
 // ----------------------------------------------------------------------------
 
 === nightfall ===
-The last bell before dark. The sun goes down behind the far reeds, and the mere turns from grey to black all at once. # bg:courtyard # sfx:bell
-You eat what there is in the kitchen, standing up.
+Karanlıktan önceki son çan. Güneş uzaktaki sazlıkların ardına iniyor ve göl bir anda griden karaya dönüyor. # bg:courtyard # sfx:bell
+Mutfakta ne varsa ayakta yiyorsun.
 { fate_pip == "unmet":
-    Something in the woodstack sneezes. It is Pip, with straw in her hair and her cap over one eye. She followed you up the causeway and has been in the woodstack for an hour. "I'm not going home," she says, before you can say it. "It's worse at home."
-    { market.page.took_page: She will not look at you, and she keeps one hand on her boot where the page used to be. }
+    Odun yığınında bir şey hapşırıyor. Pip bu; saçında saman, kasketi bir gözünün üstüne kaymış. Geçitten seni takip etmiş, bir saattir odunların arasında saklanıyor. "Eve gitmiyorum," diyor, sen söylemeden. "Evde daha kötü."
+    { market.page.took_page: Yüzüne bakmıyor, bir elini de sayfanın eskiden durduğu çizmesinin üstünden ayırmıyor. }
     ~ set_fate("pip", "with")
 }
 {
 - fate_corran == "with" && fate_pip == "with":
-    Corran cuts Pip the heel of the loaf without being asked. She takes it without thanking him, and he does not seem to expect her to. He watches her eat it the way you might watch a fire you had been told to keep in.
+    Corran kimse istemeden ekmeğin ucunu kesip Pip'e veriyor. Pip teşekkür etmeden alıyor, Corran da bunu bekliyor gibi değil. Kızın yiyişini, sönmesin diye başında beklemesi söylenmiş bir ateşi izler gibi izliyor.
 - fate_corran == "with":
-    Corran has carried a boat hook up from the gatehouse and is working the rust off its point on the step.
+    Corran kapı kulesinden bir kayık kancası getirmiş, basamakta oturup ucunun pasını sürtüyor.
 - fate_pip == "with":
-    Pip has found the bread and eats it with both hands, watching the gate between bites.
+    Pip ekmeği bulmuş, iki eliyle yiyor; lokmaların arasında gözü kapıda.
 }
 { fate_ilse == "with":
-    Ilse goes round the courtyard lighting the lamps you trimmed this morning. She does it in a particular order, left side first, then the well, then the right.{ not has_tag("ward_blind"): When you ask, she writes: THE CHOIR'S ORDER. HABIT.}
+    Ilse avluyu dolaşıp bu sabah fitillerini kırptığın lambaları yakıyor. Belli bir sırayla yakıyor: önce sol taraf, sonra kuyu, sonra sağ.{ not has_tag("ward_blind"): Sorduğunda yazıyor: KORONUN SIRASI. ALIŞKANLIK.}
 }
 { fate_corran != "with" && fate_pip != "with" && fate_ilse != "with":
-    Nobody eats with you. Aldous ate like this in his last winter, standing at the kitchen table, and you understand him a little better than you would like.
+    Seninle yemek yiyen kimse yok. Aldous da son kışında böyle yerdi, mutfak masasının başında ayakta; onu istediğinden biraz daha iyi anlıyorsun.
 }
 { fate_pip == "with" && remembers("pip_mere"):
-    Pip will not go near the water stair. When you ask, she says, "I dreamed I was cold for ages," and laughs. # dejavu
+    Pip su merdiveninin yanına yaklaşmıyor. Sorduğunda, "Rüyamda çok uzun süre üşüdüm," deyip gülüyor. # dejavu
 }
 { fate_pip == "with" && remembers("pip_dead"):
     { fate_corran == "with":
-        Corran gets up from the step and goes to stand between Pip and the gate. Nothing has happened yet. He looks surprised to find himself there. # dejavu
+        Corran basamaktan kalkıp Pip'le kapının arasına geçiyor. Daha hiçbir şey olmadı. Kendini orada bulduğuna şaşırmış görünüyor. # dejavu
     - else:
-        You find you have got up and gone to stand between Pip and the gate. Nothing has happened yet. You could not say why you did it. # dejavu
+        Bir bakıyorsun, kalkıp Pip'le kapının arasına geçmişsin. Daha hiçbir şey olmadı. Neden yaptığını söyleyemezsin. # dejavu
     }
 }
-Then, from the gate, the humming starts.
+Sonra kapıdan bir mırıltı yükseliyor.
 - (choices)
-* {fate_pip == "with" && remembers("pip_mere")} ["Stay out of the mere tonight, whatever you hear."]
-    "Pip. Stay out of the mere tonight, whatever you hear. Whoever you hear." # dejavu
+* {fate_pip == "with" && remembers("pip_mere")} ["Bu gece ne duyarsan duy, gölden uzak dur."]
+    "Pip. Bu gece ne duyarsan duy, gölden uzak dur. Kimi duyarsan duy." # dejavu
     { pip_trust >= 1:
         -> mere_promise ->
     - else:
-        She shrugs. # dejavu
+        Omuz silkiyor. # dejavu
     }
     -> choices
-* (pip_inside) {fate_pip == "with" && remembers("pip_dead")} ["Pip. Inside. Now."]
-    "Pip. Inside. Now." # dejavu
-    It comes out harder than you meant. She goes without arguing, which frightens you a little, and you hear the tower door bang behind her. # dejavu
+* (pip_inside) {fate_pip == "with" && remembers("pip_dead")} ["Pip. İçeri. Hemen."]
+    "Pip. İçeri. Hemen." # dejavu
+    İstediğinden sert çıkıyor. Tartışmadan gidiyor, bu da seni biraz korkutuyor; arkasından kule kapısının çarptığını duyuyorsun. # dejavu
     -> choices
-+ [Go down to the gate]
++ [Kapıya in]
     -> door
 
 = mere_promise
-She looks at the water. "All right," she says. "Whoever." # dejavu
+Suya bakıyor. "Peki," diyor. "Kim olursa." # dejavu
 ->->
 
 // ----------------------------------------------------------------------------
 
 === door ===
-Something is standing outside the keep gate, humming. # bg:gate # portrait:drowspawn:calm
+Kale kapısının dışında bir şey durmuş, mırıldanıyor. # bg:gate # portrait:drowspawn:calm
 {
 - fate_corran == "unmet":
-    Corran is already there, between it and the gate, with a boat hook. He has a cut over one eye. "It won't go," he says, without looking round. "I've hit it twice. It won't go." You never asked him to come. He came anyway.
+    Corran çoktan orada, elinde kayık kancası, onunla kapının arasında. Bir gözünün üstünde kesik var. "Gitmiyor," diyor, dönüp bakmadan. "İki kere vurdum. Gitmiyor." Gelmesini hiç istemedin. Yine de geldi.
     ~ set_fate("corran", "with")
 - fate_corran == "with":
-    Corran is at your shoulder with the boat hook held low.
+    Corran omzunun dibinde, kancayı alçakta tutuyor.
 }
-It is the size of a person. It stands a little bent, with its weight on one leg. Water runs off it and does not stop running. The tune is slow and goes up at the end of every line, the kind you sing to get a child to sleep.
-Further down the causeway there are others, standing in the shallows like mooring posts. They are not humming. They are listening to this one.
-{ fate_pip == "with" && not nightfall.pip_inside: Pip goes very still beside you. }
-{ has_tag("serpent_kin"): You know the tune. Every fen child knows it. Your mother sang it to you over the cradle. }
-{ has_tag("hear_creatures"): You can hear the words under the hum. Hush now, eel. The reed's your roof, the mud's your bed. Hush now, I'm coming. }
+Bir insan boyunda. Ağırlığını tek bacağına vermiş, hafifçe eğik duruyor. Üstünden su akıyor ve akması durmuyor. Ezgi ağır, her dizenin sonunda yükseliyor; çocuk uyutmak için söylenen türden.
+Geçidin aşağısında başkaları da var, sığlıkta iskele kazıkları gibi dikilmişler. Mırıldanmıyorlar. Bunu dinliyorlar.
+{ fate_pip == "with" && not nightfall.pip_inside: Pip yanında kıpırtısız kalıyor. }
+{ has_tag("serpent_kin"): Bu ezgiyi biliyorsun. Her sazlık çocuğu bilir. Annen beşiğinin başında sana söylerdi. }
+{ has_tag("hear_creatures"): Mırıltının altındaki sözleri duyabiliyorsun. Ninni, yılan balığım, ninni. Sazlık damın, çamur döşeğin. Ninni, geliyorum. }
 * {remembers("nell_named")} ["Nell."]
     -> named
-* {has_tag("heal") && has_tag("creature_kin")} [Lay your hands on it]
+* {has_tag("heal") && has_tag("creature_kin")} [Ellerini üstüne koy]
     -> laid_hands
-* {has_tag("creature_kin") && has_tag("sneak")} [Walk out among them]
+* {has_tag("creature_kin") && has_tag("sneak")} [Aralarına yürü]
     -> walked_out
-* {has_tag("speak_creatures")} [Speak to it]
+* {has_tag("speak_creatures")} [Onunla konuş]
     -> spoke
-* {not has_tag("no_combat")} [Kill it]
+* {not has_tag("no_combat")} [Öldür]
     -> kill
-* {has_tag("no_combat") && fate_corran == "with"} [Tell Corran to finish it]
+* {has_tag("no_combat") && fate_corran == "with"} [Corran'a işini bitirmesini söyle]
     -> corran_kills
-* [Drive it off with fire]
+* [Ateşle kovala]
     -> drive_off
-* (listened) [Listen]
+* (listened) [Dinle]
     -> listen
 
 = named
-"Nell," you say. You do not know where the name comes from. It is just there in your mouth. # dejavu
-The humming stops in the middle of a line. It stays where it is, the water running off it, and then it turns and goes back down the water stair without a sound. # dejavu
+"Nell," diyorsun. İsmin nereden geldiğini bilmiyorsun. Ağzında öylece beliriveriyor. # dejavu
+Mırıltı bir dizenin ortasında kesiliyor. Bir süre olduğu yerde kalıyor, üstünden su akmaya devam ediyor; sonra dönüp ses çıkarmadan su merdiveninden aşağı iniyor. # dejavu
 { fate_pip == "with" && not nightfall.pip_inside:
-    "That's my mum's name," Pip says. Her voice has gone small. "How do you know my mum's name?" # dejavu
+    "O benim annemin adı," diyor Pip. Sesi incecik kalmış. "Sen annemin adını nereden biliyorsun?" # dejavu
 }
 ~ learn(creatures_were_people)
 ~ learn(nell_named)
@@ -630,26 +630,26 @@ The humming stops in the middle of a line. It stays where it is, the water runni
 -> after
 
 = laid_hands
-You open the gate and put your hands on it. It is cold through, colder than the mere.
-For one breath the weed and the water fall away, and there is a woman's face. Thin and fen-dark, looking past you for someone. Her name comes to you from somewhere inside your own head. "Nell," you say, before you can stop yourself.
-Then it is water again, and it goes back down the stair.
-{ fate_pip == "with" && not nightfall.pip_inside: "It had a face," Pip says. She is holding your sleeve. You don't think she knows she is. }
+Kapıyı açıp ellerini üstüne koyuyorsun. İliklerine kadar soğuk, gölden de soğuk.
+Bir nefeslik süre yosun da su da çekiliyor ve bir kadın yüzü beliriyor. İnce, sazlık esmeri; senin ardında birini arıyor. Adı kendi kafanın içinde bir yerden geliyor. Kendini tutamadan "Nell," diyorsun.
+Sonra yeniden su oluyor ve merdivenden aşağı iniyor.
+{ fate_pip == "with" && not nightfall.pip_inside: "Yüzü vardı," diyor Pip. Yenine yapışmış. Bunun farkında olduğunu sanmıyorsun. }
 ~ learn(creatures_were_people)
 ~ learn(nell_named)
 ~ add_name(name_nell)
 -> after
 
 = walked_out
-You open the gate and walk out. It does not look at you. None of them do. You go down the causeway between them like one more post in the water, and nobody behind you breathes.
-At the bottom of the causeway one of them turns and goes along the foot of the wall, and you follow it to where the old pilgrim steps go under. Somebody has tied rags to the iron rail there. A lot of rags, one above the other, the oldest gone white. The newest is a fen shawl, still blue.
-It goes down the steps into the water and does not come up. You count the rags on the way back. You stop at thirty.
+Kapıyı açıp dışarı çıkıyorsun. Sana bakmıyor. Hiçbiri bakmıyor. Suda bir kazık daha olmuşçasına aralarından geçitten aşağı yürüyorsun; arkanda kimse nefes almıyor.
+Geçidin dibinde içlerinden biri dönüp surun eteği boyunca ilerliyor; onu eski yolcu basamaklarının suya girdiği yere kadar izliyorsun. Oradaki demir korkuluğa biri bez parçaları bağlamış. Bir sürü bez, biri ötekinin üstünde, en eskileri ağarmış. En yenisi bir sazlık şalı, hâlâ mavi.
+Basamaklardan suya iniyor ve bir daha çıkmıyor. Dönüşte bezleri sayıyorsun. Otuzda bırakıyorsun.
 ~ learn(last_renewal)
 -> after
 
 = spoke
-You talk to it low and even, saying nothing in particular. It stops humming and turns its head toward you, slowly.
-"Cold," it says. The voice is like a wet rope pulled through a ring.
-Then it goes back down the water stair. The others go with it, one by one, until the shallows are empty.
+Onunla alçak ve düz bir sesle, öylesine konuşuyorsun. Mırıldanmayı bırakıp başını yavaşça sana çeviriyor.
+"Soğuk," diyor. Sesi, halkadan çekilen ıslak bir halat gibi.
+Sonra su merdiveninden aşağı iniyor. Ötekiler de teker teker peşinden gidiyor, sığlık boşalana kadar.
 ~ learn(creatures_were_people)
 -> after
 
@@ -660,195 +660,195 @@ Then it goes back down the water stair. The others go with it, one by one, until
 { roll("might", 12):
     -> killed
 - else:
-    It catches your wrist as you come in, not hard, the way you would stop a child reaching for a pot.
+    Üstüne atıldığında bileğini yakalıyor; sert değil, tencereye uzanan bir çocuğu durdurur gibi.
     { has_tag("stoneskin"):
-        Its grip slides off your skin like water off slate. It lets go, and steps back, and goes down into the mere.
+        Eli tenin üstünden kayağa dökülen su gibi kayıyor. Bırakıyor, geri çekiliyor ve göle iniyor.
     - else:
-        It is stronger than it looks. Something gives in your wrist, and you are on your knees on the wet stones while it goes back down into the mere. # portrait:player:wounded
+        Göründüğünden güçlü. Bileğinde bir şey yerinden oynuyor, o göle geri inerken sen ıslak taşların üstünde dizlerinin üstüne çöküyorsun. # portrait:player:wounded
     }
     -> after
 }
 
 = killed
-It does not fight back. It goes down onto the causeway stones and comes apart into water and weed, and the humming stops in the middle of a line. Down in the shallows the others turn, all together, and go under.
+Karşı koymuyor. Geçidin taşlarına yığılıyor, suya ve yosuna dağılıyor; mırıltı bir dizenin ortasında kesiliyor. Aşağıda, sığlıktaki ötekiler hep birlikte dönüp suya gömülüyor.
 ~ creatures_slain = creatures_slain + 1
 ~ shift_ward(-1)
 { cls == "mender":
     ~ blood_spilled = true
 }
-{ has_tag("bloodoath"): You feel it go out of your hands, the thing that let you mend. The old Menders' rule was plain: take a life and you lose the knack of giving one back. You will not be bringing anyone back now. }
+{ has_tag("bloodoath"): Şifa veren o şeyin ellerinden çekilip gittiğini hissediyorsun. Eski Şifacıların kuralı açıktı: bir can alan, can geri verme hünerini yitirir. Artık kimseyi geri getiremeyeceksin. }
 { fate_corran == "with":
-    Corran lets out his breath. "Good," he says. "Good."
+    Corran tuttuğu nefesi bırakıyor. "İyi," diyor. "İyi."
     ~ shift(corran_trust, 1)
 }
-{ fate_pip == "with" && not nightfall.pip_inside: Pip watches the place where it went into the stones. }
+{ fate_pip == "with" && not nightfall.pip_inside: Pip onun taşların arasına karıştığı yere bakıyor. }
 -> after
 
 = corran_kills
-"Corran," you say. You cannot do it, and he knows you cannot.
-He does it with the boat hook, fast. It comes apart into water and weed on the stones, and the humming stops in the middle of a line. He stands over it for a while afterwards, breathing hard.
+"Corran," diyorsun. Sen yapamazsın, o da yapamayacağını biliyor.
+Kancayla, çabucak yapıyor. Şey taşların üstünde suya ve yosuna dağılıyor, mırıltı bir dizenin ortasında kesiliyor. Corran bir süre başında dikiliyor, soluk soluğa.
 ~ creatures_slain = creatures_slain + 1
 ~ shift_ward(-1)
 ~ shift(corran_trust, 1)
 -> after
 
 = drive_off
-You take the torch out of the gate bracket.
-{ has_tag("fire_weak"): The heat of it so close makes your eyes stream, and the pitch drips onto the back of your hand and stays there. You keep hold of it. # portrait:player:wounded }
-{ has_tag("read_wards") || has_tag("mend_wards"): You draw Aldous's mark in the air with the burning end, and for a moment the old ward shows over the gate, pale as frost on a window. }
-It backs away from the flame one step at a time, still humming, and goes down the water stair into the mere. For a while you can hear the tune under the water. Then you can't.
-They always come back. Aldous's ledger says so in a dozen places.
+Kapının yanındaki demir halkadan meşaleyi alıyorsun.
+{ has_tag("fire_weak"): Alevin bu kadar yakından gelen sıcağı gözlerini yaşartıyor, zift elinin üstüne damlayıp orada kalıyor. Bırakmıyorsun. # portrait:player:wounded }
+{ has_tag("read_wards") || has_tag("mend_wards"): Yanan ucuyla havaya Aldous'un işaretini çiziyorsun ve bir anlığına eski mühür kapının üstünde beliriyor, camdaki kırağı kadar soluk. }
+Alevden adım adım geri çekiliyor, hâlâ mırıldanarak, su merdiveninden göle iniyor. Bir süre ezgiyi suyun altından duyuyorsun. Sonra duymuyorsun.
+Hep geri gelirler. Aldous'un defteri bunu bir düzine yerde söylüyor.
 -> after
 
 = listen
-You tell everyone to keep still, and you let it come.
-It climbs the last step slowly. Up close, under the weed, it has hands. There is a ring on one of them, a cheap tin one, the kind you buy a child at a fair.
+Herkese kıpırdamamasını söylüyorsun ve gelmesine izin veriyorsun.
+Son basamağı yavaşça çıkıyor. Yakından bakınca, yosunun altında elleri var. Birinde ucuz, teneke bir yüzük; panayırda çocuğa alınan türden.
 ~ learn(creatures_were_people)
 { fate_pip == "with" && not nightfall.pip_inside:
     -> grabs_pip
 }
-Then it lashes out at whoever is nearest, and whoever is nearest is you.
+Sonra en yakınındakine saldırıyor, en yakınındaki de sensin.
 {
 - has_tag("frail") && fate_corran == "with" && corran_trust >= 0:
-    Corran gets in front of you. It catches him across the shoulder instead and he goes down on one knee, swearing, and gets up again. "Don't do that again," he says. "I'm too old to be doing that twice."
+    Corran önüne geçiyor. Darbe onun omzuna iniyor, Corran küfrederek tek dizinin üstüne çöküyor, sonra yeniden kalkıyor. "Bir daha yapma bunu," diyor. "Bu yaşta bunu iki kere yapamam."
 - has_tag("stoneskin"):
-    It catches you across the chest and the blow slides off you like water off slate.
+    Göğsüne vuruyor ve darbe kayağa dökülen su gibi üstünden kayıp gidiyor.
 - has_tag("frail"):
-    It catches you across the chest and you hear something in you crack. You lie on the stones for a long while, looking at the sky, before you can get up. # portrait:player:wounded
+    Göğsüne vuruyor ve içinde bir şeyin çatladığını duyuyorsun. Kalkabilmek için uzun süre taşların üstünde yatıp gökyüzüne bakıyorsun. # portrait:player:wounded
 - else:
-    It catches you across the chest and knocks the breath out of you. # portrait:player:wounded
+    Göğsüne vurup nefesini kesiyor. # portrait:player:wounded
 }
-It goes back down into the mere, humming.
+Mırıldanarak göle geri iniyor.
 -> after
 
 = grabs_pip
-Then it reaches past you for Pip. It has her by the arm and is going backwards down the water stair.
+Sonra yanından uzanıp Pip'i yakalıyor. Kolundan tutmuş, geri geri su merdiveninden iniyor.
 { fate_corran == "with" && corran_trust >= 0:
-    Corran is there before you are. He gets both arms round Pip and pulls, and it lets go of her the way a tide lets go, all at once, and Corran sits down hard on the steps with her on top of him.
+    Corran senden önce yetişiyor. İki kolunu Pip'e dolayıp çekiyor; şey onu çekilen bir dalga gibi bir anda bırakıyor ve Corran, Pip kucağında, basamaklara küt diye oturuyor.
     -> pip_safe
 }
 { has_tag("force"):
-    You get hold of its arm and tear Pip loose. It lets her go without a fight, as if it had only been borrowing her.
+    Kolunu yakalayıp Pip'i söküp alıyorsun. Hiç direnmeden bırakıyor, sanki onu yalnızca ödünç almış.
     -> pip_safe
 }
 { has_tag("water_breath"):
-    You go in after them. Under the black water it is quiet, and you can hold your breath longer than anything down there expects. You find her coat and pull, and the cold lets go.
+    Peşlerinden suya dalıyorsun. Kara suyun altı sessiz ve nefesini oradaki hiçbir şeyin beklemediği kadar uzun tutabiliyorsun. Paltosunu bulup çekiyorsun, soğuk da onu bırakıyor.
     -> pip_safe
 }
 { has_tag("heal"):
-    She goes under. You go down the steps after her and get her by the coat, and when you drag her out she is not breathing.
+    Suya gömülüyor. Basamaklardan peşinden inip paltosundan yakalıyorsun; dışarı çektiğinde nefes almıyor.
     { has_tag("can_revive"):
         -> revived ->
     }
     -> pip_safe
 }
 { roll("nerve", 12):
-    You throw yourself down the steps and get a fist in her collar, and hold on, and hold on, until it lets go.
+    Kendini basamaklardan aşağı atıp yakasını avuçluyorsun ve tutuyorsun, tutuyorsun, o bırakana kadar.
     -> pip_safe
 }
-The water closes over both of them. It is very quick, and then the mere is flat again.
+Su ikisinin de üstüne kapanıyor. Her şey çok hızlı oluyor, sonra göl yine dümdüz.
 ~ set_fate("pip", "dead")
-You stay on the steps until your legs go numb. { fate_corran == "with": Corran stands at the top of the water stair and does not come away when you call him. } { fate_ilse == "with": Ilse writes nothing at all. }
+Bacakların uyuşana kadar basamaklarda kalıyorsun. { fate_corran == "with": Corran su merdiveninin başında duruyor ve çağırdığında gelmiyor. } { fate_ilse == "with": Ilse hiçbir şey yazmıyor. }
 -> after
 
-// A Mender gets one of these a run. Act 3 checks whether it was spent here.
+// Şifacı bunu bir oyunda bir kez kullanır. Üçüncü perde burada harcanıp harcanmadığına bakar.
 = revived
-You put your hands on her chest and do the thing Menders are told never to do lightly, and she coughs up half the mere and starts to cry. # revive
+Ellerini göğsüne koyup Şifacılara asla hafife alınmaması öğretilen şeyi yapıyorsun; Pip öksürüp gölün yarısını çıkarıyor ve ağlamaya başlıyor. # revive
 ->->
 
 = pip_safe
-She is soaked through and furious. "It was singing," she says, through her teeth. "It was singing at me."
+Sırılsıklam ve öfkeden deliye dönmüş. "Şarkı söylüyordu," diyor dişlerinin arasından. "Bana şarkı söylüyordu."
 -> after
 
 = after
-The gate is barred behind you. The causeway is empty. # bg:courtyard # portrait:none
+Kapı arkanızda sürgülü. Geçit bomboş. # bg:courtyard # portrait:none
 { fate_ilse == "with" && (Learned ? creatures_were_people):
-    Ilse has written something on her slate. She reads it over, shows it to nobody, and wipes it off with her sleeve.
+    Ilse tahtasına bir şey yazmış. Okuyor, kimseye göstermiyor, yeniyle siliyor.
 }
 { fate_pip == "with" && door_outcome() == "killed":
-    Pip asks what it was. You don't answer, and she does not ask again.
+    Pip onun ne olduğunu soruyor. Cevap vermiyorsun, o da bir daha sormuyor.
 }
 -> anchors
 
 // ----------------------------------------------------------------------------
 
 === anchors ===
-Later, in the tower, you light the lamp and open the ledger again. # bg:tower
+Sonra kulede lambayı yakıp defteri yeniden açıyorsun. # bg:tower
 { remembers("corran_betrayer") && not gatehouse && fate_corran == "with":
-    Corran stands in the doorway and will not come in. He cannot quite meet your eyes. "Have we..." he says. "No. Forget it." # dejavu
+    Corran kapı aralığında duruyor, içeri girmiyor. Gözlerine bakamıyor. "Biz seninle..." diyor. "Yok. Boş ver." # dejavu
 }
-Near the front of the book, in a hand much older than Aldous's, there is a page you always skipped as a child because the hand was so hard to read. Tonight you read it slowly, with your finger under the words. It is a set of instructions.
-The stone is pinned by three anchors under the keep. When the stone cracks, one of them must be knotted again before the Nail can be drawn or driven. The old Drowned Way, the fisher tunnel under the causeway, flooded in the founders' time. The Ash Choir, the shrine cut into the hill, where a flame has burned since the keep was built. The Walled Garrison, the vault under this floor, bricked up two hundred years ago.
-Aldous has written in the margin, in pencil: One will do. Choose the one you can bear.
+Defterin başlarında, Aldous'unkinden çok daha eski bir elle yazılmış bir sayfa var; çocukken yazısı okunaksız olduğu için hep atlardın. Bu gece parmağını kelimelerin altında gezdirerek yavaş yavaş okuyorsun. Bir talimat bu.
+Taş, kalenin altındaki üç çapayla tutturulmuş. Taş çatladığında, Çivi sökülmeden ya da çakılmadan önce çapalardan biri yeniden düğümlenmeli. Eski Boğulmuşlar Yolu: geçidin altındaki balıkçı tüneli, kurucuların zamanında su bastı. Kül Korosu: tepeye oyulmuş türbe, kale kurulduğundan beri orada bir alev yanıyor. Duvara Örülmüş Garnizon: bu zeminin altındaki mahzen, iki yüz yıl önce tuğlayla kapatıldı.
+Aldous kenara kurşunkalemle not düşmüş: Biri yeter. Katlanabileceğini seç.
 { fate_pip == "with":
-    "Mum went that way," Pip says, and puts her finger on the tunnel. "Pilgrims go down the water stair. Everybody knows that."
+    "Annem o yoldan gitti," diyor Pip ve parmağını tünelin üstüne koyuyor. "Yolcular su merdiveninden iner. Herkes bilir."
 }
 { fate_ilse == "with":
     { has_tag("ward_blind"):
-        Ilse points up through the wall toward the hill, and makes the sign for them.
+        Ilse duvarın öte yanındaki tepeyi gösteriyor ve onlar işaretini yapıyor.
     - else:
-        Ilse writes one word on her slate and taps it twice. SHRINE.
+        Ilse tahtasına tek bir kelime yazıp iki kez vuruyor. TÜRBE.
     }
 }
 { fate_corran == "with":
-    "Not the vault," Corran says, too fast. "They bricked it up for a reason." He does not say what the reason was.
+    "Mahzen olmaz," diyor Corran, fazla çabuk. "Tuğlayla kapatmalarının bir sebebi var." Sebebin ne olduğunu söylemiyor.
 }
-{ has_tag("barrow_tongue"): Under the vault's name someone has copied the words cut over its door, in barrow script. You read them without meaning to. WE WOULD NOT. Nothing after that. }
-{ has_tag("serpent_kin"): When you look at the tunnel's name you think of something long and pale lying still under the causeway, and you are not afraid of it. That ought to worry you more than it does. }
-The bell under the mere has not rung again. You have until dawn.
-* {remembers("corran_betrayer") && not gatehouse && fate_corran == "with"} ["I know what the Reeve will offer you."]
+{ has_tag("barrow_tongue"): Mahzenin adının altına biri, kapısının üstüne oyulmuş sözleri höyük yazısıyla kopyalamış. Okumak istemeden okuyorsun. YAPMAYIZ DEDİK. Ardından hiçbir şey yok. }
+{ has_tag("serpent_kin"): Tünelin adına bakınca geçidin altında kıpırtısız yatan uzun, solgun bir şey geliyor aklına, ve ondan korkmuyorsun. Bunun seni olduğundan daha çok kaygılandırması gerekirdi. }
+Göl altındaki çan bir daha çalmadı. Şafağa kadar vaktin var.
+* {remembers("corran_betrayer") && not gatehouse && fate_corran == "with"} ["Reisin sana ne teklif edeceğini biliyorum."]
     -> gatehouse.confession(false) ->
     -> act2_choice
-* {fate_corran == "with"} [Sit with Corran on the gate step]
+* {fate_corran == "with"} [Corran'la kapı basamağında otur]
     -> quiet_corran
-* {fate_ilse == "with"} [Keep Ilse company while she sees to the lamps]
+* {fate_ilse == "with"} [Lambalara bakarken Ilse'ye eşlik et]
     -> quiet_ilse
-* {fate_pip == "with"} [See that Pip gets some sleep]
+* {fate_pip == "with"} [Pip'in biraz uyumasını sağla]
     -> quiet_pip
-* [Close the ledger]
+* [Defteri kapat]
     -> act2_choice
 
 = quiet_corran
-You find him on the gate step with the boat hook across his knees, watching the causeway. # bg:gate # portrait:corran:calm
-"Food was terrible," he says after a while. "That part was true."
+Onu kapı basamağında buluyorsun, kanca dizlerinin üstünde, gözü geçitte. # bg:gate # portrait:corran:calm
+"Yemekler berbattı," diyor bir süre sonra. "O kısmı doğruydu."
 { fate_pip == "with":
-    He tips his head back at the tower, where Pip is. "That girl. Has she got anyone?"
-    You tell him what she told you, about the pilgrimage and how long they take. He looks down the causeway and asks nothing else.
+    Başıyla arkadaki kuleyi, Pip'in olduğu yeri gösteriyor. "O kız. Kimi kimsesi var mı?"
+    Pip'in sana anlattıklarını anlatıyorsun; yolculuğu, ne kadar uzun sürdüğünü. Geçide bakıyor ve başka bir şey sormuyor.
 - else:
-    He tells you about a sergeant he served under who kept bees in the gatehouse roof, and how the whole garrison got stung the summer the swarm went. He laughs once, then stops.
+    Bir zamanlar emrinde çalıştığı, kapı kulesinin çatısında arı besleyen bir çavuşu anlatıyor; oğul arıların kaçtığı yaz bütün garnizonun nasıl sokulduğunu. Bir kez gülüyor, sonra susuyor.
 }
-"Go to bed, Warden," he says at last. "I'll wake you if it comes back."
-You don't go. You sit with him until the lamp in the tower goes out.
+"Git yat, Bekçi," diyor sonunda. "Geri gelirse seni uyandırırım."
+Gitmiyorsun. Kuledeki lamba sönene kadar onunla oturuyorsun.
 -> act2_choice
 
 = quiet_ilse
-Ilse is trimming the lamps again, though they do not need it. You hold the ladder. # bg:courtyard # portrait:ilse:calm
-When she comes down she turns her slate over. On the back there is one word in old chalk, gone over so many times that it has worn a groove in the slate.
+Ilse lambaları yine kırpıyor, gerek olmadığı halde. Merdiveni sen tutuyorsun. # bg:courtyard # portrait:ilse:calm
+Aşağı inince tahtasını çeviriyor. Arkasında eski tebeşirle yazılmış tek bir kelime var; üstünden öyle çok geçilmiş ki tahtada bir oluk açmış.
 { has_tag("ward_blind"):
-    You can't read it. She takes your hand and traces it on your palm, slowly, five letters, and you feel each one go by without knowing what they spell.
+    Okuyamıyorsun. Elini alıp avucuna yavaşça çiziyor, beş harf; her birinin geçtiğini hissediyorsun ama neyi yazdıklarını bilmeden.
 - else:
     MARIT.
 }
-She does not explain it, and you do not ask. She hangs the slate back round her neck with the word turned inward and goes on to the next lamp.
+Açıklamıyor, sen de sormuyorsun. Tahtayı yazılı yüzü içe dönük olacak şekilde yeniden boynuna asıyor ve sonraki lambaya geçiyor.
 -> act2_choice
 
 = quiet_pip
-Pip says she is not tired. She says it twice more on the way up the tower stair. # bg:tower # portrait:pip:calm
+Pip yorgun olmadığını söylüyor. Kule merdivenini çıkarken iki kez daha söylüyor. # bg:tower # portrait:pip:calm
 { market.page.read_page && page_holder() == "pip":
-    She takes the page out of her boot and asks you to read her the names again. Only the names. You read them all, down to the bottom. When you get there she says, "Nell's my mum's name," and folds the page back into her boot. She does not ask what the list is for.
+    Sayfayı çizmesinden çıkarıp isimleri ona yeniden okumanı istiyor. Sadece isimleri. Hepsini okuyorsun, en alta kadar. Oraya varınca "Nell benim annemin adı," diyor ve sayfayı katlayıp çizmesine koyuyor. Listenin ne olduğunu sormuyor.
 - else:
-    She asks what Aldous was like. You tell her about the boots, and about doing three things badly. She laughs at the boots.
+    Aldous'un nasıl biri olduğunu soruyor. Ona çizmeleri anlatıyorsun, bir de üç işi baştan savma yapmayı. Çizmelere gülüyor.
 }
 { fate_corran == "with":
-    When you look in on her later she is not in Aldous's bed. She has gone down to the gate and fallen asleep sitting up against Corran's arm, and he has not moved for an hour for fear of waking her.
+    Sonra ona bakmaya gittiğinde Aldous'un yatağında değil. Kapıya inmiş, Corran'ın koluna yaslanıp oturduğu yerde uyuyakalmış; Corran da onu uyandırmaktan korkup bir saattir kıpırdamıyor.
 - else:
-    She is asleep before you have finished, with her boots on. Aldous slept like that too.
+    Sen daha bitirmeden uyuyor, çizmeleri ayağında. Aldous da böyle uyurdu.
 }
 -> act2_choice
 
 // ----------------------------------------------------------------------------
 
-// Facts from this act that later acts read.
+// Bu perdeden sonraki perdelerin okuduğu bilgiler.
 
 === function pip_heard_lullaby() ===
 ~ return door.listened && fate_pip != "village" && not nightfall.pip_inside
@@ -865,7 +865,7 @@ Pip says she is not tired. She says it twice more on the way up the tower stair.
 === function promised_village() ===
 ~ return well_meeting.backed || well_meeting.priced || well_meeting.voted
 
-// Who holds Pip's ledger page now: "pip", "warden", "reeve" or "none".
+// Pip'in defter sayfası şimdi kimde: "pip", "warden", "reeve" ya da "none".
 === function page_holder() ===
 {
 - well_meeting.sold:
@@ -878,7 +878,7 @@ Pip says she is not tired. She says it twice more on the way up the tower stair.
     ~ return "none"
 }
 
-// What happened to the thing at the door: "killed", "driven", "listened", "spoken" or "named".
+// Kapıdaki şeye ne oldu: "killed", "driven", "listened", "spoken" ya da "named".
 === function door_outcome() ===
 {
 - door.killed || door.corran_kills:
@@ -893,10 +893,10 @@ Pip says she is not tired. She says it twice more on the way up the tower stair.
     ~ return "driven"
 }
 
-// Proof enough to expose the Reeve at the well.
+// Kuyu başında reisi ifşa etmeye yetecek kanıt.
 === function reeve_proof() ===
 ~ return market.page.read_page || has_tag("sense_lie") || has_tag("keep_lore") || (has_tag("outcast") && has_tag("sneak")) || remembers("reeve_tithed")
 
-// A Reeve who told the Warden about his son will not use Corran against them.
+// Bekçiye oğlunu anlatmış bir reis, Corran'ı ona karşı kullanmaz.
 === function reeve_cornered() ===
 ~ return well_meeting.went_alone > 0

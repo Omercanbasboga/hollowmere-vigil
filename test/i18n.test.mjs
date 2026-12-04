@@ -237,11 +237,15 @@ test('the real story switches language at random points without losing anything'
     for (let i = 0; i < 400 && step.ending === undefined; i++) {
       if (i === stopAt || i === stopAt * 2) {
         const expected = game.currentChoices();
+        const expectedPaths = game.story.currentChoices.map((c) => c.targetPath?.toString());
         const vars = allVariables(game);
         const how = game.switchStory(lang === 'en' ? turkish.json : english.json);
         lang = lang === 'en' ? 'tr' : 'en';
         assert.equal(how, 'kept', `run ${run} step ${i}`);
-        assert.deepEqual(game.currentChoices().map((c) => c.text), expected.map((c) => c.text), `run ${run} step ${i}: choices`);
+        // The text changes with the language; the choices themselves (where each leads) must not.
+        const shape = (cs) => cs.map((c) => ({ index: c.index, tags: c.tags }));
+        assert.deepEqual(shape(game.currentChoices()), shape(expected), `run ${run} step ${i}: choices`);
+        assert.deepEqual(game.story.currentChoices.map((c) => c.targetPath?.toString()), expectedPaths, `run ${run} step ${i}: choice targets`);
         assert.deepEqual(allVariables(game), vars, `run ${run} step ${i}: variables`);
       }
       if (step.choices.length === 0) assert.fail(`dead end in run ${run} step ${i}`);

@@ -1,4 +1,4 @@
-// The engine overwrites these from the character before the first line runs.
+// Motor, ilk satır çalışmadan önce bunları karakterden doldurur.
 VAR name = ""
 VAR race = ""
 VAR cls = ""
@@ -7,7 +7,7 @@ VAR wits = 0
 VAR nerve = 0
 VAR echoes = 0
 
-// Story state. The ending rules read these, so keep the names as they are.
+// Hikâyenin durumu. Son kuralları bunları okur, adları değişmesin.
 VAR act3_choice = "none"
 VAR offering = "none"
 VAR dungeon = "none"
@@ -29,8 +29,8 @@ VAR blood_spilled = false
 VAR spoils = 0
 VAR kin = false
 
-// What this run has found out, so nothing counts twice. The first five are the core layers.
+// Bu oyunda öğrenilenler; hiçbiri iki kez sayılmasın diye. İlk beşi ana katmanlar.
 LIST Learned = creatures_were_people, founders_pact, last_renewal, stone_hunger, vigil_repeats, corran_escort, ilse_sang, tithe_ledger, nell_named, drowned_names, burned_choir, walled_garrison
 
-// Every name the Warden can learn, one entry each.
+// Bekçinin öğrenebileceği her isim, her biri bir kez.
 LIST NamesHeard = name_oswy, name_nell, name_coll, name_jory, name_sabine, name_hesta, name_ebba, name_maddoc, name_annis, name_idony, name_marit, name_wenna, name_aldith, name_cass, name_tobin, name_dunstan, name_hesk, name_wat, name_bryn, name_gil, name_edric, name_lettice, name_hob, name_aveline

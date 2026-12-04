@@ -1,6 +1,6 @@
-// Small helpers for trust, fates, secrets and names. None of them print anything.
+// Güven, akıbet, sır ve isimler için küçük yardımcılar. Hiçbiri ekrana bir şey yazmaz.
 
-// Moves a trust value and keeps it inside -3..5.
+// Bir güven değerini kaydırır ve -3..5 arasında tutar.
 === function shift(ref value, by) ===
 ~ value = value + by
 { value > 5:
@@ -10,7 +10,7 @@
     ~ value = -3
 }
 
-// The village cannot trust a Hollowtouched Warden past 1.
+// Köy, Oyuk Damgalı bir Bekçiye 1'den fazla güvenemez.
 === function shift_village(by) ===
 ~ shift(village_trust, by)
 { has_tag("feared") && village_trust > 1:
@@ -26,7 +26,7 @@
     ~ ward_strength = 0
 }
 
-// Where everyone stands before the first scene, from the character's tags.
+// İlk sahneden önce kimin nerede durduğu, karakterin etiketlerinden.
 === function starting_trust() ===
 { has_tag("distrusted"):
     ~ shift(corran_trust, -1)
@@ -45,7 +45,7 @@
     ~ shift_village(1)
 }
 
-// A Speaker who has broken a promise can no longer talk anyone round.
+// Sözünü bozmuş bir Arabulucu artık kimseyi ikna edemez.
 === function can_persuade() ===
 ~ return has_tag("persuade") && promises_broken == 0
 
@@ -54,7 +54,7 @@
     ~ promises_broken = promises_broken + 1
 }
 
-// Records a secret once. The five core layers also raise truth.
+// Bir sırrı bir kez kaydeder. Beş ana katman truth değerini de artırır.
 === function learn(key) ===
 { Learned ? key:
     ~ return
@@ -65,7 +65,7 @@
     ~ truth = truth + 1
 }
 
-// Sets fate_<who> and records "<who>_<value>" so later runs can remember it.
+// fate_<who> değerini ayarlar ve sonraki oyunlar hatırlasın diye "<who>_<value>" kaydeder.
 === function set_fate(who, value) ===
 { who:
 - "corran":

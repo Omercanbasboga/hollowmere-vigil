@@ -1,13 +1,13 @@
 {
-  "act1.ink": "en",
+  "act1.ink": "tr",
   "act2-common.ink": "en",
   "act2-shrine.ink": "en",
   "act2-tunnel.ink": "en",
   "act2-vault.ink": "en",
   "act3.ink": "en",
-  "companions.ink": "en",
+  "companions.ink": "tr",
   "endings.ink": "en",
-  "main.ink": "en",
+  "main.ink": "tr",
   "memory.ink": "en",
-  "vars.ink": "en"
+  "vars.ink": "tr"
 }
