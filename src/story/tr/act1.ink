@@ -230,7 +230,7 @@ Yılan balığı tezgâhıyla kuyu arasında bir yerde kesen gidiyor. İpin kopt
     -> meet
 * [Peşine düş]
     { has_tag("cannot_hide"): Seni pazarın öbür ucundan duyuyor. Herkes duyuyor. "Merdivenden yuvarlanan araba gibisin!" diye bağırıyor omzunun üstünden ve koşmaya başlıyor. }
-    { roll("nerve", 11):
+    { roll("nerve", 13):
         Onu ağ barakalarının arasında köşeye sıkıştırıyorsun, ikiniz de soluk soluğa. Keseyi kolunu sonuna kadar uzatıp sana tutuyor, gözünü de kaçırıyor.
         -> meet
     - else:
@@ -666,10 +666,7 @@ Sonra su merdiveninden aşağı iniyor. Ötekiler de teker teker peşinden gidiy
 -> after
 
 = kill
-{ has_tag("fighter"):
-    -> killed
-}
-{ roll("might", 12):
+{ roll_tag("might", 13, "fighter"):
     -> killed
 - else:
     Üstüne atıldığında bileğini yakalıyor; sert değil, tencereye uzanan bir çocuğu durdurur gibi.
@@ -754,7 +751,7 @@ Sonra yanından uzanıp Pip'i yakalıyor. Kolundan tutmuş, geri geri su merdive
     }
     -> pip_safe
 }
-{ roll("nerve", 12):
+{ roll("nerve", 13):
     Kendini basamaklardan aşağı atıp yakasını avuçluyorsun ve tutuyorsun, tutuyorsun, o bırakana kadar.
     -> pip_safe
 }

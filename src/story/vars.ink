@@ -30,6 +30,8 @@ VAR promises_broken = 0
 VAR blood_spilled = false
 VAR spoils = 0
 VAR kin = false
+// Good luck adds to this; bad luck never takes it away.
+VAR fortune = 0
 
 // What this run has found out, so nothing counts twice. The first five are the core layers.
 LIST Learned = creatures_were_people, founders_pact, last_renewal, stone_hunger, vigil_repeats, corran_escort, ilse_sang, tithe_ledger, nell_named, drowned_names, burned_choir, walled_garrison

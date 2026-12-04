@@ -23,7 +23,7 @@ Twenty yards in, the floor drops into a second flight of steps that you can only
     { has_tag("water_breath"):
         You duck under and go down with your eyes open. The black water is nothing to you. The third step is soft as bread, and you come up{has_company(): and tell the others to step long}.
     - else:
-        { roll("nerve", 11):
+        { roll("nerve", 13):
             The third step gives under your heel. You catch the wall in time and stand there with your heart going{has_company():, and then you tell the others to step long}.
         - else:
             The third step gives under your heel and you go under. The cold shuts round your chest and squeezes the air out of you. When you come up you have hit your head on something, and the lamp is the only thing you can see. # portrait:player:wounded
@@ -251,7 +251,7 @@ Tam is at the end of it, up to his chin, hanging on to a boat rib that sticks ou
         You are under and back with him before he has finished going under. He is choking and frightened and alive.
         -> tam_safe
     }
-    { roll("might", 12):
+    { roll("might", 13):
         You get an arm round his chest and drag him back along the rib, hand over hand, and get him up onto the shelf.
         -> tam_safe
     }
@@ -513,7 +513,7 @@ On the other side, the Serpent starts knocking again, slow and patient. It has h
 }
 { fate_pip == "with":
     It is bigger than any of you, and it thrashes when it is hurt, all along its length at once.
-    { roll("might", 12):
+    { roll("might", 13):
         You shout for Pip to get back. She does, and the tail goes over the place where she was standing.
         -> serpent_dies(true) ->
         -> knot_empty
@@ -538,7 +538,7 @@ With nothing on the other side of it, the gate is only a gate. You drive the pin
 = third_knot
 You go under with the lamp held up behind you and read the gate like a net, knot by knot. The thread runs through the iron in one long seam. If it were tied across the seam instead of along it, the water would stay and anything with no body to stop it could pass.
 It is a long knot. You have to hold your breath for all of it.
-{ roll("wits", 15):
+{ roll("wits", 17):
     -> knot_holds
 }
 Halfway through, the thread bites back. It goes through your hands like wire. You come up choking, with both palms cut open, and the knot you were tying slides loose and is gone. # portrait:player:wounded

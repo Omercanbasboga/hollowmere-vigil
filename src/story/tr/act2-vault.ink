@@ -22,16 +22,16 @@ Bir yere gidebilmek için önce şu tuğlaların sökülmesi lazım.
     Dokunmadan önce bir süre kemere bakıp duruyor. "Garnizon duvarcıları," diyor. "En üst sıradan başlayacaksın, yoksa hepsi tepene iner."
     En üst sırayı kayık kancasının ucuyla tuğla tuğla söküyor ve tuğlaları turbanın yanına, köşeleri gönyesinde, düzgün bir yığın hâlinde diziyor. Sonra bir alt sıra. Hızlı çalışıyor, ağzını açmıyor. İçinden geçilecek kadar bir açıklık oluşunca geri çekiliyor ve önce senin geçmeni bekliyor.
 * [Kendin yık]
-    { has_tag("stoneskin") || has_tag("force"):
-        Omzunu kemerin ortasına dayayıp yükleniyorsun. Harç iki yüz yıldır kupkuru. Birden çöküyor, sen de bir tuğla seliyle birlikte öbür tarafa kayıyorsun{ has_tag("stoneskin"):; üstüne düşen tuğlalar senden önce kırılıyor}.
-    - else:
-        { roll("might", 12):
-            Alt katın ocağından aldığın ocak demiriyle ortadaki tuğlaları teker teker gevşetiyor, üst sıraları deliğin üstünde ayakta bırakıyorsun. Dayanıyorlar.
+    { roll_tag("might", 13, strong_tag()):
+        { has_tag("stoneskin") || has_tag("force"):
+            Omzunu kemerin ortasına dayayıp yükleniyorsun. Harç iki yüz yıldır kupkuru. Birden çöküyor, sen de bir tuğla seliyle birlikte öbür tarafa kayıyorsun{ has_tag("stoneskin"):; üstüne düşen tuğlalar senden önce kırılıyor}.
         - else:
-            Ortadaki tuğlaları vurup düşürüyorsun ve üstteki sıraların oturacak yeri kalmıyor. Başına, omuzlarına iniyorlar. # portrait:player:wounded
-            { has_tag("frail"): Alt kat dönmeyi bırakana kadar başın dizlerinin arasında, turbanın üstünde oturuyorsun. }
-            { fate_pip == "with": Pip saçındaki tuğla tozunu silkeliyor, gerektiğinden sert. }
+            Alt katın ocağından aldığın ocak demiriyle ortadaki tuğlaları teker teker gevşetiyor, üst sıraları deliğin üstünde ayakta bırakıyorsun. Dayanıyorlar.
         }
+    - else:
+        Ortadaki tuğlaları vurup düşürüyorsun ve üstteki sıraların oturacak yeri kalmıyor. Başına, omuzlarına iniyorlar. # portrait:player:wounded
+        { has_tag("frail"): Alt kat dönmeyi bırakana kadar başın dizlerinin arasında, turbanın üstünde oturuyorsun. }
+        { fate_pip == "with": Pip saçındaki tuğla tozunu silkeliyor, gerektiğinden sert. }
     }
 - -> stair
 
@@ -364,14 +364,14 @@ Girintideki boş göz çukurları seni buluyor. "Bekçi. Bu mahzeni senin makam�
     ~ shift(corran_trust, 1)
 }
 Saflar masanın önünde kapanıyor. Yavaşlar, ama çok kalabalıklar.
-{ has_tag("fighter"):
-    İçlerinden sana öğretildiği gibi geçiyorsun. Silahının altında dağılıyorlar, sen sehpalara varmadan zemin kemikle örtülüyor.
-- else:
-    { roll("might", 12):
-        Omzunla ve ocak demiriyle kendine yol açıyorsun. Parça parça geri düşüyorlar ve sehpalara varıyorsun.
+{ roll_tag("might", 13, "fighter"):
+    { has_tag("fighter"):
+        İçlerinden sana öğretildiği gibi geçiyorsun. Silahının altında dağılıyorlar, sen sehpalara varmadan zemin kemikle örtülüyor.
     - else:
-        Etrafını sarıyorlar. Bir şey kaburgana, bir başkası koluna iniyor. Sehpalara vardığında ocak demirini ancak kaldırabiliyorsun. # portrait:player:wounded
+        Omzunla ve ocak demiriyle kendine yol açıyorsun. Parça parça geri düşüyorlar ve sehpalara varıyorsun.
     }
+- else:
+    Etrafını sarıyorlar. Bir şey kaburgana, bir başkası koluna iniyor. Sehpalara vardığında ocak demirini ancak kaldırabiliyorsun. # portrait:player:wounded
 }
 ~ creatures_slain = creatures_slain + 1
 ~ shift_ward(-1)
@@ -594,7 +594,7 @@ Bağ çözülünce tuğlayı tutan bir şey kalmıyor. Önce ince bir harç akı
     -> side_door
 }
 "Dışarı," diye bağırıyorsun, "kemerin altından!" Herkes çıkıyor.
-{ roll("nerve", 11):
+{ roll("nerve", 13):
     Kemerin altından en son sen geçiyorsun. Divanın üstündeki tavan topuklarının dibine iniyor; gürültüsünü dişlerinde hissediyorsun. Toz mahzen boyunca peşinden yuvarlanıp yatışıyor. Duvar boyundaki saflar tozun dışında kalıyor{kept_watch:, Corran'ın olduğu arka safın ucu da}.
 - else:
     Kemerin altından en son sen geçiyorsun ve yeterince hızlı değilsin. Tavandan düşen bir tuğla omzuna iniyor ve seni dizlerinin üstüne düşürüyor; divan yıkılırken birilerinin elleri seni son adımda sürükleyip çıkarıyor. # portrait:player:wounded

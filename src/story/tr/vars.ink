@@ -30,6 +30,8 @@ VAR promises_broken = 0
 VAR blood_spilled = false
 VAR spoils = 0
 VAR kin = false
+// İyi şans bunu artırır; kötü şans hiç azaltmaz.
+VAR fortune = 0
 
 // Bu oyunda öğrenilenler; hiçbiri iki kez sayılmasın diye. İlk beşi ana katmanlar.
 LIST Learned = creatures_were_people, founders_pact, last_renewal, stone_hunger, vigil_repeats, corran_escort, ilse_sang, tithe_ledger, nell_named, drowned_names, burned_choir, walled_garrison

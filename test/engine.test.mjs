@@ -134,3 +134,49 @@ test('echoes starts from what the Vigil remembers', () => {
   memory.recordRun({ ending: 'ending_07', secrets: ['stone_hunger', 'pip_bound'] });
   assert.equal(play(memory), '4 echoes.');
 });
+
+const compile = (src) => new Compiler(src, new CompilerOptions(null, [], false, (m, type) => { if (type >= 1) throw new Error(m); }, new JsonFileHandler({}))).Compile().ToJson();
+const tagHead = 'VAR might = 0\nVAR wits = 0\nVAR nerve = 0\nVAR presence = 0\nVAR luck = 0\nVAR fortune = 0\nVAR race = ""\nVAR cls = ""\nVAR name = ""\nVAR blood_spilled = false\n'
+  + 'EXTERNAL has_tag(tag)\nEXTERNAL roll(stat, dc)\nEXTERNAL roll_tag(stat, dc, tag)\nEXTERNAL remembers(key)\nEXTERNAL learn_secret(key)\nEXTERNAL resolve_ending()\n';
+
+test('spent points reach the story, luck and presence included', () => {
+  const json = compile(`${tagHead}Hi.\n-> END\n`);
+  const character = { name: 'Isen', race: 'keepborn', cls: 'speaker', points: { luck: 2, nerve: 1 } };
+  const game = startGame({ storyJson: json, character, memory: createMemory(blankStorage()) });
+  const vars = game.story.variablesState;
+  assert.deepEqual(
+    { might: vars.might, wits: vars.wits, nerve: vars.nerve, presence: vars.presence, luck: vars.luck },
+    statsOf(character),
+  );
+  assert.equal(vars.presence, 3);
+  assert.equal(vars.luck, 2);
+});
+
+test('roll_tag adds two only when the tag fits the stat', () => {
+  const json = compile(`${tagHead}{ roll_tag("presence", 13, "persuade"): Yes. | No. }\n-> END\n`);
+  const play = (character) => {
+    const game = startGame({ storyJson: json, character, memory: createMemory(blankStorage()), rng: () => 0.5 });
+    return game.step().roll;
+  };
+  // d20 11; a Fenfolk Speaker has presence 2.
+  assert.deepEqual(play(fenSpeaker), {
+    stat: 'presence', dc: 13, d20: 11, bonus: 6, tagBonus: 2, tag: 'persuade', total: 17, success: true,
+  });
+  const blade = play({ name: 'Isen', race: 'fenfolk', cls: 'blade' });
+  assert.equal(blade.tagBonus, 0);
+  assert.equal(blade.bonus, 0);
+  assert.equal(blade.total, 11);
+  assert.equal(blade.success, false);
+  // A tag that belongs to another stat gives nothing.
+  const wrong = compile(`${tagHead}{ roll_tag("might", 13, "persuade"): Yes. | No. }\n-> END\n`);
+  const game = startGame({ storyJson: wrong, character: fenSpeaker, memory: createMemory(blankStorage()), rng: () => 0.5 });
+  assert.equal(game.step().roll.tagBonus, 0);
+});
+
+test('a plain roll doubles the stat and records no tag', () => {
+  const json = compile(`${tagHead}{ roll("nerve", 13): Yes. | No. }\n-> END\n`);
+  const game = startGame({ storyJson: json, character: fenShadow, memory: createMemory(blankStorage()), rng: () => 0.5 });
+  assert.deepEqual(game.step().roll, {
+    stat: 'nerve', dc: 13, d20: 11, bonus: 6, tagBonus: 0, tag: null, total: 17, success: true,
+  });
+});

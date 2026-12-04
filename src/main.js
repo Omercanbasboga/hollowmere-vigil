@@ -3,7 +3,7 @@ import { createMemory } from './rules/memory.js';
 import { renderCreation } from './ui/creation.js';
 import { renderScene } from './ui/scene.js';
 import { renderGallery } from './ui/gallery.js';
-import { persistRun, usableSave } from './save.js';
+import { persistRun, savedRun } from './save.js';
 import { createSettings } from './settings.js';
 import { createAudio } from './audio.js';
 import { mountSettings } from './ui/settings.js';
@@ -84,9 +84,9 @@ function gallery(back) {
 }
 
 function home(initial) {
-  const saved = readSave();
+  const saved = savedRun({ read: readSave, clear: clearSave });
   let onContinue;
-  if (usableSave(saved)) {
+  if (saved) {
     onContinue = () => {
       try { play(saved.character, JSON.stringify(saved), saved.view); } catch { clearSave(); home(); }
     };

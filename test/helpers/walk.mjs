@@ -58,7 +58,9 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
     game = startGame({ storyJson, reuseStory: storyFor(storyJson), character, memory, rng: countedRng, ...engineOptions });
     // A roll bound as lookahead-safe is run twice by Ink, once while peeking ahead.
     // _externals is an inkjs 2.4 internal; recheck it if inkjs is upgraded.
-    if (game.story._externals.get('roll')?.lookAheadSafe) fail('roll is bound lookahead-safe, so it can run twice per roll');
+    for (const name of ['roll', 'roll_tag']) {
+      if (game.story._externals.get(name)?.lookAheadSafe) fail(`${name} is bound lookahead-safe, so it can run twice per roll`);
+    }
     for (let steps = 0; steps < STEP_CAP; steps++) {
       const callsBefore = rngCalls;
       const step = game.step();

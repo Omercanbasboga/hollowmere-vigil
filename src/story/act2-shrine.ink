@@ -25,7 +25,7 @@ At the far end a flame is burning, and now everyone can hear the singing.
     { has_tag("sense_wards"):
         You can feel the ward-lines under the ash, running the length of the shrine where the joists must be. You walk on them, and wherever they run, the floor holds.
     - else:
-        { roll("wits", 11):
+        { roll("wits", 13):
             You go a step at a time, pushing the lamp-hook down into the ash ahead of you. Twice it goes through into nothing. You go round both holes{has_company(): and call back where they are}.
         - else:
             On the fourth step the board under the ash goes, and you drop through to the hip. Below the floor the ash is hotter than above it. # portrait:player:wounded
@@ -126,7 +126,7 @@ The ladder to the loft has burned away. Its two top rungs still hang from the ed
     She drops it down to you a sheet at a time.
     ~ shift(pip_trust, 1)
 * [Climb up yourself]
-    You get a foot on a stall rail and a hand on the rungs. { roll("might", 10): You pull yourself up and over the edge. | The rung comes away in your hand and you come down on your back in the ash. The second time you go up slower, and it holds. }
+    You get a foot on a stall rail and a hand on the rungs. { roll("might", 9): You pull yourself up and over the edge. | The rung comes away in your hand and you come down on your back in the ash. The second time you go up slower, and it holds. }
     The loft is full of paper, drifted in heaps against the rail. You bring down what you can carry.
 - They are hymn-scores, gone the colour of tea. On each sheet, in the margin beside every line of music, someone has written who was to sing it.
 { has_tag("ward_blind"): The notes are choir-hand and slide away when you look at them. The names in the margin are plain. }
@@ -166,7 +166,7 @@ Round the eagle's feet hangs a rail of little silver bells, the kind a choir rin
 // Ashen Shadow: the roll comes out of the fire, at a price.
 = the_roll
 You wait for the heat to breathe in, as every fire does, and go in on the breath.
-{ roll("nerve", 12):
+{ roll("nerve", 13):
     You have the roll off the eagle and out of the flame before it breathes out again. Only the tips of your fingers blister.
 - else:
     The fire breathes out early. You come away with the roll and with both hands burned across the backs, and for a minute you can't open them. # portrait:player:wounded

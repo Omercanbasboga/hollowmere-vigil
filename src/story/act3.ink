@@ -96,7 +96,7 @@ The man with the cudgel takes it out of his belt.
     -> freed_home
 - has_tag("no_combat"):
     Corran steps in front of you with the boat hook held crossways. "Go on," he says to the man. "Try."
-    { roll("might", 12):
+    { roll("might", 13):
         The man looks at the boat hook and at Corran's face, and steps back.
         -> freed_home
     - else:
@@ -104,7 +104,7 @@ The man with the cudgel takes it out of his belt.
         -> free_failed
     }
 - else:
-    { roll("might", 12):
+    { roll("might", 13):
         He swings once. You take it on the arm and put him down on the stones, and he stays there.
         -> freed_home
     - else:
@@ -183,7 +183,7 @@ He lets the rope fall. "She's right," he says, to no one in particular, and walk
 
 = scuffle
 He comes at you fast and low. Somebody taught him how to take a man who might run.
-{ roll("might", stand_dc()):
+{ roll_tag("might", 13, strong_tag()):
     You get your arm free and your weight under him, and the two of you go into the causeway wall together. He goes over it. The mere is deep under the keep, and he is in a soldier's coat.
     You stand at the wall with the Reeve's men and look at the water. It closes and goes flat, and he does not come up.
     ~ set_fate("corran", "dead")
@@ -283,7 +283,7 @@ Every surface is covered in grave moths, so thick that the niches look furred wi
 = moth_storm
 At the first step they lift, all of them at once, and the passage is full of them. They are cold against your face and in your hair and at the corners of your mouth. You cannot see the lamp in your own hand.
 * [Walk on through them]
-    { roll("nerve", 11):
+    { roll("nerve", 13):
         You shut your eyes, put one hand on the wall, and walk. They brush past you and over you and do not hurt you. When you open your eyes again they have settled, and you are halfway down the gallery.
     - else:
         You put your hands up to beat them off, and feel them come apart against your palms, dry as ash. You stop at once. It is too late for a few dozen of them. The rest settle back onto the niches, and the ward under the floor feels a little thinner.
@@ -394,7 +394,7 @@ The props at the far end of the gallery were set when Aldous was a boy. You hear
     -> shielded
 }
 * (ran_after) [Go after her]
-    { has_tag("force") || roll("might", 10):
+    { roll_tag("might", 9, "force"):
         You reach her two strides from the door and take her by the collar and the coat and throw yourself backwards with her. The roof comes down where she was. The noise goes on for a long time.
         -> pip_held
     - else:
@@ -791,7 +791,7 @@ The Nail goes home.
 { remembers("self_bound"):
     You walk into the crack without stopping. You have done it before.
 - else:
-    { roll("nerve", 12):
+    { roll("nerve", 13):
         You walk into the crack without stopping.
     - else:
         At the crack your body stops without asking you. You stand there with the cold coming out of the stone onto your face, and it is a long time before you can make it go on. The stone feels the waiting. Something in the knot slips.
@@ -855,12 +855,12 @@ You look at the crack, and at the moths on the stair, and at your own hands on t
 === function betrayal_fires() ===
 ~ return fate_reeve == "ruling" && spoils == 0 && not reeve_cornered() && corran_trust <= -1 && (fate_corran == "with" || corran_on_cart())
 
-// A Blade or a Barrowkin is harder to tie.
-=== function stand_dc() ===
-{ has_tag("fighter") || has_tag("stoneskin"):
-    ~ return 11
+// The Barrowkin hide or the Blade's training, whichever the Warden has.
+=== function strong_tag() ===
+{ has_tag("stoneskin"):
+    ~ return "stoneskin"
 }
-~ return 14
+~ return "force"
 
 // Taking the pilgrim off the cart needs a fight, a voice, or someone to stand in front.
 === function can_free() ===

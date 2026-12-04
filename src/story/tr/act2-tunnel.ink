@@ -23,7 +23,7 @@ Yirmi adım sonra zemin ansızın ikinci bir merdivenle aşağı iniyor; basamak
     { has_tag("water_breath"):
         Başını suya sokup gözlerin açık iniyorsun. Kara su sana vız gelir. Üçüncü basamak ekmek gibi yumuşak. Yukarı çıkıyorsun{has_company():, ötekilere de adımlarını uzun atmalarını söylüyorsun}.
     - else:
-        { roll("nerve", 11):
+        { roll("nerve", 13):
             Üçüncü basamak topuğunun altında çöküyor. Duvarı tam zamanında yakalıyorsun, kalbin küt küt atarken bir süre öyle kalıyorsun{has_company():, sonra ötekilere adımlarını uzun atmalarını söylüyorsun}.
         - else:
             Üçüncü basamak topuğunun altında çöküyor ve suyun altına gidiyorsun. Soğuk göğsünü sıkıp nefesini kesiyor. Çıktığında başını bir yere çarpmışsın; görebildiğin tek şey lamba. # portrait:player:wounded
@@ -251,7 +251,7 @@ Tam galerinin sonunda, su çenesine kadar, balçıktan çıkan bir kayık kaburg
         O daha batmayı bitirmeden sen dalıp yanına varmışsın bile. Boğuluyor, korkuyor, ama yaşıyor.
         -> tam_safe
     }
-    { roll("might", 12):
+    { roll("might", 13):
         Bir kolunu göğsüne dolayıp onu kaburga boyunca el el çekerek geri getiriyor ve sekiye çıkarıyorsun.
         -> tam_safe
     }
@@ -513,7 +513,7 @@ Köy tarlalarını da kışını da kurtarıyor.
 }
 { fate_pip == "with":
     Hepinizden büyük ve canı yandığında boydan boya, bir anda çırpınıyor.
-    { roll("might", 12):
+    { roll("might", 13):
         Pip'e geri çekilmesi için bağırıyorsun. Çekiliyor ve kuyruk az önce durduğu yerin üstünden geçiyor.
         -> serpent_dies(true) ->
         -> knot_empty
@@ -538,7 +538,7 @@ Ardında bir şey kalmayınca kapak yalnızca bir kapak. Pimleri yerine çakıp 
 = third_knot
 Lambayı arkanda yukarıda tutarak dalıyor ve kapağı bir ağ gibi, düğüm düğüm okuyorsun. İplik demirin içinden tek, uzun bir damar gibi geçiyor. Damar boyunca değil de enine bağlansaydı su kalırdı, ama durduracak bedeni olmayan ne varsa geçip giderdi.
 Uzun bir düğüm bu. Baştan sona nefesini tutman gerekiyor.
-{ roll("wits", 15):
+{ roll("wits", 17):
     -> knot_holds
 }
 Yarı yolda iplik ısırıyor. Ellerinin arasından tel gibi kayıyor. İki avucun da kesilmiş, öksürerek yüzeye çıkıyorsun; bağladığın düğüm kayıp çözülüyor ve gidiyor. # portrait:player:wounded

@@ -96,7 +96,7 @@ Sopalı adam sopasını kuşağından çekiyor.
     -> freed_home
 - has_tag("no_combat"):
     Corran kayık kancasını yatay tutarak önüne geçiyor. "Hadi," diyor adama. "Dene bakalım."
-    { roll("might", 12):
+    { roll("might", 13):
         Adam kancaya bakıyor, Corran'ın yüzüne bakıyor ve geri çekiliyor.
         -> freed_home
     - else:
@@ -104,7 +104,7 @@ Sopalı adam sopasını kuşağından çekiyor.
         -> free_failed
     }
 - else:
-    { roll("might", 12):
+    { roll("might", 13):
         Bir kez savuruyor. Darbeyi kolunla karşılayıp onu taşlara yapıştırıyorsun. Kalkmıyor.
         -> freed_home
     - else:
@@ -183,7 +183,7 @@ Halatı yere bırakıyor. "Haklı," diyor ortaya. Sonra arabanın ve reisin ön�
 
 = scuffle
 Üstüne hızlı ve alçaktan geliyor. Kaçabilecek bir adamın nasıl yakalanacağını ona biri öğretmiş.
-{ roll("might", stand_dc()):
+{ roll_tag("might", 13, strong_tag()):
     Kolunu kurtarıp ağırlığını onun altına veriyorsun, ikiniz birlikte geçit duvarına çarpıyorsunuz. O duvarın üstünden aşıyor. Kalenin altında göl derin, sırtında da asker ceketi var.
     Reisin adamlarıyla duvarın başında durup suya bakıyorsunuz. Su kapanıyor, düzleşiyor. O yukarı çıkmıyor.
     ~ set_fate("corran", "dead")
@@ -283,7 +283,7 @@ Her yer mezar güveleriyle kaplı; öyle sıklar ki girintiler tüylenmiş gibi 
 = moth_storm
 İlk adımda hepsi birden havalanıyor ve dehliz güveyle doluyor. Yüzüne, saçlarına, ağzının kenarlarına soğuk soğuk değiyorlar. Kendi elindeki lambayı göremiyorsun.
 * [Aralarından yürü]
-    { roll("nerve", 11):
+    { roll("nerve", 13):
         Gözlerini yumup bir elini duvara koyuyor ve yürüyorsun. Yanından, üstünden sürtünüp geçiyorlar, canını yakmıyorlar. Gözlerini açtığında yerlerine konmuşlar, sen de galerinin yarısına gelmişsin.
     - else:
         Kovalamak için ellerini kaldırıyorsun ve avuçlarında kül gibi kuru kuru dağıldıklarını hissediyorsun. Hemen duruyorsun. Birkaç düzinesi için iş işten geçmiş. Kalanlar girintilere geri konuyor; döşemenin altındaki mühür biraz incelmiş gibi.
@@ -394,7 +394,7 @@ Galerinin ucundaki dikmeler Aldous çocukken konmuş. O yanından geçerken ilki
     -> shielded
 }
 * (ran_after) [Peşinden koş]
-    { has_tag("force") || roll("might", 10):
+    { roll_tag("might", 9, "force"):
         Kapıya iki adım kala yetişiyorsun. Onu yakasından, paltosundan yakalayıp kendini onunla birlikte geriye atıyorsun. Tavan biraz önce durduğu yere çöküyor. Gürültü uzun süre dinmiyor.
         -> pip_held
     - else:
@@ -791,7 +791,7 @@ Corran, Pip'le taşın arasına giriyor. Kayık kancasını kaldırmıyor. Öyle
 { remembers("self_bound"):
     Duraksamadan çatlağa giriyorsun. Bunu daha önce de yaptın.
 - else:
-    { roll("nerve", 12):
+    { roll("nerve", 13):
         Duraksamadan çatlağa giriyorsun.
     - else:
         Çatlağın önünde bedenin sana sormadan duruyor. Taştan yüzüne vuran soğukta öylece dikiliyorsun ve onu yeniden yürütmen uzun sürüyor. Taş bu beklemeyi hissediyor. Düğümde bir şey kayıyor.
@@ -855,12 +855,12 @@ Ağzını açıp başlıyorsun.
 === function betrayal_fires() ===
 ~ return fate_reeve == "ruling" && spoils == 0 && not reeve_cornered() && corran_trust <= -1 && (fate_corran == "with" || corran_on_cart())
 
-// Kılıçlı ya da Höyük Soyu birini bağlamak daha zor.
-=== function stand_dc() ===
-{ has_tag("fighter") || has_tag("stoneskin"):
-    ~ return 11
+// Höyük Soyu derisi ya da Kılıç eğitimi, Bekçide hangisi varsa.
+=== function strong_tag() ===
+{ has_tag("stoneskin"):
+    ~ return "stoneskin"
 }
-~ return 14
+~ return "force"
 
 // Yolcuyu arabadan indirmek için kavga, söz ya da öne çıkacak biri gerekir.
 === function can_free() ===

@@ -1,3 +1,5 @@
+import { validPoints } from './rules/traits.js';
+
 // Decides what to do with the stored mid-run save after each step.
 // A finished run must never stay saved, or Continue would play the ending again.
 // `view` is what the screen shows (banner, portraits), which the story state does not hold.
@@ -10,9 +12,19 @@ export function persistRun(game, step, store, view) {
   store.write(JSON.stringify(view ? { ...state, view } : state));
 }
 
-// A save is only worth offering when it has a story position and a character.
+// A save is only worth offering when it has a story position and a character
+// who has spent their points. Saves from before points existed do not count.
 export function usableSave(saved) {
-  return Boolean(saved && typeof saved === 'object' && saved.story && saved.character);
+  return Boolean(saved && typeof saved === 'object' && saved.story && saved.character
+    && validPoints(saved.character.points));
+}
+
+// The stored run if it can be continued. One that cannot is cleared.
+export function savedRun(store) {
+  const saved = store.read();
+  if (usableSave(saved)) return saved;
+  if (saved !== null && saved !== undefined) store.clear();
+  return null;
 }
 
 // Takes the view out of a stored save, ignoring anything of the wrong shape.

@@ -25,7 +25,7 @@ Yarı yolda kokusunu alıyorsun, eski ateşlerin kuru kokusu. Kapı taş bir sa�
     { has_tag("sense_wards"):
         Külün altındaki mühür hatlarını hissediyorsun; kirişlerin olması gereken yerde türbe boyunca uzanıyorlar. Üstlerinden yürüyorsun, hatlar nereden geçiyorsa zemin oradan seni taşıyor.
     - else:
-        { roll("wits", 11):
+        { roll("wits", 13):
             Adım adım ilerliyor, lamba kancasını önündeki küle bastırıyorsun. İki kez boşluğa giriyor. İki deliğin de çevresinden dolaşıyorsun{has_company():, yerlerini de arkadakilere sesleniyorsun}.
         - else:
             Dördüncü adımda külün altındaki tahta çöküyor, kalçana kadar içeri gömülüyorsun. Zeminin altındaki kül üstündekinden daha sıcak. # portrait:player:wounded
@@ -126,7 +126,7 @@ Balkonun merdiveni yanıp gitmiş. En üstteki iki basamağı hâlâ kenardan sa
     Sayfaları birer birer aşağı atıyor.
     ~ shift(pip_trust, 1)
 * [Kendin tırman]
-    Bir ayağını sıranın korkuluğuna, bir elini basamaklara atıyorsun. { roll("might", 10): Kendini çekip kenardan aşıyorsun. | Basamak elinde kalıyor ve sırtüstü küle düşüyorsun. İkinci sefer daha yavaş çıkıyorsun, bu kez tutuyor. }
+    Bir ayağını sıranın korkuluğuna, bir elini basamaklara atıyorsun. { roll("might", 9): Kendini çekip kenardan aşıyorsun. | Basamak elinde kalıyor ve sırtüstü küle düşüyorsun. İkinci sefer daha yavaş çıkıyorsun, bu kez tutuyor. }
     Balkon kâğıt dolu, korkuluğun dibine yığın yığın birikmiş. Taşıyabildiğin kadarını aşağı indiriyorsun.
 - İlahi notaları bunlar, çay rengine dönmüş. Her sayfada, her nota satırının hizasına, kenar boşluğuna biri o satırı kimin söyleyeceğini yazmış.
 { has_tag("ward_blind"): Notalar koro yazısıyla, baktıkça gözünden kayıyor. Kenardaki isimler düz yazılmış. }
@@ -166,7 +166,7 @@ Kartalın ayaklarının çevresinde, bir korkuluğa dizili küçük gümüş ç�
 // Küldoğan Gölge: isim defteri ateşten çıkıyor, bir bedeli var.
 = the_roll
 Her ateş gibi bunun da nefes almasını bekliyorsun, nefesle birlikte içeri dalıyorsun.
-{ roll("nerve", 12):
+{ roll("nerve", 13):
     Ateş nefesini vermeden defteri kartalın sırtından alıp alevden çıkarmışsın bile. Yalnızca parmak uçların su topluyor.
 - else:
     Ateş nefesini erken veriyor. Defterle birlikte çıkıyorsun, iki elinin sırtı boydan boya yanık; bir dakika boyunca ellerini açamıyorsun. # portrait:player:wounded

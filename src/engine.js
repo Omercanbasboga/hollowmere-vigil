@@ -1,6 +1,6 @@
 import { Story } from 'inkjs';
-import { statsOf, hasTag } from './rules/traits.js';
-import { roll as rollDice } from './rules/dice.js';
+import { statsOf, hasTag, TAG_STAT } from './rules/traits.js';
+import { rollCheck } from './rules/dice.js';
 import { ENDING_RULES, resolveEnding as defaultResolveEnding } from './rules/endings.js';
 
 const ENDING_VARS = [...new Set(ENDING_RULES.flatMap((r) => Object.keys(r.when)))];
@@ -80,16 +80,25 @@ export function startGame({
   const bind = (target) => {
     target.onError = (message) => { throw new Error(`Ink: ${message}`); };
 
-    target.BindExternalFunction('has_tag', (tag) => (
-      hasTag({ ...character, blood_spilled: truthy(vars.blood_spilled) }, String(tag))
-    ), true);
+    const tagged = (tag) => hasTag({ ...character, blood_spilled: truthy(vars.blood_spilled) }, tag);
 
-    target.BindExternalFunction('roll', (stat, dc) => {
-      const bonus = typeof vars[stat] === 'number' ? vars[stat] : 0;
-      lastRoll = { ...rollDice(bonus, dc, draw), dc, stat, bonus };
+    target.BindExternalFunction('has_tag', (tag) => tagged(String(tag)), true);
+
+    const check = (stat, dc, tag) => {
+      const value = typeof vars[stat] === 'number' ? vars[stat] : 0;
+      const tagBonus = tag && TAG_STAT[tag] === stat && tagged(tag) ? 2 : 0;
+      const { d20, bonus, total, success } = rollCheck(value, dc, draw, tagBonus);
+      lastRoll = { stat, dc, d20, bonus, tagBonus, tag, total, success };
       rolls.push(lastRoll);
-      return lastRoll.success ? 1 : 0;
-    }, rollLookaheadSafe);
+      return success ? 1 : 0;
+    };
+
+    target.BindExternalFunction('roll', (stat, dc) => check(String(stat), dc, null), rollLookaheadSafe);
+
+    // A roll the character's class or race helps with: +2 when the tag fits the stat.
+    target.BindExternalFunction('roll_tag', (stat, dc, tag) => (
+      check(String(stat), dc, String(tag))
+    ), rollLookaheadSafe);
 
     target.BindExternalFunction('remembers', (key) => memory.remembers(String(key)), true);
 

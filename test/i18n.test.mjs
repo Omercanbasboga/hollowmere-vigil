@@ -272,6 +272,35 @@ test('a replay that needs more dice than were drawn falls back to the saved stat
   assert.deepEqual(game.currentChoices().map((c) => c.text), ['Yes', 'No']);
 });
 
+test('switching language right after a class roll replays the same roll', () => {
+  const head = 'VAR might = 0\nVAR wits = 0\nVAR nerve = 0\nVAR presence = 0\nVAR luck = 0\nVAR fortune = 0\nVAR race = ""\nVAR cls = ""\nVAR name = ""\nVAR blood_spilled = false\n'
+    + 'EXTERNAL has_tag(tag)\nEXTERNAL roll(stat, dc)\nEXTERNAL roll_tag(stat, dc, tag)\nEXTERNAL remembers(key)\nEXTERNAL learn_secret(key)\nEXTERNAL resolve_ending()\n';
+  const body = (yes, no, words) => `* [${words[0]}] -> talk\n* [${words[1]}] -> END\n=== talk ===\n{ roll_tag("presence", 17, "persuade"): ${yes} | ${no} }\n* {nerve >= 0} [${words[2]}] -> END\n`;
+  const enJson = compileSource(head + body('He listens.', 'He turns away.', ['Talk', 'Leave', 'Go on']));
+  const trJson = compileSource(head + body('Dinliyor.', 'Arkasını dönüyor.', ['Konuş', 'Git', 'Devam']));
+  const character = { name: 'Isen', race: 'keepborn', cls: 'speaker', points: { presence: 1, might: 2 } };
+  // Each draw differs, so a replay that draws anew would show.
+  let n = 0;
+  const rng = () => [0.3, 0.9, 0.05][n++ % 3];
+  const game = startGame({ storyJson: enJson, character, memory: emptyMemory(), rng });
+  game.step();
+  game.choose(0);
+  const step = game.step();
+  assert.deepEqual(step.paragraphs, ['He listens.']);
+  assert.deepEqual(step.roll, {
+    stat: 'presence', dc: 17, d20: 7, bonus: 10, tagBonus: 2, tag: 'persuade', total: 17, success: true,
+  });
+  const before = game.lastRoll;
+  assert.equal(game.switchStory(trJson), 'kept');
+  assert.deepEqual(game.currentChoices().map((c) => c.text), ['Devam']);
+  assert.deepEqual(game.lastRoll, before);
+  assert.equal(n, 1);
+  // Read back from a save, the replay finds the same roll too.
+  const again = startGame({ storyJson: trJson, character, memory: emptyMemory(), rng: () => 0.99 });
+  again.loadState(game.saveState());
+  assert.deepEqual(again.currentChoices().map((c) => c.text), ['Devam']);
+});
+
 // The real story, English into Turkish and back, at random points.
 test('the real story switches language at random points without losing anything', () => {
   const pick = seeded(77);

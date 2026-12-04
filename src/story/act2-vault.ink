@@ -22,16 +22,16 @@ The bricks have to come out before anyone goes anywhere.
     He stands looking at the arch before he touches it. "Garrison masons," he says. "You take the top course first, or the lot comes in on you."
     He takes the top course out with the point of the boat hook, a brick at a time, and stacks them by the peat in a neat pile, square at the corners. Then the next course. He works fast and says nothing. When there is a gap wide enough to step through, he stands back from it and lets you go first.
 * [Break through yourself]
-    { has_tag("stoneskin") || has_tag("force"):
-        You set your shoulder to the middle of the arch and lean. The mortar has been dry for two hundred years. It gives all at once, and you go through in a slide of brick{ has_tag("stoneskin"):, and the bricks that come down on you break before you do}.
-    - else:
-        { roll("might", 12):
-            You work the middle bricks loose with the poker from the undercroft hearth, one at a time, and leave the top courses standing over the hole. They hold.
+    { roll_tag("might", 13, strong_tag()):
+        { has_tag("stoneskin") || has_tag("force"):
+            You set your shoulder to the middle of the arch and lean. The mortar has been dry for two hundred years. It gives all at once, and you go through in a slide of brick{ has_tag("stoneskin"):, and the bricks that come down on you break before you do}.
         - else:
-            You knock the middle bricks out, and the courses above have nothing left to sit on. They come down on your head and shoulders. # portrait:player:wounded
-            { has_tag("frail"): You sit on the peat with your head between your knees until the undercroft stops tilting. }
-            { fate_pip == "with": Pip brushes the brick dust out of your hair, harder than she needs to. }
+            You work the middle bricks loose with the poker from the undercroft hearth, one at a time, and leave the top courses standing over the hole. They hold.
         }
+    - else:
+        You knock the middle bricks out, and the courses above have nothing left to sit on. They come down on your head and shoulders. # portrait:player:wounded
+        { has_tag("frail"): You sit on the peat with your head between your knees until the undercroft stops tilting. }
+        { fate_pip == "with": Pip brushes the brick dust out of your hair, harder than she needs to. }
     }
 - -> stair
 
@@ -364,14 +364,14 @@ The empty eyes in the niche find you. "Warden. Your office sealed this vault. An
     ~ shift(corran_trust, 1)
 }
 The ranks close in front of the table. They are slow, but there are a great many of them.
-{ has_tag("fighter"):
-    You go through them as you were trained to, and they come apart under the blade, and the floor is covered in bones before you reach the trestles.
-- else:
-    { roll("might", 12):
-        You break a way through with your shoulder and the poker, and they fall back in pieces, and you are at the trestles.
+{ roll_tag("might", 13, "fighter"):
+    { has_tag("fighter"):
+        You go through them as you were trained to, and they come apart under the blade, and the floor is covered in bones before you reach the trestles.
     - else:
-        They close round you. Something strikes your ribs and something else your arm, and by the time you have broken through to the trestles you can barely lift the poker. # portrait:player:wounded
+        You break a way through with your shoulder and the poker, and they fall back in pieces, and you are at the trestles.
     }
+- else:
+    They close round you. Something strikes your ribs and something else your arm, and by the time you have broken through to the trestles you can barely lift the poker. # portrait:player:wounded
 }
 ~ creatures_slain = creatures_slain + 1
 ~ shift_ward(-1)
@@ -594,7 +594,7 @@ With the seal gone, the brick has nothing holding it up. Mortar comes down in a 
     -> side_door
 }
 "Out," you shout, "under the arch," and everyone goes.
-{ roll("nerve", 11):
+{ roll("nerve", 13):
     You are last under the arch, and the roof over the court comes down behind your heels with a noise that you feel in your teeth. Dust rolls down the vault after you and settles. The ranks along the walls stand clear of it{kept_watch:, and so does the end of the rear rank, where Corran is}.
 - else:
     You are last under the arch, and not quick enough. A brick out of the roof takes you across the shoulder and puts you on your knees, and hands drag you the last yard as the court comes down. # portrait:player:wounded

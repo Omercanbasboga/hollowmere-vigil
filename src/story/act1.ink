@@ -230,7 +230,7 @@ Somewhere between the eel stall and the well, your purse goes. You feel the cord
     -> meet
 * [Go after her]
     { has_tag("cannot_hide"): She hears you coming from the far end of the market. Everyone does. "You sound like a cart going downstairs!" she shouts over her shoulder, and runs. }
-    { roll("nerve", 11):
+    { roll("nerve", 13):
         You corner her between the net sheds, both of you out of breath. She holds the purse out at arm's length and will not look at it.
         -> meet
     - else:
@@ -666,10 +666,7 @@ Then it goes back down the water stair. The others go with it, one by one, until
 -> after
 
 = kill
-{ has_tag("fighter"):
-    -> killed
-}
-{ roll("might", 12):
+{ roll_tag("might", 13, "fighter"):
     -> killed
 - else:
     It catches your wrist as you come in, not hard, the way you would stop a child reaching for a pot.
@@ -754,7 +751,7 @@ Then it reaches past you for Pip. It has her by the arm and is going backwards d
     }
     -> pip_safe
 }
-{ roll("nerve", 12):
+{ roll("nerve", 13):
     You throw yourself down the steps and get a fist in her collar, and hold on, and hold on, until it lets go.
     -> pip_safe
 }

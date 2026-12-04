@@ -13,6 +13,7 @@ INCLUDE memory.ink
 
 EXTERNAL has_tag(tag)
 EXTERNAL roll(stat_name, dc)
+EXTERNAL roll_tag(stat_name, dc, tag)
 EXTERNAL remembers(key)
 EXTERNAL learn_secret(key)
 EXTERNAL resolve_ending()
