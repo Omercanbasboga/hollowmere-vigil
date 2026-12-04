@@ -19,6 +19,24 @@ function storyFor(storyJson) {
 
 const ENDING_IDS = new Set(ENDING_RULES.map((r) => r.id));
 
+// Story facts a line or a choice must not get wrong, in both languages.
+// Each check gets the text, the story and the character, and returns a complaint or nothing.
+const visited = (story, path) => story.state.VisitCountAtPathString(path) > 0;
+// Only Ilse writes in capitals, and only on her slate.
+const SLATE = /(writes|yazıyor|yazıp).*[A-ZÇĞİÖŞÜ]{4,}/u;
+const LINE_CHECKS = [
+  (text, story, character) => hasTag(character, 'ward_blind') && SLATE.test(text)
+    && 'a ward-blind Warden is shown what Ilse wrote',
+  (text, story) => /yesterday|[Dd]ün gördüğün|dün olduğu gibi/.test(text) && !visited(story, 'stone_room')
+    && 'the stone room is remembered but was never visited',
+  (text, story) => /what she told you|Pip'in sana anlattıklarını/.test(text) && !visited(story, 'market.meet')
+    && 'Pip is said to have told the Warden something she never said',
+];
+const CHOICE_CHECKS = [
+  (text, story) => /Ilse/.test(text) && story.variablesState.fate_ilse !== 'with'
+    && 'a choice talks to Ilse when she is not there',
+];
+
 // Plays one seeded random run and returns what went wrong, if anything.
 // `repeatable` maps the few lines that may be shown more than once in a run to the reason why.
 export function walkOnce({ storyJson, character, memory, seed, expectDejavu = false, engineOptions = {}, repeatable = new Map() }) {
@@ -53,6 +71,18 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
         shown.add(line.text);
       }
       recent.splice(0, Math.max(0, recent.length - 5));
+      for (const line of step.lines) {
+        for (const check of LINE_CHECKS) {
+          const wrong = check(line.text, game.story, character);
+          if (wrong) fail(wrong, `  ${line.text}`);
+        }
+      }
+      for (const choice of step.choices) {
+        for (const check of CHOICE_CHECKS) {
+          const wrong = check(choice.text, game.story, character);
+          if (wrong) fail(wrong, `  [${choice.text}]`);
+        }
+      }
 
       if (step.rolls.length !== rngCalls - callsBefore) {
         fail(`${rngCalls - callsBefore} rolls invoked but ${step.rolls.length} reported in one step`);
