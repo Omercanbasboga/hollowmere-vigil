@@ -402,7 +402,7 @@ Alçak bir dehliz, yılan balığı kokuyor, reisin şarap raflarının arkasın
 { has_tag("feared"): İnsanlar fark ettirmeden etrafında bir boşluk bırakıyor. Bir kadın küçük kızını kucaklayıp içeri götürüyor, oysa kız hiç üşümüyordu. }
 Reis Odo Harl elinde fenerle kuyu bileziğinin üstünde duruyor. Derli toplu, yorgun bir adam, sırtında iyi bir palto. Bunları daha önce de söylemiş, her seferinde de ona inanmışlar.
 { remembers("reeve_tithed"):
-    Seni görünce yüzü kül gibi oluyor. "Rüyamda ağzını gördüm," diyor, kendi kendine. Sonra kendini toparlayıp yeniden başlıyor. # dejavu
+    Seni görünce yüzü kül gibi oluyor. "Rüyamda ağzını gördüm," diyor, kimseye bakmadan. Sonra kendini toparlayıp yeniden başlıyor. # dejavu
 }
 "Dün gece geçitte üç tanesi görülmüş. Bunun ne demek olduğunu hepiniz biliyorsunuz. Mühürlerin bakıma ihtiyacı var. Şafakta içimizden biri aşağı inecek, kurayla, her zamanki gibi."
 İnsanlar başlarını sallıyor. Kimse itiraz etmiyor. Öndeki bir kadın oğlunu kendine öyle sıkı bastırıyor ki çocuk sızlanıyor.

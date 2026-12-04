@@ -597,7 +597,7 @@ Pip şalı çıkarmış, basamakların üstünde sıkıyor. Yamayı çekmemek i�
 -> daylight
 
 = quiet_corran_landing
-Corran çizmelerini çıkarmış, çoraplarını sıkıyor. Onu hiç bu kadar az asker gibi görmemiştin.
+Corran çizmelerini çıkarmış, çoraplarını sıkıyor. Onu hiç bu kadar askerlikten uzak görmemiştin.
 {
 - Learned ? corran_escort:
     "O gece basamakları saydım," diyor. "Dönerken. İki yüz on iki. Niye saydım, bilmiyorum." Bir çorabını geri giyiyor. "İki yüz on iki, ama yine de çabuk bitti."
