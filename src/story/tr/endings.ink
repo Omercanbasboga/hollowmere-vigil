@@ -238,11 +238,11 @@ Senin adın. Güveler o gün üstüne konuyor ve bir daha ayrılmıyor. # ending
 === end_exodus ===
 Çanı çalıyorsun. # bg:tower # portrait:none # sfx:bell
 Kolların tutmaz olana dek çalıyorsun, sonra {fate_corran == "with":Corran ipi elinden alıp o çalıyor|{fate_pip == "with":Pip bütün ağırlığıyla ipe asılıp çalıyor|güç toplayana dek duvara yaslanıp bir daha çalıyorsun}}. Geçidin dibinde kapılar açılıyor, insanlar sokağa çıkıp başlarını kaleye kaldırıyor.
-Kapıya çıktıklarında onlara her şeyi anlatıyorsun: taşı, yolcuları, çan gecelerinde geçitten neyin çıktığını ve neden çıktığını. Sana inanıyorlar. Bu iki günde onlara inanmak için sebep verdin, dinleyecek kadar da korkuyorlar.
+Kapıya çıktıklarında onlara her şeyi anlatıyorsun: taşı, yolcuları, çan gecelerinde geçitten neyin çıktığını ve neden çıktığını. Sana inanıyorlar. Çan çaldığından beri onlara inanmak için sebep verdin, dinleyecek kadar da korkuyorlar.
 { serpent_fate() == "home": Uğruna kalınacak arpa kalmadı. Göl çoktan aldı onu. }
 Öğleye doğru taşıyabildiklerini alıp yola düşüyorlar. Ağlar, yatak yorgan, yılan balığı tezgâhındaki tütsülenmiş balıklar; en küçük çocuklar babalarının omzunda. Agathe bastonuyla en önde yürüyor. { tam_fate() == "home" || tam_fate() == "saved": Sandalyesini Tam taşıyor. } Kura çömleği kuyu bileziğinin üstünde kalıyor, kimse onu almıyor.
 Birkaç kişi kalıyor. Mumcu bu geçitte doğduğunu, kimsenin onu buradan aceleye getiremeyeceğini söylüyor. Kayığını kalenin, her şeyden yüksekte duran basamaklarına kadar kürekliyor; gerisine oradan bakacakmış.
-{ fate_ilse == "with": Ilse seninle yürüyor. Sabahı şapelde geçirdi, duvardaki isimleri küçük küçük, son sayfaya kadar Agathe'nin ilahi kitabına yazarak. }
+{ fate_ilse == "with": Ilse seninle yürüyor. Sabahı şapelde geçirdi, duvardaki isimleri küçük küçük, son sayfaya kadar {agathe.hymnbook:Agathe'nin ilahi kitabına|Aldous'un defterinin arka sayfalarına} yazarak. }
 Alacakaranlıkta hepsiyle birlikte sırt yolunda duruyorsun ve mührün gittiğini hissediyorsun. O gece geçitten yukarı hiçbir şey çıkmıyor. Yalnızca göl yükselmeye başlıyor, hiç acele etmeden. Bahar geldiğinde su sokaklarda, yaz ortasında damların üstünde. Bir haziran sabahı mumcu, kedisi pruvada, kayığıyla sırt yoluna geçiyor, bir çit direğine bağlıyor ve geri dönmüyor. En uzun kale dayanıyor. Sonra o da suya gömülüyor.
 Hollowmere gölün altında. Halkı ise onsuz yoluna devam ediyor: pazar kasabalarına, sazlık köylerine, onları kim kabul ederse oraya gidiyorlar ve adlarını da yanlarında götürüyorlar.
 Suyun altından, çok derinden, çan bir kez daha çalıyor, sonra bir daha hiç çalmıyor. # ending:ending_09
@@ -354,9 +354,9 @@ Bir iki yıla kalmaz gölün altındaki çan yine çalacak, biri de ona cevap ve
 = night_of_returning
 Çatlak artık tepeye kadar açık; geri dönenler havuzdan çıkıp yanından geçerek merdivenden yukarı tırmanıyor ve hiçbiri adını bilmiyor. # bg:causeway # portrait:none
 { kin:
-    Bütün gece, geçit boyunca onları duyuyorsun: korkmuşlar, üşümüşler, nerede olduklarını soruyorlar. Karanlıkta aralarında bir aşağı bir yukarı yürüyüp dilin damağın kuruyana dek onlarla konuşuyorsun. Sabaha çoğu suyun altına dönmüş, senin de sesin kısılmış oluyor.
+    O gün boyunca, sonra bütün gece, geçit boyunca onları duyuyorsun: korkmuşlar, üşümüşler, nerede olduklarını soruyorlar. Karanlıkta aralarında bir aşağı bir yukarı yürüyüp dilin damağın kuruyana dek onlarla konuşuyorsun. Sabaha çoğu suyun altına dönmüş, senin de sesin kısılmış oluyor.
 - else:
-    Alacakaranlıkta kalenin içinden geçip geçitten aşağı iniyorlar, üşümüş, kaybolmuş, kapıları yokluyorlar. Köy her kapıyı sürgülüyor ve bütün gece, lambalar yanık, o kapıların ardında oturuyor.
+    Sabahın gri ışığında kalenin içinden geçip geçitten aşağı iniyorlar, üşümüş, kaybolmuş, kapıları yokluyorlar. Köy her kapıyı sürgülüyor; o gün de, gece de lambalar yanık, o kapıların ardında oturuyor.
 }
 Sabaha kadar ya gölün altına dönmüş ya da basamaklara oturup su ve yosuna dağılmış oluyorlar. Geçidin dibinde, sabah açılmayan birkaç kapı var. Onların adları deftere giriyor, senin elinle.
 Uyumadan önce hepsini yazıyorsun ve her birini doğru yazdığından emin oluyorsun. # ending:ending_01
@@ -380,7 +380,7 @@ Aşağıya varınca arkandan çanı duyuyorsun. Kule boş. Çan kendi kendine bi
 = woke_too_soon
 Hatırlamaya çalışıyorsun, az kalsın hatırlıyorsun da. # bg:tower # portrait:none
 Bilmen gereken isimler var, ama yeterince bilmiyorsun. Anı yanından geçip uzaklaşıyor, sise açılan bir kayık gibi.
-Kuledeki yatağında uyanıyorsun. Akşam oluyor. Defter Aldous'un masasında, bıraktığın yerde; yanında açtığını hatırlamadığın bir mektup var.
+Kuledeki yatağında uyanıyorsun. Öğle yeni geçmiş. Defter Aldous'un masasında, bıraktığın yerde; yanında açtığını hatırlamadığın bir mektup var.
 Gölün altında çan bir kez çalıyor. # ending:ending_01
 -> END
 

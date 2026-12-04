@@ -216,7 +216,7 @@ He is quicker than you, and he has done this before. The rope is round your wris
 // The village has turned on the Reeve, and brings him to the Warden.
 = exposed
 The village comes up the causeway. # portrait:reeve:calm
-Not all of it, but a good part: the smith, the fishwife from the eel stall, the woman who held her son too hard at the well. They have the Reeve in the middle of them with his hands tied in front of him with net cord. There is a lantern burn across his cheek from last night. He walks up on his own feet and does not argue.
+Not all of it, but a good part: the smith, the fishwife from the eel stall, the woman who held her son too hard at the well. They have the Reeve in the middle of them with his hands tied in front of him with net cord. {well_meeting.expose: There is a lantern burn across his cheek from last night.|His good coat is torn at the shoulder.} He walks up on his own feet and does not argue.
 "Take him down," the smith says. "He sent ours. Let him go himself, and that's the end of the lot."
 They are all looking at you. They want somebody else to be the one who does it.
 ~ shift_village(2)
@@ -259,7 +259,7 @@ Mother Agathe comes up the causeway alone, with her shawl over her head and her 
 // ----------------------------------------------------------------------------
 
 === descent ===
-Halfway down the stair to the stone there is a door you have walked past all your life. # bg:gallery # portrait:none
+Halfway down the stair to the stone there is a door you have walked past more times than you could count. # bg:gallery # portrait:none
 Aldous kept its key on his belt. It is on yours now. The ledger is plain about it, in the old hand at the front: nobody draws or drives the Nail who has not first walked the Wardens' Gallery. It does not say why.
 { pilgrim_at_stone():
     { cart.agathe_kept:
@@ -481,11 +481,11 @@ Pip stands at the far door looking down the last stair. You can hear the pool fr
 
 === stone ===
 The last stair comes out on the floor of the stone room, behind the stone. # bg:wardstone # portrait:none
-The crack you saw yesterday runs the whole height of it now, wide enough to put a hand in. The Nail stands in it, and the stone has let go of it a finger's width.
+{stone_room:The crack you saw yesterday runs|A crack runs} the whole height of it now, wide enough to put a hand in. The Nail stands in it, and the stone has let go of it a finger's width.
 At the stone's foot the pool has come up through the floor, and the risen stand in it to their waists with their faces turned to the stone. A great many of them. Water runs off them and does not stop running. Near the front one of them is humming the eel song, slow, going up at the end of every line. There is a tin ring on its hand.
 {
 - serpent_fate() == "sealed": Under the floor, a long way off, something knocks on wood.
-- serpent_fate() == "home": The pool is higher than it was yesterday. The mere has come up with the fields.
+- serpent_fate() == "home": The pool is still rising. The mere has come up with the fields.
 }
 {
 - choir_fire() == "fed": The room is warm. Somewhere in the hill behind the keep the choir is singing louder than it did last night.
@@ -530,7 +530,7 @@ At the stone's foot the pool has come up through the floor, and the risen stand 
 { remembers("self_bound"):
     -> stood_inside ->
 }
-You put your hand on the Nail. It is cold, and it is only iron, the same as yesterday.
+You put your hand on the Nail. It is cold, and it is only iron{stone_room.touched_nail:, the same as yesterday}.
 * [Renew the ward]
     -> renew
 * [Pull the Nail]
@@ -557,12 +557,20 @@ Under the humming you can hear the rest of them, all talking at once, none of th
     ~ shift(pip_trust, -3)
     { promised_pip():
         ~ break_promise()
-        You told her you would find out where her mum went. You did, and then you told her something else.
+        { market.ask_to_come.promised:
+            You told her you would find out where her mum went. You did, and then you told her something else.
+        - else:
+            At the market you told her you would not give her away, not this time. Then you lied to her about her mum.
+        }
         { has_tag("oathbound"): A Speaker's promise. You feel it go. You will not talk anyone round again. }
     }
 - door_outcome() == "killed" && not nightfall.pip_inside:
     Pip has heard the humming. She knows the tune, and she knows where she heard it last: at the gate, last night, before the thing there came apart on the stones.
-    "That's the one you killed," she says. "That's my mum's song. You killed her at the gate."
+    { door.corran_kills:
+        "That's the one Corran killed," she says. "That's my mum's song. You told him to. You stood there and told him."
+    - else:
+        "That's the one you killed," she says. "That's my mum's song. You killed her at the gate."
+    }
     You tell her the stone takes them back and they come up again. It does not help, and you did not expect it to. She will not come near you after that.
     ~ shift(pip_trust, -3)
 - not pip_knows_now():
@@ -808,13 +816,13 @@ In the pool, the risen turn round.
 You leave the Nail where it is and put both hands flat on the stone.
 { has_tag("read_wards"): The ward is a net of knots, and every knot was tied round a life. You can see where to put a name instead. }
 { has_tag("hear_creatures"): The stone is made of their voices. You can hear where a name would fit. }
-{ not has_tag("read_wards") && not has_tag("hear_creatures"): Ilse stands at your shoulder with her slate, and when you falter she writes the next name for you. }
+{ not has_tag("read_wards") && not has_tag("hear_creatures"): Ilse stands at your shoulder{has_tag("ward_blind"):, and when you falter she traces the first letter of the next name on the back of your hand, and that is enough| with her slate, and when you falter she writes the next name for you}. }
 You open your mouth and begin.
 ~ act3_choice = "rename"
 -> ending
 
 = ring
-You leave the Nail where it is. You go back up the stair, past the gallery and up through the keep, to the bell rope in the tower that nobody has pulled since Aldous's funeral.
+You leave the Nail where it is. You go back up the stair, past the gallery and up through the keep, to the tower, where the great bell hangs above the small one that rings the hours. Nobody has pulled its rope since Aldous's funeral.
 { fate_corran == "with" || fate_ilse == "with" || fate_pip == "with": The others come after you without asking why. }
 You take hold of the rope.
 ~ act3_choice = "abandon"

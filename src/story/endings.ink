@@ -238,11 +238,11 @@ It is yours. The moths settle on it that same day, and they do not leave it. # e
 === end_exodus ===
 You ring the bell. # bg:tower # portrait:none # sfx:bell
 You ring it until your arms give out, and then {fate_corran == "with":Corran takes the rope off you and rings it|{fate_pip == "with":Pip hangs on the rope with her whole weight and rings it|you lean against the wall until you can lift them, and ring it again}}. Down at the foot of the causeway, doors open, and people come out into the street to look up at the keep.
-When they come up to the gate you tell them all of it: the stone, the pilgrims, what comes up the causeway on bell nights, and why. They believe you. You have given them reason to, these two days, and they are frightened enough to listen.
+When they come up to the gate you tell them all of it: the stone, the pilgrims, what comes up the causeway on bell nights, and why. They believe you. You have given them reason to since the bell rang, and they are frightened enough to listen.
 { serpent_fate() == "home": There is no barley left to stay for. The mere has it already. }
 By noon they are going, with what they can carry. Nets and bedding and the smoked eels off the eel stall, and the smallest children on their fathers' shoulders. Agathe walks at the front with her stick. { tam_fate() == "home" || tam_fate() == "saved": Tam carries her chair. } The lot-crock stays on the well-curb, and nobody picks it up.
 A few stay. The chandler says he was born on this causeway and will not be hurried off it. He rows his boat up to the keep steps, which stand higher than anything, and says he will see how it goes from there.
-{ fate_ilse == "with": Ilse walks with you. She has spent the morning in the chapel copying the names off the wall into Agathe's hymnbook, small, to the last page. }
+{ fate_ilse == "with": Ilse walks with you. She has spent the morning in the chapel copying the names off the wall into {agathe.hymnbook:Agathe's hymnbook|the back of Aldous's ledger}, small, to the last page. }
 At dusk you stand on the ridge road with all of them and feel the ward go. Nothing comes up the causeway that night. The mere only begins to rise, and it takes its time. By spring the water is in the street, and by midsummer it is over the roofs. The chandler rows across to the ridge road one morning in June with his cat in the bow, ties up at a fence post, and does not go back. The keep stands longest. Then it goes under too.
 Hollowmere is under the mere. Its people go on without it, to the market towns and the fen villages and wherever will have them, and they take their names with them.
 From under the water, a long way down, the bell rings once more, and then not again. # ending:ending_09
@@ -354,9 +354,9 @@ In a year or two the bell under the mere will ring again, and somebody will wake
 = night_of_returning
 The crack opens to the top, and the risen come up out of the pool and past you and up the stair, and none of them knows its name. # bg:causeway # portrait:none
 { kin:
-    You hear them all night, the whole length of the causeway, frightened and cold and asking where they are. You walk up and down among them in the dark and talk to them until your voice goes. By morning most of them have gone back under, and you are hoarse.
+    You hear them all that day and all night, the whole length of the causeway, frightened and cold and asking where they are. You walk up and down among them in the dark and talk to them until your voice goes. By morning most of them have gone back under, and you are hoarse.
 - else:
-    They go up through the keep and down the causeway in the dusk, cold and lost, trying the doors. The village bars every one, and sits up behind them all night with the lamps lit.
+    They go up through the keep and down the causeway in the grey morning, cold and lost, trying the doors. The village bars every one, and stays behind them all that day and all night with the lamps lit.
 }
 By morning they have gone back under the mere, or sat down on the steps and come apart into water and weed. There are a few doors at the foot of the causeway that do not open in the morning. Their names go into the ledger, in your hand.
 You write them in before you sleep, and you make sure to spell every one of them right. # ending:ending_01
@@ -380,7 +380,7 @@ At the bottom you hear the bell behind you. The tower is empty. It rings once, b
 = woke_too_soon
 You try to remember, and you nearly do. # bg:tower # portrait:none
 There are names you should have, and you do not have enough of them. The memory goes past you and out of reach, a boat going out on a mist.
-You wake in your bed in the tower. It is dusk. The ledger is on Aldous's desk where you left it, and there is a letter beside it that you do not remember opening.
+You wake in your bed in the tower. It is just past noon. The ledger is on Aldous's desk where you left it, and there is a letter beside it that you do not remember opening.
 Under the mere, the bell rings once. # ending:ending_01
 -> END
 

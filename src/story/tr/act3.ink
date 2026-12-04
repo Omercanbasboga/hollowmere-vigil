@@ -216,7 +216,7 @@ Senden hızlı, bu işi daha önce de yapmış. Sen daha dönmeyi bitiremeden ha
 // Köy reise sırtını döndü ve onu Bekçiye getiriyor.
 = exposed
 Köy geçitten yukarı çıkıyor. # portrait:reeve:calm
-Hepsi değil ama epey bir kısmı: demirci, yılan balığı tezgâhındaki balıkçı kadın, kuyu başında oğlunu fazla sıkı tutan kadın. Reis ortalarında, elleri önden ağ ipiyle bağlı. Yanağında dün geceden kalma bir fener yanığı var. Kendi ayaklarıyla yürüyor, itiraz etmiyor.
+Hepsi değil ama epey bir kısmı: demirci, yılan balığı tezgâhındaki balıkçı kadın, kuyu başında oğlunu fazla sıkı tutan kadın. Reis ortalarında, elleri önden ağ ipiyle bağlı. {well_meeting.expose: Yanağında dün geceden kalma bir fener yanığı var.|İyi paltosu omzundan yırtılmış.} Kendi ayaklarıyla yürüyor, itiraz etmiyor.
 "Aşağı indir onu," diyor demirci. "Bizimkileri o yolladı. Bu sefer kendi gitsin, kura da bitsin."
 Hepsi sana bakıyor. Bu işi yapanın bir başkası olmasını istiyorlar.
 ~ shift_village(2)
@@ -259,7 +259,7 @@ Agathe Ana geçitten tek başına çıkıyor, şalı başında, ağ iğnesi önl
 // ----------------------------------------------------------------------------
 
 === descent ===
-Taşa inen merdivenin yarısında, ömrün boyunca önünden geçip gittiğin bir kapı var. # bg:gallery # portrait:none
+Taşa inen merdivenin yarısında, önünden sayısız kez geçip gittiğin bir kapı var. # bg:gallery # portrait:none
 Anahtarını Aldous kuşağında taşırdı. Şimdi senin kuşağında. Defter bu konuda açık, en baştaki eski yazıyla: Bekçiler Galerisi'ni yürüyüp geçmemiş kimse Çivi'yi ne çeker ne çakar. Nedenini söylemiyor.
 { pilgrim_at_stone():
     { cart.agathe_kept:
@@ -481,11 +481,11 @@ Pip uzak kapıda durmuş, son merdivenden aşağı bakıyor. Havuzun sesi buraya
 
 === stone ===
 Son merdiven taş odanın zeminine, taşın arkasına çıkıyor. # bg:wardstone # portrait:none
-Dün gördüğün çatlak artık taşı boydan boya yarmış, içine el sokulacak kadar açılmış. Çivi çatlağın içinde duruyor; taş onu bir parmak kadar salıvermiş.
+{stone_room:Dün gördüğün çatlak artık|Bir çatlak} taşı boydan boya yarmış, içine el sokulacak kadar açılmış. Çivi çatlağın içinde duruyor; taş onu bir parmak kadar salıvermiş.
 Taşın dibinde havuz zeminden yukarı taşmış. Geri dönenler beline kadar suyun içinde duruyor, yüzleri taşa dönük. Sayıları çok. Üstlerinden su akıyor, akması da durmuyor. Öne yakın biri yılan balığı ninnisini mırıldanıyor, ağır ağır, her dizenin sonunda sesi yükselerek. Elinde teneke bir yüzük var.
 {
 - serpent_fate() == "sealed": Döşemenin altında, çok uzakta, bir şey tahtaya vuruyor.
-- serpent_fate() == "home": Havuz dünden yüksek. Göl tarlalara taşmış, havuz da onunla yükselmiş.
+- serpent_fate() == "home": Havuz hâlâ yükseliyor. Göl tarlalara taşmış, havuz da onunla kabarıyor.
 }
 {
 - choir_fire() == "fed": Oda ılık. Kalenin arkasındaki tepede bir yerde koro dün geceden daha gür söylüyor.
@@ -530,7 +530,7 @@ Taşın dibinde havuz zeminden yukarı taşmış. Geri dönenler beline kadar su
 { remembers("self_bound"):
     -> stood_inside ->
 }
-Elini Çivi'ye koyuyorsun. Soğuk. Düpedüz demir, dün olduğu gibi.
+Elini Çivi'ye koyuyorsun. Soğuk. Düpedüz demir{stone_room.touched_nail:, dün olduğu gibi}.
 * [Mührü yenile]
     -> renew
 * [Çivi'yi çek]
@@ -557,12 +557,20 @@ Mırıltının altında ötekileri de duyuyorsun. Hepsi aynı anda konuşuyor, h
     ~ shift(pip_trust, -3)
     { promised_pip():
         ~ break_promise()
-        Annesinin nereye gittiğini bulacağına söz vermiştin. Buldun, sonra ona başka bir şey söyledin.
+        { market.ask_to_come.promised:
+            Annesinin nereye gittiğini bulacağına söz vermiştin. Buldun, sonra ona başka bir şey söyledin.
+        - else:
+            Pazarda onu ele vermeyeceğine, bu sefer vermeyeceğine söz vermiştin. Sonra ona annesi hakkında yalan söyledin.
+        }
         { has_tag("oathbound"): Bir Arabulucu sözüydü. Koptuğunu hissediyorsun. Artık kimseyi lafla yola getiremeyeceksin. }
     }
 - door_outcome() == "killed" && not nightfall.pip_inside:
     Pip mırıltıyı duymuş. Ezgiyi biliyor, en son nerede duyduğunu da: dün gece kapıda, oradaki şey taşların üstünde dağılmadan önce.
-    "Bu senin öldürdüğün," diyor. "Bu annemin ninnisi. Onu kapıda sen öldürdün."
+    { door.corran_kills:
+        "Bu Corran'ın öldürdüğü," diyor. "Bu annemin ninnisi. Öldür diyen sendin. Orada durup ona sen söyledin."
+    - else:
+        "Bu senin öldürdüğün," diyor. "Bu annemin ninnisi. Onu kapıda sen öldürdün."
+    }
     Taşın onları geri aldığını, sonra yeniden çıktıklarını anlatıyorsun. İşe yaramıyor, yarayacağını da sanmıyordun. Ondan sonra yanına yaklaşmıyor.
     ~ shift(pip_trust, -3)
 - not pip_knows_now():
@@ -808,13 +816,13 @@ Havuzdaki geri dönenler yüzlerini taştan çeviriyor.
 Çivi'yi olduğu yerde bırakıp iki elini taşa düz koyuyorsun.
 { has_tag("read_wards"): Mühür bir düğümler ağı, her düğüm bir canın etrafına atılmış. Bir canın yerine bir ismi nereye koyacağını görebiliyorsun. }
 { has_tag("hear_creatures"): Taş onların seslerinden yapılmış. Bir ismin nereye oturacağını duyabiliyorsun. }
-{ not has_tag("read_wards") && not has_tag("hear_creatures"): Ilse tahtasıyla omzunun yanında duruyor; takıldığında sıradaki ismi senin için yazıyor. }
+{ not has_tag("read_wards") && not has_tag("hear_creatures"): Ilse {has_tag("ward_blind"):omzunun yanında duruyor; takıldığında sıradaki ismin ilk harfini parmağıyla elinin sırtına çiziyor, o kadarı yetiyor|tahtasıyla omzunun yanında duruyor; takıldığında sıradaki ismi senin için yazıyor}. }
 Ağzını açıp başlıyorsun.
 ~ act3_choice = "rename"
 -> ending
 
 = ring
-Çivi'yi olduğu yerde bırakıyorsun. Merdivenden geri çıkıyorsun, galerinin önünden geçip kalenin içinden yukarı, Aldous'un cenazesinden beri kimsenin çekmediği kuledeki çan ipine.
+Çivi'yi olduğu yerde bırakıyorsun. Merdivenden geri çıkıp galerinin önünden geçiyor, kalenin içinden kuleye tırmanıyorsun. Büyük çan orada, saatleri vuran küçük çanın üstünde asılı. Aldous'un cenazesinden beri ipini çeken olmadı.
 { fate_corran == "with" || fate_ilse == "with" || fate_pip == "with": Ötekiler neden diye sormadan peşinden geliyor. }
 İpi kavrıyorsun.
 ~ act3_choice = "abandon"
