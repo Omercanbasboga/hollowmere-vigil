@@ -5,7 +5,7 @@ import {
 } from '../src/rules/traits.js';
 import { roll, rollCheck, DC, difficultyOf } from '../src/rules/dice.js';
 import { createMemory } from '../src/rules/memory.js';
-import { ENDING_RULES, matches, resolveEnding } from '../src/rules/endings.js';
+import { ENDING_IDS, ENDING_RULES, matches, resolveEnding } from '../src/rules/endings.js';
 import en from '../src/text/en.js';
 
 const RACES = ['keepborn', 'fenfolk', 'ashen', 'barrowkin', 'hollowtouched'];
@@ -220,9 +220,47 @@ test('legacy save key is removed', () => {
 
 test('ending rules: 12 unique ids, each with two or more conditions', () => {
   assert.equal(new Set(ENDING_RULES.map((r) => r.id)).size, 12);
+  assert.deepEqual(ENDING_IDS, [...new Set(ENDING_RULES.map((r) => r.id))]);
   assert.equal(new Set(ENDING_RULES.map((r) => r.priority)).size, 12);
   for (const r of ENDING_RULES) {
     assert.ok(Object.keys(r.when).length >= 2, r.id);
+  }
+});
+
+test('a second rule for an ending shares its priority', () => {
+  const first = new Map();
+  for (const r of ENDING_RULES) {
+    if (!first.has(r.id)) first.set(r.id, r.priority);
+    assert.equal(r.priority, first.get(r.id), r.id);
+  }
+});
+
+// Fortune stands in for one condition of three endings; the other conditions still hold.
+test('fortune 2 stands in for ward_strength in ending_05 and ending_09', () => {
+  const self = { act3_choice: 'renew', offering: 'self', truth: 2, ward_strength: 0 };
+  assert.notEqual(resolveEnding({ ...self, fortune: 1 }), 'ending_05');
+  assert.equal(resolveEnding({ ...self, fortune: 2 }), 'ending_05');
+  assert.notEqual(resolveEnding({ ...self, fortune: 2, truth: 1 }), 'ending_05');
+  assert.notEqual(resolveEnding({ ...self, fortune: 2, offering: 'pilgrim' }), 'ending_05');
+
+  const bell = { act3_choice: 'abandon', village_trust: 2, ward_strength: 1 };
+  assert.notEqual(resolveEnding({ ...bell, fortune: 1 }), 'ending_09');
+  assert.equal(resolveEnding({ ...bell, fortune: 2 }), 'ending_09');
+  assert.notEqual(resolveEnding({ ...bell, fortune: 3, village_trust: 1 }), 'ending_09');
+});
+
+test('fortune 2 stands in for pip_trust in ending_11', () => {
+  const lullaby = { act3_choice: 'break', names_known: 4, echoes: 2, fate_pip: 'with', pip_trust: 0 };
+  assert.notEqual(resolveEnding({ ...lullaby, fortune: 1 }), 'ending_11');
+  assert.equal(resolveEnding({ ...lullaby, fortune: 2 }), 'ending_11');
+  assert.notEqual(resolveEnding({ ...lullaby, fortune: 2, fate_pip: 'village' }), 'ending_11');
+  assert.notEqual(resolveEnding({ ...lullaby, fortune: 2, echoes: 1 }), 'ending_11');
+  assert.notEqual(resolveEnding({ ...lullaby, fortune: 2, names_known: 5 }), 'ending_11');
+});
+
+test('fortune opens no ending on its own', () => {
+  for (const act3_choice of ['renew', 'break', 'abandon', 'none']) {
+    assert.equal(resolveEnding({ act3_choice, fortune: 9 }), 'ending_01');
   }
 });
 
@@ -260,7 +298,7 @@ const REACH = {
 };
 
 test('every ending is reachable from its sketch state', () => {
-  assert.deepEqual(Object.keys(REACH).sort(), ENDING_RULES.map((r) => r.id).sort());
+  assert.deepEqual(Object.keys(REACH).sort(), [...ENDING_IDS].sort());
   for (const [id, vars] of Object.entries(REACH)) {
     assert.equal(resolveEnding(vars), id);
   }

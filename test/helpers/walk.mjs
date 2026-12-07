@@ -163,6 +163,7 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
 export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {}, races = RACES, repeatable, luck, difficulty }) {
   const problems = [];
   const endings = new Set();
+  const counts = {};
   let combo = 0;
   for (const race of RACES) {
     for (const cls of CLASSES) {
@@ -180,11 +181,14 @@ export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, eng
           repeatable,
         });
         problems.push(...result.problems);
-        if (result.ending) endings.add(result.ending);
+        if (result.ending) {
+          endings.add(result.ending);
+          counts[result.ending] = (counts[result.ending] ?? 0) + 1;
+        }
       }
     }
   }
-  return { problems, endings };
+  return { problems, endings, counts };
 }
 
 // Same result as walkAll, spread over worker threads, each parsing the story once.
@@ -202,5 +206,9 @@ export async function walkAllParallel({ storyJson, memoryKind, runs, expectDejav
   const order = new Map(RACES.map((r, i) => [r, i]));
   const problems = parts.flatMap((p) => p.problems);
   problems.sort((a, b) => order.get(a.split('/')[0]) - order.get(b.split('/')[0]));
-  return { problems, endings: new Set(parts.flatMap((p) => p.endings)) };
+  const counts = {};
+  for (const part of parts) {
+    for (const [id, n] of Object.entries(part.counts)) counts[id] = (counts[id] ?? 0) + n;
+  }
+  return { problems, endings: new Set(parts.flatMap((p) => p.endings)), counts };
 }

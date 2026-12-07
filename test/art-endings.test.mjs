@@ -2,13 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSheet } from '../art/sprite.js';
 import palettes from '../art/palette.js';
-import { ENDING_RULES } from '../src/rules/endings.js';
+import { ENDING_IDS } from '../src/rules/endings.js';
 import endings from '../art/sprites/endings.js';
 
 const byName = new Map(endings.map((s) => [s.name, s]));
 
 test('every ending the gallery lists has a picture', () => {
-  const ids = ENDING_RULES.map((r) => r.id).sort();
+  const ids = [...ENDING_IDS].sort();
   assert.equal(ids.length, 12);
   assert.deepEqual([...byName.keys()].sort(), ids);
 });

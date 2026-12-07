@@ -1,6 +1,6 @@
 import { h } from './dom.js';
 import { createSprite } from './portrait.js';
-import { ENDING_RULES } from '../rules/endings.js';
+import { ENDING_IDS } from '../rules/endings.js';
 import copy, { t } from '../text/index.js';
 
 const ART_SIZE = { w: 160, h: 90 };
@@ -9,7 +9,7 @@ const HIDDEN = new Set(['ending_11', 'ending_12']);
 
 // One entry per ending, in order, with what the card needs to show.
 export function galleryCards(memory) {
-  return ENDING_RULES.map((r) => r.id).sort().map((id) => {
+  return [...ENDING_IDS].sort().map((id) => {
     const n = id.slice(-2);
     const found = memory.endings.has(id);
     return {

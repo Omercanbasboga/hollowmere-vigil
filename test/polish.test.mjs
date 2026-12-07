@@ -6,7 +6,7 @@ import { persistRun, usableSave, viewFrom, savedRun } from '../src/save.js';
 import { charsShown, revealDuration } from '../src/ui/reveal.js';
 import { galleryCards, runsLine } from '../src/ui/gallery.js';
 import { createMemory } from '../src/rules/memory.js';
-import { ENDING_RULES } from '../src/rules/endings.js';
+import { ENDING_IDS } from '../src/rules/endings.js';
 import { SOUND_NAMES } from '../src/audio.js';
 
 const blank = () => {
@@ -118,7 +118,7 @@ test('the gallery has a title and hint for every ending, and marks what was foun
   memory.recordRun({ ending: 'ending_01' });
   const cards = galleryCards(memory);
   assert.equal(cards.length, 12);
-  assert.equal(cards.length, ENDING_RULES.length);
+  assert.equal(cards.length, ENDING_IDS.length);
   for (const c of cards) {
     assert.ok(c.title && c.hint, c.id);
   }

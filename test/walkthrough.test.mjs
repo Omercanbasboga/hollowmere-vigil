@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Compiler, CompilerOptions, JsonFileHandler } from 'inkjs/full';
 import { compileInk } from '../scripts/compile-ink.mjs';
-import { ENDING_RULES } from '../src/rules/endings.js';
+import { ENDING_IDS } from '../src/rules/endings.js';
 import { emptyMemory, veteranMemory } from './helpers/memory-keys.mjs';
 import { walkAll, walkAllParallel, walkOnce, RACES, CLASSES } from './helpers/walk.mjs';
 import { playScript } from './helpers/script.mjs';
@@ -38,14 +38,20 @@ test('story compiles', () => {
 });
 
 const reached = new Set();
+// How often the random walks land on each ending, printed on the full run.
+const tally = {};
 
 for (const [label, memoryKind, expectDejavu] of [
   ['empty memory', 'emptyMemory', false],
   ['veteran memory', 'veteranMemory', true],
 ]) {
   test(`${RACES.length * CLASSES.length} combos x ${RUNS} runs, ${label}`, async () => {
-    const { problems, endings } = await walkAllParallel({ storyJson, memoryKind, runs: RUNS, expectDejavu, repeatable: REPEATABLE_LINES });
+    const { problems, endings, counts } = await walkAllParallel({ storyJson, memoryKind, runs: RUNS, expectDejavu, repeatable: REPEATABLE_LINES });
     for (const e of endings) reached.add(e);
+    for (const [id, n] of Object.entries(counts)) {
+      tally[id] ??= {};
+      tally[id][label] = n;
+    }
     assert.equal(problems.length, 0, report(problems));
   });
 }
@@ -69,8 +75,12 @@ for (const route of ROUTES) {
 }
 
 test('endings reached across all runs', () => {
-  const all = ENDING_RULES.map((r) => r.id);
+  const all = ENDING_IDS;
   const missing = all.filter((id) => !reached.has(id));
+  if (FULL) {
+    const rows = [...all].sort().map((id) => `${id}: empty ${tally[id]?.['empty memory'] ?? 0}, veteran ${tally[id]?.['veteran memory'] ?? 0}`);
+    console.log(`random-walk endings (${RUNS} runs per combo):\n${rows.join('\n')}`);
+  }
   if (EXPECT_ALL_ENDINGS) {
     assert.deepEqual(missing, [], `never reached: ${missing.join(', ')}`);
   } else {

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { compileInk } from '../scripts/compile-ink.mjs';
-import { ENDING_RULES } from '../src/rules/endings.js';
+import { ENDING_IDS } from '../src/rules/endings.js';
 import { STAT_NAMES } from '../src/rules/traits.js';
 import { difficultyOf } from '../src/rules/dice.js';
 import { walkAllParallel, walkOnce, RACES, CLASSES, ALLOCATIONS, pointsFor } from './helpers/walk.mjs';
@@ -11,10 +11,10 @@ import { playScript } from './helpers/script.mjs';
 import { ROUTES } from './helpers/routes.mjs';
 
 // Floors and ceiling for the dice in the story. Content tasks raise the floors as they add rolls.
-export const MIN_ROLL_SITES = 43;
+export const MIN_ROLL_SITES = 48;
 export const MAX_ROLL_SITES = 50;
-export const MIN_PER_STAT = { might: 11, wits: 7, nerve: 9, presence: 9, luck: 7 };
-export const MIN_LUCK_MOMENTS = 7;
+export const MIN_PER_STAT = { might: 11, wits: 8, nerve: 9, presence: 11, luck: 9 };
+export const MIN_LUCK_MOMENTS = 9;
 
 const FULL = process.env.FUZZ_FULL === '1';
 const LUCK_RUNS = Number.parseInt(process.env.FUZZ_RUNS_LUCK ?? '', 10) || 5;
@@ -202,7 +202,7 @@ test('every race and class rolls and hears the lot before the first hub choice, 
 
 // With no points in luck, every ending must still be there, and no allocation may dead-end.
 const luck0 = ALLOCATIONS.filter((p) => p.luck === 0);
-const ALL_ENDINGS = ENDING_RULES.map((r) => r.id);
+const ALL_ENDINGS = ENDING_IDS;
 
 test('allocations: luck 0 and luck 2 both exist, none overspends', () => {
   assert.ok(luck0.length > 0);

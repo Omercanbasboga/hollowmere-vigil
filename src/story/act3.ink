@@ -223,10 +223,14 @@ They are all looking at you. They want somebody else to be the one who does it.
 * (took_reeve) [Take him down with you]
     You take the end of the cord from the smith. The Reeve comes without being pulled.
     "I'd have done the same," he says to you on the step, quietly. "In their place."
-* [Send them home, and him with them]
+* [Send them home, and him with them] # check:presence:13
     "Nobody's going down for the lot," you say. "Not him either. Take him home."
-    They do not like it. The smith says something you do not catch, and they go back down the causeway with the Reeve still in the middle of them, slower than they came.
-    ~ shift_village(-1)
+    { roll_tag("presence", 13, "villagers_trust"):
+        You say it again to the smith, and then to the others one at a time, by name where you know it. The fishwife is the first to look away. The smith picks at the knot until the net cord comes off the Reeve's wrists, winds it round his fingers and puts it in his pocket. They go back down the causeway in twos and threes, and the Reeve walks among them with nobody holding him.
+    - else:
+        They do not like it. The smith says something you do not catch, and somebody laughs at it. They go back down the causeway with the Reeve still tied in the middle of them, and the fishwife spits on the keep step before she follows.
+        ~ shift_village(-2)
+    }
 - -> descent
 
 // The Reeve has been in the cold store since the cellar. Nobody else knows.
@@ -250,10 +254,17 @@ Mother Agathe comes up the causeway alone, with her shawl over her head and her 
 { tam_fate() == "lost": She does not say Tam's name. }
 * (agathe_kept) [Let her come down with you]
     "All right," you say. She nods once and comes in through the gate.
-* [Send her home]
+* [Send her home] # check:presence:13
     "Go home, Agathe."
-    "And tell them what?" she says. But she goes, slowly, and the people waiting at the foot of the causeway watch her come back down it alone.
-    ~ shift_village(-1)
+    "And tell them what?" she says.
+    { roll_tag("presence", 13, "persuade"):
+        "Tell them nobody's going," you say. "Not this winter. Tell them the Warden said so, and if they want to hear it from me they know where the keep is."
+        She looks at you for a while. Then she nods and goes. From the gate you watch her stop at the well and talk, and one by one the people round it give up waiting and go back to their own doors.
+        ~ shift_village(1)
+    - else:
+        You have nothing to give her that she would believe. She goes anyway, slowly, and the people waiting at the foot of the causeway watch her come back down it alone.
+        ~ shift_village(-1)
+    }
 - -> descent
 
 // ----------------------------------------------------------------------------
@@ -290,7 +301,25 @@ At the first step they lift, all of them at once, and the passage is full of the
         ~ shift_ward(-1)
     }
 * [Stand still until they settle]
-    You stand still. It takes a long time, and nobody behind you moves either. Then they settle, a few at a time, back onto the names they came from.
+    You stand still. It takes a long time, and nobody behind you moves either.
+    { roll("luck", 13):
+        Then they settle, a few at a time, back onto the names they came from. The last one comes down on the back of your hand and stays there. It rides with you the length of the gallery, opening and shutting its wings. # luck:good
+        ~ fortune += 1
+        {
+        - fate_pip == "with":
+            Pip walks at your elbow the whole way so she can watch it, and forgets to be frightened.
+            ~ shift(pip_trust, 1)
+        - fate_corran == "with":
+            "They did that for Aldous," Corran says. "Never for anybody else." He walks at your shoulder after that.
+            ~ shift(corran_trust, 1)
+        - fate_ilse == "with":
+            Ilse sees it and lays two fingers on the back of her own hand, in the same place. She keeps them there until the far door.
+            ~ shift(ilse_trust, 1)
+        }
+    - else:
+        Then a draught comes down the stair behind you and they go up again, all of them, and the lamp goes out. You feel your way on in the dark with one hand on the niches. Somewhere past the middle you walk into the corner of one, and it opens your eyebrow. # luck:bad # portrait:player:wounded
+        By the time the lamp is lit again they have settled, and there is blood in your eye.
+    }
 - ->->
 
 = aldous
@@ -527,6 +556,9 @@ At the stone's foot the pool has come up through the floor, and the risen stand 
         Ilse writes: IT SHOULD HAVE BEEN ME. IT STILL SHOULD.
     }
 }
+{ not (Learned ? founders_pact):
+    -> read_crack ->
+}
 { remembers("self_bound"):
     -> stood_inside ->
 }
@@ -541,6 +573,23 @@ You put your hand on the Nail. It is cold, and it is only iron{stone_room.touche
     -> ring
 * {wake_open()} [Wake up]
     -> wake
+
+// The crack is open far enough to show what the founders cut inside it.
+= read_crack
+The crack is wide enough now to see a little way into the stone. There are marks cut on its inner faces, small and close together, in rows.
+* [Read the marks inside the crack] # check:wits:13
+    You hold the lamp up to the crack and follow the rows in as far as the light goes.
+    { roll_tag("wits", 13, "read_wards"):
+        They are ward-marks, and they are writing as well. Whoever cut them knew both. BY THEIR GIVING THE STONE IS BOUND. Under that there is a list of households, too long to read by one lamp, and at the bottom: Sealed by Warden Ure, in the first year of the keep. None of those households ever drew a lot.
+        ~ learn(founders_pact)
+    - else:
+        The light gives out a hand's depth in. You put your fingers into the crack to feel for the rest, and something in there closes on them, cold and slow. You pull free. When you look again the crack is a hair wider than it was.
+        ~ shift_ward(-1)
+        { difficulty == "black": Your fingers stay white to the second knuckle and will not warm. }
+    }
+* [Leave the marks alone]
+    You leave them where they are.
+- ->->
 
 // Hollowtouched: one voice in the pool is asking for someone.
 = heard_edric
@@ -825,6 +874,13 @@ You open your mouth and begin.
 You leave the Nail where it is. You go back up the stair, past the gallery and up through the keep, to the tower, where the great bell hangs above the small one that rings the hours. Nobody has pulled its rope since Aldous's funeral.
 { fate_corran == "with" || fate_ilse == "with" || fate_pip == "with": The others come after you without asking why. }
 You take hold of the rope.
+{ roll("luck", 13):
+    It is dry, and sound all the way up. The first stroke goes out over the mere and comes back off the ridge, and before the second one, down at the foot of the causeway, a door opens. # luck:good
+    ~ fortune += 1
+    ~ shift_village(1)
+- else:
+    The rope has hung in the damp all year, and it has gone as stiff as a root. It fights you on every pull, and by the tenth it has taken the skin off both your palms. # luck:bad # portrait:player:wounded
+}
 ~ act3_choice = "abandon"
 -> ending
 

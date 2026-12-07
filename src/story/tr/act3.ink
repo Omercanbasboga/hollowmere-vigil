@@ -223,10 +223,14 @@ Hepsi sana bakıyor. Bu işi yapanın bir başkası olmasını istiyorlar.
 * (took_reeve) [Onu yanına alıp aşağı in]
     İpin ucunu demirciden alıyorsun. Reis çekiştirilmeden peşinden geliyor.
     "Onların yerinde olsam ben de aynısını yapardım," diyor basamakta, alçak sesle.
-* [Hepsini evlerine yolla, onu da]
+* [Hepsini evlerine yolla, onu da] # check:presence:13
     "Kura için kimse aşağı inmiyor," diyorsun. "O da inmiyor. Götürün onu evine."
-    Hoşlarına gitmiyor. Demirci bir şey söylüyor, anlayamıyorsun. Reis hâlâ ortalarında, geldiklerinden daha ağır adımlarla geçitten aşağı dönüyorlar.
-    ~ shift_village(-1)
+    { roll_tag("presence", 13, "villagers_trust"):
+        Demirciye bir daha söylüyorsun, sonra ötekilere tek tek, tanıdıklarına adlarıyla. İlk gözünü kaçıran balıkçı kadın oluyor. Demirci düğümü didikleyip ağ ipini Reis'in bileklerinden çözüyor, parmaklarına sarıp cebine koyuyor. Geçitten ikişer üçer dönüyorlar. Reis de aralarında, kolundan tutan olmadan yürüyor.
+    - else:
+        Hoşlarına gitmiyor. Demirci bir şey söylüyor, anlayamıyorsun, biri de buna gülüyor. Reis hâlâ elleri bağlı, ortalarında, geçitten aşağı dönüyorlar. Balıkçı kadın peşlerinden gitmeden önce kalenin eşiğine tükürüyor.
+        ~ shift_village(-2)
+    }
 - -> descent
 
 // Reis kilerdeki geceden beri soğuk depoda. Başka kimse bilmiyor.
@@ -250,10 +254,17 @@ Agathe Ana geçitten tek başına çıkıyor, şalı başında, ağ iğnesi önl
 { tam_fate() == "lost": Tam'ın adını anmıyor. }
 * (agathe_kept) [Seninle aşağı insin]
     "Peki," diyorsun. Başını bir kez sallıyor ve kapıdan içeri giriyor.
-* [Onu evine gönder]
+* [Onu evine gönder] # check:presence:13
     "Evine git, Agathe."
-    "Gidip onlara ne diyeyim?" diyor. Ama gidiyor, ağır ağır. Geçidin dibinde bekleyenler onun yokuştan tek başına inişini seyrediyor.
-    ~ shift_village(-1)
+    "Gidip onlara ne diyeyim?" diyor.
+    { roll_tag("presence", 13, "persuade"):
+        "Kimse gitmiyor de onlara," diyorsun. "Bu kış kimse. Bekçi'nin sözü bu. Benden duymak isteyen varsa kalenin yolunu bilir."
+        Bir süre yüzüne bakıyor. Sonra başını sallayıp gidiyor. Kapıdan, kuyunun başında durup konuştuğunu görüyorsun. Etrafındakiler birer birer beklemekten vazgeçip evlerine dağılıyor.
+        ~ shift_village(1)
+    - else:
+        Ona inanacağı bir söz bulamıyorsun. Yine de gidiyor, ağır ağır. Geçidin dibinde bekleyenler onun yokuştan tek başına inişini seyrediyor.
+        ~ shift_village(-1)
+    }
 - -> descent
 
 // ----------------------------------------------------------------------------
@@ -290,7 +301,25 @@ Her yer mezar güveleriyle kaplı; öyle sıklar ki girintiler tüylenmiş gibi 
         ~ shift_ward(-1)
     }
 * [Konana kadar kıpırdama]
-    Kıpırdamıyorsun. Uzun sürüyor, arkandakiler de kıpırdamıyor. Sonra azar azar, geldikleri isimlerin üstüne geri konuyorlar.
+    Kıpırdamıyorsun. Uzun sürüyor, arkandakiler de kıpırdamıyor.
+    { roll("luck", 13):
+        Sonra azar azar, geldikleri isimlerin üstüne geri konuyorlar. Sonuncusu elinin üstüne iniyor ve kalkmıyor. Galerinin sonuna kadar seninle geliyor, kanatlarını açıp kapayarak. # luck:good
+        ~ fortune += 1
+        {
+        - fate_pip == "with":
+            Pip onu seyredebilmek için yol boyu dirseğinin dibinden ayrılmıyor, korkmayı unutuyor.
+            ~ shift(pip_trust, 1)
+        - fate_corran == "with":
+            "Aldous'a da böyle yaparlardı," diyor Corran. "Başka kimseye yapmazlardı." Ondan sonra hep omzunun yanında yürüyor.
+            ~ shift(corran_trust, 1)
+        - fate_ilse == "with":
+            Ilse görüyor ve iki parmağını kendi elinin üstüne, aynı yere koyuyor. Uzak kapıya varana kadar orada tutuyor.
+            ~ shift(ilse_trust, 1)
+        }
+    - else:
+        Sonra arkadaki merdivenden bir hava akımı iniyor, hepsi yeniden havalanıyor ve lamba sönüyor. Bir elin girintilerde, karanlıkta el yordamıyla ilerliyorsun. Yarıyı geçince birinin köşesine çarpıyorsun, kaşın yarılıyor. # luck:bad # portrait:player:wounded
+        Lamba yeniden yandığında güveler yerlerine konmuş, kaşından gözüne kan sızıyor.
+    }
 - ->->
 
 = aldous
@@ -527,6 +556,9 @@ Taşın dibinde havuz zeminden yukarı taşmış. Geri dönenler beline kadar su
         Ilse yazıyor: BEN GİTMELİYDİM. HÂLÂ BEN GİTMELİYİM.
     }
 }
+{ not (Learned ? founders_pact):
+    -> read_crack ->
+}
 { remembers("self_bound"):
     -> stood_inside ->
 }
@@ -541,6 +573,23 @@ Elini Çivi'ye koyuyorsun. Soğuk. Düpedüz demir{stone_room.touched_nail:, dü
     -> ring
 * {wake_open()} [Uyan]
     -> wake
+
+// Yarık, kurucuların içine kazıdıklarını gösterecek kadar açılmış.
+= read_crack
+Yarık artık taşın biraz içini görecek kadar açılmış. İç yüzlerine sıra sıra, küçük ve sık işaretler kazınmış.
+* [Yarığın içindeki işaretleri oku] # check:wits:13
+    Lambayı yarığa tutuyor, sıraları ışığın yettiği yere kadar izliyorsun.
+    { roll_tag("wits", 13, "read_wards"):
+        Mühür işaretleri bunlar, ama aynı zamanda yazı. Kazıyan ikisini de biliyormuş. TAŞ, ONLARIN ADAĞIYLA BAĞLANIR. Altında tek lambayla okunamayacak kadar uzun bir hane listesi var. En altta: Kalenin birinci yılında Bekçi Ure eliyle mühürlenmiştir. O hanelerin hiçbiri kura çekmemiş.
+        ~ learn(founders_pact)
+    - else:
+        Işık bir karış içeride tükeniyor. Gerisini yoklamak için parmaklarını yarığa sokuyorsun ve içerideki bir şey soğuk soğuk, ağır ağır parmaklarına kapanıyor. Çekip kurtarıyorsun. Yeniden baktığında yarık bir kıl payı genişlemiş.
+        ~ shift_ward(-1)
+        { difficulty == "black": Parmakların ikinci boğuma kadar bembeyaz kalıyor, bir türlü ısınmıyor. }
+    }
+* [İşaretlere dokunma]
+    Onları olduğu gibi bırakıyorsun.
+- ->->
 
 // Oyuk Damgalı: havuzdaki seslerden biri birini soruyor.
 = heard_edric
@@ -825,6 +874,13 @@ Ağzını açıp başlıyorsun.
 Çivi'yi olduğu yerde bırakıyorsun. Merdivenden geri çıkıp galerinin önünden geçiyor, kalenin içinden kuleye tırmanıyorsun. Büyük çan orada, saatleri vuran küçük çanın üstünde asılı. Aldous'un cenazesinden beri ipini çeken olmadı.
 { fate_corran == "with" || fate_ilse == "with" || fate_pip == "with": Ötekiler neden diye sormadan peşinden geliyor. }
 İpi kavrıyorsun.
+{ roll("luck", 13):
+    İp kuru, baştan sona sağlam. İlk vuruş gölün üstünden geçip sırttan geri dönüyor. İkinci vuruştan önce, geçidin dibinde bir kapı açılıyor. # luck:good
+    ~ fortune += 1
+    ~ shift_village(1)
+- else:
+    İp bütün yıl rutubette asılı kalmış, kök gibi kaskatı olmuş. Her çekişte direniyor ve onuncuda iki avucunun derisini de soyuyor. # luck:bad # portrait:player:wounded
+}
 ~ act3_choice = "abandon"
 -> ending
 
