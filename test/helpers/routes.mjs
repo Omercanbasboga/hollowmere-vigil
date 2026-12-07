@@ -18,7 +18,7 @@ export const ROUTES = [
     prefer: [/Stand your ground/, /Walk down to the market/, /Lift it back off her/, /Tell her to keep it hidden/, /Come on, then/,
       /Go down to the ward-stone/, /Look in on the old gatehouse/, /Ask him why he left/, /^Say nothing$/,
       /Tell her she's welcome/, /Go down to the gate/, /Drive it off/, /Close the ledger/, /The Drowned Way/,
-      /Let Pip go first/, /Go on toward the sluice/, /Hold still/, /Open the sluice/, /Sit with Pip/,
+      /Let Pip go first/, /Go on toward the sluice/, /Hold still/, /Go on to the gate/, /Open the sluice/, /Sit with Pip/,
       /off the cart/, /Stand still until they settle/, /Pull the Nail/, /Lay your hand on it/],
   },
   {
@@ -57,5 +57,17 @@ export const ROUTES = [
       /Go up toward the flame/, /Wait for her/, /Say both names aloud/, /Feed the flame/, /Sit with Ilse/,
       /Stand aside and let the cart go down/, /Stand still until they settle/, /Look at Corran/, /Renew the ward/,
       /Let Corran go/],
+  },
+  {
+    // Hollowtouched, through the garrison vault with nothing killed, and the Nail pulled.
+    ending: 'ending_06',
+    character: { name: 'Isen', race: 'hollowtouched', cls: 'shadow' },
+    memory: () => memoryOf(),
+    prefer: [/Stand your ground/, /Look in on the old gatehouse/, /Ask him why he left the garrison/, /^Say nothing$/, /Tell her to go home/,
+      /Go to the chapel of names/, /Leave them in peace/, /Go down to the ward-stone/, /Put your hand on the Nail/,
+      /Go down to the gate/, /Walk out among them/, /See that Pip gets some sleep/, /The Walled Garrison/,
+      /Let Corran take the bricks down/, /Walk down the vault toward the table/, /Step in front of him and answer for yourself/,
+      /He was wrong, and you were right to refuse/, /Leave it where it lies/, /Take the skull up to the stone/,
+      /Sit on your own and get your breath/, /Stand aside and let the cart go down/, /Stand still until they settle/, /Pull the Nail/],
   },
 ];

@@ -155,12 +155,30 @@ Corran puts a hand out and touches the shawl, just once.
 - corran_trust >= 1:
     -> confession_words ->
 - else:
-    He takes his hand back and walks on without a word, faster than before.
+    He takes his hand back and starts off again without a word, faster than before.
+    -> ask_corran ->
 }
 { fate_pip == "dead" && warden_knows_nell() && door_outcome() == "listened":
     -> the_gate_was_nell
 }
 -> shawl_choice
+
+// He won't talk about the shawl. The Warden can try to make him.
+= ask_corran
+* [Ask him who wore it] # check:presence:13
+    "Corran. Who wore it?"
+    { roll_tag("presence", 13, "persuade"):
+        He stops with his back to you. For a while the only sound is the water going past his legs. Then he turns round.
+        -> confession_words ->
+    - else:
+        "Nobody you'd know," he says over his shoulder, and keeps going.
+        { has_tag("sense_lie"): It is a lie, and not a good one. }
+        All the way to the boats he keeps out of the lamplight, and when you speak to him he answers in as few words as he can.
+        ~ shift(corran_trust, -1)
+    }
+* [Let him walk]
+    You let him get ahead. Whatever it is, he can carry it a while longer.
+- ->->
 
 // Pip died at the gate. The thing that took her was her mother.
 = the_gate_was_nell
@@ -260,6 +278,13 @@ Tam is at the end of it, up to his chin, hanging on to a boat rib that sticks ou
         You go down once more on nothing but stubbornness and find his collar by luck. On the shelf you work on him until he breathes.
         -> tam_safe
     }
+    { roll("luck", 13):
+        You go down a fourth time without deciding to. Your hand closes on wool in the silt, and it is his collar. You haul him onto the shelf and pound his back until he brings up the tide and starts to cry. # luck:good
+        ~ fortune += 1
+        -> tam_safe
+    - else:
+        You go down a fourth time. There is silt down there, and the broken end of the rib, and that is all. # luck:bad
+    }
     -> tam_lost
 
 = tam_safe
@@ -299,6 +324,14 @@ They are talking about tides. Bring her round. Mind the nets. Where's the boy, h
     You stand still in the water and let it come. It puts its blunt head close enough that you can feel the cold coming off it. The lights go over you one by one{ fate_pip == "with": and then over Pip, who does not breathe the whole time}.
     { has_tag("creature_kin") && has_tag("fighter"):
         -> bowed_head
+    }
+    { roll("luck", 13):
+        One of the lights stops on your face and stays there. Out of all the voices one comes clear, a man's, asking whether his boat is in, and he gives his name at the end of it, as if you were the one keeping the tally on the landing. Maddoc. # luck:good
+        ~ add_name(name_maddoc)
+        ~ fortune += 1
+    - else:
+        Its breath goes over your hands while it looks, colder than the water. They turn white and stay white, and it is a long time before you can close your fingers round the lamp. # luck:bad # portrait:player:wounded
+        { fate_pip == "with": Pip takes the lamp off you without being asked and carries it. }
     }
     Then it draws back into the pool and lies across the foot of the sluice, between you and the gate, and waits.
     -> plaque
@@ -390,10 +423,29 @@ Under that, smaller: Here the fisher families of the Drowned Way gave themselves
 At the bottom: Sealed by Warden Ure, in the first year of the keep.
 ~ learn(founders_pact)
 ~ add_name(name_annis)
+{ not (Learned ? drowned_names):
+    -> households ->
+}
 { has_tag("ancestral_guilt"):
     -> ure
 }
 -> sluice
+
+// The small print under Crane, if nobody has told the Warden the names yet.
+= households
+Under Crane the letters get smaller, and the green has got into most of them.
+* [Read the household under her name] # check:wits:13
+    { fate_ilse == "with": Ilse holds the lamp up to the bronze for you. }
+    { roll("wits", 13):
+        You go over it with your thumbnail, guessing where the green has eaten through and checking each guess against the next word. Annis Crane, a husband, his mother, three boys. The last line is a child, Ebba, with no age beside it. Nobody thought to put one.
+        ~ learn(drowned_names)
+        ~ add_name(name_ebba)
+    - else:
+        You make out a T and an M, and something that might be a name or might be a trade. After that the green has it. The names are under there and you cannot get them out.
+    }
+* [Go on to the gate]
+    The slime has had the small print for two hundred years. You leave it be.
+- ->->
 
 // Keepborn: the Warden who drowned them was family.
 = ure

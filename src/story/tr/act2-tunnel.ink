@@ -155,12 +155,30 @@ Corran elini uzatıp şala bir kez, yalnızca bir kez dokunuyor.
 - corran_trust >= 1:
     -> confession_words ->
 - else:
-    Elini geri çekip tek kelime etmeden yürüyor, öncekinden hızlı.
+    Elini geri çekip tek kelime etmeden yeniden yola koyuluyor, öncekinden hızlı.
+    -> ask_corran ->
 }
 { fate_pip == "dead" && warden_knows_nell() && door_outcome() == "listened":
     -> the_gate_was_nell
 }
 -> shawl_choice
+
+// Şal hakkında konuşmayacak. Bekçi onu konuşturmayı deneyebilir.
+= ask_corran
+* [Şalın kimin olduğunu sor] # check:presence:13
+    "Corran. Kimindi bu?"
+    { roll_tag("presence", 13, "persuade"):
+        Sırtı sana dönük, duruyor. Bir süre bacaklarının arasından akan sudan başka ses yok. Sonra dönüyor.
+        -> confession_words ->
+    - else:
+        "Tanımazsın," diyor omzunun üstünden, yürümeyi sürdürüyor.
+        { has_tag("sense_lie"): Yalan bu, hem de kötü bir yalan. }
+        Teknelere varana dek lambanın ışığına hiç girmiyor, ona bir şey dediğinde de olabildiğince az sözle karşılık veriyor.
+        ~ shift(corran_trust, -1)
+    }
+* [Bırak yürüsün]
+    Öne geçmesine izin veriyorsun. Her neyse, bir süre daha kendisi taşıyabilir.
+- ->->
 
 // Pip kapıda öldü. Onu alan şey annesiydi.
 = the_gate_was_nell
@@ -260,6 +278,13 @@ Tam galerinin sonunda, su çenesine kadar, balçıktan çıkan bir kayık kaburg
         Sırf inatla bir kez daha iniyorsun ve şans eseri yakasını buluyorsun. Sekide, nefes alana kadar başından ayrılmıyorsun.
         -> tam_safe
     }
+    { roll("luck", 13):
+        Ne yaptığını düşünmeden dördüncü kez dalıyorsun. Elin balçığın içinde yüne değiyor; yakası bu. Onu sekiye çekip sırtına vuruyorsun, ta ki yuttuğu suyu çıkarıp ağlamaya başlayana dek. # luck:good
+        ~ fortune += 1
+        -> tam_safe
+    - else:
+        Dördüncü kez dalıyorsun. Aşağıda balçık var, bir de kaburganın kırık ucu. O kadar. # luck:bad
+    }
     -> tam_lost
 
 = tam_safe
@@ -299,6 +324,14 @@ Suyun inip kalkmasından konuşuyorlar. Çevir şunu. Ağlara dikkat. Oğlan ner
     Suyun içinde kıpırdamadan durup gelmesine izin veriyorsun. Küt başını öyle yakına getiriyor ki üstünden yayılan soğuğu hissediyorsun. Işıklar birer birer üstünden geçiyor{ fate_pip == "with":, sonra Pip'in üstünden; Pip o süre boyunca nefes almıyor}.
     { has_tag("creature_kin") && has_tag("fighter"):
         -> bowed_head
+    }
+    { roll("luck", 13):
+        Işıklardan biri yüzünde durup orada kalıyor. Seslerin arasından biri sıyrılıp netleşiyor: bir erkek, kayığı dönmüş mü diye soruyor ve sonunda adını da söylüyor, iskelede sayımı tutan senmişsin gibi. Maddoc. # luck:good
+        ~ add_name(name_maddoc)
+        ~ fortune += 1
+    - else:
+        Sana bakarken nefesi ellerinin üstünden geçiyor, sudan da soğuk. Ellerin bembeyaz kesiliyor ve öyle kalıyor; parmaklarını lambanın sapına kapayabilmen uzun sürüyor. # luck:bad # portrait:player:wounded
+        { fate_pip == "with": Pip sormadan lambayı elinden alıp kendisi taşıyor. }
     }
     Sonra havuza geri çekilip savağın dibine, seninle kapak arasına uzanıyor ve bekliyor.
     -> plaque
@@ -390,10 +423,29 @@ Altında daha küçük harflerle: Boğulmuşlar Yolu'nun balıkçı aileleri bur
 En altta: Kalenin birinci yılında Bekçi Ure eliyle mühürlenmiştir.
 ~ learn(founders_pact)
 ~ add_name(name_annis)
+{ not (Learned ? drowned_names):
+    -> households ->
+}
 { has_tag("ancestral_guilt"):
     -> ure
 }
 -> sluice
+
+// Crane'in altındaki küçük yazı, adları Bekçi'ye henüz kimse söylemediyse.
+= households
+Crane'in altında harfler küçülüyor, çoğunun içine de yeşil pas işlemiş.
+* [Onun hanesini oku] # check:wits:13
+    { fate_ilse == "with": Ilse lambayı senin için tunca yaklaştırıyor. }
+    { roll("wits", 13):
+        Başparmağının tırnağıyla harf harf üstünden geçiyorsun; pasın nereleri yediğini tahmin edip her tahmini bir sonraki kelimeyle sınıyorsun. Annis Crane, bir koca, kocanın annesi, üç oğlan. Son satırda bir çocuk var: Ebba. Yanında yaşı yok. Yazmak kimsenin aklına gelmemiş.
+        ~ learn(drowned_names)
+        ~ add_name(name_ebba)
+    - else:
+        Bir T ile bir M seçebiliyorsun, bir de ad mı zanaat mı belli olmayan bir şey. Gerisini pas yemiş. Adlar orada, altta, ama çıkaramıyorsun.
+    }
+* [Kapağa yürü]
+    Balçık iki yüz yıldır bu küçük yazının üstünde. Sen de dokunmuyorsun.
+- ->->
 
 // Kale Soyu: onları boğan Bekçi aileden biriydi.
 = ure
