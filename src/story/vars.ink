@@ -7,6 +7,7 @@ VAR wits = 0
 VAR nerve = 0
 VAR presence = 0
 VAR luck = 0
+VAR difficulty = "rising"
 VAR echoes = 0
 
 // Story state. The ending rules read these, so keep the names as they are.

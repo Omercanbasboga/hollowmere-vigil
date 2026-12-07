@@ -375,3 +375,12 @@ dialog.settings::backdrop { background: rgba(6, 8, 12, 0.78); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; animation: none !important; }
 }
+
+.difficulty-block { margin-top: 32px; }
+.difficulty-block h2 { font-size: 1.5rem; margin-bottom: 12px; color: var(--bone); }
+.difficulty-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.difficulty-card { min-height: 44px; align-content: start; }
+.difficulty-line { font-size: 15px; line-height: 1.5; }
+@media (max-width: 720px) {
+  .difficulty-list { grid-template-columns: 1fr; }
+}

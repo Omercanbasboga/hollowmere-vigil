@@ -141,7 +141,7 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
 // Every race and class pair, `runs` times each, one fresh memory per run.
 // `races` limits the walk to some races; seeds stay the same either way.
 // `luck` pins the points spent on luck (0 and 2 are the interesting ones); otherwise any allocation goes.
-export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {}, races = RACES, repeatable, luck }) {
+export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {}, races = RACES, repeatable, luck, difficulty }) {
   const problems = [];
   const endings = new Set();
   let combo = 0;
@@ -153,7 +153,7 @@ export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, eng
         const seed = combo * 100003 + i + 1;
         const result = walkOnce({
           storyJson,
-          character: { name: 'Isen', race, cls, points: pointsFor(seed, luck) },
+          character: { name: 'Isen', race, cls, points: pointsFor(seed, luck), ...(difficulty && { difficulty }) },
           memory: makeMemory(),
           seed,
           expectDejavu,
@@ -170,12 +170,12 @@ export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, eng
 
 // Same result as walkAll, spread over worker threads, each parsing the story once.
 // memoryKind is the name of an export in memory-keys.mjs.
-export async function walkAllParallel({ storyJson, memoryKind, runs, expectDejavu = false, repeatable, luck }) {
+export async function walkAllParallel({ storyJson, memoryKind, runs, expectDejavu = false, repeatable, luck, difficulty }) {
   const count = Math.min(RACES.length, Math.max(1, availableParallelism() - 1));
   const slices = Array.from({ length: count }, (_, i) => RACES.filter((_r, j) => j % count === i));
   const parts = await Promise.all(slices.map((races) => new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./walk-worker.mjs', import.meta.url), {
-      workerData: { storyJson, memoryKind, runs, expectDejavu, races, repeatable, luck },
+      workerData: { storyJson, memoryKind, runs, expectDejavu, races, repeatable, luck, difficulty },
     });
     worker.once('message', resolve);
     worker.once('error', reject);

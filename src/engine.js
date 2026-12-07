@@ -1,6 +1,6 @@
 import { Story } from 'inkjs';
 import { statsOf, hasTag, TAG_STAT } from './rules/traits.js';
-import { rollCheck } from './rules/dice.js';
+import { rollCheck, shiftDc, difficultyKey } from './rules/dice.js';
 import { ENDING_RULES, resolveEnding as defaultResolveEnding } from './rules/endings.js';
 
 const ENDING_VARS = [...new Set(ENDING_RULES.flatMap((r) => Object.keys(r.when)))];
@@ -41,6 +41,7 @@ export function startGame({
     story.ResetState();
     for (const name of [...story._externals.keys()]) story.UnbindExternalFunction(name);
   }
+  const difficulty = difficultyKey(character.difficulty);
   const runSecrets = new Set();
   let lastRoll = null;
   let rolls = [];
@@ -72,6 +73,7 @@ export function startGame({
     vars.race = character.race;
     vars.cls = character.cls;
     vars.name = character.name ?? '';
+    if (story.variablesState.GlobalVariableExistsWithName('difficulty')) vars.difficulty = difficulty;
     if (story.variablesState.GlobalVariableExistsWithName('echoes')) {
       vars.echoes = echoesFrom(memory);
     }
@@ -84,7 +86,9 @@ export function startGame({
 
     target.BindExternalFunction('has_tag', (tag) => tagged(String(tag)), true);
 
-    const check = (stat, dc, tag) => {
+    const check = (stat, baseDc, tag) => {
+      // The one place difficulty touches a roll; the story only ever names the base DC.
+      const dc = shiftDc(baseDc, difficulty);
       const value = typeof vars[stat] === 'number' ? vars[stat] : 0;
       const tagBonus = tag && TAG_STAT[tag] === stat && tagged(tag) ? 2 : 0;
       const { d20, bonus, total, success } = rollCheck(value, dc, draw, tagBonus);

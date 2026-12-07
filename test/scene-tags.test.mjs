@@ -105,3 +105,15 @@ test('every new interface string exists in both languages', () => {
     assert.ok(tr[k], `tr ${k}`);
   }
 });
+
+test('the check chip and the roll line follow the chosen difficulty', () => {
+  setLanguage('en');
+  assert.equal(checkChip(['check:presence:13'], 'still'), 'Presence · easy');
+  assert.equal(checkChip(['check:presence:13'], 'rising'), 'Presence · normal');
+  assert.equal(checkChip(['check:presence:13'], 'black'), 'Presence · hard');
+  assert.equal(checkChip(['check:presence:13']), 'Presence · normal');
+  assert.equal(checkChip(['check:wits:17'], 'still'), 'Wits · normal');
+  setLanguage('tr');
+  assert.equal(checkChip(['check:wits:9'], 'black'), 'Akıl · orta');
+  setLanguage('en');
+});

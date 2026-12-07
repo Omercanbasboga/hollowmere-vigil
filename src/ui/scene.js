@@ -1,7 +1,7 @@
 import { h } from './dom.js';
 import { createSprite, layersFor, loadSheet } from './portrait.js';
 import { statsOf, STAT_NAMES, TRAITS } from '../rules/traits.js';
-import { difficultyOf } from '../rules/dice.js';
+import { difficultyOf, shiftDc } from '../rules/dice.js';
 import { tagValue } from '../engine.js';
 import { reveal } from './reveal.js';
 import { createFx } from './fx.js';
@@ -34,11 +34,11 @@ export function rollLine(r, character) {
 }
 
 // "# check:presence:17" on a choice -> "Presence · hard".
-export function checkChip(tags = []) {
+export function checkChip(tags = [], difficulty) {
   for (const tag of tags) {
     const [kind, stat, dc] = tag.split(':').map((p) => p.trim());
     if (kind !== 'check' || !STAT_NAMES.includes(stat) || !Number.isFinite(Number(dc))) continue;
-    return t('scene.check', { stat: copy[`stat.${stat}`], level: copy[`check.${difficultyOf(Number(dc))}`] });
+    return t('scene.check', { stat: copy[`stat.${stat}`], level: copy[`check.${difficultyOf(shiftDc(Number(dc), difficulty))}`] });
   }
   return null;
 }
@@ -78,8 +78,8 @@ export function renderBlock(step, echo, character) {
   return block;
 }
 
-export function choiceButton(c, i, onPick) {
-  const chip = checkChip(c.tags);
+export function choiceButton(c, i, onPick, difficulty) {
+  const chip = checkChip(c.tags, difficulty);
   return h(
     'button',
     { type: 'button', class: 'choice', onClick: (e) => { e.stopPropagation(); onPick(c); } },
@@ -212,7 +212,7 @@ export function renderScene(root, { game, character, resumed = false, view: save
   }
 
   function showChoices(choices) {
-    choiceList.replaceChildren(...choices.map((c, i) => h('li', {}, choiceButton(c, i, pick))));
+    choiceList.replaceChildren(...choices.map((c, i) => h('li', {}, choiceButton(c, i, pick, character.difficulty))));
   }
 
   function show(step, echo) {

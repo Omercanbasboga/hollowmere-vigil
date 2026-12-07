@@ -1,6 +1,7 @@
 import { h } from './dom.js';
 import { createSprite, layersFor } from './portrait.js';
 import { TRAITS, STATS, STAT_NAMES, ALLOCATION, statsOf } from '../rules/traits.js';
+import { DIFFICULTIES, difficultyKey } from '../rules/dice.js';
 import copy, { t } from '../text/index.js';
 
 const RACES = ['keepborn', 'fenfolk', 'ashen', 'barrowkin', 'hollowtouched'];
@@ -21,6 +22,15 @@ function traitCard(kind, id, selected, onPick) {
     h('span', { class: 'trait-name' }, copy[`${kind}.${id}`]),
     h('span', { class: 'trait-line strength' }, h('b', {}, t('create.strength')), ' ', copy[trait.strength]),
     h('span', { class: 'trait-line weakness' }, h('b', {}, t('create.weakness')), ' ', copy[trait.weakness]),
+  );
+}
+
+function difficultyCard(id, selected, onPick) {
+  return h(
+    'button',
+    { type: 'button', class: 'trait-card difficulty-card', role: 'radio', 'aria-checked': selected ? 'true' : 'false', 'data-id': id, onClick: () => onPick(id) },
+    h('span', { class: 'trait-name' }, copy[`difficulty.${id}`]),
+    h('span', { class: 'difficulty-line' }, copy[`difficulty.${id}.line`]),
   );
 }
 
@@ -57,9 +67,10 @@ function pips(base, mine) {
 }
 
 // Calls onStart(character) when the player begins. onContinue is optional.
-// `initial` ({race, cls, name, points}) fills the form again after a redraw.
+// `initial` ({race, cls, name, points, difficulty}) fills the form again after a redraw.
 export function renderCreation(root, { onStart, onContinue, onGallery, initial, audio }) {
   const pick = { race: initial?.race ?? 'fenfolk', cls: initial?.cls ?? 'speaker' };
+  let difficulty = difficultyKey(initial?.difficulty);
   let name = initial?.name ?? '';
   const points = startingPoints(initial?.points);
   const left = () => ALLOCATION.total - STAT_NAMES.reduce((sum, n) => sum + points[n], 0);
@@ -85,7 +96,14 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
   const raceGroup = h('div', { class: 'trait-list', role: 'radiogroup', 'aria-label': t('create.race') });
   const classGroup = h('div', { class: 'trait-list', role: 'radiogroup', 'aria-label': t('create.class') });
 
+  const difficultyGroup = h('div', { class: 'trait-list difficulty-list', role: 'radiogroup', 'aria-label': t('create.difficulty') });
+
+  function drawDifficulty() {
+    difficultyGroup.replaceChildren(...DIFFICULTIES.map((id) => difficultyCard(id, difficulty === id, (v) => { difficulty = v; audio?.play('select'); drawDifficulty(); })));
+  }
+
   function refresh() {
+    drawDifficulty();
     raceGroup.replaceChildren(...RACES.map((id) => traitCard('race', id, pick.race === id, (v) => { pick.race = v; audio?.play('select'); refresh(); })));
     classGroup.replaceChildren(...CLASSES.map((id) => traitCard('class', id, pick.cls === id, (v) => { pick.cls = v; audio?.play('select'); refresh(); })));
     const scale = window.matchMedia('(max-width: 720px)').matches ? 4 : 5;
@@ -148,6 +166,7 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
       race: pick.race,
       cls: pick.cls,
       points: { ...points },
+      difficulty,
     });
   };
 
@@ -181,6 +200,7 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
         h('div', { class: 'choices-col' }, h('h2', {}, copy['create.race']), raceGroup),
         h('div', { class: 'choices-col' }, h('h2', {}, copy['create.class']), classGroup),
       ),
+      h('div', { class: 'difficulty-block' }, h('h2', {}, copy['create.difficulty']), difficultyGroup),
       h(
         'footer',
         { class: 'creation-foot' },
@@ -193,5 +213,5 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
   refresh();
   nameInput.focus({ preventScroll: true });
   // What the player has picked so far, so a redraw can keep it.
-  return { current: () => ({ race: pick.race, cls: pick.cls, name, points: { ...points } }) };
+  return { current: () => ({ race: pick.race, cls: pick.cls, name, points: { ...points }, difficulty }) };
 }

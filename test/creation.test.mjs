@@ -136,3 +136,33 @@ test('broken points from a redraw are ignored, not trusted', () => {
   assert.ok(Object.values(p).reduce((a, b) => a + b, 0) <= 3);
   assert.equal(p.charm, undefined);
 });
+
+test('difficulty is a radiogroup of three, Rising Water by default, and goes to onStart', () => {
+  setLanguage('en');
+  const ui = draw();
+  const group = ui.q('.difficulty-list');
+  assert.equal(group.getAttribute('role'), 'radiogroup');
+  assert.ok(group.getAttribute('aria-label'));
+  const cards = () => [...group.querySelectorAll('[role="radio"]')];
+  assert.deepEqual(cards().map((c) => c.getAttribute('data-id')), ['still', 'rising', 'black']);
+  assert.deepEqual(cards().map((c) => c.getAttribute('aria-checked')), ['false', 'true', 'false']);
+  const text = cards().map((c) => c.textContent).join('|');
+  for (const name of ['Still Water', 'Rising Water', 'Black Water']) assert.ok(text.includes(name), name);
+  assert.ok(!/easy|hard|normal/i.test(text));
+  cards()[2].click();
+  assert.deepEqual(cards().map((c) => c.getAttribute('aria-checked')), ['false', 'false', 'true']);
+  assert.equal(ui.form.current().difficulty, 'black');
+  ui.add('wits'); ui.add('luck'); ui.add('luck');
+  ui.begin.click();
+  assert.equal(ui.started[0].difficulty, 'black');
+});
+
+test('a redraw keeps the chosen difficulty, and Turkish has the names', () => {
+  setLanguage('tr');
+  const ui = draw({ initial: { race: 'keepborn', cls: 'speaker', difficulty: 'still' } });
+  const cards = [...ui.q('.difficulty-list').querySelectorAll('[role="radio"]')];
+  assert.deepEqual(cards.map((c) => c.getAttribute('aria-checked')), ['true', 'false', 'false']);
+  const text = cards.map((c) => c.textContent).join('|');
+  for (const name of ['Durgun Su', 'Yükselen Su', 'Kara Su']) assert.ok(text.includes(name), name);
+  setLanguage('en');
+});

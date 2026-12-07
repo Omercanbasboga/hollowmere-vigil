@@ -227,3 +227,29 @@ test(`${RACES.length * CLASSES.length} combos with two luck points hit no dead e
     assert.equal(problems.length, 0, `${problems.length} problem(s)\n${problems.slice(0, 8).join('\n')}`);
   }
 });
+
+// Still and Black Water move every DC; both must stay playable from start to every ending.
+for (const difficulty of ['still', 'black']) {
+  test(`${difficulty} water: no dead ends, every ending reachable`, async () => {
+    const { json } = compileInk('en');
+    const reached = new Set();
+    // The scripted routes cover the rare endings the random walks seldom find.
+    for (const route of ROUTES) {
+      const { ending } = playScript({
+        storyJson: json, character: { ...route.character, points: luck0[0], difficulty }, memory: route.memory(), prefer: route.prefer,
+      });
+      reached.add(ending);
+    }
+    for (const memoryKind of ['emptyMemory', 'veteranMemory']) {
+      const { problems, endings } = await walkAllParallel({
+        storyJson: json, memoryKind, runs: FULL ? LUCK_RUNS * 3 : 1, expectDejavu: memoryKind === 'veteranMemory', difficulty,
+      });
+      assert.equal(problems.length, 0, `${difficulty}: ${problems.length} problem(s)\n${problems.slice(0, 8).join('\n')}`);
+      for (const e of endings) reached.add(e);
+    }
+    if (FULL) {
+      const missing = ALL_ENDINGS.filter((id) => !reached.has(id));
+      assert.deepEqual(missing, [], `never reached on ${difficulty}: ${missing.join(', ')}`);
+    }
+  });
+}

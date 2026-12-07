@@ -180,3 +180,25 @@ test('a plain roll doubles the stat and records no tag', () => {
     stat: 'nerve', dc: 13, d20: 11, bonus: 6, tagBonus: 0, tag: null, total: 17, success: true,
   });
 });
+
+test('difficulty moves the DC of every roll: still -3, rising 0, black +3, old characters count as rising', () => {
+  const json = compile(`${tagHead}{ roll("nerve", 13): Yes. | No. }\n-> END\n`);
+  const dcFor = (difficulty) => startGame({
+    storyJson: json, character: { ...fenShadow, ...(difficulty && { difficulty }) }, memory: createMemory(blankStorage()), rng: () => 0.5,
+  }).step().roll.dc;
+  assert.equal(dcFor('still'), 10);
+  assert.equal(dcFor('rising'), 13);
+  assert.equal(dcFor('black'), 16);
+  assert.equal(dcFor(undefined), 13);
+  assert.equal(dcFor('nonsense'), 13);
+});
+
+test('roll_tag shifts the DC too, and the story can read the difficulty', () => {
+  const json = compile(`${tagHead}VAR difficulty = "rising"\n{ roll_tag("presence", 13, "persuade"): Yes. | No. } {difficulty}\n-> END\n`);
+  const game = startGame({
+    storyJson: json, character: { ...fenSpeaker, difficulty: 'black' }, memory: createMemory(blankStorage()), rng: () => 0.5,
+  });
+  const step = game.step();
+  assert.equal(step.roll.dc, 16);
+  assert.match(step.paragraphs.join(' '), /black/);
+});

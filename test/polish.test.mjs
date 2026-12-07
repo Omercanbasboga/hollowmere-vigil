@@ -141,3 +141,11 @@ test('every sfx tag in the story has a sound, and every audio file is credited',
     assert.ok(credits.includes(`audio/${file}`), `${file} is not credited`);
   }
 });
+
+test('a save from before the difficulty setting plays as Rising Water', async () => {
+  const { difficultyKey } = await import('../src/rules/dice.js');
+  assert.equal(difficultyKey({ race: 'fenfolk', cls: 'speaker', points: {} }.difficulty), 'rising');
+  assert.equal(difficultyKey('still'), 'still');
+  assert.equal(difficultyKey('black'), 'black');
+  assert.equal(difficultyKey('whatever'), 'rising');
+});
