@@ -1,6 +1,7 @@
 import { h } from './dom.js';
 import { createSprite, layersFor, loadSheet } from './portrait.js';
-import { statsOf, STAT_NAMES } from '../rules/traits.js';
+import { statsOf, STAT_NAMES, TRAITS } from '../rules/traits.js';
+import { difficultyOf } from '../rules/dice.js';
 import { tagValue } from '../engine.js';
 import { reveal } from './reveal.js';
 import { createFx } from './fx.js';
@@ -9,15 +10,82 @@ import copy, { t } from '../text/index.js';
 
 const BANNER = { w: 160, h: 90 };
 
-function rollLine(r) {
-  return t('scene.rollLine', {
+// The race or class a tag comes from, for the roll line.
+function tagSource(tag, character) {
+  if (!tag || !character) return null;
+  if (TRAITS[character.cls]?.tags.includes(tag)) return copy[`class.${character.cls}`];
+  if (TRAITS[character.race]?.tags.includes(tag)) return copy[`race.${character.race}`];
+  return null;
+}
+
+// `bonus` already holds the tag bonus; it is split out again when there is one.
+export function rollLine(r, character) {
+  const values = {
     stat: copy[`stat.${r.stat}`] ?? r.stat,
     d20: r.d20,
     bonus: r.bonus,
     total: r.total,
     dc: r.dc,
     result: t(r.success ? 'scene.rollSuccess' : 'scene.rollFail'),
-  });
+  };
+  if (!r.tagBonus) return t('scene.rollLine', values);
+  const source = tagSource(r.tag, character) ?? r.tag;
+  return t('scene.rollLineTag', { ...values, bonus: r.bonus - r.tagBonus, tagBonus: r.tagBonus, source });
+}
+
+// "# check:presence:17" on a choice -> "Presence · hard".
+export function checkChip(tags = []) {
+  for (const tag of tags) {
+    const [kind, stat, dc] = tag.split(':').map((p) => p.trim());
+    if (kind !== 'check' || !STAT_NAMES.includes(stat) || !Number.isFinite(Number(dc))) continue;
+    return t('scene.check', { stat: copy[`stat.${stat}`], level: copy[`check.${difficultyOf(Number(dc))}`] });
+  }
+  return null;
+}
+
+// 'good' or 'bad' for a line tagged "# luck:good" / "# luck:bad".
+export function luckOf(tags = []) {
+  for (const tag of tags) {
+    const [kind, value] = tag.split(':').map((p) => p.trim());
+    if (kind === 'luck' && (value === 'good' || value === 'bad')) return value;
+  }
+  return null;
+}
+
+// Luck has its own sound, so it is not mistaken for a plain failed roll.
+export function stepSound(step) {
+  const luck = luckOf(step.tags ?? []);
+  if (luck) return `luck-${luck}`;
+  return step.rolls?.some((r) => !r.success) ? 'hit' : null;
+}
+
+export function renderBlock(step, echo, character) {
+  const block = h('div', { class: 'block' });
+  if (echo) block.append(h('p', { class: 'echo' }, echo));
+  for (const r of step.rolls ?? []) block.append(h('p', { class: 'roll', 'data-success': r.success ? 'yes' : 'no' }, rollLine(r, character)));
+  for (const line of step.lines) {
+    const luck = luckOf(line.tags);
+    if (luck) {
+      block.append(h(
+        'p',
+        { class: 'luck-badge', 'data-luck': luck },
+        h('span', { 'aria-hidden': 'true' }, copy['luck.badge']),
+        h('span', { class: 'sr-only' }, copy[`luck.${luck}`]),
+      ));
+    }
+    block.append(h('p', { class: line.tags.includes('dejavu') ? 'line dejavu' : 'line', 'data-luck': luck ?? undefined }, line.text));
+  }
+  return block;
+}
+
+export function choiceButton(c, i, onPick) {
+  const chip = checkChip(c.tags);
+  return h(
+    'button',
+    { type: 'button', class: 'choice', onClick: (e) => { e.stopPropagation(); onPick(c); } },
+    h('kbd', {}, String(i + 1)),
+    h('span', {}, chip && h('span', { class: 'check' }, chip), chip && ' ', c.text),
+  );
 }
 
 // Plays one game in `root`. Callbacks: onStep(game, step, view) after every step,
@@ -112,12 +180,7 @@ export function renderScene(root, { game, character, resumed = false, view: save
   }
 
   function addBlock(step, echo) {
-    const block = h('div', { class: 'block' });
-    if (echo) block.append(h('p', { class: 'echo' }, echo));
-    for (const r of step.rolls ?? []) block.append(h('p', { class: 'roll', 'data-success': r.success ? 'yes' : 'no' }, rollLine(r)));
-    for (const line of step.lines) {
-      block.append(h('p', { class: line.tags.includes('dejavu') ? 'line dejavu' : 'line' }, line.text));
-    }
+    const block = renderBlock(step, echo, character);
     for (const old of log.querySelectorAll('.block:not(.old)')) old.classList.add('old');
     log.append(block);
     block.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -149,16 +212,15 @@ export function renderScene(root, { game, character, resumed = false, view: save
   }
 
   function showChoices(choices) {
-    choiceList.replaceChildren(...choices.map((c, i) => h(
-      'li',
-      {},
-      h('button', { type: 'button', class: 'choice', onClick: (e) => { e.stopPropagation(); pick(c); } }, h('kbd', {}, String(i + 1)), h('span', {}, c.text)),
-    )));
+    choiceList.replaceChildren(...choices.map((c, i) => h('li', {}, choiceButton(c, i, pick))));
   }
 
   function show(step, echo) {
     applyTags(step.tags);
-    if (step.rolls?.some((r) => !r.success)) audio?.play('hit');
+    const sound = stepSound(step);
+    if (sound) audio?.play(sound);
+    const luck = luckOf(step.tags ?? []);
+    if (luck) fx.flash(luck);
     const block = step.lines.length || step.rolls?.length || echo ? addBlock(step, echo) : null;
     onStep?.(game, step, view);
     let done = false;

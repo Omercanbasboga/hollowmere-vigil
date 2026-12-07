@@ -104,6 +104,36 @@ canvas.sprite { display: block; image-rendering: pixelated; }
 .stat-list dd { margin: 0; color: var(--bone-hi); font-variant-numeric: tabular-nums; }
 .pips { color: var(--ward-hi); letter-spacing: 2px; }
 
+/* Points: race and class fill the first slots, the player's own the next ones. */
+.points { display: grid; gap: 6px; margin-top: 8px; padding-top: 14px; border-top: 2px solid var(--stone-2); }
+.points-left { margin: 0; font-family: var(--display); font-size: 1.2rem; color: var(--bone-hi); }
+.points-left.done { color: var(--ward-hi); }
+.points-help { margin: 0 0 4px; font-size: 14px; line-height: 1.45; color: var(--mist); }
+.stat-rows { display: grid; gap: 4px; }
+.stat-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'name steps' 'from pips';
+  column-gap: 10px; align-items: center;
+  padding: 6px 0; border-bottom: 1px solid var(--stone-2);
+}
+.stat-row:last-child { border-bottom: 0; }
+.stat-name { grid-area: name; font-family: var(--display); font-size: 1.15rem; color: var(--bone-hi); }
+.stat-from { grid-area: from; font-size: 13px; line-height: 1.35; color: var(--mist); }
+.pip-row { grid-area: pips; justify-self: end; display: flex; gap: 3px; padding-top: 4px; }
+.pip { display: block; width: 8px; height: 8px; background: var(--stone-2); box-shadow: inset 0 0 0 1px var(--stone-3); }
+.pip.base { background: var(--bone); box-shadow: none; }
+.pip.mine { background: var(--ward-hi); box-shadow: none; }
+.stat-steps { grid-area: steps; display: flex; align-items: center; gap: 4px; }
+.stat-total { min-width: 2ch; text-align: center; font-family: var(--display); font-size: 1.45rem; color: var(--bone-hi); font-variant-numeric: tabular-nums; }
+.step {
+  width: 44px; height: 44px; padding: 0;
+  font: 600 22px/1 var(--serif); color: var(--bone-hi);
+  background: var(--stone-2); border: 2px solid var(--stone-4);
+  cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.step:hover { border-color: var(--ward); background: #1a2c36; }
+.step[aria-disabled='true'] { color: var(--stone-4); background: transparent; border-color: var(--stone-3); cursor: not-allowed; }
+
 .trait-list { display: grid; gap: 10px; }
 .trait-card {
   display: grid; gap: 6px; text-align: left;
@@ -122,6 +152,11 @@ canvas.sprite { display: block; image-rendering: pixelated; }
 .trait-line.weakness b { color: var(--ember); }
 
 .creation-foot { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 32px; padding-bottom: 32px; }
+.btn.begin[aria-disabled='true'] { color: var(--mist); background: var(--stone-2); border-color: var(--stone-4); cursor: not-allowed; }
+.begin-note { order: -1; flex-basis: 100%; margin: 0; padding-left: 12px; border-left: 3px solid var(--ember); color: var(--bone); font-size: 15px; }
+.begin-note[hidden] { display: none; }
+.begin-note.nudge { animation: nudge 0.5s steps(4); }
+@keyframes nudge { 0%, 100% { color: var(--bone); } 25%, 75% { color: var(--ember); } }
 
 /* Scene */
 .scene { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; }
@@ -166,6 +201,37 @@ canvas.sprite { display: block; image-rendering: pixelated; }
 .roll[data-success='yes'] { border-color: var(--ward); }
 .roll[data-success='no'] { border-color: var(--blood); }
 
+/* Luck: warm gold when it helps, cold slate when it bites. The badge shape differs too,
+   so the two never rely on colour alone. */
+.luck-badge {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 0 -6px; padding: 2px 12px 2px 10px;
+  font-family: var(--display); font-size: 1rem; line-height: 1.5;
+}
+.luck-badge::before { content: ''; width: 10px; height: 10px; flex: none; }
+.luck-badge[data-luck='good'] {
+  color: #ffe3a0; background: #33260d; border: 2px solid #d9a032;
+  background-image: linear-gradient(105deg, transparent 40%, rgba(255, 236, 170, 0.55) 50%, transparent 60%);
+  background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat;
+  animation: glint 0.7s steps(7) 1 both;
+}
+.luck-badge[data-luck='good']::before { background: #ffd56b; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.luck-badge[data-luck='bad'] {
+  color: #93a0bd; background: #111725; border: 2px solid #3a4865;
+  animation: dim 0.6s steps(6) 1 both;
+}
+.luck-badge[data-luck='bad']::before { background: #5d6f94; clip-path: polygon(0 20%, 100% 20%, 50% 90%); }
+@keyframes glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes dim { 0% { opacity: 0.3; } 20% { opacity: 1; } 40% { opacity: 0.45; } 60%, 100% { opacity: 1; } }
+.line[data-luck] { padding-left: 14px; border-left: 3px solid; }
+.line[data-luck='good'] { border-color: #d9a032; }
+.line[data-luck='bad'] { border-color: #3a4865; color: #c4c9d6; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
 /* A line the story remembers from an earlier life. */
 .line.dejavu {
   color: var(--hollow-hi);
@@ -187,6 +253,13 @@ canvas.sprite { display: block; image-rendering: pixelated; }
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
+.check {
+  display: inline-block; margin-right: 2px; padding: 0 8px;
+  font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--bone);
+  background: var(--stone-1); border: 1px solid var(--stone-4);
+  white-space: nowrap; vertical-align: 1px;
+}
+.choice:hover .check { border-color: var(--ward); color: var(--bone-hi); }
 .choice kbd { font: 600 14px var(--serif); color: var(--stone-4); }
 .choice:hover { border-color: var(--ward); border-left-color: var(--ward-hi); background: #17313a; box-shadow: 0 0 18px rgba(47, 152, 160, 0.25); }
 .choice:hover kbd { color: var(--ward-hi); }
@@ -279,6 +352,7 @@ dialog.settings::backdrop { background: rgba(6, 8, 12, 0.78); }
   .preview { grid-column: 1 / -1; position: static; flex-direction: row; flex-wrap: wrap; align-items: end; gap: 12px 20px; }
   .preview-stage { min-height: 0; padding: 8px; }
   .preview label { margin-top: 0; }
+  .preview .points { flex-basis: 100%; }
 }
 @media (max-width: 720px) {
   body { font-size: 17px; }
@@ -299,5 +373,5 @@ dialog.settings::backdrop { background: rgba(6, 8, 12, 0.78); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
+  * { transition: none !important; scroll-behavior: auto !important; animation: none !important; }
 }

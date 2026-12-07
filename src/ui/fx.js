@@ -194,6 +194,49 @@ function drawPulse(ctx, pulse, t) {
   }
 }
 
+// Luck flashes, one frame per tick. Good luck is a gold glint sweeping across,
+// bad luck a cold dimming that stutters twice before it lets go.
+const FLASH_TICKS = { good: 7, bad: 6 };
+const DIM = [0.42, 0.12, 0.5, 0.22, 0.32, 0.1];
+
+function drawFlash(ctx, kind, i) {
+  const { w, h } = FX_SIZE;
+  if (kind === 'bad') {
+    ctx.globalAlpha = DIM[i] ?? 0;
+    ctx.fillStyle = '#05070d';
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha = (DIM[i] ?? 0) * 0.35;
+    ctx.fillStyle = '#3a5a8c';
+    ctx.fillRect(0, 0, w, h);
+    return;
+  }
+  // A slanted band, brightest in the middle, with checker-dithered edges.
+  const center = -30 + (i / (FLASH_TICKS.good - 1)) * (w + 60);
+  ctx.globalCompositeOperation = 'lighter';
+  for (let y = 0; y < h; y++) {
+    const mid = center - y * 0.45;
+    for (let dx = -10; dx <= 10; dx++) {
+      const x = Math.round(mid + dx);
+      if (x < 0 || x >= w) continue;
+      const d = Math.abs(dx);
+      if (d > 6 && (x + y) % 2) continue;
+      ctx.globalAlpha = d < 3 ? 0.34 : d < 7 ? 0.2 : 0.1;
+      ctx.fillStyle = d < 3 ? '#fff1b8' : '#f0b44a';
+      ctx.fillRect(x, y, 1, 1);
+    }
+  }
+  // A few sparks left behind the band.
+  const rand = seeded(`glint${i}`);
+  ctx.globalAlpha = 0.9;
+  ctx.fillStyle = '#ffe59a';
+  for (let n = 0; n < 6; n++) {
+    const y = Math.floor(rand() * h);
+    const x = Math.round(center - y * 0.45 - 12 - rand() * 20);
+    if (x >= 0 && x < w) ctx.fillRect(x, y, 1, 1);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
 // host: element the overlay canvas is appended to (the banner).
 // Options are injectable so the logic can run without a DOM.
 export function createFx(host, {
@@ -219,6 +262,7 @@ export function createFx(host, {
   let paused = false;
   let destroyed = false;
   let watching = false;
+  let flashing = null; // { kind, start } while a luck flash plays
 
   function build(name) {
     const def = scenes[name];
@@ -251,7 +295,28 @@ export function createFx(host, {
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, FX_SIZE.w, FX_SIZE.h);
-    if (!built) return;
+    if (built) renderScene(tick);
+    ctx.globalAlpha = 1;
+  }
+
+  // Only the animation loop moves a flash on.
+  function renderFlash(tick) {
+    if (flashing.start < 0) flashing.start = tick;
+    const i = tick - flashing.start;
+    if (i >= FLASH_TICKS[flashing.kind]) { endFlash(); return; }
+    drawFlash(ctx, flashing.kind, i);
+    ctx.globalAlpha = 1;
+  }
+
+  function endFlash() {
+    flashing = null;
+    if (!built) {
+      canvas.style.display = 'none';
+      ctx.clearRect(0, 0, FX_SIZE.w, FX_SIZE.h);
+    }
+  }
+
+  function renderScene(tick) {
     const { def } = built;
     // Flat grade first, then glow on top of it.
     ctx.globalAlpha = 0.06;
@@ -294,15 +359,20 @@ export function createFx(host, {
     const tick = Math.floor(now / TICK_MS);
     if (tick !== frame) {
       frame = tick;
-      if (lastTick < 0) lastTick = tick - 1;
-      simulate(Math.min(tick, lastTick + 3));
+      if (built) {
+        if (lastTick < 0) lastTick = tick - 1;
+        simulate(Math.min(tick, lastTick + 3));
+      }
       render(tick);
+      if (flashing) renderFlash(tick);
     }
     schedule();
   }
 
   function schedule() {
-    if (rafId || destroyed || paused || reduceMotion || !built || doc?.hidden) return;
+    if (rafId || destroyed || paused || reduceMotion || doc?.hidden) return;
+    // With no scene lights, frames are only needed while a flash plays.
+    if (!built && !flashing) return;
     rafId = raf(loop);
   }
 
@@ -325,13 +395,26 @@ export function createFx(host, {
     built = build(name);
     lastTick = -1;
     frame = -1;
-    canvas.style.display = built ? '' : 'none';
-    if (!built) { ctx.clearRect(0, 0, FX_SIZE.w, FX_SIZE.h); return; }
+    canvas.style.display = built || flashing ? '' : 'none';
+    if (!built) { ctx.clearRect(0, 0, FX_SIZE.w, FX_SIZE.h); schedule(); return; }
     render(0);
+    watch();
+    schedule();
+  }
+
+  function watch() {
     if (!reduceMotion && !watching && doc?.addEventListener) {
       watching = true;
       doc.addEventListener('visibilitychange', onVisibility);
     }
+  }
+
+  // Plays a short luck flash over the banner: 'good' or 'bad'. Skipped with reduced motion.
+  function flash(kind) {
+    if (destroyed || reduceMotion || !FLASH_TICKS[kind]) return;
+    flashing = { kind, start: -1 };
+    canvas.style.display = '';
+    watch();
     schedule();
   }
 
@@ -353,5 +436,5 @@ export function createFx(host, {
     canvas.remove?.();
   }
 
-  return { canvas, get scene() { return scene; }, setScene, pause, resume, setScale, destroy };
+  return { canvas, get scene() { return scene; }, setScene, flash, pause, resume, setScale, destroy };
 }

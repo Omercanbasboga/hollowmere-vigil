@@ -130,3 +130,35 @@ test('lights, rays and particles stay inside 160x90', () => {
     assert.ok(total <= 24, `${name} has ${total} particles`);
   }
 });
+
+test('a luck flash plays a few frames, even over a scene with no light of its own', () => {
+  const { fx, calls, queue } = setup();
+  fx.setScene('nowhere');
+  fx.flash('good');
+  assert.equal(fx.canvas.style.display, '');
+  assert.equal(calls.raf, 1);
+  let now = 1000;
+  while (queue.length && now < 5000) { queue.shift()(now); now += 100; }
+  assert.equal(queue.length, 0, 'the flash ends by itself');
+  assert.equal(fx.canvas.style.display, 'none');
+  fx.flash('bad');
+  assert.equal(calls.raf > 1, true);
+});
+
+test('a luck flash keeps the scene loop going afterwards', () => {
+  const { fx, queue } = setup();
+  fx.setScene('shrine');
+  fx.flash('bad');
+  let now = 1000;
+  for (let i = 0; i < 20; i++) { queue.shift()(now); now += 100; }
+  assert.equal(queue.length, 1);
+  assert.equal(fx.canvas.style.display, '');
+});
+
+test('reduced motion skips the luck flash', () => {
+  const { fx, calls } = setup({ reduceMotion: true });
+  fx.setScene('nowhere');
+  fx.flash('good');
+  assert.equal(calls.raf, 0);
+  assert.equal(fx.canvas.style.display, 'none');
+});
