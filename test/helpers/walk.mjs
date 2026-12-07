@@ -2,13 +2,31 @@ import { availableParallelism } from 'node:os';
 import { Worker } from 'node:worker_threads';
 import { Story } from 'inkjs';
 import { startGame, truthy } from '../../src/engine.js';
-import { TRAITS, hasTag } from '../../src/rules/traits.js';
+import { TRAITS, hasTag, STAT_NAMES, ALLOCATION, validPoints } from '../../src/rules/traits.js';
 import { ENDING_RULES } from '../../src/rules/endings.js';
 import { seeded } from './prng.mjs';
 
 export const RACES = Object.keys(TRAITS).filter((id) => TRAITS[id].kind === 'race');
 export const CLASSES = Object.keys(TRAITS).filter((id) => TRAITS[id].kind === 'class');
 export const STEP_CAP = 500;
+
+// Every legal way to spend the starting points: ALLOCATION.total points, at most perStatMax in one stat.
+export const ALLOCATIONS = [];
+(function fill(index, left, points) {
+  if (index === STAT_NAMES.length) {
+    if (left === 0 && validPoints(points)) ALLOCATIONS.push(points);
+    return;
+  }
+  for (let n = 0; n <= Math.min(left, ALLOCATION.perStatMax); n++) {
+    fill(index + 1, left - n, { ...points, [STAT_NAMES[index]]: n });
+  }
+})(0, ALLOCATION.total, {});
+
+// A random legal allocation for a seed. `luck` limits it to allocations with that many points in luck.
+export function pointsFor(seed, luck) {
+  const pool = luck === undefined ? ALLOCATIONS : ALLOCATIONS.filter((p) => p.luck === luck);
+  return pool[Math.floor(seeded(seed ^ 0x5bd1e995)() * pool.length)];
+}
 
 // One parsed Story per compiled json; startGame resets it between runs.
 const stories = new Map();
@@ -41,7 +59,7 @@ const CHOICE_CHECKS = [
 // `repeatable` maps the few lines that may be shown more than once in a run to the reason why.
 export function walkOnce({ storyJson, character, memory, seed, expectDejavu = false, engineOptions = {}, repeatable = new Map() }) {
   const problems = [];
-  const where = () => `${character.race}/${character.cls} seed ${seed}`;
+  const where = () => `${character.race}/${character.cls} seed ${seed} points ${JSON.stringify(character.points ?? {})}`;
   const fail = (what, extra = '') => problems.push(`${where()}: ${what}${extra ? `\n${extra}` : ''}`);
 
   const pick = seeded(seed);
@@ -122,7 +140,8 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
 
 // Every race and class pair, `runs` times each, one fresh memory per run.
 // `races` limits the walk to some races; seeds stay the same either way.
-export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {}, races = RACES, repeatable }) {
+// `luck` pins the points spent on luck (0 and 2 are the interesting ones); otherwise any allocation goes.
+export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, engineOptions = {}, races = RACES, repeatable, luck }) {
   const problems = [];
   const endings = new Set();
   let combo = 0;
@@ -131,11 +150,12 @@ export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, eng
       combo += 1;
       if (!races.includes(race)) continue;
       for (let i = 0; i < runs; i++) {
+        const seed = combo * 100003 + i + 1;
         const result = walkOnce({
           storyJson,
-          character: { name: 'Isen', race, cls },
+          character: { name: 'Isen', race, cls, points: pointsFor(seed, luck) },
           memory: makeMemory(),
-          seed: combo * 100003 + i + 1,
+          seed,
           expectDejavu,
           engineOptions,
           repeatable,
@@ -150,12 +170,12 @@ export function walkAll({ storyJson, makeMemory, runs, expectDejavu = false, eng
 
 // Same result as walkAll, spread over worker threads, each parsing the story once.
 // memoryKind is the name of an export in memory-keys.mjs.
-export async function walkAllParallel({ storyJson, memoryKind, runs, expectDejavu = false, repeatable }) {
+export async function walkAllParallel({ storyJson, memoryKind, runs, expectDejavu = false, repeatable, luck }) {
   const count = Math.min(RACES.length, Math.max(1, availableParallelism() - 1));
   const slices = Array.from({ length: count }, (_, i) => RACES.filter((_r, j) => j % count === i));
   const parts = await Promise.all(slices.map((races) => new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./walk-worker.mjs', import.meta.url), {
-      workerData: { storyJson, memoryKind, runs, expectDejavu, races, repeatable },
+      workerData: { storyJson, memoryKind, runs, expectDejavu, races, repeatable, luck },
     });
     worker.once('message', resolve);
     worker.once('error', reject);
