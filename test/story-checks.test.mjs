@@ -11,10 +11,10 @@ import { playScript } from './helpers/script.mjs';
 import { ROUTES } from './helpers/routes.mjs';
 
 // Floors and ceiling for the dice in the story. Content tasks raise the floors as they add rolls.
-export const MIN_ROLL_SITES = 24;
+export const MIN_ROLL_SITES = 32;
 export const MAX_ROLL_SITES = 50;
-export const MIN_PER_STAT = { might: 11, wits: 3, nerve: 9, presence: 1, luck: 0 };
-export const MIN_LUCK_MOMENTS = 0;
+export const MIN_PER_STAT = { might: 11, wits: 5, nerve: 9, presence: 5, luck: 2 };
+export const MIN_LUCK_MOMENTS = 2;
 
 const FULL = process.env.FUZZ_FULL === '1';
 const LUCK_RUNS = Number.parseInt(process.env.FUZZ_RUNS_LUCK ?? '', 10) || 5;

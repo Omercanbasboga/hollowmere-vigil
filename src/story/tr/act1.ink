@@ -167,6 +167,14 @@ Bütün duvarlara sıra sıra isimler oyulmuş, en eskileri sabun gibi aşınıp
     En büyük güve yere yakın bir ismin üstünde: OSWY TARN, BALIKÇI. UZUN BUZ YILINDA SUYA İNDİ. Uzun buz yılında kimse hiçbir yere inmedi. O kış göl dibine kadar donmuştu. Aldous bunu yazmış.
     Daha yukarıda, en yeni isimlerin yanında yıl yok, her birinin ardında tek bir kelime var: YOLCU. Oymalar daha kararmamış.
     ~ add_name(name_oswy)
+* [Güvelerin nereye konduğuna bak] # check:wits:13
+    Kapının yanında durup güveleri tek tek sayıyorsun.
+    { roll_tag("wits", 13, "read_wards"):
+        Görmen biraz zaman alıyor. Kurucuların sırasında hiç güve yok, Bekçilerin sırasında da yok. Hepsi bir yolcunun adına konmuş, her isme bir güve, ve o isimlerin hiçbirinde yıl yok. En yeni oymanın üstündeki güvenin kanatlarında su damlaları var. Bu odada ıslak hiçbir şey yok. Bu gece gölden çıkıp gelmiş, merdivendeki şey gibi.
+        ~ learn(creatures_were_people)
+    - else:
+        İki kez şaşırıyorsun, üçüncüsünde bir güve kalkıp başka yere konuyor ve sayım bozuluyor. Sonunda emin olduğun tek şey, Bekçilerin sırasından uzak durdukları.{ difficulty == "still": Kapıya en yakın olanın kanatları ıslak. Bunu fark ediyorsun, sonra aklın başka bir şeye kayıyor.}
+    }
 * [Elini güvelere uzat]
     İkisi parmaklarına yürüyor. Hiç ağırlıkları yok ve buz gibiler. Elini indirdiğinde üstünde kalıyorlar, salladığında tutunuyorlar.
 * [Onları rahat bırak]
@@ -310,7 +318,19 @@ Köy ağzının altında bir sazlık şivesi var ve kış başında hiç kimseni
 { pip_trust >= 1:
     -> page
 }
--> ask_to_come
+Konuşurken iki kez eli sol çizmesine gidip yokluyor.
+* [Çizmesinde ne sakladığını sor] # check:presence:13
+    "Çizmede ne var, Pip?"
+    { roll_tag("presence", 13, "persuade"):
+        Gözlerini kısıyor. "Reise söylemezsin, di mi?" Söylemeyeceğini söylüyorsun. İnanıyor, aşağı yukarı.
+        ~ shift(pip_trust, 1)
+        -> page
+    - else:
+        "Ayak," diyor ve elinin yetişmeyeceği yere çekiliyor. Ondan sonra çizmesini hep senden öbür yana tutuyor.
+        ~ shift(pip_trust, -1)
+    }
+* [Sorma]
+- -> ask_to_come
 
 = page
 Seni şöyle bir tartıp kararını veriyor. Çizmesinden katlanmış, kalın bir kâğıt çıkıyor; bir köşesinde yarım bir kırmızı mum damga hâlâ yapışık.
@@ -372,8 +392,25 @@ Adam boyunda tek bir kara taş bu, gölün nefesiyle ıslak. Aldous'un Çivisi t
     Taş, tasmasını çeken bir köpek gibi avucunu çekiyor. Buna açlıktan başka ad bulamıyorsun. Bu adı bilmek de hiç hoşuna gitmiyor.
 * {has_tag("hear_creatures")} [Dinle]
     Kulağını ıslak taşa dayıyorsun. Çandan önce duyduğun sesler orada, çok derinde. Bir sürü ses, hepsi aynı anda konuşuyor ama hiçbiri sana seslenmiyor.
+* [Çatlağı Aldous'un defterinde ara] # check:wits:13
+    Merdiven lambasının ışığında okuyorsun. Aldous hiçbir şey hakkında bu taş hakkında yazdığı kadar çok yazmamış.
+    { roll_tag("wits", 13, "read_wards"):
+        Bu çatlak daha önce de açılmış. Aldous her kış düğümlü bir iple ölçüp ölçüyü not etmiş: bir düğüm, iki düğüm, üç. Otuz yıl önce tek bir kışta dört düğüme varmış. Ondan sonraki satırda yalnızca şu yazıyor: Yenilendi. M. Ertesi kış çatlak yine bir düğüme inmiş ve yeniden büyümeye başlamış.
+        ~ learn(last_renewal)
+    - else:
+        El yazısı küçük ve sıkışık, lamba da durmadan titreşiyor. Kışlar, hava durumu, ziftin fiyatı ve sana hiçbir şey anlatmayan bir sürü düğüm buluyorsun. Aşağı nasıl indiysen yukarı da öyle çıkıyorsun.
+    }
 * (touched_nail) [Elini Çivi'ye koy]
-    Çivi soğuk ve yalnızca demir. Aldous onunla ne yapabiliyorduysa, o hüneri sana bırakmamış. Soğuk dirseğine kadar çıkana dek elin üstünde öylece duruyorsun, sonra yukarı çıkıyorsun.
+    Çivi soğuk ve yalnızca demir. Aldous onunla ne yapabiliyorduysa, o hüneri sana bırakmamış. Soğuk dirseğine kadar çıkana dek elin üstünde öylece duruyorsun.
+    { roll("luck", 13):
+        Elini çektiğinde Çivi'nin üstündeki bir oyuğa sıkışmış, nemden kararmış teneke bir kutu görüyorsun. İçinde bir parça Aldous'un mühür mumu ve bir tutam iplik var. Mumu başparmağınla çatlağa, gidebildiği kadar derine bastırıyorsun. Çatlak hâlâ orada. Artık eskisi kadar taze durmuyor. # luck:good
+        ~ shift_ward(1)
+        ~ fortune += 1
+    - else:
+        Farkında olmadan üstüne yükleniyorsun. Taşın içinde bir şey tıkırdıyor, küçük, kuru bir ses, ve çatlak yere doğru bir parmak daha uzuyor. Elini Çivi'den çok yavaş çekiyorsun. # luck:bad
+        ~ shift_ward(-1)
+    }
+    Sonra yukarı çıkıyorsun.
 - -> hub
 
 // ----------------------------------------------------------------------------
@@ -398,6 +435,8 @@ Hollowmere'in en yaşlı kadını; köyün epey bir kısmını toprağa vermiş.
 }
 { has_tag("heal") && has_tag("villagers_trust"):
     -> hymnbook ->
+- else:
+    -> choir_book ->
 }
 { remembers("tam_saved"):
     -> done
@@ -415,9 +454,31 @@ Hollowmere'in en yaşlı kadını; köyün epey bir kısmını toprağa vermiş.
 -> hub
 
 = hymnbook
-Kalkıp gitmek üzereyken tuz kutusunun arkasına uzanıyor ve eline bir kitap tutuşturuyor: küçük, siyah, sırtı olta ipiyle dikilmiş. Kurucuların ilahi kitabı. "Büyükannenindi, ondan önce de onun annesinin. Kaleye dönmek istiyor." İlk boş sayfada, solmuş kahverengi mürekkeple: Sabine Ure, koro ustası, bu kitap onundur.
+{ has_tag("heal") && has_tag("villagers_trust"):
+    Kalkıp gitmek üzereyken tuz kutusunun arkasına uzanıyor ve eline bir kitap tutuşturuyor: küçük, siyah, sırtı olta ipiyle dikilmiş. Kurucuların ilahi kitabı. "Büyükannenindi, ondan önce de onun annesinin. Kaleye dönmek istiyor."
+- else:
+    Tuz kutusunun arkasına uzanıyor ve eline bir kitap tutuşturuyor: küçük, siyah, sırtı olta ipiyle dikilmiş. "Bu evde benden eski. Annem korodan kaldığını söylerdi. Bir gün kaleye geri gitmeli derdi."
+}
+İlk boş sayfada, solmuş kahverengi mürekkeple: Sabine Ure, koro ustası, bu kitap onundur.
 ~ add_name(name_sabine)
 ->->
+
+= choir_book
+* [Koro köyde bir şey bırakmış mı, sor] # check:presence:9
+    "Koro gittiğinde," diyorsun, "eşyalarından burada kalan oldu mu?"
+    { roll_tag("presence", 9, "villagers_trust"):
+        Ağın üstünden sana bir süre bakıyor. Sonra ağı bırakıyor.
+        -> hymnbook ->
+    - else:
+        "Her şey konduğu yerde durur," diyor, sıradaki düğümü sıkıyor ve konu orada kapanıyor.
+        { difficulty == "black":
+            Daha sokaktan çıkmadan yan komşu, Bekçi'nin gelip koronun eşyalarını sorduğunu duymuş bile. Akşama kadar bütün sokak duyar.
+            ~ shift_village(-1)
+        }
+    }
+* [Bırak ağını örsün]
+    Bir süre yanında oturup işini yapmasına izin veriyorsun.
+- ->->
 
 // ----------------------------------------------------------------------------
 
@@ -493,6 +554,18 @@ Kalabalığın kenarında kır saçlı bir kadın duruyor; sırtında koro rahib
 * (sold) {market.page.took_page && fate_reeve == "ruling"} [Sayfayı reise gizlice göster, fiyatını söyle]
     Toplantıdan sonra onu yalağın başında yakalıyorsun ve sayfanın mum damgalı köşesini ona şöyle bir gösteriyorsun. Donup kalıyor, sonra tek kelime etmeden kesesine uzanıyor. Sen seyrederken sayfayı yalağın başında kendi feneriyle yakıyor.
     ~ spoils = spoils + 1
+* [Geçitteki üç şeyi kimin gördüğünü sor] # check:presence:13
+    "Kim gördü onları?" diyorsun, arkadakiler duyacak kadar yüksek sesle. "Geçitteki üç taneyi. Kim oradaydı?"
+    { roll_tag("presence", 13, "villagers_trust"):
+        Başlar dönüyor. Herkes yanındakine bakıyor, yanındaki de bir başkasına. Sonunda ortaya çıkıyor ki kimse bir şey görmemiş. Kâtip demirciye söylemiş, demirci de herkese. Reis kâtibin dikkatli bir adam olduğunu söylüyor ve bu sefer kimse başını sallamıyor.
+        Kalabalığın kıyısında Ilse tahtasına bir şey yazıyor, okuyor ve silmeden bırakıyor.
+        ~ shift_village(1)
+        ~ shift(ilse_trust, 1)
+    - else:
+        Soru ağzından istediğinden sert çıkıyor. "Bekçi yukarıda, kalede, kapısı kapalı oturuyordu," diyor reis, yumuşacık. "Biz aşağıdaydık." Birkaç kişi gülüyor. Sorunu cevaplayan çıkmıyor.
+        ~ shift_village(-1)
+    }
+    Reis bilezikten iniyor. Kura ilk ışıkla çekilecek.
 * (went_alone) [Sonra reisi tek başına bul]
     -> cornered
 * [Hiçbir şey söyleme]
@@ -551,7 +624,18 @@ Tahtaya bir şey yazıp yalnızca senin görebileceğin şekilde kaldırıyor. #
 Kalabalık dağıldığında onu yalağın başında yalnız buluyorsun, ellerindeki fener isini yıkıyor.
 "Bunun neye mal olduğunu bilmediğimi sanıyorsunuz," diyor, sen daha bir şey demeden. "Dokuz yıl önce kurayı çekmek bana düştü ve kendi oğlumun adını çektim. Edric. Geri koyabilirdim. Kimse bilmezdi." Ellerini iyi paltosuna siliyor. "Geri koymadım. O yüzden bana bedelden söz etmeyin, Bekçi."
 { has_tag("sense_lie"): Her kelimesi doğru. Bu hikâyeyi, dinleyende ne bıraktığını bilecek kadar çok anlatmış. }
-Evine gidiyor. Kura şafakta çekilecek.
+* [Listeyi kimin tuttuğunu sor] # check:presence:17
+    "Sen kurayı çekmeden önce biri onun adını yazmıştı," diyorsun. "Listeyi kim tutuyor, Odo?"
+    { roll_tag("presence", 17, "sense_lie"):
+        O kadar uzun susuyor ki dönüp gideceğini sanıyorsun. "Kâtip," diyor. "Aldous'unki gibi ciltlenmiş bir defterde. Ondan önce Aldous tutardı, Aldous'tan önce de ondan önceki Bekçi. Edric de orada, bakmak isterseniz. Sondan yedinci."
+        ~ learn(tithe_ledger)
+        ~ add_name(name_edric)
+    - else:
+        "Liste yok," diyor. "Bir kura var, bir de baharı görmek isteyen bir köy." Bunu, kapı önlerinde hâlâ bekleyenler duysun diye yüksek sesle söylüyor. Sabaha Hollowmere'in yarısı, Bekçi'nin yalağın başında reisin üstüne gittiğini bilecek.
+        ~ shift_village(-1)
+    }
+* [Bırak gitsin]
+- Evine gidiyor. Kura şafakta çekilecek.
 -> ilse_joins
 
 // ----------------------------------------------------------------------------
@@ -760,6 +844,14 @@ Kapının yanındaki demir halkadan meşaleyi alıyorsun.
 { has_tag("fire_weak"): Alevin bu kadar yakından gelen sıcağı gözlerini yaşartıyor, zift elinin üstüne damlayıp orada kalıyor. Bırakmıyorsun. # portrait:player:wounded }
 { has_tag("read_wards") || has_tag("mend_wards"): Yanan ucuyla havaya Aldous'un işaretini çiziyorsun ve bir anlığına eski mühür kapının üstünde beliriyor, camdaki kırağı kadar soluk. }
 Alevden adım adım geri çekiliyor, hâlâ mırıldanarak, su merdiveninden göle iniyor. Bir süre ezgiyi suyun altından duyuyorsun. Sonra duymuyorsun.
+{ roll("luck", 13):
+    En üst basamakta, onun durduğu yerde, kura çömleğindekilere benzeyen bir midye kabuğu duruyor. İçine bir isim kazınmış: NELL. Cebine koyuyorsun. # luck:good
+    ~ add_name(name_nell)
+    ~ fortune += 1
+- else:
+    Dönerken bir rüzgâr meşaleyi yakalıyor ve yanan bir zift topağı duvarın üstünden aşıp geçidin dibindeki ağ barakasının saz çatısına düşüyor. Yalaktan kova kova su taşıyıp söndürüyorsun. O vakte kadar köydeki her pencereye bir yüz çıkmış, hepsi de Bekçi'nin geçidi ateşe verdiğini görmüş. # luck:bad
+    ~ shift_village(-1)
+}
 Hep geri gelirler. Aldous'un defteri bunu bir düzine yerde söylüyor.
 -> after
 

@@ -167,6 +167,14 @@ Every wall is cut with names, row on row, the oldest worn soft as soap. Grave mo
     The biggest moth sits on a name near the floor: OSWY TARN, FISHER. HE WENT DOWN IN THE YEAR OF THE LONG ICE. Nobody went down anywhere in the year of the long ice. The mere froze to the bottom that winter. Aldous wrote about it.
     Higher up, the newest names have no years at all, only one word after each of them: PILGRIM. The cuts are still pale.
     ~ add_name(name_oswy)
+* [Watch where the moths settle] # check:wits:13
+    You stand by the door and count the moths instead of the names.
+    { roll_tag("wits", 13, "read_wards"):
+        It takes a while to see it. There are no moths on the founders' row, and none on the Wardens'. Every one of them sits on a pilgrim's name, one moth to a name, and none of those names has a year. The moth on the newest cut has drops of water on its wings. Nothing in this room is wet. It came up out of the mere tonight, the same as the thing on the stair.
+        ~ learn(creatures_were_people)
+    - else:
+        You lose count twice, and the third time a moth lifts off and lands somewhere else and spoils it. In the end all you are sure of is that they keep off the Wardens' row.{ difficulty == "still": The one nearest the door has wet wings. You notice that, and then you think about something else.}
+    }
 * [Hold out your hand to the moths]
     Two of them walk onto your fingers. They weigh nothing and they are very cold. When you lower your hand they stay on it, and when you shake it they hold on.
 * [Leave them in peace]
@@ -310,7 +318,19 @@ She has a fen accent under the village one, and she is thinner than anyone shoul
 { pip_trust >= 1:
     -> page
 }
--> ask_to_come
+Twice while she talks her hand goes down to her left boot and pats it, checking.
+* [Ask what she keeps in her boot] # check:presence:13
+    "What's in the boot, Pip?"
+    { roll_tag("presence", 13, "persuade"):
+        She narrows her eyes at you. "You won't tell the Reeve?" You say you won't. She believes you, mostly.
+        ~ shift(pip_trust, 1)
+        -> page
+    - else:
+        "Feet," she says, and steps back out of reach. After that she keeps the boot turned away from you.
+        ~ shift(pip_trust, -1)
+    }
+* [Don't ask]
+- -> ask_to_come
 
 = page
 She decides something about you. Out of her boot comes a folded sheet of heavy paper with half a red wax seal still stuck to one corner.
@@ -372,8 +392,25 @@ It is one black stone the height of a man, wet with the mere's breath, and Aldou
     The stone pulls at your palm the way a dog pulls at a lead. Hungry is the only word you have for it, and you do not like having it.
 * {has_tag("hear_creatures")} [Listen to it]
     You put your ear to the wet stone. The voices you heard before the bell are inside it, far down, a great many of them, all talking at once, and none of them talking to you.
+* [Look the crack up in Aldous's ledger] # check:wits:13
+    You read by the stair lamp. Aldous wrote more about this stone than about anything else.
+    { roll_tag("wits", 13, "read_wards"):
+        The crack has been here before. Every winter he measured it with a knotted string and wrote the measure down: one knot, two knots, three. Thirty years ago it reached four knots in a single winter, and the line after that says only: Renewed. M. The next winter it is back to one knot, and it starts to grow again.
+        ~ learn(last_renewal)
+    - else:
+        His hand is small and cramped, and the lamp keeps guttering. You find winters, weather, the price of pitch and a great many knots that mean nothing to you, and you go back up no wiser.
+    }
 * (touched_nail) [Put your hand on the Nail]
-    The Nail is cold, and it is only iron. Whatever Aldous could do with it, he did not leave you the knack of. You stand there with your hand on it until the cold goes up to your elbow, and then you go back up.
+    The Nail is cold, and it is only iron. Whatever Aldous could do with it, he did not leave you the knack of. You stand there with your hand on it until the cold goes up to your elbow.
+    { roll("luck", 13):
+        When you take your hand away you see a tin box wedged in a niche above the Nail, black with damp. Inside is a lump of Aldous's ward-wax and a twist of thread. You press the wax into the crack with your thumb, as far down as it will go. The crack is still there. It looks less new. # luck:good
+        ~ shift_ward(1)
+        ~ fortune += 1
+    - else:
+        You lean on it without thinking. Something in the stone ticks, a small dry sound, and the crack runs on another finger's width toward the floor. You take your hand off the Nail very slowly. # luck:bad
+        ~ shift_ward(-1)
+    }
+    Then you go back up.
 - -> hub
 
 // ----------------------------------------------------------------------------
@@ -398,6 +435,8 @@ She is the oldest woman in Hollowmere and has buried a good part of it. She is m
 }
 { has_tag("heal") && has_tag("villagers_trust"):
     -> hymnbook ->
+- else:
+    -> choir_book ->
 }
 { remembers("tam_saved"):
     -> done
@@ -415,9 +454,31 @@ She is the oldest woman in Hollowmere and has buried a good part of it. She is m
 -> hub
 
 = hymnbook
-When you get up to go she reaches behind the salt box and puts a book in your hands: small, black, the spine mended with fishing line. The founders' hymnbook. "Your grandmother's, and her mother's. It wants to go back up the keep." On the flyleaf, in faded brown ink: Sabine Ure, choirmistress, her book.
+{ has_tag("heal") && has_tag("villagers_trust"):
+    When you get up to go she reaches behind the salt box and puts a book in your hands: small, black, the spine mended with fishing line. The founders' hymnbook. "Your grandmother's, and her mother's. It wants to go back up the keep."
+- else:
+    She reaches behind the salt box and puts a book in your hands: small, black, the spine mended with fishing line. "It's been in this house longer than I have. My mother said it came down from the choir, and that it ought to go back up the keep one day."
+}
+On the flyleaf, in faded brown ink: Sabine Ure, choirmistress, her book.
 ~ add_name(name_sabine)
 ->->
+
+= choir_book
+* [Ask if the choir left anything in the village] # check:presence:9
+    "When the choir went," you say, "did any of their things stay down here?"
+    { roll_tag("presence", 9, "villagers_trust"):
+        She looks at you over the net for a while. Then she puts it down.
+        -> hymnbook ->
+    - else:
+        "Things stay where they're put," she says, and pulls the next knot tight, and that is the end of it.
+        { difficulty == "black":
+            Before you are out of the lane the woman next door has heard that the Warden came asking after the choir's things. By supper the whole lane will have heard it.
+            ~ shift_village(-1)
+        }
+    }
+* [Let her get on with the net]
+    You sit with her a while and let her work.
+- ->->
 
 // ----------------------------------------------------------------------------
 
@@ -493,6 +554,18 @@ At the edge of the crowd stands a grey woman in a choir-sister's coat, with a sl
 * (sold) {market.page.took_page && fate_reeve == "ruling"} [Show the Reeve the page, privately, and name a price]
     You catch him by the trough after and let him see the corner of the page with the wax on it. He goes still, then reaches for his purse without a word. He burns the page at the trough with his own lantern while you watch.
     ~ spoils = spoils + 1
+* [Ask who saw the three on the causeway] # check:presence:13
+    "Who saw them?" you say, loud enough for the back. "The three on the causeway. Who was out there?"
+    { roll_tag("presence", 13, "villagers_trust"):
+        Heads turn. People look at their neighbours, and their neighbours look at someone else. In the end it comes out that nobody saw anything. The clerk told the smith, and the smith told everyone. The Reeve says the clerk is a careful man, and for once nobody nods.
+        At the edge of the crowd Ilse writes something on her slate, reads it over, and leaves it there.
+        ~ shift_village(1)
+        ~ shift(ilse_trust, 1)
+    - else:
+        It comes out sharper than you meant. "The Warden was up at the keep with the gate shut," the Reeve says, kindly. "We were down here." A few people laugh. Nobody answers your question.
+        ~ shift_village(-1)
+    }
+    He steps down. The lot will be drawn at first light.
 * (went_alone) [Find the Reeve afterwards, alone]
     -> cornered
 * [Say nothing]
@@ -551,7 +624,18 @@ She writes something on the slate and holds it up so that only you can see. # de
 When the crowd has gone you find him alone at the trough, washing the lantern soot off his hands.
 "You think I don't know what it costs," he says before you have said anything. "Nine years ago the lot was mine to draw and I drew my own boy's name. Edric. I could have put it back. Nobody would have known." He dries his hands on his good coat. "I didn't put it back. So don't you tell me about cost, Warden."
 { has_tag("sense_lie"): Every word of it is true, and he has told it often enough to know how it lands. }
-He goes home. The lot will be drawn at dawn.
+* [Ask him who keeps the list] # check:presence:17
+    "Somebody wrote his name down before you drew it," you say. "Who keeps the list, Odo?"
+    { roll_tag("presence", 17, "sense_lie"):
+        He is quiet for so long that you think he will just walk off. "The clerk," he says. "In a book bound like Aldous's. Aldous kept it before him, and his Warden before that. Edric's on it, if you want to look. Seven from the bottom."
+        ~ learn(tithe_ledger)
+        ~ add_name(name_edric)
+    - else:
+        "There's no list," he says. "There's a lot, and a village that would like to see the spring." He says it loudly, for the people still in their doorways. By morning half of Hollowmere will know the Warden went after the Reeve at the trough.
+        ~ shift_village(-1)
+    }
+* [Let him go]
+- He goes home. The lot will be drawn at dawn.
 -> ilse_joins
 
 // ----------------------------------------------------------------------------
@@ -760,6 +844,14 @@ You take the torch out of the gate bracket.
 { has_tag("fire_weak"): The heat of it so close makes your eyes stream, and the pitch drips onto the back of your hand and stays there. You keep hold of it. # portrait:player:wounded }
 { has_tag("read_wards") || has_tag("mend_wards"): You draw Aldous's mark in the air with the burning end, and for a moment the old ward shows over the gate, pale as frost on a window. }
 It backs away from the flame one step at a time, still humming, and goes down the water stair into the mere. For a while you can hear the tune under the water. Then you can't.
+{ roll("luck", 13):
+    On the top step, where it stood, there is a mussel shell like the ones in the lot-crock. Scratched inside it is a name: NELL. You put it in your pocket. # luck:good
+    ~ add_name(name_nell)
+    ~ fortune += 1
+- else:
+    A gust catches the torch as you turn, and a lump of burning pitch goes over the wall onto the reed roof of the net shed at the foot of the causeway. You put it out with buckets from the trough. By then every window in the village has a face in it, and every one of them saw the Warden set fire to the causeway. # luck:bad
+    ~ shift_village(-1)
+}
 They always come back. Aldous's ledger says so in a dozen places.
 -> after
 
