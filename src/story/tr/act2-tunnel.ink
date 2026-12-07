@@ -165,7 +165,7 @@ Corran elini uzatıp şala bir kez, yalnızca bir kez dokunuyor.
 
 // Şal hakkında konuşmayacak. Bekçi onu konuşturmayı deneyebilir.
 = ask_corran
-* [Şalın kimin olduğunu sor] # check:presence:13
+* [Şalın kimin olduğunu sor # check:presence:13]
     "Corran. Kimindi bu?"
     { roll_tag("presence", 13, "persuade"):
         Sırtı sana dönük, duruyor. Bir süre bacaklarının arasından akan sudan başka ses yok. Sonra dönüyor.
@@ -177,7 +177,7 @@ Corran elini uzatıp şala bir kez, yalnızca bir kez dokunuyor.
         ~ shift(corran_trust, -1)
     }
 * [Bırak yürüsün]
-    Öne geçmesine izin veriyorsun. Her neyse, bir süre daha kendisi taşıyabilir.
+    Öne geçmesine izin veriyorsun. Derdi neyse, bir süre daha kendisi taşıyabilir.
 - ->->
 
 // Pip kapıda öldü. Onu alan şey annesiydi.
@@ -434,7 +434,7 @@ En altta: Kalenin birinci yılında Bekçi Ure eliyle mühürlenmiştir.
 // Crane'in altındaki küçük yazı, adları Bekçi'ye henüz kimse söylemediyse.
 = households
 Crane'in altında harfler küçülüyor, çoğunun içine de yeşil pas işlemiş.
-* [Onun hanesini oku] # check:wits:13
+* [Adının altındaki haneyi oku # check:wits:13]
     { fate_ilse == "with": Ilse lambayı senin için tunca yaklaştırıyor. }
     { roll("wits", 13):
         Başparmağının tırnağıyla harf harf üstünden geçiyorsun; pasın nereleri yediğini tahmin edip her tahmini bir sonraki kelimeyle sınıyorsun. Annis Crane, bir koca, kocanın annesi, üç oğlan. Son satırda bir çocuk var: Ebba. Yanında yaşı yok. Yazmak kimsenin aklına gelmemiş.

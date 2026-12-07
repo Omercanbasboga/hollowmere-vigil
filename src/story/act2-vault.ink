@@ -310,7 +310,7 @@ Ilse leaves your side and walks across the floor to stand next to Corran in fron
 = verdict
 "The court has heard him," the voice says. "Who speaks for him? Who speaks against?"
 Every skull in both ranks turns toward you. You brought him down here.
-* [Speak for him] # check:presence:13
+* [Speak for him # check:presence:13]
     -> defended
 * [Speak against him]
     -> accused
@@ -394,7 +394,7 @@ The empty eyes in the niche find you. "Warden. Your office sealed this vault. An
 = warden_trial
 "I don't know what you were told to do," you say. "I know you didn't do it, and a Warden walled you in for it, and the keep has stood on that ever since."
 "Then answer this," the voice says. "Was he right?"
-* ["No. He was wrong, and you were right to refuse."] # check:presence:13
+* ["No. He was wrong, and you were right to refuse." # check:presence:13]
     "He was wrong," you say. "You were right."
     { roll_tag("presence", 13, "speak_creatures"):
         The seven do not move. Along the walls, the ranks stand a little straighter.

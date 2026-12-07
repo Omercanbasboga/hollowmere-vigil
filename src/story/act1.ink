@@ -27,7 +27,7 @@ The sound does not come again. Down in the village a dog starts barking and keep
 The water at the foot of the stair is flat and brown. Then it bulges, and something climbs out. # portrait:drowspawn:calm
 It comes up the steps on its hands and then stands, the height of a woman, in a pilgrim's shawl of grey wool gone heavy with water. It is humming the eel song, the one every mother in Hollowmere sings over a cradle.
 On the step where Aldous cut the ward-seal, it stops.
-* [Stand your ground] # check:nerve:13
+* [Stand your ground # check:nerve:13]
     You stay where you are. You can hear your own breathing over the humming.
     { roll("nerve", 13):
         It looks up at you for a long time. Then it turns and goes back down into the mere, and as it goes you see two letters worked into the corner of the shawl in red thread. H.C. # portrait:player:calm
@@ -36,7 +36,7 @@ On the step where Aldous cut the ward-seal, it stops.
         You take a step back without meaning to, and your heel goes on the weed. Its hand closes on your forearm as you fall. Then it lets go and slides back under. Where it held you there are four grey marks, and they stay cold. # portrait:player:wounded
         ~ opening_marked = true
     }
-* [Strike at it] # check:might:13
+* [Strike at it # check:might:13]
     { roll_tag("might", 13, "fighter"):
         You hit it in the chest with all your weight and it goes off the step into the mere. The shawl stays in your fist. Somebody has darned one corner in small, careful stitches. Agathe taught that stitch to half the girls in the village. # portrait:player:calm
         ~ truth = truth + 1
@@ -44,7 +44,7 @@ On the step where Aldous cut the ward-seal, it stops.
         It catches your wrist before the blow lands and holds on. The cold goes up your arm to the elbow. When it lets go and slips back under, the print of its fingers is still on your skin, grey, and it does not warm. # portrait:player:wounded
         ~ opening_marked = true
     }
-* [Speak to it] # check:presence:13
+* [Speak to it # check:presence:13]
     { roll("presence", 13):
         "Hush now, eel," you say. It is the first line of the song and the only thing you can think of.
         The humming stops. Then it answers you in a woman's voice, hoarse with water. "The boat's come in." It is the next line of the song. It goes back down the steps, and the mere closes over the grey shawl. # portrait:player:calm
@@ -53,7 +53,7 @@ On the step where Aldous cut the ward-seal, it stops.
         You say something. Afterwards you could not tell anyone what. Its humming goes high and thin, and it reaches up past the seal and lays a hand on your arm before it sinks. The skin there goes grey and stays cold. # portrait:player:wounded
         ~ opening_marked = true
     }
-* [Read the seal on the step] # check:wits:13
+* [Read the seal on the step # check:wits:13]
     You crouch and look down at the seal. The lines are Aldous's, cut deep.
     { roll("wits", 13):
         Across them run scratches, five together, a hand's width. They start on the water side and run up the stone. Whoever made them was below the seal, trying to get out. When you look up again, it is already going back into the mere. # portrait:player:calm
@@ -87,7 +87,7 @@ Behind him the causeway is full of people going back down to the village. For a 
 { seen:
 - 0:
     The keep bell strikes the hour. Four more before dark. Aldous used to say that was time to do three things badly or one thing well, and then he would go and do three things. # bg:courtyard
-    The well can wait for one thing first.
+    There is time for one thing before the well.
     If the lot has been drawn before, the names will be on the chapel wall. Mother Agathe is old enough to remember the last one. The girl in the big cap went down toward the market. Someone lit a fire in the old gatehouse this morning, and nobody has lived there for a year. Under your feet, the ward-stone will show you whether the wards need tending at all.
 - 1:
     The meeting has cost you a bell. Two left before dark. # bg:courtyard
@@ -167,7 +167,7 @@ Every wall is cut with names, row on row, the oldest worn soft as soap. Grave mo
     The biggest moth sits on a name near the floor: OSWY TARN, FISHER. HE WENT DOWN IN THE YEAR OF THE LONG ICE. Nobody went down anywhere in the year of the long ice. The mere froze to the bottom that winter. Aldous wrote about it.
     Higher up, the newest names have no years at all, only one word after each of them: PILGRIM. The cuts are still pale.
     ~ add_name(name_oswy)
-* [Watch where the moths settle] # check:wits:13
+* [Watch where the moths settle # check:wits:13]
     You stand by the door and count the moths instead of the names.
     { roll_tag("wits", 13, "read_wards"):
         It takes a while to see it. There are no moths on the founders' row, and none on the Wardens'. Every one of them sits on a pilgrim's name, one moth to a name, and none of those names has a year. The moth on the newest cut has drops of water on its wings. Nothing in this room is wet. It came up out of the mere tonight, the same as the thing on the stair.
@@ -319,7 +319,7 @@ She has a fen accent under the village one, and she is thinner than anyone shoul
     -> page
 }
 Twice while she talks her hand goes down to her left boot and pats it, checking.
-* [Ask what she keeps in her boot] # check:presence:13
+* [Ask what she keeps in her boot # check:presence:13]
     "What's in the boot, Pip?"
     { roll_tag("presence", 13, "persuade"):
         She narrows her eyes at you. "You won't tell the Reeve?" You say you won't. She believes you, mostly.
@@ -392,7 +392,7 @@ It is one black stone the height of a man, wet with the mere's breath, and Aldou
     The stone pulls at your palm the way a dog pulls at a lead. Hungry is the only word you have for it, and you do not like having it.
 * {has_tag("hear_creatures")} [Listen to it]
     You put your ear to the wet stone. The voices you heard before the bell are inside it, far down, a great many of them, all talking at once, and none of them talking to you.
-* [Look the crack up in Aldous's ledger] # check:wits:13
+* [Look the crack up in Aldous's ledger # check:wits:13]
     You read by the stair lamp. Aldous wrote more about this stone than about anything else.
     { roll_tag("wits", 13, "read_wards"):
         The crack has been here before. Every winter he measured it with a knotted string and wrote the measure down: one knot, two knots, three. Thirty years ago it reached four knots in a single winter, and the line after that says only: Renewed. M. The next winter it is back to one knot, and it starts to grow again.
@@ -464,7 +464,7 @@ On the flyleaf, in faded brown ink: Sabine Ure, choirmistress, her book.
 ->->
 
 = choir_book
-* [Ask if the choir left anything in the village] # check:presence:9
+* [Ask if the choir left anything in the village # check:presence:9]
     "When the choir went," you say, "did any of their things stay down here?"
     { roll_tag("presence", 9, "villagers_trust"):
         She looks at you over the net for a while. Then she puts it down.
@@ -554,7 +554,7 @@ At the edge of the crowd stands a grey woman in a choir-sister's coat, with a sl
 * (sold) {market.page.took_page && fate_reeve == "ruling"} [Show the Reeve the page, privately, and name a price]
     You catch him by the trough after and let him see the corner of the page with the wax on it. He goes still, then reaches for his purse without a word. He burns the page at the trough with his own lantern while you watch.
     ~ spoils = spoils + 1
-* [Ask who saw the three on the causeway] # check:presence:13
+* [Ask who saw the three on the causeway # check:presence:13]
     "Who saw them?" you say, loud enough for the back. "The three on the causeway. Who was out there?"
     { roll_tag("presence", 13, "villagers_trust"):
         Heads turn. People look at their neighbours, and their neighbours look at someone else. In the end it comes out that nobody saw anything. The clerk told the smith, and the smith told everyone. The Reeve says the clerk is a careful man, and for once nobody nods.
@@ -624,7 +624,7 @@ She writes something on the slate and holds it up so that only you can see. # de
 When the crowd has gone you find him alone at the trough, washing the lantern soot off his hands.
 "You think I don't know what it costs," he says before you have said anything. "Nine years ago the lot was mine to draw and I drew my own boy's name. Edric. I could have put it back. Nobody would have known." He dries his hands on his good coat. "I didn't put it back. So don't you tell me about cost, Warden."
 { has_tag("sense_lie"): Every word of it is true, and he has told it often enough to know how it lands. }
-* [Ask him who keeps the list] # check:presence:17
+* [Ask him who keeps the list # check:presence:17]
     "Somebody wrote his name down before you drew it," you say. "Who keeps the list, Odo?"
     { roll_tag("presence", 17, "sense_lie"):
         He is quiet for so long that you think he will just walk off. "The clerk," he says. "In a book bound like Aldous's. Aldous kept it before him, and his Warden before that. Edric's on it, if you want to look. Seven from the bottom."

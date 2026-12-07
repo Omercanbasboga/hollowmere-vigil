@@ -223,7 +223,7 @@ They are all looking at you. They want somebody else to be the one who does it.
 * (took_reeve) [Take him down with you]
     You take the end of the cord from the smith. The Reeve comes without being pulled.
     "I'd have done the same," he says to you on the step, quietly. "In their place."
-* [Send them home, and him with them] # check:presence:13
+* [Send them home, and him with them # check:presence:13]
     "Nobody's going down for the lot," you say. "Not him either. Take him home."
     { roll_tag("presence", 13, "villagers_trust"):
         You say it again to the smith, and then to the others one at a time, by name where you know it. The fishwife is the first to look away. The smith picks at the knot until the net cord comes off the Reeve's wrists, winds it round his fingers and puts it in his pocket. They go back down the causeway in twos and threes, and the Reeve walks among them with nobody holding him.
@@ -254,7 +254,7 @@ Mother Agathe comes up the causeway alone, with her shawl over her head and her 
 { tam_fate() == "lost": She does not say Tam's name. }
 * (agathe_kept) [Let her come down with you]
     "All right," you say. She nods once and comes in through the gate.
-* [Send her home] # check:presence:13
+* [Send her home # check:presence:13]
     "Go home, Agathe."
     "And tell them what?" she says.
     { roll_tag("presence", 13, "persuade"):
@@ -577,7 +577,7 @@ You put your hand on the Nail. It is cold, and it is only iron{stone_room.touche
 // The crack is open far enough to show what the founders cut inside it.
 = read_crack
 The crack is wide enough now to see a little way into the stone. There are marks cut on its inner faces, small and close together, in rows.
-* [Read the marks inside the crack] # check:wits:13
+* [Read the marks inside the crack # check:wits:13]
     You hold the lamp up to the crack and follow the rows in as far as the light goes.
     { roll_tag("wits", 13, "read_wards"):
         They are ward-marks, and they are writing as well. Whoever cut them knew both. BY THEIR GIVING THE STONE IS BOUND. Under that there is a list of households, too long to read by one lamp, and at the bottom: Sealed by Warden Ure, in the first year of the keep. None of those households ever drew a lot.

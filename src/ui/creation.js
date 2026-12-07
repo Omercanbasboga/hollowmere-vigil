@@ -98,14 +98,21 @@ export function renderCreation(root, { onStart, onContinue, onGallery, initial, 
 
   const difficultyGroup = h('div', { class: 'trait-list difficulty-list', role: 'radiogroup', 'aria-label': t('create.difficulty') });
 
+  // Redrawing a group drops the focused card, so put focus back on the picked one.
+  function redraw(group, cards) {
+    const had = group.contains(document.activeElement);
+    group.replaceChildren(...cards);
+    if (had) group.querySelector('[aria-checked="true"]')?.focus();
+  }
+
   function drawDifficulty() {
-    difficultyGroup.replaceChildren(...DIFFICULTIES.map((id) => difficultyCard(id, difficulty === id, (v) => { difficulty = v; audio?.play('select'); drawDifficulty(); })));
+    redraw(difficultyGroup, DIFFICULTIES.map((id) => difficultyCard(id, difficulty === id, (v) => { difficulty = v; audio?.play('select'); drawDifficulty(); })));
   }
 
   function refresh() {
     drawDifficulty();
-    raceGroup.replaceChildren(...RACES.map((id) => traitCard('race', id, pick.race === id, (v) => { pick.race = v; audio?.play('select'); refresh(); })));
-    classGroup.replaceChildren(...CLASSES.map((id) => traitCard('class', id, pick.cls === id, (v) => { pick.cls = v; audio?.play('select'); refresh(); })));
+    redraw(raceGroup, RACES.map((id) => traitCard('race', id, pick.race === id, (v) => { pick.race = v; audio?.play('select'); refresh(); })));
+    redraw(classGroup, CLASSES.map((id) => traitCard('class', id, pick.cls === id, (v) => { pick.cls = v; audio?.play('select'); refresh(); })));
     const scale = window.matchMedia('(max-width: 720px)').matches ? 4 : 5;
     sprite = createSprite({ layers: layersFor({ race: pick.race, cls: pick.cls }), scale });
     stage.replaceChildren(sprite.canvas);

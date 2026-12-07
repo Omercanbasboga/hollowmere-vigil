@@ -102,6 +102,10 @@ class Element extends Node {
   // Like a browser, a click on a disabled control does nothing.
   click() { if (!this.disabled) this.dispatchEvent({ type: 'click' }); }
   focus() { globalThis.document.activeElement = this; }
+  contains(other) {
+    for (let n = other; n; n = n.parentNode) if (n === this) return true;
+    return false;
+  }
   getContext() { this._ctx ??= noopContext(); return this._ctx; }
   scrollIntoView() {}
   closest(sel) {

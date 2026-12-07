@@ -112,6 +112,10 @@ function scan(lang) {
         const tag = line.match(/#\s*check:(\w+):(\d+)/);
         if (tag) {
           checks++;
+          // Ink gives a tag after the closing bracket to the line that follows, not to the choice.
+          if (line.includes(']') && line.indexOf(tag[0]) > line.lastIndexOf(']')) {
+            complaints.push(`${at(i)}: check tag sits after the ], so the choice never gets it`);
+          }
           const [, stat, dc] = tag;
           if (!STAT_NAMES.includes(stat)) complaints.push(`${at(i)}: check tag names unknown stat "${stat}"`);
           const reached = rollsReachedFrom(bodyOf(lines, i), blocks);
@@ -168,10 +172,10 @@ test('roll counts stay within the floors and the ceiling, and Turkish has the sa
 
 test('the parser finds what it should in a made-up story', () => {
   const lines = [
-    '* [Climb] # check:might:13',
+    '* [Climb # check:might:13]',
     '    You climb.',
     '    { roll("might", 12): Up. | Down. }',
-    '* [Sneak] # check:nerve:9',
+    '* [Sneak # check:nerve:9]',
     '    { roll("nerve", 17): Past. | Caught. }',
     '- done',
   ];
@@ -236,6 +240,16 @@ for (const [lang, key] of [['en', 'story'], ['tr', 'story-tr']]) {
     }
   });
 }
+
+test('the compiled story hands check tags to the choices themselves', async () => {
+  const { startGame } = await import('../src/engine.js');
+  for (const lang of ['en', 'tr']) {
+    const { json } = compileInk(lang);
+    const game = startGame({ storyJson: json, character: { name: 'Isen', race: 'fenfolk', cls: 'speaker', points: pointsFor(1) }, memory: emptyMemory() });
+    const tags = game.step().choices.map((c) => c.tags.find((t) => t.startsWith('check:')));
+    assert.deepEqual(tags, ['check:nerve:13', 'check:might:13', 'check:presence:13', 'check:wits:13'], lang);
+  }
+});
 
 test(`${RACES.length * CLASSES.length} combos with two luck points hit no dead end`, async () => {
   const { json } = compileInk('en');

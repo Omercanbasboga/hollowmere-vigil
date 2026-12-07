@@ -166,3 +166,16 @@ test('a redraw keeps the chosen difficulty, and Turkish has the names', () => {
   for (const name of ['Durgun Su', 'Yükselen Su', 'Kara Su']) assert.ok(text.includes(name), name);
   setLanguage('en');
 });
+
+test('picking a card from the keyboard leaves focus on that card', () => {
+  setLanguage('en');
+  const ui = draw();
+  for (const sel of ['.difficulty-card[data-id="black"]', '.difficulty-list .trait-card', '[role="radiogroup"] .trait-card']) {
+    const card = ui.q(sel);
+    card.focus();
+    card.click();
+    const now = document.activeElement;
+    assert.ok(now && now !== card, `${sel}: focus should move to the redrawn card`);
+    assert.equal(now.getAttribute('aria-checked'), 'true');
+  }
+});

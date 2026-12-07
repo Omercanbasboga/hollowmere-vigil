@@ -115,7 +115,7 @@ Pip sana bakakalıyor. Sonra salonun kenarından arka duvara yürüyüp gidiyor,
 * [Kürsüye bak]
     -> lectern ->
     -> nave_opts
-* [En yakındaki koristle konuş] # check:presence:13
+* [En yakındaki koristle konuş # check:presence:13]
     -> singer ->
     -> nave_opts
 + [Aleve doğru çık]
@@ -125,7 +125,7 @@ Pip sana bakakalıyor. Sonra salonun kenarından arka duvara yürüyüp gidiyor,
         ~ add_name(name_tobin)
         ~ fortune += 1
     - else:
-        Son sıradaki korist, tam hizasına geldiğinde nefes alıyor ve baştan aşağı parlıyor. Kolundan bir köz kırıntısı kopup elinin üstüne konuyor; sen silkeleyemeden yanıp sönüyor bile. Geride metelik büyüklüğünde bir kabarcık kalıyor. # luck:bad # portrait:player:wounded
+        Son sıradaki korist, tam hizasına geldiğinde nefes alıyor ve baştan aşağı parlıyor. Kolundan bir köz kırıntısı kopup elinin üstüne konuyor; sen silkeleyemeden yanıp kül oluyor. Geride metelik büyüklüğünde bir kabarcık kalıyor. # luck:bad # portrait:player:wounded
     }
     -> niches
 
@@ -144,7 +144,7 @@ Pip sana bakakalıyor. Sonra salonun kenarından arka duvara yürüyüp gidiyor,
         ~ shift(ilse_trust, 1)
     }
 - else:
-    Bir vuruş geç kalıyorsun, sözlerin yeni dizenin ilk kelimesinin üstüne biniyor. Önündeki korist susuyor. Yanındaki de susuyor, onun yanındaki de, sıra boyunca. Ezgi bocalarken sıcak, sıraların üstünden tek ve sert bir soluk halinde sana vuruyor.
+    Bir vuruş geç kalıyorsun, sözlerin yeni dizenin ilk kelimesinin üstüne biniyor. Önündeki korist susuyor. Yanındaki de susuyor, onun yanındaki de, sıra boyunca. Ezgi bocalarken sıcak, sıralardan kalkıp tek ve sert bir soluk gibi sana çarpıyor.
     { fate_ilse == "with":
         Ilse kolundan yakalayıp seni sıradan geri çekiyor.
         { has_tag("ward_blind"):
@@ -212,7 +212,7 @@ Kartalın ayaklarının çevresinde, bir korkuluğa dizili küçük gümüş ç�
         "Kilise gümüşü," diyor Corran. "Annem görse sana iki çift lafı olurdu."
         ~ shift(corran_trust, -1)
     }
-* [Defteri ateşten önce oku] # check:wits:13
+* [Defteri ateşten önce oku # check:wits:13]
     Ateş defteri üst kenarından başlayıp satır satır yiyor. Çabuk davranırsan ondan önce okuyabilirsin.
     { roll_tag("wits", 13, "read_wards"):
         İsimlerin çoğu sıcağın titreşiminde seçilemeyecek kadar ufak. Biri, yanan kenarın bir satır altında, açık açık okunuyor: CASS FENNICK, ALTO. Ateş oraya varmadan iki kez okumuş oluyorsun.

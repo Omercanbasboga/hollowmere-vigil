@@ -115,7 +115,7 @@ Pip stares at you. Then she walks off down the side of the nave to the back wall
 * [Look at the lectern]
     -> lectern ->
     -> nave_opts
-* [Speak to the nearest singer] # check:presence:13
+* [Speak to the nearest singer # check:presence:13]
     -> singer ->
     -> nave_opts
 + [Go up toward the flame]
@@ -212,7 +212,7 @@ Round the eagle's feet hangs a rail of little silver bells, the kind a choir rin
         "Church silver," Corran says. "My mother would have had something to say about that."
         ~ shift(corran_trust, -1)
     }
-* [Read the roll before the fire does] # check:wits:13
+* [Read the roll before the fire does # check:wits:13]
     The fire takes the roll a line at a time from the top edge down. If you are quick you can read ahead of it.
     { roll_tag("wits", 13, "read_wards"):
         Most of the names are too small to make out through the shimmer. One comes clear a line below the burning edge: CASS FENNICK, ALTO. You have read it twice before the fire gets there.

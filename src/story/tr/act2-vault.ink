@@ -310,7 +310,7 @@ Ilse yanından ayrılıyor, zemini geçip masanın önüne, Corran'ın yanına g
 = verdict
 "Divan onu dinledi," diyor ses. "Lehine kim konuşur? Aleyhine kim?"
 İki saftaki bütün kafatasları sana dönüyor. Onu buraya sen getirdin.
-* [Lehine konuş] # check:presence:13
+* [Lehine konuş # check:presence:13]
     -> defended
 * [Aleyhine konuş]
     -> accused
@@ -328,7 +328,7 @@ Ilse yanından ayrılıyor, zemini geçip masanın önüne, Corran'ın yanına g
     Yarıya gelmeden sesinin inceldiğini duyuyorsun. Ricaya gelmiş bir Bekçi gibi konuşuyorsun, masa da bunu duyuyor.
     Yedisi uzun süre baş başa veriyor. Subayın eli sonunda kâğıda iniyor, ağır ağır.
     "Yukarı çıkabilir," diyor ses. "Bize anlattıkları için. Bekçi'nin nutkuna gerek yoktu."
-    Corran geri çekilip yanına geliyor. İşin ne kadar az kalsın öbür yana döneceğini o da duydu. Sana bakmıyor.
+    Corran geri çekilip yanına geliyor. İşin kıl payı kurtulduğunu o da anladı. Sana bakmıyor.
     { difficulty == "black":
         Mahzenden geri çıkarken, inerken durduğundan bir adım daha uzakta yürüyor.
     - else:
@@ -394,7 +394,7 @@ Girintideki boş göz çukurları seni buluyor. "Bekçi. Bu mahzeni senin makam�
 = warden_trial
 "Size ne emredildi, bilmiyorum," diyorsun. "Bildiğim, yapmadığınız. Bir Bekçi de bu yüzden sizi duvara ördü, kale de o günden beri bunun üstünde duruyor."
 "Öyleyse şunu cevapla," diyor ses. "O haklı mıydı?"
-* ["Hayır. O haksızdı, siz reddetmekte haklıydınız."] # check:presence:13
+* ["Hayır. O haksızdı, siz reddetmekte haklıydınız." # check:presence:13]
     "O haksızdı," diyorsun. "Siz haklıydınız."
     { roll_tag("presence", 13, "speak_creatures"):
         Yedisi de kıpırdamıyor. Duvarlar boyunca saflar biraz daha dikleşiyor.
@@ -570,7 +570,7 @@ Halkın ölülerini nasıl okursa öyle, iki kez ve yüksek sesle okuyorsun, son
 Yüzbaşının kılıcı masada, elinin yanında duruyor. Kınının ağzı yeşile çalmış. Kabzası gümüş telle sarılı, tel hâlâ parlak.
 * [Kılıcı al]
     { sword_offered:
-        Kılıcı masadan kaldırıyorsun. Yüzbaşının eli, kılıcı bıraktığı yerde açık duruyor. Duvarlar boyunca saflar, askerlerin sancağı teslim alan yeni bir subayı izlediği gibi, kılıcı kuşanışını izliyor.
+        Kılıcı masadan kaldırıyorsun. Yüzbaşının eli, kılıcı bıraktığı yerde açık duruyor. Duvarlar boyunca saflar kılıcı kuşanışını izliyor. Askerler sancağı teslim alan yeni bir subayı da böyle izler.
         ~ spoils = spoils + 1
     - else:
         Kılıcı masadan kaldırıyorsun. Masadakilerden hiçbiri seni durdurmuyor. İki saftaki her kafatası seni izliyor.

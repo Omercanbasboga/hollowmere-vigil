@@ -223,10 +223,10 @@ Hepsi sana bakıyor. Bu işi yapanın bir başkası olmasını istiyorlar.
 * (took_reeve) [Onu yanına alıp aşağı in]
     İpin ucunu demirciden alıyorsun. Reis çekiştirilmeden peşinden geliyor.
     "Onların yerinde olsam ben de aynısını yapardım," diyor basamakta, alçak sesle.
-* [Hepsini evlerine yolla, onu da] # check:presence:13
+* [Hepsini evlerine yolla, onu da # check:presence:13]
     "Kura için kimse aşağı inmiyor," diyorsun. "O da inmiyor. Götürün onu evine."
     { roll_tag("presence", 13, "villagers_trust"):
-        Demirciye bir daha söylüyorsun, sonra ötekilere tek tek, tanıdıklarına adlarıyla. İlk gözünü kaçıran balıkçı kadın oluyor. Demirci düğümü didikleyip ağ ipini Reis'in bileklerinden çözüyor, parmaklarına sarıp cebine koyuyor. Geçitten ikişer üçer dönüyorlar. Reis de aralarında, kolundan tutan olmadan yürüyor.
+        Demirciye bir daha söylüyorsun, sonra ötekilere tek tek, tanıdıklarına adlarıyla. İlk gözünü kaçıran balıkçı kadın oluyor. Demirci düğümü didikleyip ağ ipini reisin bileklerinden çözüyor, parmaklarına sarıp cebine koyuyor. Geçitten ikişer üçer dönüyorlar. Reis de aralarında, kolundan tutan olmadan yürüyor.
     - else:
         Hoşlarına gitmiyor. Demirci bir şey söylüyor, anlayamıyorsun, biri de buna gülüyor. Reis hâlâ elleri bağlı, ortalarında, geçitten aşağı dönüyorlar. Balıkçı kadın peşlerinden gitmeden önce kalenin eşiğine tükürüyor.
         ~ shift_village(-2)
@@ -254,7 +254,7 @@ Agathe Ana geçitten tek başına çıkıyor, şalı başında, ağ iğnesi önl
 { tam_fate() == "lost": Tam'ın adını anmıyor. }
 * (agathe_kept) [Seninle aşağı insin]
     "Peki," diyorsun. Başını bir kez sallıyor ve kapıdan içeri giriyor.
-* [Onu evine gönder] # check:presence:13
+* [Onu evine gönder # check:presence:13]
     "Evine git, Agathe."
     "Gidip onlara ne diyeyim?" diyor.
     { roll_tag("presence", 13, "persuade"):
@@ -317,7 +317,7 @@ Her yer mezar güveleriyle kaplı; öyle sıklar ki girintiler tüylenmiş gibi 
             ~ shift(ilse_trust, 1)
         }
     - else:
-        Sonra arkadaki merdivenden bir hava akımı iniyor, hepsi yeniden havalanıyor ve lamba sönüyor. Bir elin girintilerde, karanlıkta el yordamıyla ilerliyorsun. Yarıyı geçince birinin köşesine çarpıyorsun, kaşın yarılıyor. # luck:bad # portrait:player:wounded
+        Sonra arkadaki merdivenden bir hava akımı iniyor, hepsi yeniden havalanıyor ve lamba sönüyor. Karanlıkta bir elin nişlerin üstünde, yolunu yoklayarak ilerliyorsun. Yarıyı geçince birinin köşesine çarpıyorsun, kaşın yarılıyor. # luck:bad # portrait:player:wounded
         Lamba yeniden yandığında güveler yerlerine konmuş, kaşından gözüne kan sızıyor.
     }
 - ->->
@@ -577,7 +577,7 @@ Elini Çivi'ye koyuyorsun. Soğuk. Düpedüz demir{stone_room.touched_nail:, dü
 // Yarık, kurucuların içine kazıdıklarını gösterecek kadar açılmış.
 = read_crack
 Yarık artık taşın biraz içini görecek kadar açılmış. İç yüzlerine sıra sıra, küçük ve sık işaretler kazınmış.
-* [Yarığın içindeki işaretleri oku] # check:wits:13
+* [Yarığın içindeki işaretleri oku # check:wits:13]
     Lambayı yarığa tutuyor, sıraları ışığın yettiği yere kadar izliyorsun.
     { roll_tag("wits", 13, "read_wards"):
         Mühür işaretleri bunlar, ama aynı zamanda yazı. Kazıyan ikisini de biliyormuş. TAŞ, ONLARIN ADAĞIYLA BAĞLANIR. Altında tek lambayla okunamayacak kadar uzun bir hane listesi var. En altta: Kalenin birinci yılında Bekçi Ure eliyle mühürlenmiştir. O hanelerin hiçbiri kura çekmemiş.

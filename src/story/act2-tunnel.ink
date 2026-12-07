@@ -165,7 +165,7 @@ Corran puts a hand out and touches the shawl, just once.
 
 // He won't talk about the shawl. The Warden can try to make him.
 = ask_corran
-* [Ask him who wore it] # check:presence:13
+* [Ask him who wore it # check:presence:13]
     "Corran. Who wore it?"
     { roll_tag("presence", 13, "persuade"):
         He stops with his back to you. For a while the only sound is the water going past his legs. Then he turns round.
@@ -434,7 +434,7 @@ At the bottom: Sealed by Warden Ure, in the first year of the keep.
 // The small print under Crane, if nobody has told the Warden the names yet.
 = households
 Under Crane the letters get smaller, and the green has got into most of them.
-* [Read the household under her name] # check:wits:13
+* [Read the household under her name # check:wits:13]
     { fate_ilse == "with": Ilse holds the lamp up to the bronze for you. }
     { roll("wits", 13):
         You go over it with your thumbnail, guessing where the green has eaten through and checking each guess against the next word. Annis Crane, a husband, his mother, three boys. The last line is a child, Ebba, with no age beside it. Nobody thought to put one.
