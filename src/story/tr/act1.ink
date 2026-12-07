@@ -9,23 +9,71 @@
 Öğle yeni geçmişken gölün altındaki çan bir kez çalıyor. # bg:causeway # sfx:bell
 { race:
 - "keepborn":
-    Ailen bu geçidi kim bilir kaç kuşaktır bekler. Büyükannen sana çanın, surdan fazla sarkan çocuklar için anlatılan bir masal olduğunu söylemişti. Çan çaldığında elinde bir kova ziftle sur yolundasın. Kova devriliyor. Ziftin taşların arasından kapkara akışını izlerken aklından aptalca bir düşünce geçiyor: Büyükannen sana yalan söylemiş.
+    Büyükannen sana çanın, surdan fazla sarkan çocuklar için uydurulmuş bir masal olduğunu söylemişti. Çan çaldığında elinde bir kova ziftle sur yolundasın; ziftin taşların arasından kapkara akışını izlerken aklından aptalca bir düşünce geçiyor: Büyükannen sana yalan söylemiş.
 - "fenfolk":
-    Gölün öbür yakasında, sazlıklarda doğdun; orada insanlar ağ atarken hâlâ suya mırıldanır. Aldous seni yanına aldı, çünkü baharda savağı yüzerek geçebiliyordun ve bunu yapacak başka kimse yoktu. Çan çaldığında su merdiveninde onun eski kupalarını çalkalıyorsun. Ses kulağına varmadan çıplak ayaklarından yukarı tırmanıyor.
+    Çan çaldığında su merdiveninde Aldous'un eski kupalarını çalkalıyorsun. Ses kulağına varmadan çıplak ayaklarından yukarı tırmanıyor.
 - "ashen":
-    Mühürleri hep havayı sezer gibi sezmişsindir: hava dönmeden önce gözlerinin ardında biriken bir basınç. Bugün öğlen başladı ve bir türlü geçmedi. Çan çaldığında avludaki lambaların fitillerini kırpıyorsun ve baş ağrın, parmakla sıkılan bir fitil gibi sönüveriyor. Ardından gelen sessizlikte kulakların çınlıyor.
+    Mühürleri hep havayı sezer gibi sezmişsindir. Öğlenden beri gözlerinin ardına bir basınç oturmuş, bir türlü kalkmıyor. Çan çalınca baş ağrın, parmakla sıkılan bir fitil gibi sönüveriyor.
 - "barrowkin":
-    Senin halkın ölülerini tepelerin altına gömer ve bayram günlerinde onlarla konuşur; o yüzden göl altındaki bir çan sana hiç tuhaf gelmedi. Aldous bunu severdi sende. Çan çaldığında kucağında odunlarla avluyu geçiyorsun. Duruyorsun, odunlar kollarının arasında kayıyor. Suyun altında bir yerde, eski bir şeye bir soru sorulmuş.
+    Senin halkın bayram günlerinde ölüleriyle konuşur; o yüzden göl altındaki bir çan sana hiç tuhaf gelmedi. Avluda duruyorsun, kucağındaki odunlar kayıyor. Suyun altında bir yerde, eski bir şeye bir soru sorulmuş.
 - "hollowtouched":
-    Çocukken buzun altına düşüp girdiğinden daha soğuk çıktığın o kıştan beri gölde bir şeyler duyarsın. Çoğu zaman rüzgârdır, balıktır. Bugün, çandan bir saat önce, çok aşağılardan sesler geldi, hepsi birden konuşmaya başladı. Sonra çan çalıyor ve susup dinliyorlar. Sen de dinliyorsun.
+    Çandan bir saat önce gölün çok aşağılarından sesler duydun, hepsi birden konuşmaya başladı. Sonra çan çalıyor ve susup dinliyorlar. Sen de dinliyorsun.
 }
 { echoes >= 1:
     Bu çanı daha önce duydun. Bundan eminsin, ama ne zaman olduğunu söyleyemezsin. # dejavu
 }
 Ses bir daha gelmiyor. Aşağıda, köyde bir köpek havlamaya başlıyor ve susmuyor.
-Bekçi Aldous baharda, kule penceresinin yanındaki sandalyesinde, çizmeleri ayağında öldü. Sana defteri, mühür taşını yerinde tutan demir Çivi'yi ve çan çalarsa açılmak üzere bir mektup bıraktı. Mektubu yazın açtın, çünkü kale çok sessizdi. # portrait:player:calm
+{ race != "fenfolk": Su merdivenine iniyorsun. Göl ne zaman bir tuhaflık etse Aldous ilk oraya koşardı. }
+Merdivenin dibinde su dümdüz ve bulanık. Sonra kabarıyor ve içinden bir şey çıkıyor. # portrait:drowspawn:calm
+Basamakları elleri üstünde tırmanıyor, sonra doğruluyor. Boyu bir kadın kadar, omzunda gri yünden, suyla ağırlaşmış bir yolcu şalı var. Yılan balığı ninnisini mırıldanıyor; Hollowmere'de her annenin beşik başında söylediği ninniyi.
+Aldous'un mühür kazıdığı basamağa gelince duruyor.
+* [Yerinden kıpırdama] # check:nerve:13
+    Olduğun yerde kalıyorsun. Mırıltının üstünden kendi nefesini duyuyorsun.
+    { roll("nerve", 13):
+        Uzun uzun sana bakıyor. Sonra dönüp göle iniyor. Giderken şalın köşesinde kırmızı iplikle işlenmiş iki harf görüyorsun: H.C. # portrait:player:calm
+        ~ truth = truth + 1
+    - else:
+        Farkında olmadan bir adım geri atıyorsun, topuğun yosuna basıp kayıyor. Düşerken eli kolunu kavrıyor. Sonra bırakıp suyun altına süzülüyor. Tuttuğu yerde dört gri iz kalıyor ve soğukları geçmiyor. # portrait:player:wounded
+        ~ opening_marked = true
+    }
+* [Ona vur] # check:might:13
+    { roll_tag("might", 13, "fighter"):
+        Bütün ağırlığınla göğsüne vuruyorsun, basamaktan göle devriliyor. Şal yumruğunda kalıyor. Biri bir köşesini ufak, özenli ilmeklerle örmüş. Köydeki kızların yarısı bu ilmeği Agathe'den öğrendi. # portrait:player:calm
+        ~ truth = truth + 1
+    - else:
+        Sen vuramadan bileğini yakalıyor ve bırakmıyor. Soğuk dirseğine kadar çıkıyor. Bırakıp suya kaydığında parmaklarının izi teninde kalıyor, gri, ısınmak da bilmiyor. # portrait:player:wounded
+        ~ opening_marked = true
+    }
+* [Onunla konuş] # check:presence:13
+    { roll("presence", 13):
+        "Ninni, yılan balığım," diyorsun. Ninninin ilk dizesi bu, aklına gelen tek şey de bu.
+        Mırıltı kesiliyor. Sonra suyla kısılmış bir kadın sesiyle cevap veriyor: "Kayık döndü kıyıya." Ninninin bir sonraki dizesi bu. Basamaklardan geri iniyor ve göl gri şalın üstüne kapanıyor. # portrait:player:calm
+        ~ truth = truth + 1
+    - else:
+        Bir şey söylüyorsun. Sonradan ne dediğini kimseye anlatamazsın. Mırıltısı inceliyor, tizleşiyor; batmadan önce mührün üstünden uzanıp elini koluna koyuyor. Oradaki deri griye dönüyor, soğuğu da geçmiyor. # portrait:player:wounded
+        ~ opening_marked = true
+    }
+* [Basamaktaki mührü oku] # check:wits:13
+    Çömelip mühre bakıyorsun. Çizgiler Aldous'un, derin kazınmış.
+    { roll("wits", 13):
+        Üstlerinden çizikler geçiyor, beşi yan yana, bir el genişliğinde. Su tarafında başlayıp taşın yukarısına uzanıyorlar. Bunları kim yaptıysa mührün altındaymış, çıkmaya çalışıyormuş. Başını kaldırdığında o çoktan göle dönüyor. # portrait:player:calm
+        ~ truth = truth + 1
+    - else:
+        Fazla uzun bakıyorsun. Gözlerini kaldırdığında sana doğru eğilmiş, parmakları kolunun arkasında. Sonra suya karışıp gidiyor; dokunduğu yer gri kalıyor, buz gibi. # portrait:player:wounded
+        ~ opening_marked = true
+    }
+- Bekçi Aldous baharda öldü; sana defteri, mühür taşını yerinde tutan demir Çivi'yi ve çan çalarsa açılmak üzere bir mektup bıraktı. Mektubu yazın açtın, çünkü kale çok sessizdi.
 Şöyle yazıyor: Çalarsa başlamış demektir. Defteri oku. Emin olan kimseye güvenme.
-Defter, bıraktığın yerde, onun masasında duruyor. Kırk yılın küçük, köşeli kayıtları: gölün derinliği, mühürlerin durumu, hangi hanenin kaleye turba borcu olduğu. Son kışta kayıtlar seyreliyor, haftada bir satıra iniyor. Son sayfa koparılmış. Kalan dipte kırmızı bir mum izi var; oraya bir damga basılmış, sonra çekilip alınmış.
+Defterin son sayfası koparılmış. Kalan dipte kırmızı bir mum izi var; oraya bir damga basılmış, sonra çekilip alınmış.
+-> gate_word
+
+// The Reeve's word comes to the gate, so the player knows the rule and the hour before the hub.
+=== gate_word ===
+Reisin kâtibi kale kapısında bekliyor. Geçidi koşarak çıkmış, soluk soluğa, şapkasını elinde evirip çeviriyor. # bg:gate # portrait:none
+"Reisin selamı var, Bekçi. Bir sonraki çanda köyü kuyu başına çağırıyor, kura çekilecek." Gözünü şapkasına indiriyor. "Kura kime çıkarsa şafakta yolcu olarak aşağı inecek, mühürlere bakmaya. Sizi de orada istiyor. Özellikle tembihledi."
+{ opening_marked: Gözü kolundaki gri izlere kayıyor. Bir şey sormuyor. }
+Arkasında geçit köye dönen insanlarla dolu. Aralarında, kafasına üç beden büyük bir kasket geçirmiş on bir yaşlarında bir kız bir an duruyor ve başını kaldırıp sana bakıyor. Sonra kalabalık onu yutuyor.
+"Bir sonraki çanda, Bekçi," diyor kâtip ve gidiyor.
 -> hub
 
 === hub ===
@@ -39,7 +87,8 @@ Defter, bıraktığın yerde, onun masasında duruyor. Kırk yılın küçük, k
 { seen:
 - 0:
     Kale çanı saati vuruyor. Karanlığa dört çan daha var. Aldous bunun üç işi baştan savma ya da bir işi adam gibi yapmaya yeteceğini söylerdi, sonra gidip üç iş yapardı. # bg:courtyard
-    Bu sabah eski kapı kulesinden duman tütüyordu, oysa bir yıldır orada kimse yaşamıyor. Pazar bugün erken kapanacak. Köyde neler konuşulduğunu Agathe Ana bilir. Bir de ayaklarının altında taş var.
+    Kuyuya gitmeden bir işe vaktin var.
+    Kura daha önce de çekildiyse isimler şapelin duvarındadır. Agathe Ana sonuncusunu hatırlayacak kadar yaşlı. Koca kasketli kız pazara doğru indi. Bu sabah biri eski kapı kulesinde ateş yakmış, oysa bir yıldır orada kimse yaşamıyor. Ayaklarının altındaki taş da sana mühürlerin gerçekten bakım isteyip istemediğini gösterir.
 - 1:
     Toplantı bir çan vaktini yedi. Karanlığa iki çan kaldı. # bg:courtyard
 - else:
@@ -340,6 +389,7 @@ Hollowmere'in en yaşlı kadını; köyün epey bir kısmını toprağa vermiş.
     Torunu Tam kapı aralığında; on beş yaşında, sırık gibi bir oğlan. Çizmelerini, gitmemesi söylenen bir yere gidecek birinin özeniyle bağlıyor.
 }
 "Duydun demek, {name}," diyor Agathe. Gözünü ağdan kaldırmıyor.
+{ opening_marked: Sonra kaldırıyor, koluna bakıyor. Sormadan bileğini tutuyor, gri izlere kaz yağı sürüp eski bir yelken bezi şeridiyle sarıyor ve yeniden ağına dönüyor. }
 "Kardeşim Jory, ben dokuz yaşındayken yolcu olarak gitti. Mühürlere bakmaya. O zaman da öyle derlerdi." Bir düğümü dişleriyle sıkıyor. "Gittiği ilk kış, çanın çaldığı bir gece annem kapıyı açık bıraktı. Geçitten yukarı bir şey çıktı, annemin onu uyuturken söylediği türküyü mırıldanarak. Annem sabaha kadar onunla oturdu. Ne olduğunu ona hiç sormadım."
 ~ add_name(name_jory)
 { remembers("ending_07"):
@@ -404,6 +454,10 @@ Alçak bir dehliz, yılan balığı kokuyor, reisin şarap raflarının arkasın
 }
 { has_tag("villagers_trust"): Biri aile adını da ekleyerek sana "Bekçi" diye sesleniyor; önde yer açıyorlar. }
 { has_tag("feared"): İnsanlar fark ettirmeden etrafında bir boşluk bırakıyor. Bir kadın küçük kızını kucaklayıp içeri götürüyor, oysa kız hiç üşümüyordu. }
+{ opening_marked:
+    Öndeki bir adam kolundaki gri izleri görüp karısını dürtüyor. Fısıltı kalabalığın arkasına doğru yayılıyor ve insanlar senden biraz daha uzaklaşıyor.
+    ~ shift_village(-1)
+}
 Reis Odo Harl elinde fenerle kuyu bileziğinin üstünde duruyor. Derli toplu, yorgun bir adam, sırtında iyi bir palto. Bunları daha önce de söylemiş, her seferinde de ona inanmışlar.
 { remembers("reeve_tithed"):
     Seni görünce yüzü kül gibi oluyor. "Rüyamda ağzını gördüm," diyor, kimseye bakmadan. Sonra kendini toparlayıp yeniden başlıyor. # dejavu

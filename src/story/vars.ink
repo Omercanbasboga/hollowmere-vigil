@@ -31,6 +31,8 @@ VAR promises_broken = 0
 VAR blood_spilled = false
 VAR spoils = 0
 VAR kin = false
+// The thing on the water stair touched the Warden in the opening.
+VAR opening_marked = false
 // Good luck adds to this; bad luck never takes it away.
 VAR fortune = 0
 

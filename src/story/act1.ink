@@ -9,23 +9,71 @@
 Early in the afternoon the bell under the mere rings once. # bg:causeway # sfx:bell
 { race:
 - "keepborn":
-    Your family has kept this causeway longer than anyone has bothered to count, and your grandmother told you the bell was a story for children who leaned too far over the wall. You are up on the wall walk with a pot of pitch when it rings. The pot goes over. You watch the pitch run black between the stones and think, stupidly, that she lied to you.
+    Your grandmother told you the bell was a story for children who leaned too far over the wall. You are up on the wall walk with a pot of pitch when it rings, and you watch the pitch run black between the stones and think, stupidly, that she lied to you.
 - "fenfolk":
-    You were born in the reeds on the far side of the mere, where people still hum to the water when they set their nets. Aldous took you on because you could swim the sluice in spring and nobody else would. When the bell rings you are on the water stair rinsing his old cups, and the sound comes up through your bare feet before it reaches your ears.
+    You are on the water stair rinsing Aldous's old cups when it rings. The sound comes up through your bare feet before it reaches your ears.
 - "ashen":
-    Wards have always felt to you like weather, a pressure behind the eyes before a change. Today it started at noon and would not lift. You are trimming the courtyard lamps when the bell rings, and the headache goes out like a pinched wick. In the quiet after it, your ears ring.
+    Wards have always felt to you like weather, and since noon a pressure has sat behind your eyes and would not lift. When the bell rings, the headache goes out like a pinched wick.
 - "barrowkin":
-    Your people bury their dead under hills and talk to them on feast days, so a bell under a lake never struck you as strange. Aldous liked that about you. You are carrying firewood across the courtyard when it rings. You stop, and the wood shifts in your arms. Somewhere under the water, something old has been asked a question.
+    Your people talk to their dead on feast days, so a bell under a lake never struck you as strange. You stop in the courtyard with the firewood shifting in your arms. Somewhere under the water, something old has been asked a question.
 - "hollowtouched":
-    You have heard things in the mere since the winter you went through the ice as a child and came out colder than you went in. Mostly it is weather, and fish. Today, an hour before the bell, it was voices a long way down, all starting to talk at once. Then the bell rings, and they stop to listen. So do you.
+    An hour before the bell you heard voices a long way down in the mere, all starting to talk at once. Then the bell rings, and they stop to listen. So do you.
 }
 { echoes >= 1:
     You have heard this bell before. You are sure of it, and you could not say when. # dejavu
 }
 The sound does not come again. Down in the village a dog starts barking and keeps on.
-Warden Aldous died in the spring, in the chair by the tower window, with his boots still on. He left you the ledger, the iron Nail that pins the ward-stone, and a letter to be opened if it rings. You opened it in the summer, because the keep was very quiet. # portrait:player:calm
+{ race != "fenfolk": You go down to the water stair, because Aldous always went there first when the mere did anything strange. }
+The water at the foot of the stair is flat and brown. Then it bulges, and something climbs out. # portrait:drowspawn:calm
+It comes up the steps on its hands and then stands, the height of a woman, in a pilgrim's shawl of grey wool gone heavy with water. It is humming the eel song, the one every mother in Hollowmere sings over a cradle.
+On the step where Aldous cut the ward-seal, it stops.
+* [Stand your ground] # check:nerve:13
+    You stay where you are. You can hear your own breathing over the humming.
+    { roll("nerve", 13):
+        It looks up at you for a long time. Then it turns and goes back down into the mere, and as it goes you see two letters worked into the corner of the shawl in red thread. H.C. # portrait:player:calm
+        ~ truth = truth + 1
+    - else:
+        You take a step back without meaning to, and your heel goes on the weed. Its hand closes on your forearm as you fall. Then it lets go and slides back under. Where it held you there are four grey marks, and they stay cold. # portrait:player:wounded
+        ~ opening_marked = true
+    }
+* [Strike at it] # check:might:13
+    { roll_tag("might", 13, "fighter"):
+        You hit it in the chest with all your weight and it goes off the step into the mere. The shawl stays in your fist. Somebody has darned one corner in small, careful stitches. Agathe taught that stitch to half the girls in the village. # portrait:player:calm
+        ~ truth = truth + 1
+    - else:
+        It catches your wrist before the blow lands and holds on. The cold goes up your arm to the elbow. When it lets go and slips back under, the print of its fingers is still on your skin, grey, and it does not warm. # portrait:player:wounded
+        ~ opening_marked = true
+    }
+* [Speak to it] # check:presence:13
+    { roll("presence", 13):
+        "Hush now, eel," you say. It is the first line of the song and the only thing you can think of.
+        The humming stops. Then it answers you in a woman's voice, hoarse with water. "The boat's come in." It is the next line of the song. It goes back down the steps, and the mere closes over the grey shawl. # portrait:player:calm
+        ~ truth = truth + 1
+    - else:
+        You say something. Afterwards you could not tell anyone what. Its humming goes high and thin, and it reaches up past the seal and lays a hand on your arm before it sinks. The skin there goes grey and stays cold. # portrait:player:wounded
+        ~ opening_marked = true
+    }
+* [Read the seal on the step] # check:wits:13
+    You crouch and look down at the seal. The lines are Aldous's, cut deep.
+    { roll("wits", 13):
+        Across them run scratches, five together, a hand's width. They start on the water side and run up the stone. Whoever made them was below the seal, trying to get out. When you look up again, it is already going back into the mere. # portrait:player:calm
+        ~ truth = truth + 1
+    - else:
+        You look too long. When you raise your eyes it has bent down to you, and its fingers are on the back of your arm. Then it is gone into the water, and the place it touched stays grey and cold. # portrait:player:wounded
+        ~ opening_marked = true
+    }
+- Warden Aldous died in the spring and left you the ledger, the iron Nail that pins the ward-stone, and a letter to open if the bell ever rang. You opened it in the summer, because the keep was very quiet.
 It says: If it rings, it has started. Read the ledger. Do not trust anyone who is sure.
-The ledger is on his desk where you left it. Forty years of small square entries: the depth of the mere, the state of the seals, which households owed the keep peat. In the last winter the entries thin out to a line a week. The last page has been torn out. Along the stub there is a smear of red wax where a seal was pressed and pulled away.
+The last page of the ledger has been torn out. Along the stub there is a smear of red wax where a seal was pressed and pulled away.
+-> gate_word
+
+// The Reeve's word comes to the gate, so the player knows the rule and the hour before the hub.
+=== gate_word ===
+The Reeve's clerk is waiting at the keep gate, out of breath from the causeway, turning his hat in his hands. # bg:gate # portrait:none
+"The Reeve's compliments, Warden. He's calling the village to the well at the next bell, to draw the lot." He looks at the hat. "Whoever it falls on goes down at first light as a pilgrim, to tend the wards. He wants you there. He was particular about that."
+{ opening_marked: His eyes go to the grey marks on your arm. He does not ask about them. }
+Behind him the causeway is full of people going back down to the village. For a moment a girl of about eleven, in a cap three sizes too big, stands still among them and looks up at you. Then the crowd closes over her.
+"The next bell, Warden," the clerk says, and goes.
 -> hub
 
 === hub ===
@@ -39,7 +87,8 @@ The ledger is on his desk where you left it. Forty years of small square entries
 { seen:
 - 0:
     The keep bell strikes the hour. Four more before dark. Aldous used to say that was time to do three things badly or one thing well, and then he would go and do three things. # bg:courtyard
-    There was smoke from the old gatehouse this morning, and nobody has lived there for a year. The market will be closing early. Mother Agathe will know what the village is saying. And under your feet, the stone.
+    The well can wait for one thing first.
+    If the lot has been drawn before, the names will be on the chapel wall. Mother Agathe is old enough to remember the last one. The girl in the big cap went down toward the market. Someone lit a fire in the old gatehouse this morning, and nobody has lived there for a year. Under your feet, the ward-stone will show you whether the wards need tending at all.
 - 1:
     The meeting has cost you a bell. Two left before dark. # bg:courtyard
 - else:
@@ -340,6 +389,7 @@ She is the oldest woman in Hollowmere and has buried a good part of it. She is m
     Her grandson Tam is in the doorway, fifteen and all elbows, lacing his boots with the kind of care that means he is going somewhere he has been told not to.
 }
 "You heard it, then, {name}," Agathe says. She does not look up from the net.
+{ opening_marked: Then she does look up, at your arm. She takes your wrist without asking, rubs goose fat into the grey marks and binds them with a strip of old sailcloth, and goes back to her net. }
 "My brother Jory went on pilgrimage when I was nine. To tend the wards. That's what they called it then, too." She pulls a knot tight with her teeth. "The first winter after, there was a night the bell rang, and my mother left the door open. Something came up the causeway humming the song she used to sing him to sleep. She sat up with it till morning, and I never asked her what it was."
 ~ add_name(name_jory)
 { remembers("ending_07"):
@@ -404,6 +454,10 @@ The bell has brought the whole village to the well. # bg:well # portrait:reeve:c
 }
 { has_tag("villagers_trust"): "Warden," somebody says, using your family name, and they make room for you at the front. }
 { has_tag("feared"): People leave a space around you without seeming to. A woman picks up her little girl and carries her indoors, though the girl was not cold. }
+{ opening_marked:
+    A man near the front sees the grey marks on your arm and nudges his wife. The whisper goes back through the crowd, and people shift a little further from you.
+    ~ shift_village(-1)
+}
 Reeve Odo Harl stands on the well-curb with a lantern. He is a neat, tired man in a good coat. He has said all this before, and been believed.
 { remembers("reeve_tithed"):
     When he sees you his face goes grey. "I dreamed of its mouth," he says, to nobody, and then he collects himself and starts again. # dejavu

@@ -31,6 +31,8 @@ VAR promises_broken = 0
 VAR blood_spilled = false
 VAR spoils = 0
 VAR kin = false
+// The thing on the water stair touched the Warden in the opening.
+VAR opening_marked = false
 // İyi şans bunu artırır; kötü şans hiç azaltmaz.
 VAR fortune = 0
 

@@ -50,6 +50,13 @@ const LINE_CHECKS = [
   (text, story) => /what she told you|Pip'in sana anlattıklarını/.test(text) && !visited(story, 'market.meet')
     && 'Pip is said to have told the Warden something she never said',
 ];
+// Before the first hub choice the player has rolled once and heard the rule of the lot.
+const LOT_RULE = [
+  [/\blot\b/, /pilgrim/, /tend the wards/],
+  [/kura/, /yolcu/, /mühürlere bakmaya/],
+];
+const heardRule = (text) => LOT_RULE.some((words) => words.every((w) => w.test(text)));
+
 const CHOICE_CHECKS = [
   (text, story) => /Ilse/.test(text) && story.variablesState.fate_ilse !== 'with'
     && 'a choice talks to Ilse when she is not there',
@@ -69,6 +76,9 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
   const recent = [];
   const shown = new Set();
   const replayed = new Set();
+  let textBeforeHub = '';
+  let rollsBeforeHub = 0;
+  let hubSeen = false;
 
   let game;
   let ending = null;
@@ -104,6 +114,15 @@ export function walkOnce({ storyJson, character, memory, seed, expectDejavu = fa
         }
       }
 
+      if (!hubSeen) {
+        textBeforeHub += step.lines.map((l) => l.text).join('\n') + '\n';
+        rollsBeforeHub += step.rolls.length;
+        if (game.story.currentChoices.some((c) => c.sourcePath?.startsWith('hub.'))) {
+          hubSeen = true;
+          if (rollsBeforeHub === 0) fail('first hub choice comes before the first roll');
+          if (!heardRule(textBeforeHub)) fail('first hub choice comes before the rule of the lot is told');
+        }
+      }
       if (step.rolls.length !== rngCalls - callsBefore) {
         fail(`${rngCalls - callsBefore} rolls invoked but ${step.rolls.length} reported in one step`);
       }

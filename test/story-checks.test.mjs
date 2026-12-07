@@ -5,14 +5,15 @@ import { compileInk } from '../scripts/compile-ink.mjs';
 import { ENDING_RULES } from '../src/rules/endings.js';
 import { STAT_NAMES } from '../src/rules/traits.js';
 import { difficultyOf } from '../src/rules/dice.js';
-import { walkAllParallel, RACES, CLASSES, ALLOCATIONS } from './helpers/walk.mjs';
+import { walkAllParallel, walkOnce, RACES, CLASSES, ALLOCATIONS, pointsFor } from './helpers/walk.mjs';
+import { emptyMemory } from './helpers/memory-keys.mjs';
 import { playScript } from './helpers/script.mjs';
 import { ROUTES } from './helpers/routes.mjs';
 
 // Floors and ceiling for the dice in the story. Content tasks raise the floors as they add rolls.
-export const MIN_ROLL_SITES = 20;
+export const MIN_ROLL_SITES = 24;
 export const MAX_ROLL_SITES = 50;
-export const MIN_PER_STAT = { might: 10, wits: 2, nerve: 8, presence: 0, luck: 0 };
+export const MIN_PER_STAT = { might: 11, wits: 3, nerve: 9, presence: 1, luck: 0 };
 export const MIN_LUCK_MOMENTS = 0;
 
 const FULL = process.env.FUZZ_FULL === '1';
@@ -179,6 +180,24 @@ test('the parser finds what it should in a made-up story', () => {
   assert.notEqual(difficultyOf(17), difficultyOf(9));
   const luck = ['{ roll("luck", 13):', '  Found. # luck:good', '- else:', '  Lost. # luck:bad', '}', 'after'];
   assert.match(blockFrom(luck, 0), /luck:bad[\s\S]*\}$/);
+});
+
+// The opening rolls once and the Reeve's clerk tells the rule of the lot before the player picks a place.
+test('every race and class rolls and hears the lot before the first hub choice, in both languages', () => {
+  for (const lang of ['en', 'tr']) {
+    const { json } = compileInk(lang);
+    let seed = 7;
+    for (const race of RACES) {
+      for (const cls of CLASSES) {
+        seed += 1;
+        const { problems } = walkOnce({
+          storyJson: json, character: { name: 'Isen', race, cls, points: pointsFor(seed) }, memory: emptyMemory(), seed,
+        });
+        const opening = problems.filter((p) => /first hub choice/.test(p));
+        assert.deepEqual(opening, [], `${lang}: ${opening.join('\n')}`);
+      }
+    }
+  }
 });
 
 // With no points in luck, every ending must still be there, and no allocation may dead-end.
