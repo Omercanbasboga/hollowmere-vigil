@@ -60,7 +60,52 @@ Mahzenin üçte ikisine gelince alçak bir kemer onu boydan boya kesiyor. Arkas�
     -> muster_roll ->
     -> hall_opts
 + [Mahzen boyunca masaya yürü]
+    Feneri alçakta tutup yığınların arasından, mahzenin ortasından yürüyorsun.
+    { roll("luck", 13):
+        Alçak kemerin yakınında bir yığın yıllar içinde çökmüş, yere saçılmış. Uzun kemiklerin arasında bir askerin kesesi duruyor, derisi boynuz gibi sertleşmiş. İçinde kalenin ilk yılında basılmış dokuz gümüş var. Adamın son maaşıymış, harcamaya da kimse inmemiş. # luck:good
+        ~ fortune += 1
+        -> found_purse
+    - else:
+        Geçerken paltonun eteği bir yığının ucuna takılıyor. Tepeden bir kafatası düşüp taşa çarpıyor ve kırılıyor. Ses yere düşen bir küp kadar yüksek, mahzen onu sana iki kez geri yolluyor. # luck:bad
+        {
+        - fate_corran == "with":
+            Corran arkanda olduğu yerde kalakalmış. "İçtimada adamın kafası yere düşürülmez," diyor alçak sesle. Yolun geri kalanını zeminin öbür yanından yürüyor.
+            ~ shift(corran_trust, -1)
+        - fate_ilse == "with":
+            Ilse diz çöküp parçaları yığının dibinde küçük bir öbek hâlinde topluyor. Kalkarken uzattığın eli tutmuyor.
+            ~ shift(ilse_trust, -1)
+        - else:
+            Parçaları toplamak için çömeliyorsun. Keskin bir kemik kenarı başparmağının etini açıyor. Bu kadar küçük bir kesik için fazla kanıyor. # portrait:player:wounded
+        }
+    }
     -> the_rising
+
+// Şans, ölü bir askerin maaşını çıkarır karşına. Alıp almamak Bekçi'nin seçimi.
+= found_purse
+* [Keseyi al]
+    Keseyi paltona koyuyorsun.
+    ~ spoils = spoils + 1
+    {
+    - fate_corran == "with":
+        Corran kesenin cebine girişini izliyor. "O bir adamın maaşıydı," diyor, gerisini getirmiyor.
+        ~ shift(corran_trust, -1)
+    - fate_ilse == "with":
+        Ilse aldığını görüyor. Bir an çökmüş yığına bakıyor, sonra senden önce yürüyüp gidiyor.
+    }
+* [Olduğu yerde bırak]
+    Keseyi kemiklerin arasına, adamın bıraktığı yere geri koyuyorsun.
+    {
+    - fate_corran == "with":
+        Corran kısaca başını sallıyor; bir çavuşun, bir iş usulünce yapıldığında salladığı gibi.
+        ~ shift(corran_trust, 1)
+    - fate_ilse == "with":
+        Ilse yanından geçerken iki parmağıyla yığına dokunuyor.
+        ~ shift(ilse_trust, 1)
+    - fate_pip == "with":
+        Pip'in gözü kesedeydi. Geri koyuşunu izliyor, ondan sonra sana biraz daha yakın yürüyor.
+        ~ shift(pip_trust, 1)
+    }
+- -> the_rising
 
 = muster_roll
 Merdivenin dibinde bir kancaya asılı, siyaha boyanmış bir tahta var, üstünde beyazla yazılmış adlar. GÖL KAPISI NÖBETÇİLERİ. İki sütunda kırk ad, her birinin yanında bir işaret. Biri sonunda burada yoklama almış ve her adam cevap vermiş. # portrait:none
@@ -265,7 +310,7 @@ Ilse yanından ayrılıyor, zemini geçip masanın önüne, Corran'ın yanına g
 = verdict
 "Divan onu dinledi," diyor ses. "Lehine kim konuşur? Aleyhine kim?"
 İki saftaki bütün kafatasları sana dönüyor. Onu buraya sen getirdin.
-* [Lehine konuş]
+* [Lehine konuş] # check:presence:13
     -> defended
 * [Aleyhine konuş]
     -> accused
@@ -274,10 +319,22 @@ Ilse yanından ayrılıyor, zemini geçip masanın önüne, Corran'ın yanına g
 
 = defended
 "Reddetmesi gereken bir emre uydu," diyorsun. "Bu mahzendeki kırk kişi dışında, gelmiş geçmiş her asker de öyle yaptı. Sabah olunca yanlış olduğunu anladı, çekip gitti ve o günden beri her gün bunu taşıyor. Soracağınızı bile bile buraya indi ve size hepsini anlattı. Bırakın yukarı çıksın, kalan ömrünü daha iyi kullansın."
-Masadaki yedi kişi baş başa veriyor. Kuru yaprak hışırtısına benzer bir ses geliyor. Sonra subayın eli kâğıda bir kez vuruyor.
-"Yukarı çıkabilir," diyor ses. "Nöbetini daha iyi tut, Çavuş."
-Sen koluna dokunana kadar Corran kıpırdamıyor. Sonra geri çekilip yanına geliyor ve kemerden beri tuttuğu anlaşılan bir nefesi bıraktığını duyuyorsun.
-~ shift(corran_trust, 2)
+{ roll_tag("presence", 13, "persuade"):
+    Masadaki yedi kişi baş başa veriyor. Kuru yaprak hışırtısına benzer bir ses geliyor. Sonra subayın eli kâğıda bir kez vuruyor.
+    "Yukarı çıkabilir," diyor ses. "Nöbetini daha iyi tut, Çavuş."
+    Sen koluna dokunana kadar Corran kıpırdamıyor. Sonra geri çekilip yanına geliyor ve kemerden beri tuttuğu anlaşılan bir nefesi bıraktığını duyuyorsun.
+    ~ shift(corran_trust, 2)
+- else:
+    Yarıya gelmeden sesinin inceldiğini duyuyorsun. Ricaya gelmiş bir Bekçi gibi konuşuyorsun, masa da bunu duyuyor.
+    Yedisi uzun süre baş başa veriyor. Subayın eli sonunda kâğıda iniyor, ağır ağır.
+    "Yukarı çıkabilir," diyor ses. "Bize anlattıkları için. Bekçi'nin nutkuna gerek yoktu."
+    Corran geri çekilip yanına geliyor. İşin ne kadar az kalsın öbür yana döneceğini o da duydu. Sana bakmıyor.
+    { difficulty == "black":
+        Mahzenden geri çıkarken, inerken durduğundan bir adım daha uzakta yürüyor.
+    - else:
+        ~ shift(corran_trust, 1)
+    }
+}
 { heard_trial && not heard_cold: Pip paltonu bırakıyor. }
 -> after_court
 
@@ -337,13 +394,21 @@ Girintideki boş göz çukurları seni buluyor. "Bekçi. Bu mahzeni senin makam�
 = warden_trial
 "Size ne emredildi, bilmiyorum," diyorsun. "Bildiğim, yapmadığınız. Bir Bekçi de bu yüzden sizi duvara ördü, kale de o günden beri bunun üstünde duruyor."
 "Öyleyse şunu cevapla," diyor ses. "O haklı mıydı?"
-* ["Hayır. O haksızdı, siz reddetmekte haklıydınız."]
+* ["Hayır. O haksızdı, siz reddetmekte haklıydınız."] # check:presence:13
     "O haksızdı," diyorsun. "Siz haklıydınız."
-    Yedisi de kıpırdamıyor. Duvarlar boyunca saflar biraz daha dikleşiyor.
-    "İki yüz yıl," diyor ses, "ve bunu söylemek için buraya inen olmadı."
-    { fate_ilse == "with":
-        Ilse'nin tebeşiri kıpırdıyor, duruyor. Bir süre sana bakıyor.
-        ~ shift(ilse_trust, 1)
+    { roll_tag("presence", 13, "speak_creatures"):
+        Yedisi de kıpırdamıyor. Duvarlar boyunca saflar biraz daha dikleşiyor.
+        "İki yüz yıl," diyor ses, "ve bunu söylemek için buraya inen olmadı."
+        -> sword_offered ->
+        { fate_ilse == "with":
+            Ilse'nin tebeşiri kıpırdıyor, duruyor. Bir süre sana bakıyor.
+            ~ shift(ilse_trust, 1)
+        }
+    - else:
+        Fazla çabuk çıkıyor ağzından. Kulağa nasıl geldiğini sen de duyuyorsun: Bekçi paltosunun içinden bir Bekçi özrü, mühür de hâlâ masanın arkasındaki duvarda.
+        "Her Bekçi'nin bir sözü vardı," diyor ses. "Bizi duvara öreninki pek çoktu."
+        Saftaki en yakın adam uzanıp bileğini kavrıyor. Eli soğuk ve çok sert. Ses bırakmasını söyleyene kadar tutuyor. Tenindeki dört beyaz iz bir saat geçmiyor. # portrait:player:wounded
+        { fate_ilse == "with": Ilse'nin tebeşiri olduğu yerde kalıyor. }
     }
 * ["Kaleyi iki yüz yıl ayakta tuttu."]
     "Taşı tuttu," diyorsun. "Kale hâlâ yerinde. Köy de."
@@ -351,6 +416,11 @@ Girintideki boş göz çukurları seni buluyor. "Bekçi. Bu mahzeni senin makam�
 * {has_tag("barrow_tongue") && can_persuade()} [Nöbetçilerin vekili ol, höyük diliyle konuş]
     -> advocate
 - -> after_court
+
+// Divan, Bekçi'ye yüzbaşısının kılıcını verir.
+= sword_offered
+Masanın başında subayın eli kâğıttan kalkıyor. Yanındaki kılıcı bulup tahtaların üstünden sana doğru bir karış itiyor, sonra kıpırdamadan duruyor.
+->->
 
 // Bekçi girintiye kadar dövüşerek ilerler. Kırılırlar, yeniden kalkarlar, ama bu kadarı yeter.
 = fight_court
@@ -499,19 +569,24 @@ Halkın ölülerini nasıl okursa öyle, iki kez ve yüksek sesle okuyorsun, son
 = sword
 Yüzbaşının kılıcı masada, elinin yanında duruyor. Kınının ağzı yeşile çalmış. Kabzası gümüş telle sarılı, tel hâlâ parlak.
 * [Kılıcı al]
-    Kılıcı masadan kaldırıyorsun. Masadakilerden hiçbiri seni durdurmuyor. İki saftaki her kafatası seni izliyor.
-    ~ spoils = spoils + 1
-    ~ shift_ward(-1)
-    {
-    - fate_corran == "with":
-        "O bir subay kılıcı," diyor Corran. "Subayı yenmeden kılıcı alınmaz." Saflara bakıyor. "Sen bilmesen de onlar bilir."
-        ~ shift(corran_trust, -1)
-    - fate_ilse == "with":
-        Ilse kılıcı kuşanışını izliyor. Tahtasını göğsüne çevirip öyle tutuyor.
-        ~ shift(ilse_trust, -1)
-    - fate_pip == "with":
-        Pip önce kılıca, sonra sana bakıyor. "Ölülerin üstünden bir şey alınmaz demiştin," diyor. Sen öyle bir şey demedin. O andan sonra senden bir adım daha uzakta duruyor.
-        ~ shift(pip_trust, -1)
+    { sword_offered:
+        Kılıcı masadan kaldırıyorsun. Yüzbaşının eli, kılıcı bıraktığı yerde açık duruyor. Duvarlar boyunca saflar, askerlerin sancağı teslim alan yeni bir subayı izlediği gibi, kılıcı kuşanışını izliyor.
+        ~ spoils = spoils + 1
+    - else:
+        Kılıcı masadan kaldırıyorsun. Masadakilerden hiçbiri seni durdurmuyor. İki saftaki her kafatası seni izliyor.
+        ~ spoils = spoils + 1
+        ~ shift_ward(-1)
+        {
+        - fate_corran == "with":
+            "O bir subay kılıcı," diyor Corran. "Subayı yenmeden kılıcı alınmaz." Saflara bakıyor. "Sen bilmesen de onlar bilir."
+            ~ shift(corran_trust, -1)
+        - fate_ilse == "with":
+            Ilse kılıcı kuşanışını izliyor. Tahtasını göğsüne çevirip öyle tutuyor.
+            ~ shift(ilse_trust, -1)
+        - fate_pip == "with":
+            Pip önce kılıca, sonra sana bakıyor. "Ölülerin üstünden bir şey alınmaz demiştin," diyor. Sen öyle bir şey demedin. O andan sonra senden bir adım daha uzakta duruyor.
+            ~ shift(pip_trust, -1)
+        }
     }
 * [Olduğu yerde bırak]
     Elinin yanında bırakıyorsun.

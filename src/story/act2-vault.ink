@@ -60,7 +60,52 @@ Two thirds of the way down, a low arch crosses the vault. Beyond it, at the far 
     -> muster_roll ->
     -> hall_opts
 + [Walk down the vault toward the table]
+    You go down the middle of the vault between the stacks, with the lamp held low.
+    { roll("luck", 13):
+        Near the low arch one stack has slumped over the years and spilled across the floor. In among the long bones lies a soldier's purse, the leather gone hard as horn. There are nine silver pennies in it, struck in the first year of the keep. It was his last pay, and nobody ever came down to spend it. # luck:good
+        ~ fortune += 1
+        -> found_purse
+    - else:
+        Your coat catches the end of a stack as you pass. A skull comes off the top and breaks on the flags, as loud as a dropped crock, and the vault sends the noise back to you twice. # luck:bad
+        {
+        - fate_corran == "with":
+            Corran has stopped dead behind you. "You don't knock a man's head off on parade," he says, low. He walks the rest of the way on the far side of the floor.
+            ~ shift(corran_trust, -1)
+        - fate_ilse == "with":
+            Ilse kneels and gathers the pieces into a small heap at the foot of the stack. When she gets up, she doesn't take the hand you hold out.
+            ~ shift(ilse_trust, -1)
+        - else:
+            You crouch to gather up the pieces. A sharp edge of bone opens the ball of your thumb, and it bleeds more than a cut that small has any right to. # portrait:player:wounded
+        }
+    }
     -> the_rising
+
+// Luck turns up a dead soldier's pay. Whether to take it is the Warden's choice.
+= found_purse
+* [Take the purse]
+    You put it in your coat.
+    ~ spoils = spoils + 1
+    {
+    - fate_corran == "with":
+        Corran watches it go into your pocket. "That was a man's pay," he says, and leaves it there.
+        ~ shift(corran_trust, -1)
+    - fate_ilse == "with":
+        Ilse sees you take it. She looks at the slumped stack for a moment, then goes on ahead of you.
+    }
+* [Leave it where it lies]
+    You put the purse back among the bones, where he left it.
+    {
+    - fate_corran == "with":
+        Corran gives you a short nod, the one a sergeant gives when a thing has been done properly.
+        ~ shift(corran_trust, 1)
+    - fate_ilse == "with":
+        Ilse touches two fingers to the stack as she passes it.
+        ~ shift(ilse_trust, 1)
+    - fate_pip == "with":
+        Pip had her eye on it. She watches you put it back, and after that she walks a little closer to you.
+        ~ shift(pip_trust, 1)
+    }
+- -> the_rising
 
 = muster_roll
 A board hangs on a nail at the foot of the stair, painted black, with names on it in white. THE WATCH OF THE MERE GATE. Forty names in two columns, each one with a tick beside it. Somebody called the roll down here, at the end, and every man answered. # portrait:none
@@ -265,7 +310,7 @@ Ilse leaves your side and walks across the floor to stand next to Corran in fron
 = verdict
 "The court has heard him," the voice says. "Who speaks for him? Who speaks against?"
 Every skull in both ranks turns toward you. You brought him down here.
-* [Speak for him]
+* [Speak for him] # check:presence:13
     -> defended
 * [Speak against him]
     -> accused
@@ -274,10 +319,22 @@ Every skull in both ranks turns toward you. You brought him down here.
 
 = defended
 "He obeyed an order he should have refused," you say. "So has every soldier who ever lived, except the forty in this vault. He knew it was wrong by the morning, and he walked away, and he has carried it every day since. He came down here knowing you would ask, and he told you all of it. Let him go up and do better with what's left."
-The seven at the table lean together. There is a sound like dry leaves. Then the officer's hand taps the paper, once.
-"He may go up," the voice says. "Stand a better watch, Sergeant."
-Corran doesn't move until you touch his arm. Then he steps back beside you, and you hear him let out a breath that he must have been holding since the arch.
-~ shift(corran_trust, 2)
+{ roll_tag("presence", 13, "persuade"):
+    The seven at the table lean together. There is a sound like dry leaves. Then the officer's hand taps the paper, once.
+    "He may go up," the voice says. "Stand a better watch, Sergeant."
+    Corran doesn't move until you touch his arm. Then he steps back beside you, and you hear him let out a breath that he must have been holding since the arch.
+    ~ shift(corran_trust, 2)
+- else:
+    Halfway through, you hear your voice go thin. It sounds like a Warden asking a favour, and the table hears that as well.
+    The seven lean together for a long time. When the officer's hand comes down on the paper, it comes down slowly.
+    "He may go up," the voice says. "For what he told us. The Warden's speech we could have done without."
+    Corran steps back beside you. He heard how near it came, and he doesn't look at you.
+    { difficulty == "black":
+        All the way back up the vault he keeps a pace further off than he did coming down.
+    - else:
+        ~ shift(corran_trust, 1)
+    }
+}
 { heard_trial && not heard_cold: Pip lets go of your coat. }
 -> after_court
 
@@ -337,13 +394,21 @@ The empty eyes in the niche find you. "Warden. Your office sealed this vault. An
 = warden_trial
 "I don't know what you were told to do," you say. "I know you didn't do it, and a Warden walled you in for it, and the keep has stood on that ever since."
 "Then answer this," the voice says. "Was he right?"
-* ["No. He was wrong, and you were right to refuse."]
+* ["No. He was wrong, and you were right to refuse."] # check:presence:13
     "He was wrong," you say. "You were right."
-    The seven do not move. Along the walls, the ranks stand a little straighter.
-    "Two hundred years," says the voice, "and nobody has come down here to say that."
-    { fate_ilse == "with":
-        Ilse's chalk moves, and stops. She looks at you for a while.
-        ~ shift(ilse_trust, 1)
+    { roll_tag("presence", 13, "speak_creatures"):
+        The seven do not move. Along the walls, the ranks stand a little straighter.
+        "Two hundred years," says the voice, "and nobody has come down here to say that."
+        -> sword_offered ->
+        { fate_ilse == "with":
+            Ilse's chalk moves, and stops. She looks at you for a while.
+            ~ shift(ilse_trust, 1)
+        }
+    - else:
+        It comes out too quickly. You can hear how it sounds, a Warden's apology in a Warden's coat, with the seal still in the wall behind the table.
+        "Every Warden had words," the voice says. "The one who sealed us had a great many."
+        The nearest man in the rank reaches out and takes you by the wrist. His grip is cold and very hard, and he holds on until the voice tells him to let go. Four white marks stay on your skin for an hour after. # portrait:player:wounded
+        { fate_ilse == "with": Ilse's chalk stays where it is. }
     }
 * ["It kept the keep standing for two hundred years."]
     "It held the stone," you say. "The keep is still here. So is the village."
@@ -351,6 +416,11 @@ The empty eyes in the niche find you. "Warden. Your office sealed this vault. An
 * {has_tag("barrow_tongue") && can_persuade()} [Answer in barrow-tongue, as advocate for the watch]
     -> advocate
 - -> after_court
+
+// The court hands the Warden its captain's sword.
+= sword_offered
+At the head of the table the officer's hand leaves the paper. It finds the sword beside it and pushes it across the boards toward you, a hand's width, and lies still.
+->->
 
 // The Warden fights through to the seal. They break, and stand up again, but it is enough.
 = fight_court
@@ -499,19 +569,24 @@ You read it twice, aloud, as your people read the dead, and say the captain's wh
 = sword
 The captain's sword lies on the table beside his hand, in a scabbard gone green at the throat. The hilt is wound in silver wire, and the wire is still bright.
 * [Take the sword]
-    You lift it off the table. Nothing at the table stops you. Every skull in both ranks watches you do it.
-    ~ spoils = spoils + 1
-    ~ shift_ward(-1)
-    {
-    - fate_corran == "with":
-        "That's an officer's sword," Corran says. "You don't take an officer's sword unless you've beaten him." He looks at the ranks. "They know that, even if you don't."
-        ~ shift(corran_trust, -1)
-    - fate_ilse == "with":
-        Ilse watches you buckle it on. She turns her slate to her chest and keeps it there.
-        ~ shift(ilse_trust, -1)
-    - fate_pip == "with":
-        Pip looks at the sword and then at you. "You said not to take off dead people," she says. You never said that. She keeps a step further off from then on.
-        ~ shift(pip_trust, -1)
+    { sword_offered:
+        You lift it off the table. The captain's hand stays open where it left the sword. Along both walls the ranks watch you buckle it on, the way soldiers watch a new officer take up the colours.
+        ~ spoils = spoils + 1
+    - else:
+        You lift it off the table. Nothing at the table stops you. Every skull in both ranks watches you do it.
+        ~ spoils = spoils + 1
+        ~ shift_ward(-1)
+        {
+        - fate_corran == "with":
+            "That's an officer's sword," Corran says. "You don't take an officer's sword unless you've beaten him." He looks at the ranks. "They know that, even if you don't."
+            ~ shift(corran_trust, -1)
+        - fate_ilse == "with":
+            Ilse watches you buckle it on. She turns her slate to her chest and keeps it there.
+            ~ shift(ilse_trust, -1)
+        - fate_pip == "with":
+            Pip looks at the sword and then at you. "You said not to take off dead people," she says. You never said that. She keeps a step further off from then on.
+            ~ shift(pip_trust, -1)
+        }
     }
 * [Leave it where it lies]
     You leave it beside his hand.
