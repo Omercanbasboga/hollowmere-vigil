@@ -115,8 +115,53 @@ Pip stares at you. Then she walks off down the side of the nave to the back wall
 * [Look at the lectern]
     -> lectern ->
     -> nave_opts
+* [Speak to the nearest singer] # check:presence:13
+    -> singer ->
+    -> nave_opts
 + [Go up toward the flame]
+    You go up the middle of the nave between the stalls, close enough to feel the heat of each singer as you pass.
+    { roll("luck", 13):
+        In the last stall on the left a big man in a bass's coat turns his head to watch you go by. When you come level he sings one word that is not in the hymn, low and plain. "Tobin." Then he is back on the tune with the rest. # luck:good
+        ~ add_name(name_tobin)
+        ~ fortune += 1
+    - else:
+        In the last stall the singer draws breath as you come level and brightens all over. A flake of ember lifts off his sleeve and lands on the back of your hand, and it has burnt down to nothing before you can shake it off. It leaves a blister the size of a coin. # luck:bad # portrait:player:wounded
+    }
     -> niches
+
+// Asking a singer her name, in the breath between two lines.
+= singer
+{ has_tag("speak_creatures"):
+    They will not stop for you. You learnt that at the door. So you wait for the end of a line, where the tune drops and they all breathe in together, and you put your question into the gap.
+- else:
+    You wait for the end of a line, where the tune drops and they all breathe in together, and you put your question into the gap. You ask the nearest of them her name.
+}
+{ roll_tag("presence", 13, "speak_creatures"):
+    She answers on the in-breath, in a voice like a coal settling in a grate. "Aldith." Then the line starts again and she is singing with the others, but her face stays turned a little toward you.
+    ~ add_name(name_aldith)
+    { fate_ilse == "with":
+        Ilse saw you wait for the breath. She gives you one short nod, the nod a novice gets for coming in on time.
+        ~ shift(ilse_trust, 1)
+    }
+- else:
+    You are a beat late, and your words land on top of the first word of the next line. The singer in front of you stops. So does the next one, and the next, all down the row, and as the tune falters the heat comes up off the stalls at you in one hard breath.
+    { fate_ilse == "with":
+        Ilse has you by the arm and pulls you back from the stall.
+        { has_tag("ward_blind"):
+            She presses her flat hand down at you, twice, hard. Not while they sing.
+        - else:
+            She writes NOT WHILE THEY SING and underlines it twice.
+        }
+        She keeps away from you until the choir has found the tune again.
+        ~ shift(ilse_trust, -1)
+        { difficulty == "black":
+            She was not quick enough, all the same. The skin of your face has gone tight and sore. # portrait:player:wounded
+        }
+    - else:
+        It catches you full in the face. You back off with your eyes streaming, and by the time you can see again they have found the tune and closed over the gap. # portrait:player:wounded
+    }
+}
+->->
 
 = loft
 The ladder to the loft has burned away. Its two top rungs still hang from the edge, out of reach.
@@ -137,6 +182,14 @@ The same hymn is on every sheet. THE LAST HYMN, for the keeping of the stone. Be
     "Mum couldn't sing high," Pip says. "She did anyway."
 }
 { fate_ilse == "with": Ilse takes the top sheet from you and looks at it, and gives it back. She does not need it. }
+{ roll("luck", 13):
+    One sheet near the bottom of the pile has two names beside the alto line. WENNA COPE, and under it, smaller, in another hand: ALDITH IF WENNA'S CHEST IS BAD. # luck:good
+    ~ add_name(name_wenna)
+    ~ add_name(name_aldith)
+    ~ fortune += 1
+- else:
+    The last of the paper is still coming down when the loft rail follows it. It has been burnt through at the posts for years. A length of it catches you across the shoulder on its way to the floor, and for the rest of the night that arm is slow to lift. # luck:bad # portrait:player:wounded
+}
 ->->
 
 = lectern
@@ -158,6 +211,14 @@ Round the eagle's feet hangs a rail of little silver bells, the kind a choir rin
     - fate_corran == "with":
         "Church silver," Corran says. "My mother would have had something to say about that."
         ~ shift(corran_trust, -1)
+    }
+* [Read the roll before the fire does] # check:wits:13
+    The fire takes the roll a line at a time from the top edge down. If you are quick you can read ahead of it.
+    { roll_tag("wits", 13, "read_wards"):
+        Most of the names are too small to make out through the shimmer. One comes clear a line below the burning edge: CASS FENNICK, ALTO. You have read it twice before the fire gets there.
+        ~ add_name(name_cass)
+    - else:
+        The heat makes the letters swim. You find a line you can read at last, and the fire reaches it while you are still on the first word. All you keep is the end of a surname, ENNICK, with nothing in front of it.
     }
 * [Leave it]
     You leave the bells on their rail.

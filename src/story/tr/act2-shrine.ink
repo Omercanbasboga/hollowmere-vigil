@@ -115,8 +115,53 @@ Pip sana bakakalıyor. Sonra salonun kenarından arka duvara yürüyüp gidiyor,
 * [Kürsüye bak]
     -> lectern ->
     -> nave_opts
+* [En yakındaki koristle konuş] # check:presence:13
+    -> singer ->
+    -> nave_opts
 + [Aleve doğru çık]
+    Salonun ortasından, sıraların arasından yukarı yürüyorsun. Öyle yakından geçiyorsun ki her koristin sıcaklığı tek tek yüzüne vuruyor.
+    { roll("luck", 13):
+        Soldaki son sırada, bas cüppeli iri bir adam başını çevirip geçişini izliyor. Hizasına geldiğinde ilahide olmayan tek bir kelime söylüyor, alçak sesle, açık açık. "Tobin." Sonra yeniden ötekilerle birlikte ezgiye dönüyor. # luck:good
+        ~ add_name(name_tobin)
+        ~ fortune += 1
+    - else:
+        Son sıradaki korist, tam hizasına geldiğinde nefes alıyor ve baştan aşağı parlıyor. Kolundan bir köz kırıntısı kopup elinin üstüne konuyor; sen silkeleyemeden yanıp sönüyor bile. Geride metelik büyüklüğünde bir kabarcık kalıyor. # luck:bad # portrait:player:wounded
+    }
     -> niches
+
+// İki dize arasındaki nefeste bir koriste adını sormak.
+= singer
+{ has_tag("speak_creatures"):
+    Senin için susmayacaklarını kapıda anladın. O yüzden bir dizenin bitmesini bekliyorsun; ezginin aşağı düştüğü, hepsinin birden nefes aldığı yeri. Sorunu o boşluğa bırakıyorsun.
+- else:
+    Bir dizenin bitmesini bekliyorsun; ezginin aşağı düştüğü, hepsinin birden nefes aldığı yeri. Sorunu o boşluğa bırakıyorsun. En yakındakine adını soruyorsun.
+}
+{ roll_tag("presence", 13, "speak_creatures"):
+    Nefes alırken cevap veriyor, ocakta yerine oturan bir kömürün sesiyle. "Aldith." Sonra dize yeniden başlıyor ve o da ötekilerle söylüyor, ama yüzü hâlâ biraz sana dönük.
+    ~ add_name(name_aldith)
+    { fate_ilse == "with":
+        Nefesi beklediğini Ilse de gördü. Sana kısaca başıyla onay veriyor, vaktinde giren bir çırağa verilen onayı.
+        ~ shift(ilse_trust, 1)
+    }
+- else:
+    Bir vuruş geç kalıyorsun, sözlerin yeni dizenin ilk kelimesinin üstüne biniyor. Önündeki korist susuyor. Yanındaki de susuyor, onun yanındaki de, sıra boyunca. Ezgi bocalarken sıcak, sıraların üstünden tek ve sert bir soluk halinde sana vuruyor.
+    { fate_ilse == "with":
+        Ilse kolundan yakalayıp seni sıradan geri çekiyor.
+        { has_tag("ward_blind"):
+            Düz elini sana doğru iki kez sertçe bastırıyor. Onlar söylerken olmaz.
+        - else:
+            ONLAR SÖYLERKEN OLMAZ diye yazıp altını iki kez çiziyor.
+        }
+        Koro ezgiyi yeniden bulana kadar senden uzak duruyor.
+        ~ shift(ilse_trust, -1)
+        { difficulty == "black":
+            Yine de yeterince hızlı davranamadı. Yüzünün derisi gerilmiş, sızlıyor. # portrait:player:wounded
+        }
+    - else:
+        Sıcak tam yüzüne çarpıyor. Gözlerin yaşararak geri çekiliyorsun; yeniden görebildiğinde ezgiyi bulmuşlar, boşluk kapanmış. # portrait:player:wounded
+    }
+}
+->->
 
 = loft
 Balkonun merdiveni yanıp gitmiş. En üstteki iki basamağı hâlâ kenardan sarkıyor, eli yetişmeyecek yükseklikte.
@@ -137,6 +182,14 @@ Bütün sayfalarda aynı ilahi var. SON İLAHİ, taşın korunması için. En ü
     "Annem inceden söyleyemezdi," diyor Pip. "Gene de söylerdi."
 }
 { fate_ilse == "with": Ilse en üstteki sayfayı elinden alıp bakıyor ve geri veriyor. Okumasına gerek yok. }
+{ roll("luck", 13):
+    Destenin dibine yakın bir sayfada alto satırının yanında iki isim var. WENNA COPE, altında da başka bir elden, daha küçük harflerle: WENNA'NIN GÖĞSÜ KÖTÜYSE ALDITH. # luck:good
+    ~ add_name(name_wenna)
+    ~ add_name(name_aldith)
+    ~ fortune += 1
+- else:
+    Son kâğıtlar daha inerken balkonun korkuluğu da arkalarından geliyor. Dikmelerinin dibi yıllardır yanık. Bir parçası yere düşerken omzuna çarpıyor; o kol gece boyunca zor kalkıyor. # luck:bad # portrait:player:wounded
+}
 ->->
 
 = lectern
@@ -158,6 +211,14 @@ Kartalın ayaklarının çevresinde, bir korkuluğa dizili küçük gümüş ç�
     - fate_corran == "with":
         "Kilise gümüşü," diyor Corran. "Annem görse sana iki çift lafı olurdu."
         ~ shift(corran_trust, -1)
+    }
+* [Defteri ateşten önce oku] # check:wits:13
+    Ateş defteri üst kenarından başlayıp satır satır yiyor. Çabuk davranırsan ondan önce okuyabilirsin.
+    { roll_tag("wits", 13, "read_wards"):
+        İsimlerin çoğu sıcağın titreşiminde seçilemeyecek kadar ufak. Biri, yanan kenarın bir satır altında, açık açık okunuyor: CASS FENNICK, ALTO. Ateş oraya varmadan iki kez okumuş oluyorsun.
+        ~ add_name(name_cass)
+    - else:
+        Sıcakta harfler oynuyor. Sonunda okuyabildiğin bir satır buluyorsun, ama sen daha ilk kelimedeyken ateş ona varıyor. Elinde bir soyadının sonu kalıyor, ENNICK, önünde hiçbir şey yok.
     }
 * [Dokunma]
     Çıngırakları korkuluklarında bırakıyorsun.
